@@ -1,8 +1,8 @@
 {
   "trends": {
     "schema": "pulse-trends/1",
-    "epochDay": "2026-11-27",
-    "generatedAt": "2026-11-28T16:11:26.115Z",
+    "epochDay": "2026-11-28",
+    "generatedAt": "2026-11-29T16:16:28.149Z",
     "method": "wikipedia-top-v1",
     "definitionId": "discovery-v1",
     "definitionSha256": "e250e2deca5505f8d4bdc2ca36a8cc567111e767c26c25283eb50f2579651fe0",
@@ -24,103 +24,103 @@
     },
     "entries": [
       {
-        "article": "Alice_Walker",
-        "topic": "Alice Walker",
-        "views": 84827,
-        "baseline": 1822,
+        "article": "Teddy_Swims",
+        "topic": "Teddy Swims",
+        "views": 65068,
+        "baseline": 2739,
         "baselineDays": 7,
-        "momentum": 4556.4,
+        "momentum": 2275.4,
         "sources": [
           {
-            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Alice_Walker/daily/20261120/20261127",
-            "retrievedAt": "2026-11-28T16:11:21.583Z",
-            "payloadSha256": "87f10ee18a2243778cb4d3f864e81b5520cde2a5a19fae0fc3f5da33f694bd10"
+            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Teddy_Swims/daily/20261121/20261128",
+            "retrievedAt": "2026-11-29T16:16:22.957Z",
+            "payloadSha256": "96866675257640b343e951b00426f38f3544d45b2a460006e4c16bf6420b34b7"
           }
         ]
       },
       {
-        "article": "Joe_Milton",
-        "topic": "Joe Milton",
-        "views": 385182,
-        "baseline": 16436,
+        "article": "Jess_Wilson",
+        "topic": "Jess Wilson",
+        "views": 140649,
+        "baseline": 7432,
         "baselineDays": 7,
-        "momentum": 2243.6,
+        "momentum": 1792.5,
         "sources": [
           {
-            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Joe_Milton/daily/20261120/20261127",
-            "retrievedAt": "2026-11-28T16:11:21.583Z",
-            "payloadSha256": "0aec89cc31532c8633b14e167893aece1fc844cdf98936daee01a0b8ef97d247"
+            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Jess_Wilson/daily/20261121/20261128",
+            "retrievedAt": "2026-11-29T16:16:22.957Z",
+            "payloadSha256": "c7a8f6f5d5c621a831b500dcd83b80a3496ab84ae3606d569d00d38e96075f19"
           }
         ]
       },
       {
-        "article": "Mason_Rudolph_(American_football)",
-        "topic": "Mason Rudolph (American football)",
-        "views": 117924,
-        "baseline": 10361,
+        "article": "P._J._Gallagher_(comedian)",
+        "topic": "P. J. Gallagher (comedian)",
+        "views": 156034,
+        "baseline": 9029,
         "baselineDays": 7,
-        "momentum": 1038.2,
+        "momentum": 1628.1,
         "sources": [
           {
-            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Mason_Rudolph_(American_football)/daily/20261120/20261127",
-            "retrievedAt": "2026-11-28T16:11:21.583Z",
-            "payloadSha256": "f2373a34081613389efd45561e808697268700e851ec43f53e827ce9ad12d1b8"
+            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/P._J._Gallagher_(comedian)/daily/20261121/20261128",
+            "retrievedAt": "2026-11-29T16:16:22.957Z",
+            "payloadSha256": "d4d5752d90048ec016ba808e5badbda8761746b08f42a7779368631b1d64969f"
           }
         ]
       },
       {
-        "article": "Josh_Allen",
-        "topic": "Josh Allen",
-        "views": 61088,
-        "baseline": 8409,
+        "article": "2026_Victorian_state_election",
+        "topic": "2026 Victorian state election",
+        "views": 106115,
+        "baseline": 6704,
         "baselineDays": 7,
-        "momentum": 626.4,
+        "momentum": 1482.8,
         "sources": [
           {
-            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Josh_Allen/daily/20261120/20261127",
-            "retrievedAt": "2026-11-28T16:11:21.583Z",
-            "payloadSha256": "4d76b45db9b2b8ab1a7ec139a52cc95e203670dcc6762e1fe060c3f0ac723664"
+            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/2026_Victorian_state_election/daily/20261121/20261128",
+            "retrievedAt": "2026-11-29T16:16:22.957Z",
+            "payloadSha256": "7d2df53c7b21fcd259a0ec74f3dc2903d61eebaad8f98e9d1709edc00c62663c"
           }
         ]
       },
       {
-        "article": "Marc_Márquez",
-        "topic": "Marc Márquez",
-        "views": 86276,
-        "baseline": 15338,
+        "article": "Delta_Goodrem",
+        "topic": "Delta Goodrem",
+        "views": 89864,
+        "baseline": 5729,
         "baselineDays": 7,
-        "momentum": 462.5,
+        "momentum": 1468.5,
         "sources": [
           {
-            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Marc_M%C3%A1rquez/daily/20261120/20261127",
-            "retrievedAt": "2026-11-28T16:11:21.583Z",
-            "payloadSha256": "63b4338e3325d113368464c0a2a6bb02601d9295435eac5615d2c05b31142dfb"
+            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Delta_Goodrem/daily/20261121/20261128",
+            "retrievedAt": "2026-11-29T16:16:22.957Z",
+            "payloadSha256": "80fbc9130a7af42ed319ee142b4399098041f6bdee500e3b91fe5396fbe89405"
           }
         ]
       },
       {
-        "article": "The_Hunting_Wives",
-        "topic": "The Hunting Wives",
-        "views": 62529,
-        "baseline": 11293,
+        "article": "XHamster",
+        "topic": "XHamster",
+        "views": 85122,
+        "baseline": 9271,
         "baselineDays": 7,
-        "momentum": 453.7,
+        "momentum": 818.2,
         "sources": [
           {
-            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/The_Hunting_Wives/daily/20261120/20261127",
-            "retrievedAt": "2026-11-28T16:11:21.583Z",
-            "payloadSha256": "0d29b3d96fc66fd70fca38bc237f6e6e09888337db00e46ff01f253da917907e"
+            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/XHamster/daily/20261121/20261128",
+            "retrievedAt": "2026-11-29T16:16:22.957Z",
+            "payloadSha256": "580feeb82b8f88de462227378ec22c5b0b0ae5372ea70a27a4cab6aa77448326"
           }
         ]
       }
     ],
-    "prevDigest": "93e2666942ead55fe4386aa3b05cb87bfe2254ae46393e45d808dcc202165603"
+    "prevDigest": "5480056fb45f36d7953f3f5a59ec50ebd330ad982a13fccd124a146afdbff2c1"
   },
   "attestation": {
     "alg": "ed25519",
     "publicKey": "BDFyypNLd5eGdxSjtCUGasgjZm1MFU6WBAbpt1c6ncmc",
-    "signature": "3NQuKlnRX0I+CE8c9sTkmSA7U04AWb8+2dzH9JHRqg/3KjdBbibCgxRheWVu2gTaho8V759I3BAeJMTXsQMjCg==",
-    "payloadSha256": "5480056fb45f36d7953f3f5a59ec50ebd330ad982a13fccd124a146afdbff2c1",
+    "signature": "qK6IDIs7TjleVNdGZhbB3TcGI0CxHVmtxcTYeladTmYNBZeJcfA/AkpHlEK4+A20iaiulWWplavypzge72apCA==",
+    "payloadSha256": "49f0f6f7586d4fe9b85d332d98605b1db53a33d9354d1eecdb75c2ce3c9cab75",
     "canonicalization": "json-sorted-keys-v1"
   }
 }
