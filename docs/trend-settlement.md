@@ -34,7 +34,7 @@ the file host.
 | `signer` | Base58 Ed25519 key. Currently `BDFyypNLd5eGdxSjtCUGasgjZm1MFU6WBAbpt1c6ncmc`. |
 | `epochDay` | UTC day being settled. |
 | `topic` | The article name, e.g. `Manni_L._Perez`. Match on `article`, not on the displayed label: labels change with the title. |
-| `minMomentum` | Optional. Additional bar the market wants beyond the published one. |
+| `threshold` | The bar, in published momentum percent. `comparison` is `above` or `below`. |
 
 ## Settlement, in order
 
@@ -51,8 +51,10 @@ the file host.
    carry a `prevDigest` that matches its predecessor's `payloadSha256`. A day that
    is present but unchained is evidence of a number and not of a date.
 5. Resolve YES when `trends.entries` contains an entry with the market's
-   `article` and `momentum >= market.minMomentum`. Resolve NO when the article is
-   absent from `entries`.
+   `article` and the `comparison` holds strictly: `momentum > threshold` for
+   `above`, `momentum < threshold` for `below`. An exact tie resolves NO, the same
+   tie policy the index markets use. Resolve NO when the article is absent from
+   `entries`.
 6. Record the payload hash, the signer, the momentum, the outcome and the time.
    The payload hash is what a dispute cites.
 
@@ -95,7 +97,10 @@ if (!day || day.payloadSha256 !== epoch.attestation.payloadSha256) {
 }
 
 const entry = epoch.trends.entries.find((item) => item.article === 'Manni_L._Perez');
-const outcome = entry && entry.momentum >= market.minMomentum ? 'yes' : 'no';
+const comparison = market.comparison === 'above'
+  ? entry && entry.momentum > market.threshold
+  : entry && entry.momentum < market.threshold;
+const outcome = comparison ? 'yes' : 'no';
 ```
 
 Signature verification uses the same canonical JSON as the publisher, which is
@@ -110,3 +115,38 @@ it is how two implementations drift.
 - That a topic will be found. Discovery covers the top of the daily ranking plus
   resolved X trends. A topic nobody looked up on Wikipedia that day has no signal
   here, and no amount of methodology changes that.
+
+## Settlement on chain
+
+A trend market is settled through a pm-AMM bet vault. Stakes decide the opening
+price, the epoch decides the winner, and the pot pays itself.
+
+```bash
+node src/cli.ts vault-open --name "PULSE GTA VI above 300 on 2026-12-01" \
+  --commit-secs 3600 --market-secs 86400 --min-total 20 --lp-bps 5000
+node src/cli.ts vault-bet --vault <betVault> --side yes --amount 5
+node src/cli.ts vault-launch --vault <betVault>
+node src/cli.ts vault-resolve --vault <betVault> --kind trend \
+  --spec market.json --trends snapshots/trends/2026-12-01.json
+node src/cli.ts vault-settle --vault <betVault>
+node src/cli.ts vault-claim --vault <betVault>
+```
+
+`yes` is riding the trend, `no` is fading it. Each side pays
+`pot * stake / winning stake total`, so a side holding a small, cheap share of the
+pot is paid at a long multiple and the pot is never paid out twice. Winning and
+losing both pay out of the same frozen pot, which is why the index being below
+what a winner hoped for is a small payout and never a shortfall.
+
+`vault-resolve` with `--spec` and `--trends` settles from the signed snapshot and
+uses the same decision as `resolve`, so the chain outcome and the record cannot
+drift apart.
+
+Window bounds the deployed program enforces, checked before a transaction is
+built: stake window 1 minute to 7 days, market 1 hour to 30 days. The market floor
+is the launch one. `initialize_bet_vault` accepts 5 minutes, but
+`launch_bet_vault` then rejects anything under an hour, and a vault that cannot
+launch locks every stake until its void grace expires.
+
+Verified on devnet, 2026-11-29: stakes 5 yes and 20 no launched at 0.20, resolved
+yes, and the 5 stake claimed 25 of the 25 pot while the 20 stake claimed nothing.
