@@ -22,6 +22,18 @@ const DEFAULT_RPC_URL = 'https://api.devnet.solana.com';
  * it costs a simulation round trip.
  */
 const MIN_DURATION_SECS = 3600;
+/**
+ * Bet vault window bounds as the deployed program enforces them.
+ *
+ * `initialize_bet_vault` accepts a stake window of a minute to seven days and a
+ * market of five minutes to thirty (6034 InvalidCommitDuration, 6035
+ * InvalidMarketDuration), but `launch_bet_vault` then rejects any market under an
+ * hour with InvalidDuration (6012). The market bound here is the launch one,
+ * because a vault that cannot launch locks every stake until the void grace.
+ */
+const MIN_COMMIT_SECS = 60;
+const MAX_COMMIT_SECS = 7 * 86_400;
+const MIN_VAULT_MARKET_SECS = 3600;
 const MAX_NAME_BYTES = 64;
 
 export type ChainErrorKind = 'chain-config' | 'chain-input' | 'chain-send';
@@ -89,6 +101,35 @@ export interface OnChainMarket {
   readonly signature: string;
 }
 
+/** A bet vault before it has a market: stakes only, no trading yet. */
+export interface OnChainVault {
+  readonly vaultId: number;
+  readonly betVaultPda: string;
+  readonly signature: string;
+}
+
+/** A bet vault's market, opened at the odds the stakes implied. */
+export interface OnChainLaunchedVault {
+  readonly marketId: number;
+  readonly marketPda: string;
+  readonly signature: string;
+}
+
+export interface VaultCreateOptions {
+  readonly name: string;
+  /** Seconds stakes are accepted for. */
+  readonly commitDurationSecs: number;
+  /** Seconds the market trades after launch. */
+  readonly marketDurationSecs: number;
+  /** Stakes below this leave the vault unlaunched, in whole collateral units. */
+  readonly minTotalUsdc: number;
+  /** Share of the pot seeded as liquidity at launch, in basis points. */
+  readonly lpBps: number;
+  /** Only key allowed to resolve; omitted means the creating wallet resolves. */
+  readonly resolver?: string;
+}
+
+
 interface PmAmmSend {
   createMarket(input: {
     name: string;
@@ -97,6 +138,19 @@ interface PmAmmSend {
     depositUsdc: number;
   }): Promise<OnChainMarket>;
   resolveMarket(market: unknown, side: ResolutionOutcome): Promise<string>;
+  createBetVault(input: {
+    name: string;
+    commitDurationSecs: number;
+    marketDurationSecs: number;
+    minTotal: number;
+    lpBps?: number;
+    resolver?: unknown;
+  }): Promise<OnChainVault>;
+  betCommit(betVault: unknown, side: ResolutionOutcome, amount: number): Promise<string>;
+  launchBetVault(betVault: unknown): Promise<OnChainLaunchedVault>;
+  resolveBetVault(betVault: unknown, side: ResolutionOutcome): Promise<string>;
+  settleBetVault(betVault: unknown): Promise<string>;
+  claimBet(betVault: unknown): Promise<string>;
 }
 
 interface PmAmmClientLike {
@@ -188,6 +242,167 @@ export async function createOnChain(
     });
   } catch (error) {
     throw sendFailure('createMarket', error);
+  }
+}
+
+/** Every bound the program enforces, checked before a transaction is built. */
+function assertVaultCreateOptions(options: VaultCreateOptions): void {
+  const nameBytes = Buffer.byteLength(options.name, 'utf8');
+  if (nameBytes === 0 || nameBytes > MAX_NAME_BYTES) {
+    throw new ChainError('chain-input', `vault name must be 1 to ${MAX_NAME_BYTES} bytes`);
+  }
+  const { commitDurationSecs, marketDurationSecs } = options;
+  if (
+    !Number.isInteger(commitDurationSecs) ||
+    commitDurationSecs < MIN_COMMIT_SECS ||
+    commitDurationSecs > MAX_COMMIT_SECS
+  ) {
+    throw new ChainError(
+      'chain-input',
+      `commit duration must be ${MIN_COMMIT_SECS} to ${MAX_COMMIT_SECS} seconds`,
+    );
+  }
+  if (!Number.isInteger(marketDurationSecs) || marketDurationSecs < MIN_VAULT_MARKET_SECS) {
+    throw new ChainError(
+      'chain-input',
+      `market duration must be at least ${MIN_VAULT_MARKET_SECS} seconds`,
+    );
+  }
+  if (!Number.isFinite(options.minTotalUsdc) || options.minTotalUsdc < 0) {
+    throw new ChainError('chain-input', 'minimum total must be zero or more');
+  }
+  if (!Number.isInteger(options.lpBps) || options.lpBps < 0 || options.lpBps > 10_000) {
+    throw new ChainError('chain-input', 'lp share must be 0 to 10000 basis points');
+  }
+}
+
+/**
+ * Opens a bet vault: the stake-then-launch flow that settles from the pot.
+ *
+ * The vault is the market's only authority, so the name and the windows are set
+ * here and the stake-implied price is set later, at launch, by the stakes.
+ */
+export async function createVaultOnChain(
+  config: ChainConfig,
+  options: VaultCreateOptions,
+): Promise<OnChainVault> {
+  assertVaultCreateOptions(options);
+  const web3 = require('@solana/web3.js') as Web3;
+  const client = await loadClient(config);
+  try {
+    return await client.send.createBetVault({
+      name: options.name,
+      commitDurationSecs: options.commitDurationSecs,
+      marketDurationSecs: options.marketDurationSecs,
+      minTotal: options.minTotalUsdc,
+      lpBps: options.lpBps,
+      ...(options.resolver === undefined
+        ? {}
+        : { resolver: new web3.PublicKey(options.resolver) }),
+    });
+  } catch (error) {
+    throw sendFailure('createBetVault', error);
+  }
+}
+
+/**
+ * Stakes collateral on one side of a bet vault before it launches.
+ *
+ * This is the pulse bet: yes is riding the trend, no is fading it. The stake
+ * fixes the odds every later staker on both sides is paid at.
+ */
+export async function commitOnChain(
+  config: ChainConfig,
+  vault: string,
+  side: ResolutionOutcome,
+  amountUsdc: number,
+): Promise<string> {
+  if (vault.length === 0) {
+    throw new ChainError('chain-input', 'bet vault address is empty');
+  }
+  if (!Number.isFinite(amountUsdc) || amountUsdc <= 0) {
+    throw new ChainError('chain-input', 'stake must be greater than zero');
+  }
+  const web3 = require('@solana/web3.js') as Web3;
+  const client = await loadClient(config);
+  try {
+    return await client.send.betCommit(new web3.PublicKey(vault), side, amountUsdc);
+  } catch (error) {
+    throw sendFailure('betCommit', error);
+  }
+}
+
+/**
+ * Opens the vault's market at the stake-implied odds once staking has closed.
+ *
+ * Launch is what makes the position tradeable: before it there is only a stake,
+ * after it the stake is a side of a live market that can be sold.
+ */
+export async function launchVaultOnChain(
+  config: ChainConfig,
+  vault: string,
+): Promise<OnChainLaunchedVault> {
+  if (vault.length === 0) {
+    throw new ChainError('chain-input', 'bet vault address is empty');
+  }
+  const web3 = require('@solana/web3.js') as Web3;
+  const client = await loadClient(config);
+  try {
+    return await client.send.launchBetVault(new web3.PublicKey(vault));
+  } catch (error) {
+    throw sendFailure('launchBetVault', error);
+  }
+}
+
+/** Carries a settlement decided off chain to the vault. Resolver only. */
+export async function resolveVaultOnChain(
+  config: ChainConfig,
+  vault: string,
+  outcome: ResolutionOutcome,
+): Promise<string> {
+  if (vault.length === 0) {
+    throw new ChainError('chain-input', 'bet vault address is empty');
+  }
+  const web3 = require('@solana/web3.js') as Web3;
+  const client = await loadClient(config);
+  try {
+    return await client.send.resolveBetVault(new web3.PublicKey(vault), outcome);
+  } catch (error) {
+    throw sendFailure('resolveBetVault', error);
+  }
+}
+
+/** Freezes the pot after resolution so claims pay against a fixed denominator. */
+export async function settleVaultOnChain(
+  config: ChainConfig,
+  vault: string,
+): Promise<string> {
+  if (vault.length === 0) {
+    throw new ChainError('chain-input', 'bet vault address is empty');
+  }
+  const web3 = require('@solana/web3.js') as Web3;
+  const client = await loadClient(config);
+  try {
+    return await client.send.settleBetVault(new web3.PublicKey(vault));
+  } catch (error) {
+    throw sendFailure('settleBetVault', error);
+  }
+}
+
+/** Pays one staker: pool times their stake over the winning stake total. */
+export async function claimBetOnChain(
+  config: ChainConfig,
+  vault: string,
+): Promise<string> {
+  if (vault.length === 0) {
+    throw new ChainError('chain-input', 'bet vault address is empty');
+  }
+  const web3 = require('@solana/web3.js') as Web3;
+  const client = await loadClient(config);
+  try {
+    return await client.send.claimBet(new web3.PublicKey(vault));
+  } catch (error) {
+    throw sendFailure('claimBet', error);
   }
 }
 

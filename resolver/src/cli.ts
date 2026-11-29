@@ -23,8 +23,14 @@ import { TREND_DEFINITION_ID } from '@pulse/index-core/trend-epoch.ts';
 import {
   ChainError,
   chainConfigFromEnv,
+  claimBetOnChain,
+  commitOnChain,
   createOnChain,
+  createVaultOnChain,
+  launchVaultOnChain,
   resolveOnChain,
+  resolveVaultOnChain,
+  settleVaultOnChain,
 } from './adapters/pm-amm.ts';
 
 const USAGE = `Usage:
@@ -33,6 +39,20 @@ const USAGE = `Usage:
     --comparison above --day 2026-11-20 --signer <base58> --definition-sha256 <64 hex>
   node src/cli.ts resolve --spec market.json --snapshot snapshots/2026-11-20.json [--now ISO] [--out resolution.json]
   node src/cli.ts resolve --kind trend --spec market.json --trends snapshots/trends/2026-11-20.json
+
+Bet vault, the flow that settles from the pot:
+  node src/cli.ts vault-open --name "PULSE GTA VI above 300 on 2026-12-01" \\
+    --commit-secs 3600 --market-secs 86400 --min-total 20 --lp-bps 5000
+  node src/cli.ts vault-bet --vault <betVault> --side yes --amount 5
+  node src/cli.ts vault-launch --vault <betVault>
+  node src/cli.ts vault-resolve --vault <betVault> --kind trend --spec market.json \\
+    --trends snapshots/trends/2026-12-01.json
+  node src/cli.ts vault-settle --vault <betVault>
+  node src/cli.ts vault-claim --vault <betVault>
+
+vault-resolve settles from the signed snapshot when --spec and --trends are given,
+and takes --side yes|no when the outcome is already known. The resolver key must be
+the one the vault was opened with.
 
 create prints the full market spec, including the id derived from its terms.
 resolve prints the settlement record. Both exit 1 on a rejected input.
@@ -225,9 +245,139 @@ async function resolve(values: Record<string, string | boolean | undefined>): Pr
   );
 }
 
+function parseVaultValues(rest: string[]): Record<string, string | boolean | undefined> {
+  const { values } = parseArgs({
+    args: rest,
+    options: {
+      name: { type: 'string' },
+      kind: { type: 'string' },
+      spec: { type: 'string' },
+      snapshot: { type: 'string' },
+      trends: { type: 'string' },
+      now: { type: 'string' },
+      vault: { type: 'string' },
+      side: { type: 'string' },
+      amount: { type: 'string' },
+      resolver: { type: 'string' },
+      'commit-secs': { type: 'string' },
+      'market-secs': { type: 'string' },
+      'min-total': { type: 'string' },
+      'lp-bps': { type: 'string' },
+    },
+    allowPositionals: false,
+  });
+  return values;
+}
+
+/**
+ * Runs one bet vault step.
+ *
+ * Every step is a single on-chain instruction, so this stays a thin command: the
+ * settlement decision itself is made by `resolve` and reused here.
+ */
+async function vaultStep(
+  command: string,
+  values: Record<string, string | boolean | undefined>,
+): Promise<void> {
+  if (command === 'vault-open') {
+    const resolver = optional(values, 'resolver');
+    const vault = await createVaultOnChain(chainConfigFromEnv(process.env), {
+      name: required(values, 'name'),
+      commitDurationSecs: Number(required(values, 'commit-secs')),
+      marketDurationSecs: Number(required(values, 'market-secs')),
+      minTotalUsdc: Number(required(values, 'min-total')),
+      lpBps: Number(values['lp-bps'] ?? 5000),
+      ...(resolver === undefined ? {} : { resolver }),
+    });
+    process.stdout.write(`${JSON.stringify(vault, null, 2)}\n`);
+  }
+  const vault = required(values, 'vault');
+  const config = chainConfigFromEnv(process.env);
+  const action = VAULT_ACTIONS[command];
+  if (action === undefined) {
+    throw new Error(`unknown vault step: ${command}`);
+  }
+  const result = await action(config, vault, values);
+  process.stdout.write(`${JSON.stringify(result, null, 2)}\n`);
+}
+
+/** One on-chain call, taking the vault it acts on and the parsed flags. */
+type VaultAction = (
+  config: ReturnType<typeof chainConfigFromEnv>,
+  vault: string,
+  values: Record<string, string | boolean | undefined>,
+) => Promise<unknown>;
+
+function sideFrom(values: Record<string, string | boolean | undefined>): 'yes' | 'no' {
+  const side = required(values, 'side');
+  if (side !== 'yes' && side !== 'no') {
+    throw new ChainError('chain-input', '--side must be yes or no');
+  }
+  return side;
+}
+
+const VAULT_ACTIONS: Record<string, VaultAction | undefined> = {
+  'vault-bet': async (config, vault, values) => ({
+    signature: await commitOnChain(
+      config,
+      vault,
+      sideFrom(values),
+      Number(required(values, 'amount')),
+    ),
+  }),
+  'vault-launch': async (config, vault) => launchVaultOnChain(config, vault),
+  'vault-resolve': async (config, vault, values) => {
+    const specPath = optional(values, 'spec');
+    const outcome = specPath === undefined ? sideFrom(values) : await outcomeFromSnapshot(values, specPath);
+    return { outcome, signature: await resolveVaultOnChain(config, vault, outcome) };
+  },
+  'vault-settle': async (config, vault) => ({
+    signature: await settleVaultOnChain(config, vault),
+  }),
+  'vault-claim': async (config, vault) => ({
+    signature: await claimBetOnChain(config, vault),
+  }),
+};
+
+/** The settlement decision alone, so vault resolution cannot disagree with it. */
+async function outcomeFromSnapshot(
+  values: Record<string, string | boolean | undefined>,
+  specPath: string,
+): Promise<'yes' | 'no'> {
+  const nowValue = values['now'];
+  const now = typeof nowValue === 'string' ? new Date(nowValue) : new Date();
+  if (Number.isNaN(now.getTime())) {
+    throw new Error(`--now is not a timestamp: ${String(nowValue)}`);
+  }
+  if (values.kind === 'trend') {
+    const trendsPath = required(values, 'trends');
+    const raw = JSON.parse(await readFile(specPath, 'utf8')) as Partial<TrendMarketSpec>;
+    const result = resolveTrendMarket(
+      trendSpecFromFile(raw),
+      await readSignedTrendEpochFile(trendsPath),
+      now,
+    );
+    if (!result.ok) {
+      throw new Error(`not settled: ${result.error.kind}: ${result.error.message}`);
+    }
+    return result.resolution.outcome;
+  }
+  const snapshotPath = required(values, 'snapshot');
+  const raw = JSON.parse(await readFile(specPath, 'utf8')) as Partial<MarketSpec>;
+  const result = resolveMarket(specFromFile(raw), await readSignedSnapshot(snapshotPath), now);
+  if (!result.ok) {
+    throw new Error(`not settled: ${result.error.kind}: ${result.error.message}`);
+  }
+  return result.resolution.outcome;
+}
+
 async function main(): Promise<void> {
   const command = process.argv[2];
   const rest = process.argv.slice(3);
+  if (command !== undefined && command.startsWith('vault-')) {
+    await vaultStep(command, parseVaultValues(rest));
+    return;
+  }
   if (command === 'create') {
     const { values } = parseArgs({
       args: rest,
