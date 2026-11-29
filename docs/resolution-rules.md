@@ -70,6 +70,11 @@ the exact bytes the decision was read from.
   trust assumption is explicit: the resolver operator decides from a signed
   snapshot that anyone can re-verify.
 
+The `vault-*` commands settle a stake pool instead of a bought ticket. Stakes set
+the opening price, the epoch picks the winner, and the pot pays
+`pot * stake / winning stake total`. The steps and the program's window limits
+are in [`trend-settlement.md`](trend-settlement.md#settlement-on-chain).
+
 Chain settings come from the environment, never from flags, so a transaction
 can be reproduced from the shell history:
 
@@ -87,8 +92,15 @@ the signed market id is not.
 ## Status
 
 The settlement engine is complete and tested against locally generated Ed25519
-keys. The pm-AMM adapter builds `initializeMarket` and `resolveMarket`
-instructions against the real program id and is covered by unit tests for config,
-input limits and the outcome mapping. It has not been exercised end to end: this
-environment has no devnet SOL (the RPC faucet is closed and the pm-AMM faucet
-supplies only collateral), so no create or resolve transaction has been sent.
+keys. The pm-AMM adapter is covered by unit tests for config, input limits and
+the outcome mapping.
+
+The bet vault path has been run end to end on devnet: open, stake both sides,
+launch, resolve, settle and claim, with the 5 on the winning side paid 25 of a 25
+pot and the 20 on the losing side paid nothing. Signatures are in
+[`plan.md`](plan.md).
+
+Still unexercised on a chain: the binary `create --on-chain` and
+`resolve --on-chain` market path, and `vault-resolve` with `--spec` and
+`--trends` rather than `--side`. The decision those use is the same tested
+function, but the transaction has not been sent.

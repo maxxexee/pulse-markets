@@ -71,11 +71,20 @@ Live: [app](https://maxxexee.github.io/pulse-markets/app/) ·
 
 The index service is implemented and publishes signed daily snapshots. The
 resolver's terms, id derivation and settlement engine are implemented in
-`resolver/`. Create and resolve are also wired to the pm-AMM program through
-`@pm-amm/sdk`, behind `--on-chain` in the resolver CLI. That path builds real
-instructions for program `GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y`, but it
-has not been sent to a funded cluster yet, so no transaction is claimed. The
-trade app is not built yet.
+`resolver/`. Create and resolve are wired to the pm-AMM program through
+`@pm-amm/sdk`, behind `--on-chain` in the resolver CLI, for program
+`GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y`.
+
+A trend is staked rather than bought. The `vault-*` commands run the bet vault
+flow (open, bet, launch, resolve, settle, claim), and the whole loop has been run
+on devnet: a 5 on yes against a 20 on no opened at 0.20, resolved yes, and the 5
+claimed the 25 pot while the 20 claimed nothing. The opening price is the stakes,
+not a setting. Settlement reads the same signed epoch as the market record, so
+the chain outcome cannot disagree with it.
+
+The app pages are still a demo: the dashboard quotes an invented payout and a
+random walk for PnL, and reads no chain state. [`docs/plan.md`](docs/plan.md)
+holds the current state, the gaps, and the next steps.
 
 Index definition, version `pulse-attention-v6`. The full definition, including
 anchors and weights, is embedded in every snapshot beside its SHA-256
@@ -177,7 +186,8 @@ leaves the previous snapshot in place and exits non-zero with the source and
 entity named. Retry later; snapshots are never written with a source silently
 left out.
 
-Devnet only. Nothing here handles real funds.
+Devnet only. Nothing here handles real funds. The devnet run above used a test
+mint created for it, not the published devnet USDC mint.
 
 ## Accounts
 
