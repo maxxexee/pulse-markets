@@ -1,0 +1,254 @@
+{
+  "day": "2026-11-28",
+  "generatedAt": "2026-11-29T16:16:22.957Z",
+  "method": "wikipedia-top-v1",
+  "settings": {
+    "candidateLimit": 24,
+    "baselineWindowDays": 7,
+    "minBaselineDays": 3,
+    "minBaselineViews": 1000,
+    "minViews": 20000,
+    "minMomentum": 100,
+    "maxResults": 6,
+    "excludedTopicPrefixes": [
+      "List_of_",
+      "Lists_of_",
+      "Deaths_in_",
+      "Timeline_of_",
+      "Index_of_"
+    ]
+  },
+  "contextModel": null,
+  "entries": [
+    {
+      "article": "Teddy_Swims",
+      "topic": "Teddy Swims",
+      "views": 65068,
+      "baseline": 2739,
+      "baselineDays": 7,
+      "momentum": 2275.4,
+      "link": "https://en.wikipedia.org/wiki/Teddy_Swims",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Teddy_Swims_Warner_Records_%28cropped%29.jpg/330px-Teddy_Swims_Warner_Records_%28cropped%29.jpg",
+      "sources": [
+        {
+          "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Teddy_Swims/daily/20261121/20261128",
+          "retrievedAt": "2026-11-29T16:16:22.957Z",
+          "payloadSha256": "96866675257640b343e951b00426f38f3544d45b2a460006e4c16bf6420b34b7"
+        }
+      ]
+    },
+    {
+      "article": "Jess_Wilson",
+      "topic": "Jess Wilson",
+      "views": 140649,
+      "baseline": 7432,
+      "baselineDays": 7,
+      "momentum": 1792.5,
+      "link": "https://en.wikipedia.org/wiki/Jess_Wilson",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Jess_Wilson_0026_%28cropped%29.png/330px-Jess_Wilson_0026_%28cropped%29.png",
+      "sources": [
+        {
+          "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Jess_Wilson/daily/20261121/20261128",
+          "retrievedAt": "2026-11-29T16:16:22.957Z",
+          "payloadSha256": "c7a8f6f5d5c621a831b500dcd83b80a3496ab84ae3606d569d00d38e96075f19"
+        }
+      ]
+    },
+    {
+      "article": "P._J._Gallagher_(comedian)",
+      "topic": "P. J. Gallagher (comedian)",
+      "views": 156034,
+      "baseline": 9029,
+      "baselineDays": 7,
+      "momentum": 1628.1,
+      "link": "https://en.wikipedia.org/wiki/P._J._Gallagher_(comedian)",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/PJ_Gallagher_2014.jpg/330px-PJ_Gallagher_2014.jpg",
+      "sources": [
+        {
+          "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/P._J._Gallagher_(comedian)/daily/20261121/20261128",
+          "retrievedAt": "2026-11-29T16:16:22.957Z",
+          "payloadSha256": "d4d5752d90048ec016ba808e5badbda8761746b08f42a7779368631b1d64969f"
+        }
+      ]
+    },
+    {
+      "article": "2026_Victorian_state_election",
+      "topic": "2026 Victorian state election",
+      "views": 106115,
+      "baseline": 6704,
+      "baselineDays": 7,
+      "momentum": 1482.8,
+      "link": "https://en.wikipedia.org/wiki/2026_Victorian_state_election",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Jess_Wilson_0026_%28cropped%29.png/330px-Jess_Wilson_0026_%28cropped%29.png",
+      "sources": [
+        {
+          "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/2026_Victorian_state_election/daily/20261121/20261128",
+          "retrievedAt": "2026-11-29T16:16:22.957Z",
+          "payloadSha256": "7d2df53c7b21fcd259a0ec74f3dc2903d61eebaad8f98e9d1709edc00c62663c"
+        }
+      ]
+    },
+    {
+      "article": "Delta_Goodrem",
+      "topic": "Delta Goodrem",
+      "views": 89864,
+      "baseline": 5729,
+      "baselineDays": 7,
+      "momentum": 1468.5,
+      "link": "https://en.wikipedia.org/wiki/Delta_Goodrem",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/ESC_2026_Delta_Goodrem_014_%28cropped%29.jpg/330px-ESC_2026_Delta_Goodrem_014_%28cropped%29.jpg",
+      "sources": [
+        {
+          "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Delta_Goodrem/daily/20261121/20261128",
+          "retrievedAt": "2026-11-29T16:16:22.957Z",
+          "payloadSha256": "80fbc9130a7af42ed319ee142b4399098041f6bdee500e3b91fe5396fbe89405"
+        }
+      ]
+    },
+    {
+      "article": "XHamster",
+      "topic": "XHamster",
+      "views": 85122,
+      "baseline": 9271,
+      "baselineDays": 7,
+      "momentum": 818.2,
+      "link": "https://en.wikipedia.org/wiki/XHamster",
+      "imageUrl": null,
+      "sources": [
+        {
+          "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/XHamster/daily/20261121/20261128",
+          "retrievedAt": "2026-11-29T16:16:22.957Z",
+          "payloadSha256": "580feeb82b8f88de462227378ec22c5b0b0ae5372ea70a27a4cab6aa77448326"
+        }
+      ]
+    }
+  ],
+  "rejected": [
+    {
+      "article": "Bronson_Reed",
+      "topic": "Bronson Reed",
+      "reason": "baseline-below-floor",
+      "views": 705423,
+      "baseline": 262,
+      "baselineDays": 7,
+      "momentum": 269145.4
+    },
+    {
+      "article": "Archaic_smile",
+      "topic": "Archaic smile",
+      "reason": "baseline-below-floor",
+      "views": 262694,
+      "baseline": 29,
+      "baselineDays": 7,
+      "momentum": 892549.5
+    },
+    {
+      "article": ".xxx",
+      "topic": ".xxx",
+      "reason": "momentum-below-floor",
+      "views": 237541,
+      "baseline": 120970,
+      "baselineDays": 7,
+      "momentum": 96.4
+    },
+    {
+      "article": "Elizabeth_Holmes",
+      "topic": "Elizabeth Holmes",
+      "reason": "momentum-below-floor",
+      "views": 147420,
+      "baseline": 93478,
+      "baselineDays": 7,
+      "momentum": 57.7
+    },
+    {
+      "article": "Ansel_Adams",
+      "topic": "Ansel Adams",
+      "reason": "momentum-below-floor",
+      "views": 131013,
+      "baseline": 91769,
+      "baselineDays": 7,
+      "momentum": 42.8
+    },
+    {
+      "article": "You_Can_See_Everything",
+      "topic": "You Can See Everything",
+      "reason": "momentum-below-floor",
+      "views": 110356,
+      "baseline": 84860,
+      "baselineDays": 7,
+      "momentum": 30
+    },
+    {
+      "article": "The_Feeling_of_Power",
+      "topic": "The Feeling of Power",
+      "reason": "baseline-below-floor",
+      "views": 104480,
+      "baseline": 58,
+      "baselineDays": 7,
+      "momentum": 179595.3
+    },
+    {
+      "article": "Grand_Theft_Auto_VI",
+      "topic": "Grand Theft Auto VI",
+      "reason": "momentum-below-floor",
+      "views": 100229,
+      "baseline": 221505,
+      "baselineDays": 7,
+      "momentum": -54.8
+    },
+    {
+      "article": "Mckenna_Grace",
+      "topic": "Mckenna Grace",
+      "reason": "momentum-below-floor",
+      "views": 83547,
+      "baseline": 61191,
+      "baselineDays": 7,
+      "momentum": 36.5
+    },
+    {
+      "article": "Billy_Evans_(businessman)",
+      "topic": "Billy Evans (businessman)",
+      "reason": "momentum-below-floor",
+      "views": 80963,
+      "baseline": 44413,
+      "baselineDays": 7,
+      "momentum": 82.3
+    },
+    {
+      "article": "Blade_Runner_2099",
+      "topic": "Blade Runner 2099",
+      "reason": "momentum-below-floor",
+      "views": 68607,
+      "baseline": 45165,
+      "baselineDays": 7,
+      "momentum": 51.9
+    },
+    {
+      "article": "Hunter_Schafer",
+      "topic": "Hunter Schafer",
+      "reason": "momentum-below-floor",
+      "views": 67725,
+      "baseline": 46116,
+      "baselineDays": 7,
+      "momentum": 46.9
+    },
+    {
+      "article": "Rob_Lowe",
+      "topic": "Rob Lowe",
+      "reason": "momentum-below-floor",
+      "views": 62342,
+      "baseline": 35325,
+      "baselineDays": 7,
+      "momentum": 76.5
+    },
+    {
+      "article": "The_Body_(TV_series)",
+      "topic": "The Body (TV series)",
+      "reason": "momentum-below-floor",
+      "views": 62325,
+      "baseline": 84301,
+      "baselineDays": 7,
+      "momentum": -26.1
+    }
+  ]
+}
