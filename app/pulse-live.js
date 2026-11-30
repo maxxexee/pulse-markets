@@ -54,6 +54,32 @@ function cardGradient(status, index) {
   return `linear-gradient(${120 + index * 17}deg, ${a} 0%, ${b} 100%)`;
 }
 
+/**
+ * Drops a picture that does not load, then repaints.
+ *
+ * A broken background paints as an empty card with the initials hidden, which
+ * looks like missing data. Deleting the URL is what switches the card to its
+ * designed fallback, so a URL that rots after publication still reads correctly.
+ */
+function probeImages(trends) {
+  trends.slice(0, 20).forEach((trend) => {
+    if (!trend.imageUrl) return;
+    const probe = new Image();
+    probe.onerror = () => {
+      delete trend.imageUrl;
+      // A refresh may have replaced the row while this image was loading.
+      if (liveData !== trends) return;
+      buildCards(trends);
+      const overlay = document.getElementById('modalOverlay');
+      const title = document.getElementById('modalTitle');
+      if (overlay?.classList.contains('active') && title?.textContent === trend.topic) {
+        paintModalImage(trend, cardGradient(trend.status, trends.indexOf(trend)));
+      }
+    };
+    probe.src = trend.imageUrl;
+  });
+}
+
 /** Two letters for topics with no usable image, so the card reads as a fallback. */
 function initials(topic) {
   const words = topic
@@ -209,6 +235,7 @@ function buildCards(trends) {
     .join('');
 
   wireCardRow();
+  probeImages(trends);
 }
 
 let lastFocus = null;

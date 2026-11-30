@@ -362,10 +362,23 @@ function renderPos(){$('#plist').innerHTML=S.pos.length?S.pos.map(row).join(''):
 const GD=window.PULSE_DISCOVERY||{},gslug=t=>t.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const TD=(window.PULSE_TREND_DAYS&&window.PULSE_TREND_DAYS.length)?window.PULSE_TREND_DAYS:[{day:GD.day,entries:GD.entries||[]}];
 const TODAY=TD[0]||{day:GD.day,entries:[]};
-const G=TD.flatMap(d=>(d.entries||[]).map(e=>({k:gslug(e.topic)+'--'+d.day,n:e.topic,v:e.views,base:e.baseline,mom:e.momentum,day:d.day,live:d.day===TODAY.day,
- img:'g-'+gslug(e.topic)+'.jpg',ctx:e.context&&e.context.text,model:e.context&&e.context.model,prompt:e.context&&e.context.promptVersion,link:e.link,imgSrc:e.imageSource||e.imageUrl,lead:e.leadSummary,leadSrc:e.leadSource,noimg:!e.imageUrl})));
+// A cached picture wins; otherwise use the published image URL, so a topic
+// published after the cache was warmed still gets a photo instead of a broken
+// card. Only a topic with neither falls back to its initials.
+const TIMG=window.PULSE_TREND_IMGS||{};
+const G=TD.flatMap(d=>(d.entries||[]).map(e=>{const s=gslug(e.topic),local=TIMG[s];return {k:s+'--'+d.day,n:e.topic,v:e.views,base:e.baseline,mom:e.momentum,day:d.day,live:d.day===TODAY.day,
+ img:local?'images/'+local:(e.imageUrl||null),ctx:e.context&&e.context.text,model:e.context&&e.context.model,prompt:e.context&&e.context.promptVersion,link:e.link,imgSrc:e.imageSource||e.imageUrl,lead:e.leadSummary,leadSrc:e.leadSource,noimg:!local&&!e.imageUrl}}));
 const GT=G.filter(g=>g.live),GA=G.filter(g=>!g.live);
 const GM=Object.fromEntries(G.map(g=>[g.k,g]));
+// A published picture URL can die without the signed snapshot changing, and a
+// dead background paints as an empty tile with the initials hidden. Probe each
+// remote picture and drop the card back to its initials state if it fails.
+G.forEach(g=>{if(!g.img||!g.img.startsWith('http'))return;const probe=new Image();
+ probe.onerror=()=>{g.noimg=true;g.img=null;
+  // route() only swaps screens, so the visible list has to be repainted here.
+  if(location.hash.startsWith('#/g/'))renderTrend(location.hash.slice(4));
+  else if(!location.hash||location.hash==='#/trending')renderFeed()};
+ probe.src=g.img});
 // topics trade like constituents: same MK record, keyed with a g-- prefix
 const trendPrice=g=>Math.max(18,Math.min(92,Math.round(50+Math.log10(Math.max(1,g.mom))*14)));
 G.forEach(g=>{const k='g--'+g.k;
@@ -373,8 +386,8 @@ G.forEach(g=>{const k='g--'+g.k;
   s:g.live?'hot':'cool',rk:g.live?GT.indexOf(g)+1:0,ts:Math.round(g.mom),weight:0,level:g.v/g.base,
   baseline:g.base,baselineDays:7,value:g.v,day:g.day,end:nextEpoch(),href:'#/g/'+g.k}});
 const gini=g=>esc(g.n.split(' ').map(w=>w[0]).join('').slice(0,2));
-const gRow=g=>`<a class="row" href="#/g/${g.k}"><div class="ph th ${g.noimg?'n':''}" style="--img:url(images/${g.img})"><b style="font-size:14px">${gini(g)}</b></div><div class="ri"><div class="rn bb">${esc(g.n)}</div><div class="mu">${g.live?vk(g.v)+' views · '+vk(g.base)+' baseline':g.day+' · '+vk(g.v)+' views'}</div></div><span class="mono ${g.live?'up':'mu'}">+${Math.round(g.mom).toLocaleString('en-US')}%</span></a>`;
-const gCard=g=>`<a href="#/g/${g.k}" class="fc ph ${g.noimg?'n':''}" style="--img:url(images/${g.img})"><b style="font-size:48px">${gini(g)}</b><span class="bd ${g.mom>1000?'hot':'new'}">${g.mom>1000?'Hot':'Rising'}</span><div class="fb"><div class="rn bb">${esc(g.n)}</div><div class="mu">${vk(g.v)} views · +${Math.round(g.mom).toLocaleString('en-US')}%</div></div></a>`;
+const gRow=g=>`<a class="row" href="#/g/${g.k}"><div class="ph th ${g.noimg?'n':''}" style="--img:${g.img?'url('+g.img+')':'none'}"><b style="font-size:14px">${gini(g)}</b></div><div class="ri"><div class="rn bb">${esc(g.n)}</div><div class="mu">${g.live?vk(g.v)+' views · '+vk(g.base)+' baseline':g.day+' · '+vk(g.v)+' views'}</div></div><span class="mono ${g.live?'up':'mu'}">+${Math.round(g.mom).toLocaleString('en-US')}%</span></a>`;
+const gCard=g=>`<a href="#/g/${g.k}" class="fc ph ${g.noimg?'n':''}" style="--img:${g.img?'url('+g.img+')':'none'}"><b style="font-size:48px">${gini(g)}</b><span class="bd ${g.mom>1000?'hot':'new'}">${g.mom>1000?'Hot':'Rising'}</span><div class="fb"><div class="rn bb">${esc(g.n)}</div><div class="mu">${vk(g.v)} views · +${Math.round(g.mom).toLocaleString('en-US')}%</div></div></a>`;
 function renderLive(){const p=$('#mini');if(!p)return;p.innerHTML=GT.length?GT.slice(0,3).map(gRow).join(''):'<div class="empty">No trend snapshot loaded.</div>'}
 
 // ── tweet support: two posts that mention this entity, shown beside the numbers.
@@ -474,7 +487,7 @@ let parent=0;
 function renderTrend(slug){const g=GM[slug];
  if(!g){$('#trend').innerHTML='<div class="wrap"><div class="add"><div class="mu">That topic is not in the published trend snapshot.</div></div></div>';return}
  const k='g--'+g.k,m=MK[k],series=G.filter(x=>x.n===g.n).sort((a,b)=>a.day<b.day?-1:1),rank=g.live?GT.indexOf(g)+1:0;
- $('#trend').innerHTML=`<div class="dh ph ${g.noimg?'n':''}" style="--img:url(images/${g.img})"><b style="font-size:120px">${gini(g)}</b><button class="back" id="back" aria-label="Back">${ic('back')}</button><div class="hc"><div class="eyebrow"><i class="live"></i>${g.live?'Trending today':'Archived topic'} · ${vk(g.v)} views · ${esc(g.day)}</div><h1 class="ht bb">${esc(g.n)}</h1>
+ $('#trend').innerHTML=`<div class="dh ph ${g.noimg?'n':''}" style="--img:${g.img?'url('+g.img+')':'none'}"><b style="font-size:120px">${gini(g)}</b><button class="back" id="back" aria-label="Back">${ic('back')}</button><div class="hc"><div class="eyebrow"><i class="live"></i>${g.live?'Trending today':'Archived topic'} · ${vk(g.v)} views · ${esc(g.day)}</div><h1 class="ht bb">${esc(g.n)}</h1>
   <div class="tags"><span class="tag ${g.live?'surge':'cool'}">${g.live?'On the board':'Dropped off'}</span><span class="tag">${esc(g.day)}</span>${rank?`<span class="tag">#${rank} by momentum</span>`:'<span class="tag">last signed board</span>'}</div>
   <p class="dd">${vk(g.v)} Wikipedia views on ${esc(g.day)} against a ${vk(g.base)} seven-day baseline, ${Math.round(g.mom).toLocaleString('en-US')}% above it.${g.live?' Published in today\'s signed discovery snapshot.':' It is off the board now; these are the numbers from the last snapshot that carried it.'}</p></div></div>
  <div class="dbody"><div class="dl"><div class="s3"><div class="c"><div class="v">${vk(g.v)}</div><div class="lbl">Wikipedia views</div></div><div class="c"><div class="v">${vk(g.base)}</div><div class="lbl">7-day baseline</div></div><div class="c"><div class="v up">+${Math.round(g.mom).toLocaleString('en-US')}%</div><div class="lbl">Momentum</div></div></div>
