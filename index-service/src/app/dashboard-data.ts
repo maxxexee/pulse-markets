@@ -139,6 +139,23 @@ async function entityImages(imagesDir: string): Promise<Record<string, string>> 
   return map;
 }
 
+/**
+ * Trend pictures already cached beside the dashboard, keyed by topic slug.
+ *
+ * The export publishes every trend day but does not fetch images, so a topic
+ * published after the local cache was warmed has no file. The page needs this
+ * list to tell a cached picture from a missing one: a missing local file with a
+ * published image URL must use the URL, not paint a broken card.
+ */
+async function trendImages(imagesDir: string): Promise<Record<string, string>> {
+  const names = await jsonFiles(imagesDir, /^g-.+\.jpg$/);
+  const map: Record<string, string> = {};
+  for (const name of names) {
+    map[name.slice(2, -4)] = name;
+  }
+  return map;
+}
+
 /** Market specs joined with the epoch score they resolve against. */
 async function markets(marketsDir: string, history: readonly HistoryDay[]): Promise<readonly unknown[]> {
   const names = await jsonFiles(marketsDir, /\.json$/);
@@ -182,6 +199,7 @@ export async function dashboardData(options: DashboardDataOptions): Promise<stri
     `window.PULSE_MARKETS = ${compact(await markets(options.marketsDir, history))};`,
     `window.PULSE_DISCOVERY = ${compact(discovery)};`,
     `window.PULSE_TREND_DAYS = ${compact(boards)};`,
+    `window.PULSE_TREND_IMGS = ${compact(await trendImages(options.imagesDir))};`,
     `window.PULSE_IMGS = ${compact(await entityImages(options.imagesDir))};`,
     '',
   ].join('\n');
