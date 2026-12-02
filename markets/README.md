@@ -8,6 +8,9 @@ Each file is the fixed terms plus the id derived from them. The id is the hash o
 the canonical terms, so editing a file here either creates a different market or
 makes the id wrong, and the resolver refuses the second case at settlement.
 
-The three specs committed here are examples created while there is no chain
-layer: they name this index's signer and real epoch days, but nothing mints them,
-so no funds are involved and the page can only preview an outcome.
+Most specs committed here are examples created while there was no chain layer:
+they name this index's signer and real epoch days, but nothing mints them, so no
+funds are involved and the page can only preview an outcome.
+`trend-michael-caine-above-20000-2026-12-01.json` is the exception: its terms
+opened a devnet vault that settled from the signed epoch, recorded in
+[`docs/plan.md`](../docs/plan.md).

@@ -1,0 +1,42 @@
+/**
+ * Browser client for the Pulse wallet service.
+ *
+ * The page never holds a key. It asks the service to sign an intent (stake,
+ * create, launch) for the signed-in account, presenting the Neon Auth token the
+ * auth bundle mints. Every failure resolves to a readable message, because the
+ * service's own refusals carry the reason.
+ */
+
+import { getToken } from '../auth-client.bundle.js';
+
+const BASE = window.PULSE_WALLET_URL || '';
+
+async function call(path, body) {
+  if (BASE === '') throw new Error('The wallet service is not configured on this deploy.');
+  const auth = await getToken();
+  if (!auth.ok || !auth.token) throw new Error('Sign in to use your Pulse wallet.');
+  const response = await fetch(BASE + path, {
+    method: body === undefined ? 'GET' : 'POST',
+    headers: {
+      authorization: 'Bearer ' + auth.token,
+      ...(body === undefined ? {} : { 'content-type': 'application/json' }),
+    },
+    ...(body === undefined ? {} : { body: JSON.stringify(body) }),
+  });
+  let payload = {};
+  try {
+    payload = await response.json();
+  } catch (error) {
+    payload = {};
+  }
+  if (!response.ok) throw new Error(payload.error || 'The wallet service refused the request.');
+  return payload;
+}
+
+window.PulseWallet = {
+  wallet: () => call('/wallet'),
+  stake: (vault, side, amount) => call('/wallet/stake', { vault, side, amount }),
+  create: (input) => call('/wallet/pulse', input),
+  launch: (vault) => call('/wallet/launch', { vault }),
+};
+window.dispatchEvent(new Event('pulse-wallet-ready'));

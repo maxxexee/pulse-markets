@@ -11,6 +11,7 @@ import {
 import { buildAuthClient } from './app/auth-bundle.ts';
 import { buildPulseRules } from './app/pulse-rules.ts';
 import { buildPulseTx } from './app/pulse-tx-bundle.ts';
+import { buildWalletConfig } from './app/wallet-config.ts';
 import { buildSnapshot } from './app/build-snapshot.ts';
 import { calibrate } from './app/calibrate.ts';
 import {
@@ -546,6 +547,7 @@ async function main(): Promise<void> {
     await buildAuthClient(APP_DIR, REPO_ROOT);
     await buildPulseRules(APP_DIR, REPO_ROOT);
     await buildPulseTx(APP_DIR, REPO_ROOT);
+    await buildWalletConfig(APP_DIR);
   }
   if (command === 'export') {
     await exportCommand(values.out);

@@ -17,7 +17,7 @@ import {
   createBetVaultIx,
   launchBetVaultIx,
   vaultCollateralAta,
-} from '../../index-service/src/app/pulse-tx.ts';
+} from '@pulse/pm-amm-tx';
 
 const AUTHORITY = new PublicKey('HtKksj7hpYiHRcUt2ET21JD8V47B16ztYcs84HUv6dLP');
 const MINT = new PublicKey('DAmJXCEBFggX9cKkpYTseaLtrsbnecJ8gZoCGGucfKCJ');
@@ -55,7 +55,7 @@ test('the page and the SDK build the same create instruction', async () => {
     minTotal: 20,
     lpBps: 5000,
     vaultId: VAULT_ID,
-  });
+  }, MINT);
   const theirs = await sdk.ix.initializeBetVault({
     authority: AUTHORITY,
     vaultId: VAULT_ID,
@@ -73,7 +73,7 @@ test('the page and the SDK build the same create instruction', async () => {
 test('both sides of a bet match the SDK', async () => {
   const sdk = client();
   for (const side of ['yes', 'no'] as const) {
-    const mine = betCommitIx(AUTHORITY, VAULT, side, 5_000_000n);
+    const mine = betCommitIx(AUTHORITY, VAULT, side, 5_000_000n, MINT);
     const theirs = await sdk.ix.betCommit({ signer: AUTHORITY, betVault: VAULT, side, amount: 5_000_000 });
     assert.equal(canonical(mine), canonical(theirs), `side ${side} differs`);
   }
@@ -82,7 +82,7 @@ test('both sides of a bet match the SDK', async () => {
 
 test('launch and every derived account match the SDK', async () => {
   const sdk = client();
-  const mine = launchBetVaultIx(AUTHORITY, VAULT, 4242n);
+  const mine = launchBetVaultIx(AUTHORITY, VAULT, 4242n, MINT);
   const theirs = await sdk.ix.launchBetVault({ payer: AUTHORITY, betVault: VAULT, marketId: 4242 });
   assert.equal(canonical(mine), canonical(theirs));
   assert.equal(vaultCollateralAta(MINT, VAULT).toBase58(), sdk.betVaultCollateral(VAULT).toBase58());

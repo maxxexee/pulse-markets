@@ -1,0 +1,13 @@
+{
+  "name": "@pulse/pm-amm-tx",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "pm-AMM bet vault instruction encoders and account derivation shared by the page and the wallet service.",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@solana/web3.js": "^1.99.0"
+  }
+}

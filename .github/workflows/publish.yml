@@ -42,6 +42,9 @@ env:
   # Without it the export refuses to run rather than shipping a bundle that
   # signs nobody up.
   NEON_AUTH_BASE_URL: ${{ vars.NEON_AUTH_BASE_URL }}
+  # Public: the export writes it into the page's wallet config. Unset is not
+  # fatal; the index still publishes and the page reports the wallet missing.
+  PULSE_WALLET_URL: ${{ vars.PULSE_WALLET_URL }}
 
 jobs:
   publish:

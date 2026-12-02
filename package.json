@@ -9,7 +9,8 @@
   "workspaces": [
     "packages/*",
     "index-service",
-    "resolver"
+    "resolver",
+    "wallet-service"
   ],
   "scripts": {
     "test": "npm run test --workspaces --if-present",
