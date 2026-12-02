@@ -278,7 +278,7 @@ a{color:inherit;text-decoration:none}
 
 <!-- Create pulse -->
 <div class="ov" id="cr" role="dialog" aria-modal="true" aria-labelledby="cr-t"><div class="sh">
-  <div class="sh-h"><div><div class="bb" id="cr-t">CREATE PULSE</div><div class="mu">one article, one epoch</div></div><button class="x" data-close aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div>
+  <div class="sh-h"><div><div class="bb" id="cr-t">CREATE PULSE</div><div class="mu" id="cr-sub">one article, one epoch</div></div><button class="x" data-close aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div>
   <div class="pad">
     <div class="fld"><label class="lbl" for="cr-a">Wikipedia article</label><input class="in" id="cr-a" placeholder="The Sound of Music (film), or an article URL" autocomplete="off" spellcheck="false"></div>
     <div class="fld"><label class="lbl" for="cr-d">Epoch day it settles on</label><input class="in" id="cr-d" placeholder="YYYY-MM-DD" autocomplete="off" spellcheck="false"></div>
@@ -545,7 +545,7 @@ addEventListener('hashchange',route);
 
 // ── modals
 let opener;const topM=()=>$$('.ov.open').pop();
-function openM(id){const o=$('#'+id);opener=document.activeElement;o.classList.add('open');setTimeout(()=>($('input:not([type=hidden])',o)||$('.x',o)).focus({preventScroll:true}),150);paint();if(id==='cr')crShow()}
+function openM(id){const o=$('#'+id);opener=document.activeElement;o.classList.add('open');setTimeout(()=>($('input:not([type=hidden])',o)||$('.x',o)).focus({preventScroll:true}),150);paint();if(id==='cr'){CR.sub.textContent='one article, one epoch';crShow()}}
 function closeM(o){if(!o)return;o.classList.remove('open');opener&&opener.focus&&opener.focus()}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-open],[data-tx],[data-close]');
  if(e.target.classList.contains('ov'))return closeM(e.target);if(!t)return;
@@ -611,8 +611,16 @@ function tAmt(){ta.value=ta.value.replace(/[^\d.]/g,'');const a=parseFloat(ta.va
  $$('#quick button').forEach(b=>b.classList.toggle('on',a>0&&+b.dataset.q===a))}
 ta.oninput=tAmt;
 $('#quick').onclick=e=>{const b=e.target.closest('button');if(!b)return;ta.value=b.dataset.q==='max'?'100':b.dataset.q;tAmt()};
-$('#tx-ok').onclick=()=>{const a=parseFloat(ta.value)||0;closeM($('#tx'));
- toast(`No vault is open for ${MK[T.k].n}, so ${usd(a)} was not staked.`) };
+// RIDE and FADE cannot move money here, so they lead somewhere instead of
+// reporting that nothing happened: an open pulse sends the reader to its row,
+// and a topic without one opens the create form for that exact article and day.
+$('#tx-ok').onclick=()=>{const k=T.k,n=MK[k].n;closeM($('#tx'));
+ const view=G.find(x=>'g--'+x.k===k),vault=view?VS.find(v=>v.topic.toLowerCase()===view.n.toLowerCase()):null;
+ if(vault){location.hash='#/';toast(vault.readout?vault.readout.reason:'That pulse has not been read from chain yet.');return}
+ if(k.startsWith('t--')){toast(`${n} settles from the signed snapshot, so no vault stakes it.`);return}
+ if(view){CR.a.value=view.a;CR.d.value=view.day;openM('cr');
+  CR.sub.textContent=`No pulse on ${n} yet. Opening one for ${view.day}; nothing is staked in this build.`;return}
+ toast(`${n} is an index constituent, so a pulse on it is refused.`)};
 
 // No simulation loop: a position only changes when the chain does, and the
 // chain is read once per publish, so a ticking number here would be invented.
