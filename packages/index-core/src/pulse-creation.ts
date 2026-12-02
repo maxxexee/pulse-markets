@@ -30,6 +30,7 @@ const MAX_TITLE_LENGTH = 255;
 export type PulseRejectionKind =
   | 'invalid-article'
   | 'invalid-day'
+  | 'day-closed'
   | 'basket-member'
   | 'not-published'
   | 'duplicate-pulse'
@@ -55,6 +56,8 @@ export interface PulseCreationInput {
   readonly basket: readonly string[];
   /** Wikipedia titles that appear on at least one signed board. */
   readonly published: readonly string[];
+  /** Newest day with a signed board; a pulse settling on or before it is decided. */
+  readonly latestBoardDay: string;
   readonly taken: readonly PulseClaim[];
 }
 
@@ -141,6 +144,21 @@ function knownIds(values: readonly string[]): ReadonlySet<string> {
   return ids;
 }
 
+/**
+ * A settle day at or before the newest signed board is already decided, so the
+ * pulse could never trade. Creation is refused rather than offering a market
+ * whose outcome is already published. Requires a valid day, and stays silent
+ * when the board day is unknown.
+ */
+function closedDayRejection(epochDay: string, latestBoardDay: string): PulseRejection | null {
+  if (!isValidDay(epochDay) || !isValidDay(latestBoardDay)) return null;
+  if (epochDay > latestBoardDay) return null;
+  return {
+    kind: 'day-closed',
+    message: `${epochDay} is already signed, so that pulse could not trade. Pick a day after ${latestBoardDay}.`,
+  };
+}
+
 /** Rejections that follow from what the index and the boards already cover. */
 function coverageRejections(input: PulseCreationInput, id: string, label: string): PulseRejection[] {
   const rejections: PulseRejection[] = [];
@@ -198,7 +216,8 @@ export function checkPulseCreation(input: PulseCreationInput): PulseCreationResu
   // that was never filled in. Missing input is a rejection, not a crash.
   const article = typeof input.article === 'string' ? input.article : '';
   const epochDay = typeof input.epochDay === 'string' ? input.epochDay : '';
-  const checked: PulseCreationInput = { ...input, article, epochDay };
+  const latestBoardDay = typeof input.latestBoardDay === 'string' ? input.latestBoardDay : '';
+  const checked: PulseCreationInput = { ...input, article, epochDay, latestBoardDay };
   const title = parseArticleTitle(article);
   const articleIdValue = `wiki:${title ?? article.trim()}`;
   const rejections: PulseRejection[] = [];
@@ -214,6 +233,8 @@ export function checkPulseCreation(input: PulseCreationInput): PulseCreationResu
       message: `Settle day must be YYYY-MM-DD, got ${epochDay.trim() || 'nothing'}.`,
     });
   }
+  const closed = closedDayRejection(epochDay, latestBoardDay);
+  if (closed !== null) rejections.push(closed);
   if (title === null) {
     return { ok: false, articleId: articleIdValue, rejections };
   }
