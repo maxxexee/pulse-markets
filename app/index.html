@@ -34,7 +34,7 @@
       --text-faint: #333230;
       --up: #46a17a;
       --dn: #bd6e71;
-      --font-display: 'Bebas Neue', -apple-system, sans-serif;
+      --font-display: -apple-system, 'SF Pro Display', BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
       --font-body: 'DM Sans', -apple-system, 'Helvetica Neue', sans-serif;
       --font-mono: 'DM Mono', ui-monospace, monospace;
     }
@@ -496,12 +496,14 @@
       inset: 0;
       display: grid;
       place-items: center;
+      padding-bottom: 74px;
       z-index: 0;
       font-family: var(--font-display);
-      font-size: 3.4rem;
+      font-size: 2.8rem;
       font-weight: 500;
-      letter-spacing: 0.02em;
-      color: rgba(255,255,255,0.32);
+      letter-spacing: 0.06em;
+      color: rgba(255,255,255,0.38);
+      text-shadow: 0 1px 18px rgba(0,0,0,0.55);
       pointer-events: none;
     }
 
@@ -1213,29 +1215,16 @@
       letter-spacing: 0.09em;
     }
 
-    /* The collage is texture here, not the message: pushed far down so the
-       headline and nav hold their contrast the way the dashboard does. */
-    .hero-bg { filter: grayscale(1) brightness(0.34) blur(1.5px); }
+    /* The collage keeps its colour so the chart's green reads through, but it
+       is held down hard enough for the headline and nav to stay crisp; the
+       vignette does the work at the edges. */
+    .hero-bg { filter: saturate(1.45) brightness(0.52) contrast(1.06) blur(1.5px); }
 
     .hero-eyebrow {
       font-family: var(--font-mono);
       font-size: 0.7rem;
       letter-spacing: 0.14em;
       color: var(--text-dim);
-    }
-
-    .hero-headline {
-      font-weight: 400;
-      letter-spacing: 0.02em;
-      line-height: 0.98;
-      text-transform: uppercase;
-    }
-
-    .hero-sub {
-      font-size: 0.93rem;
-      line-height: 1.65;
-      color: #c2c2c2;
-      max-width: 44ch;
     }
 
     .hero-form {
@@ -1315,32 +1304,7 @@
 
     .trend-card-move { font-family: var(--font-mono); font-weight: 500; }
 
-    .how-title { font-size: 2.1rem; letter-spacing: 0.04em; }
     .how-eyebrow { font-family: var(--font-mono); letter-spacing: 0.12em; }
-    .how-grid { gap: 16px; }
-
-    .how-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 28px 24px 32px;
-    }
-
-    .how-card:first-child,
-    .how-card:last-child { border-radius: 16px; }
-
-    .how-card:hover { background: var(--surface-2); }
-    .how-step { font-size: 3.4rem; color: #242424; letter-spacing: 0.02em; }
-    .how-card:hover .how-step { color: var(--text); }
-    .how-card-title { font-size: 1.35rem; letter-spacing: 0.04em; }
-    .how-card-body { font-size: 0.85rem; color: var(--text-dim); }
-
-    .how-card-action {
-      font-family: var(--font-mono);
-      font-size: 0.66rem;
-      letter-spacing: 0.08em;
-      color: var(--text-dim);
-    }
 
     .modal { border-radius: 18px; }
     .modal-img-title { font-size: 1.9rem; letter-spacing: 0.04em; }
@@ -1359,10 +1323,58 @@
     .footer-meta,
     .footer-legal { font-family: var(--font-mono); }
 
+    /* ── MOTION ── */
+    @keyframes riseIn {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+    /* A slow push so the first paint is not a still frame. */
+    @keyframes driftIn {
+      from { transform: scale(1.06); }
+      to   { transform: scale(1); }
+    }
+
+    .hero-bg { animation: fadeIn 1.6s ease-out backwards, driftIn 18s ease-out both; }
+    .nav { animation: fadeIn 0.9s ease-out backwards; }
+    .hero-eyebrow    { animation: riseIn 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) 0.1s backwards; }
+    .hero-headline   { animation: riseIn 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) 0.22s backwards; }
+    .hero-sub        { animation: riseIn 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) 0.36s backwards; }
+    .hero-form       { animation: riseIn 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) 0.48s backwards; }
+    .hero-disclaimer { animation: fadeIn 0.9s ease-out 0.6s backwards; }
+    .waitlist-proof  { animation: fadeIn 0.9s ease-out 0.72s backwards; }
+
+    .trend-card {
+      animation: riseIn 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+      animation-delay: calc(var(--i, 0) * 55ms);
+    }
+
+    /* Scroll reveals. The script at the bottom of the page adds
+       html.reveal-ready, so nothing is hidden when scripting is off. */
+    html.reveal-ready [data-reveal] {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    html.reveal-ready [data-reveal].is-in { opacity: 1; transform: none; }
+
+    html.reveal-ready .how-grid .how-card {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: background 0.25s, opacity 0.6s ease,
+        transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    html.reveal-ready .how-grid.is-in .how-card { opacity: 1; transform: none; }
+    html.reveal-ready .how-grid.is-in .how-card:nth-child(2) { transition-delay: 0.08s; }
+    html.reveal-ready .how-grid.is-in .how-card:nth-child(3) { transition-delay: 0.16s; }
+    html.reveal-ready .how-grid.is-in .how-card:nth-child(4) { transition-delay: 0.24s; }
+
     @media (max-width: 768px) {
       .nav { padding: 18px 20px; }
       .nav-logo img { height: 38px; }
-      .hero-headline { font-size: clamp(2.9rem, 12vw, 4.2rem); }
     }
   </style>
 </head>
@@ -1421,7 +1433,7 @@
   </section>
 
   <!-- ── TRENDING NOW ── -->
-  <section class="section" id="trending">
+  <section class="section" id="trending" data-reveal>
     <div class="section-header">
       <span class="section-title">Trending Now</span>
       <span class="section-meta">Loading epoch</span>
@@ -1446,7 +1458,7 @@
       <h2 class="how-title">How it works</h2>
     </div>
 
-    <div class="how-grid">
+    <div class="how-grid" data-reveal>
 
       <div class="how-card">
         <div class="how-step">01</div>
@@ -1569,6 +1581,23 @@
     </div>
   </div>
 
+    <script>
+      /* Section reveals. Without this, the CSS above never hides anything. */
+      (function () {
+        if (!('IntersectionObserver' in window)) return;
+        document.documentElement.classList.add('reveal-ready');
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add('is-in');
+            observer.unobserve(entry.target);
+          });
+        }, { rootMargin: '0px 0px -10% 0px', threshold: 0.1 });
+        document.querySelectorAll('[data-reveal]').forEach(function (node) {
+          observer.observe(node);
+        });
+      })();
+    </script>
     <script src="footer-field.js"></script>
     <script src="pulse-live.js"></script>
 </body>
