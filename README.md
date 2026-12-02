@@ -42,7 +42,7 @@ app/             landing page and markets front end, served at /app/
 resolver/        market factory and settlement
 markets/         published market specs, one JSON file each
 docs/            index definition, snapshot format, resolution rules, operations
-ops/             daily build job and static deploy
+ops/             headless check of the trend cards
 ```
 
 Install once at the root: `npm install`. Workspaces link `@pulse/index-core`
@@ -54,18 +54,18 @@ Reading the index from another program uses the same package:
 ```ts
 import { readLatest, readHistory } from '@pulse/index-core';
 
-const { snapshot, verified } = await readLatest({ baseUrl: 'https://maxxexee.github.io/pulse-markets' });
+const { snapshot, verified } = await readLatest({ baseUrl: 'https://pulse-markets.brimble.app' });
 if (verified) console.log(snapshot.epochDay, snapshot.index.score);
 
 // every reading carries the signature check made locally; the host is not trusted
-for (const day of await readHistory({ baseUrl: 'https://maxxexee.github.io/pulse-markets' })) {
+for (const day of await readHistory({ baseUrl: 'https://pulse-markets.brimble.app' })) {
   console.log(day.day, day.index);
 }
 ```
 
-Live: [app](https://maxxexee.github.io/pulse-markets/app/) ·
-[index](https://maxxexee.github.io/pulse-markets/) ·
-[markets](https://maxxexee.github.io/pulse-markets/markets.html)
+Live: [app](https://pulse-markets.brimble.app/app/) ·
+[index](https://pulse-markets.brimble.app/) ·
+[markets](https://pulse-markets.brimble.app/markets.html)
 
 ## Status
 
@@ -157,8 +157,7 @@ node src/cli.ts serve     # public index page and JSON API on :8080
 ```
 
 ```
-ops/install-epoch-build.sh   # publish every day at 09:15 UTC, unattended
-ops/uninstall-epoch-build.sh
+gh workflow run publish.yml   # publish and deploy now; also runs daily at 07:17 UTC
 ```
 
 A published day is never overwritten, a day read from less than half the basket

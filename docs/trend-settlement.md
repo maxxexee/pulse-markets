@@ -22,8 +22,8 @@ signer, its own digest and its own thresholds.
 | `api/trend-coverage` | Every topic with an attested day, so markets can be chosen from the inventory. |
 
 Nothing here is computed per request. These are files, published daily by
-`ops/run-epoch-build.sh`, and the same bytes serve from the local server and from
-the file host.
+`.github/workflows/publish.yml`, and the same bytes serve from the local server
+and from the file host.
 
 ## Fields a market must pin
 
