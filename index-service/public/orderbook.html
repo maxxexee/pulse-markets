@@ -3,7 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>PULSE demo orderbook</title>
+    <title>Orderbook | PULSE</title>
+    <meta name="description" content="A worked example of the PULSE orderbook: how a market quote is built from the published index." />
+    <meta name="theme-color" content="#070707" />
+    <link rel="icon" href="./app/favicon.svg" type="image/svg+xml" />
     <style>
       :root {
         color-scheme: dark;
@@ -12,8 +15,8 @@
         --line: #23262b;
         --text: #e8eaed;
         --muted: #8b9099;
-        --accent: #5eead4;
-        --yes: #5eead4;
+        --accent: #6ee79a;
+        --yes: #6ee79a;
         --no: #fca5a5;
         --wait: #fcd34d;
         --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -99,15 +102,28 @@
       footer { margin-top: 28px; color: var(--muted); font-size: 13px; }
       .empty { padding: 28px 16px; color: var(--muted); }
     </style>
+    <link rel="stylesheet" href="./app/fonts.css" />
+    <link rel="stylesheet" href="./app/shell.css" />
   </head>
   <body>
     <main>
-      <header>
-        <h1>PULSE demo orderbook</h1>
-        <div class="nav">
-          <a href="./markets.html">markets</a> &middot; <a href="./index.html">index method</a>
-        </div>
+      <header class="site-header">
+        <a class="site-logo" href="./app/" aria-label="PULSE home">
+          <img src="./app/images/logo.png" alt="PULSE" width="68" height="36" />
+        </a>
+        <nav class="site-nav" aria-label="Primary">
+          <a href="./app/">Home</a>
+          <a href="./index.html">Index</a>
+          <a href="./markets.html">Markets</a>
+          <a href="./orderbook.html">Orderbook</a>
+          <a class="site-cta" href="./app/signup.html">Get access</a>
+        </nav>
       </header>
+
+      <div class="site-sub">
+        <h1>Demo orderbook</h1>
+        <div class="nav"><a href="./markets.html">markets</a></div>
+      </div>
 
       <div class="demo" role="note">
         <strong>Demo.</strong> The depth, sizes and quote below are generated from the published
@@ -183,9 +199,15 @@
         </p>
       </section>
 
-      <footer>
-        Demo only. The settlement preview follows the resolver's checks where it can, but it does
-        not verify signatures, and it is not a settlement.
+      <footer class="site-footer">
+        <p>
+          Demo only. The settlement preview follows the resolver's checks where it can, but it does
+          not verify signatures, and it is not a settlement.
+        </p>
+        <div class="site-footer-links">
+          <a href="./app/">Back to PULSE</a>
+          <a href="./app/signup.html">Get access</a>
+        </div>
       </footer>
     </main>
 
@@ -340,7 +362,7 @@
           const end = xOf(segment.points[segment.points.length - 1][0]).toFixed(1);
           return `<path d="M${points.replace(/ /g, ' L')} L${end},${base} L${start},${base} Z" ` +
             `fill="url(#areaFill)" opacity="${own ? 1 : 0.22}" />` +
-            `<polyline points="${points}" fill="none" stroke="#5eead4" ` +
+            `<polyline points="${points}" fill="none" stroke="#6ee79a" ` +
             `stroke-width="${own ? 2.2 : 1.4}" stroke-linejoin="round" ` +
             `stroke-linecap="round" opacity="${own ? 1 : 0.22}" />`;
         }).join('');
@@ -354,9 +376,9 @@
           const y = yOf(day.index).toFixed(1);
           const last = latestOwn !== undefined && day === latestOwn.day;
           return (last
-            ? `<circle cx="${x}" cy="${y}" r="9" fill="#5eead4" opacity="0.16" />`
+            ? `<circle cx="${x}" cy="${y}" r="9" fill="#6ee79a" opacity="0.16" />`
             : '') +
-            `<circle cx="${x}" cy="${y}" r="${last ? 4 : 2.4}" fill="#5eead4">` +
+            `<circle cx="${x}" cy="${y}" r="${last ? 4 : 2.4}" fill="#6ee79a">` +
             `<title>${esc(day.day)}: ${fmt(day.index)}</title></circle>`;
         }).join('');
 
@@ -375,8 +397,8 @@
 
         svg.innerHTML =
           '<defs><linearGradient id="areaFill" x1="0" y1="0" x2="0" y2="1">' +
-          '<stop offset="0" stop-color="#5eead4" stop-opacity="0.32" />' +
-          '<stop offset="1" stop-color="#5eead4" stop-opacity="0" /></linearGradient></defs>' +
+          '<stop offset="0" stop-color="#6ee79a" stop-opacity="0.32" />' +
+          '<stop offset="1" stop-color="#6ee79a" stop-opacity="0" /></linearGradient></defs>' +
           shapes + threshold + dots + axis;
         const otherCount = days.length - ownPoints.length;
         caption.textContent = otherCount > 0
