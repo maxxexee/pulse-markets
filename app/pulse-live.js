@@ -119,7 +119,7 @@ function generateSummary(trend, header) {
   if (trend.discovered && typeof trend.baseline === 'number' && trend.baseline > 0) {
     const multiple = (trend.sources[0].volume / trend.baseline).toFixed(1);
     parts.push(
-      `${formatCount(trend.sources[0].volume)} Wikipedia views on ${header.epochDay}, ` +
+      `${formatCount(trend.sources[0].volume)} views on ${header.epochDay}, ` +
         `${multiple}x the ${trend.baselineDays}-day average of ${formatCount(trend.baseline)}.`,
     );
     parts.push('Surfaced by the daily ranking, outside the signed basket, so it is not scored into the index.');
@@ -202,16 +202,19 @@ function buildCards(trends) {
     .slice(0, 20)
     .map((trend, index) => {
       const move = formatMomentum(trend.momentum);
+      // The source sits in the modal; the card just carries the size of the
+      // signal, so it does not read as a single-source product.
       const category =
         trend.discoveredVia === 'x'
           ? 'X trend'
-          : sourceLabel(trend.sources[0]?.source || '');
+          : `${formatCount(trend.sources[0]?.volume ?? 0)} views`;
       const bgStyle = trend.imageUrl
         ? `background-image:url('${escHtml(trend.imageUrl)}');` +
           'background-size:cover;background-position:center top;filter:grayscale(100%)'
         : `background:${cardGradient(trend.status, index)}`;
 
       return `<div class="trend-card" data-live-id="${escHtml(trend.id)}"
+        style="--i:${index}"
         role="button" tabindex="0"
         aria-label="${escHtml(`${trend.topic}, ${badgeLabel(trend.status)}, ${move.text}`)}">
       <div class="trend-card-bg" style="${bgStyle}"></div>
