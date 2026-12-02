@@ -9,7 +9,9 @@
 
 import { getToken } from '../auth-client.bundle.js';
 
-const BASE = window.PULSE_WALLET_URL || '';
+// The published value is an origin, which may carry a trailing slash. Joining
+// `...tech//wallet` is a different path to the function, and it answers 404.
+const BASE = (window.PULSE_WALLET_URL || '').replace(/\/+$/, '');
 
 async function call(path, body) {
   if (BASE === '') throw new Error('The wallet service is not configured on this deploy.');
