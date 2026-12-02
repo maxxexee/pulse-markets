@@ -1,0 +1,218 @@
+{
+  "day": "2026-11-30",
+  "generatedAt": "2026-12-01T23:39:35.082Z",
+  "method": "wikipedia-top-v1",
+  "settings": {
+    "candidateLimit": 24,
+    "baselineWindowDays": 7,
+    "minBaselineDays": 3,
+    "minBaselineViews": 1000,
+    "minViews": 20000,
+    "minMomentum": 100,
+    "maxResults": 6,
+    "excludedTopicPrefixes": [
+      "List_of_",
+      "Lists_of_",
+      "Deaths_in_",
+      "Timeline_of_",
+      "Index_of_"
+    ]
+  },
+  "contextModel": "google/gemini-2.5-flash",
+  "entries": [
+    {
+      "article": "Deshaun_Watson",
+      "topic": "Deshaun Watson",
+      "views": 77518,
+      "baseline": 1723,
+      "baselineDays": 7,
+      "momentum": 4398.6,
+      "link": "https://en.wikipedia.org/wiki/Deshaun_Watson",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Deshaun_Watson_%2853142891313%29_%28cropped%29.jpg/330px-Deshaun_Watson_%2853142891313%29_%28cropped%29.jpg",
+      "sources": [
+        {
+          "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Deshaun_Watson/daily/20261123/20261130",
+          "retrievedAt": "2026-12-01T23:39:35.082Z",
+          "payloadSha256": "2a13c34082b70fa8ad72c1912aa650f79b4c17b41f0182239ae9ee1f63afebe8"
+        }
+      ]
+    },
+    {
+      "article": "The_Sound_of_Music_(film)",
+      "topic": "The Sound of Music (film)",
+      "views": 60115,
+      "baseline": 4405,
+      "baselineDays": 7,
+      "momentum": 1264.6,
+      "link": "https://en.wikipedia.org/wiki/The_Sound_of_Music_(film)",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Sound_of_music.jpg/330px-Sound_of_music.jpg",
+      "sources": [
+        {
+          "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/The_Sound_of_Music_(film)/daily/20261123/20261130",
+          "retrievedAt": "2026-12-01T23:39:35.082Z",
+          "payloadSha256": "63383c70b5ba19c3ff8fedcfd9ba15aeabde4be7022b88993943e4660953d39e"
+        }
+      ]
+    },
+    {
+      "article": "Vox_(political_party)",
+      "topic": "Vox (political party)",
+      "views": 113008,
+      "baseline": 11053,
+      "baselineDays": 7,
+      "momentum": 922.5,
+      "link": "https://en.wikipedia.org/wiki/Vox_(political_party)",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/VOX_logo.svg/330px-VOX_logo.svg.png",
+      "sources": [
+        {
+          "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Vox_(political_party)/daily/20261123/20261130",
+          "retrievedAt": "2026-12-01T23:39:35.082Z",
+          "payloadSha256": "7662f8d02e4bba6bbfefd06e3b9203b6347b785b50e24a999855d0ca122c851a"
+        }
+      ]
+    },
+    {
+      "article": "Alberto_Núñez_Feijóo",
+      "topic": "Alberto Núñez Feijóo",
+      "views": 109057,
+      "baseline": 11224,
+      "baselineDays": 7,
+      "momentum": 871.7,
+      "link": "https://en.wikipedia.org/wiki/Alberto_N%C3%BA%C3%B1ez_Feij%C3%B3o",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/ALBERTO_N%C3%9A%C3%91EZ_FEIJ%C3%93O.jpg/330px-ALBERTO_N%C3%9A%C3%91EZ_FEIJ%C3%93O.jpg",
+      "sources": [
+        {
+          "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Alberto_N%C3%BA%C3%B1ez_Feij%C3%B3o/daily/20261123/20261130",
+          "retrievedAt": "2026-12-01T23:39:35.082Z",
+          "payloadSha256": "9809ac8cb3e89cc735e2d5afc6afece1634b15a0c5f17dbef46688346c80d014"
+        }
+      ]
+    },
+    {
+      "article": "Pedro_Sánchez",
+      "topic": "Pedro Sánchez",
+      "views": 90840,
+      "baseline": 9532,
+      "baselineDays": 7,
+      "momentum": 853,
+      "link": "https://en.wikipedia.org/wiki/Pedro_S%C3%A1nchez",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Pedro_S%C3%A1nchez_2026_Portrait_%283x4_cropped%29.jpg/330px-Pedro_S%C3%A1nchez_2026_Portrait_%283x4_cropped%29.jpg",
+      "sources": [
+        {
+          "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Pedro_S%C3%A1nchez/daily/20261123/20261130",
+          "retrievedAt": "2026-12-01T23:39:35.082Z",
+          "payloadSha256": "25cbf9550a0c98dd128b3b0a35d63b93a3809d88b5b3fd5d91170a178facbff8"
+        }
+      ]
+    },
+    {
+      "article": "Grover_Cleveland",
+      "topic": "Grover Cleveland",
+      "views": 65882,
+      "baseline": 7070,
+      "baselineDays": 7,
+      "momentum": 831.9,
+      "link": "https://en.wikipedia.org/wiki/Grover_Cleveland",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/StephenGroverCleveland.jpg/330px-StephenGroverCleveland.jpg",
+      "sources": [
+        {
+          "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Grover_Cleveland/daily/20261123/20261130",
+          "retrievedAt": "2026-12-01T23:39:35.082Z",
+          "payloadSha256": "feaddfbba9be9a2bc87494bb60eaf7d4c3371665f40faabe3d89b64a607530e6"
+        }
+      ]
+    }
+  ],
+  "rejected": [
+    {
+      "article": ".xxx",
+      "topic": ".xxx",
+      "reason": "momentum-below-floor",
+      "views": 263700,
+      "baseline": 154318,
+      "baselineDays": 7,
+      "momentum": 70.9
+    },
+    {
+      "article": "2011_Jupiter_incident",
+      "topic": "2011 Jupiter incident",
+      "reason": "too-few-baseline-days",
+      "views": 115738,
+      "baseline": 960,
+      "baselineDays": 1,
+      "momentum": null
+    },
+    {
+      "article": "Elizabeth_Holmes",
+      "topic": "Elizabeth Holmes",
+      "reason": "momentum-below-floor",
+      "views": 103679,
+      "baseline": 111679,
+      "baselineDays": 7,
+      "momentum": -7.2
+    },
+    {
+      "article": "You_Can_See_Everything",
+      "topic": "You Can See Everything",
+      "reason": "momentum-below-floor",
+      "views": 93749,
+      "baseline": 95618,
+      "baselineDays": 7,
+      "momentum": -2
+    },
+    {
+      "article": "Grand_Theft_Auto_VI",
+      "topic": "Grand Theft Auto VI",
+      "reason": "momentum-below-floor",
+      "views": 93575,
+      "baseline": 149151,
+      "baselineDays": 7,
+      "momentum": -37.3
+    },
+    {
+      "article": "Hunter_Schafer",
+      "topic": "Hunter Schafer",
+      "reason": "momentum-below-floor",
+      "views": 92931,
+      "baseline": 53671,
+      "baselineDays": 7,
+      "momentum": 73.2
+    },
+    {
+      "article": "Ansel_Adams",
+      "topic": "Ansel Adams",
+      "reason": "momentum-below-floor",
+      "views": 75383,
+      "baseline": 94203,
+      "baselineDays": 7,
+      "momentum": -20
+    },
+    {
+      "article": "The_Hunting_Wives",
+      "topic": "The Hunting Wives",
+      "reason": "momentum-below-floor",
+      "views": 69932,
+      "baseline": 38467,
+      "baselineDays": 7,
+      "momentum": 81.8
+    },
+    {
+      "article": "The_Body_(TV_series)",
+      "topic": "The Body (TV series)",
+      "reason": "momentum-below-floor",
+      "views": 61544,
+      "baseline": 70846,
+      "baselineDays": 7,
+      "momentum": -13.1
+    },
+    {
+      "article": "Jamar_Cain",
+      "topic": "Jamar Cain",
+      "reason": "baseline-below-floor",
+      "views": 61524,
+      "baseline": 14,
+      "baselineDays": 7,
+      "momentum": 434918.2
+    }
+  ]
+}

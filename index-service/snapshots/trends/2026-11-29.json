@@ -1,0 +1,126 @@
+{
+  "trends": {
+    "schema": "pulse-trends/1",
+    "epochDay": "2026-11-29",
+    "generatedAt": "2026-11-30T10:51:15.948Z",
+    "method": "wikipedia-top-v1",
+    "definitionId": "discovery-v1",
+    "definitionSha256": "e250e2deca5505f8d4bdc2ca36a8cc567111e767c26c25283eb50f2579651fe0",
+    "settings": {
+      "candidateLimit": 24,
+      "baselineWindowDays": 7,
+      "minBaselineDays": 3,
+      "minBaselineViews": 1000,
+      "minViews": 20000,
+      "minMomentum": 100,
+      "maxResults": 6,
+      "excludedTopicPrefixes": [
+        "List_of_",
+        "Lists_of_",
+        "Deaths_in_",
+        "Timeline_of_",
+        "Index_of_"
+      ]
+    },
+    "entries": [
+      {
+        "article": "Mike_Love",
+        "topic": "Mike Love",
+        "views": 428230,
+        "baseline": 1240,
+        "baselineDays": 7,
+        "momentum": 34434.7,
+        "sources": [
+          {
+            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Mike_Love/daily/20261122/20261129",
+            "retrievedAt": "2026-11-30T10:51:06.990Z",
+            "payloadSha256": "3d54a5763eeef272e025a1a1c386044dda0afe81f919130a7d2ed47bdd961b5f"
+          }
+        ]
+      },
+      {
+        "article": "The_Beach_Boys",
+        "topic": "The Beach Boys",
+        "views": 216312,
+        "baseline": 2925,
+        "baselineDays": 7,
+        "momentum": 7296.4,
+        "sources": [
+          {
+            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/The_Beach_Boys/daily/20261122/20261129",
+            "retrievedAt": "2026-11-30T10:51:06.990Z",
+            "payloadSha256": "488829bed327360ad419578104702e6aed5a8976740b569f2ff7529d5777076a"
+          }
+        ]
+      },
+      {
+        "article": "Santa_Muerte",
+        "topic": "Santa Muerte",
+        "views": 76503,
+        "baseline": 1132,
+        "baselineDays": 7,
+        "momentum": 6658.2,
+        "sources": [
+          {
+            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Santa_Muerte/daily/20261122/20261129",
+            "retrievedAt": "2026-11-30T10:51:06.990Z",
+            "payloadSha256": "de4c6054cb7d7b2d3fb099611cc1a7aafd38373336ad78d0cc39f97e978e922d"
+          }
+        ]
+      },
+      {
+        "article": "Brian_Wilson",
+        "topic": "Brian Wilson",
+        "views": 130253,
+        "baseline": 2521,
+        "baselineDays": 7,
+        "momentum": 5066.7,
+        "sources": [
+          {
+            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Brian_Wilson/daily/20261122/20261129",
+            "retrievedAt": "2026-11-30T10:51:06.990Z",
+            "payloadSha256": "de69a5c5475c7caa658f149845204c4fe8cf34bc86bd873d4057e03201abb67c"
+          }
+        ]
+      },
+      {
+        "article": "2026_Spanish_general_election",
+        "topic": "2026 Spanish general election",
+        "views": 275039,
+        "baseline": 19551,
+        "baselineDays": 7,
+        "momentum": 1306.8,
+        "sources": [
+          {
+            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/2026_Spanish_general_election/daily/20261122/20261129",
+            "retrievedAt": "2026-11-30T10:51:06.990Z",
+            "payloadSha256": "15fb02a5d017e5ed2bd471ced9aaa44b6b07812c95eb8cff557b570aa7c1f2a8"
+          }
+        ]
+      },
+      {
+        "article": "Pedro_Pascal",
+        "topic": "Pedro Pascal",
+        "views": 71770,
+        "baseline": 12718,
+        "baselineDays": 7,
+        "momentum": 464.3,
+        "sources": [
+          {
+            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Pedro_Pascal/daily/20261122/20261129",
+            "retrievedAt": "2026-11-30T10:51:06.990Z",
+            "payloadSha256": "b1f69498f91f0bfd5811f0acfa58ec676cce162e420942924b15bd82911a38fa"
+          }
+        ]
+      }
+    ],
+    "prevDigest": "49f0f6f7586d4fe9b85d332d98605b1db53a33d9354d1eecdb75c2ce3c9cab75"
+  },
+  "attestation": {
+    "alg": "ed25519",
+    "publicKey": "BDFyypNLd5eGdxSjtCUGasgjZm1MFU6WBAbpt1c6ncmc",
+    "signature": "DvMMG1zNTkAs1zAnpdwaKm6ci2Xiuy1gmZoM0wXVPnjoWHng711ZTOzlwxF4rNIFxpe7rnMyPkjdPhONsWj6DQ==",
+    "payloadSha256": "8e17a065f1a000811dd96dfe46ef39e0b6f2e28ceee4d22aca1af9cd10346040",
+    "canonicalization": "json-sorted-keys-v1"
+  }
+}
