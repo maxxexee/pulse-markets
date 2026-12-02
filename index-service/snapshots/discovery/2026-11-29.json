@@ -1,0 +1,244 @@
+{
+  "day": "2026-11-29",
+  "generatedAt": "2026-11-30T10:51:06.990Z",
+  "method": "wikipedia-top-v1",
+  "settings": {
+    "candidateLimit": 24,
+    "baselineWindowDays": 7,
+    "minBaselineDays": 3,
+    "minBaselineViews": 1000,
+    "minViews": 20000,
+    "minMomentum": 100,
+    "maxResults": 6,
+    "excludedTopicPrefixes": [
+      "List_of_",
+      "Lists_of_",
+      "Deaths_in_",
+      "Timeline_of_",
+      "Index_of_"
+    ]
+  },
+  "contextModel": "google/gemini-2.5-flash",
+  "entries": [
+    {
+      "article": "Mike_Love",
+      "topic": "Mike Love",
+      "views": 428230,
+      "baseline": 1240,
+      "baselineDays": 7,
+      "momentum": 34434.7,
+      "link": "https://en.wikipedia.org/wiki/Mike_Love",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Mike_Love_2022_%28cropped%29.jpg/330px-Mike_Love_2022_%28cropped%29.jpg",
+      "sources": [
+        {
+          "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Mike_Love/daily/20261122/20261129",
+          "retrievedAt": "2026-11-30T10:51:06.990Z",
+          "payloadSha256": "3d54a5763eeef272e025a1a1c386044dda0afe81f919130a7d2ed47bdd961b5f"
+        }
+      ],
+      "context": {
+        "text": "Mike Love was an American singer and songwriter who co-founded the Beach Boys and sang lead on many of their recordings.",
+        "model": "google/gemini-2.5-flash",
+        "promptVersion": "trend-context-v1",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Mike_Love"
+      }
+    },
+    {
+      "article": "The_Beach_Boys",
+      "topic": "The Beach Boys",
+      "views": 216312,
+      "baseline": 2925,
+      "baselineDays": 7,
+      "momentum": 7296.4,
+      "link": "https://en.wikipedia.org/wiki/The_Beach_Boys",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Beach_Boys_1967_%28cropped_and_restored%29.jpg/330px-Beach_Boys_1967_%28cropped_and_restored%29.jpg",
+      "sources": [
+        {
+          "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/The_Beach_Boys/daily/20261122/20261129",
+          "retrievedAt": "2026-11-30T10:51:06.990Z",
+          "payloadSha256": "488829bed327360ad419578104702e6aed5a8976740b569f2ff7529d5777076a"
+        }
+      ],
+      "context": {
+        "text": "The Beach Boys was an American rock band known for their vocal harmonies and \"California sound\" reflecting youth culture.",
+        "model": "google/gemini-2.5-flash",
+        "promptVersion": "trend-context-v1",
+        "sourceUrl": "https://en.wikipedia.org/wiki/The_Beach_Boys"
+      }
+    },
+    {
+      "article": "Santa_Muerte",
+      "topic": "Santa Muerte",
+      "views": 76503,
+      "baseline": 1132,
+      "baselineDays": 7,
+      "momentum": 6658.2,
+      "link": "https://en.wikipedia.org/wiki/Santa_Muerte",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Muerte-Blanca_6.jpg/330px-Muerte-Blanca_6.jpg",
+      "sources": [
+        {
+          "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Santa_Muerte/daily/20261122/20261129",
+          "retrievedAt": "2026-11-30T10:51:06.990Z",
+          "payloadSha256": "de4c6054cb7d7b2d3fb099611cc1a7aafd38373336ad78d0cc39f97e978e922d"
+        }
+      ],
+      "context": {
+        "text": "Santa Muerte is a female deity and folk saint in Mexican folk Catholicism, a personification of death associated with healing, protection, and the afterlife.",
+        "model": "google/gemini-2.5-flash",
+        "promptVersion": "trend-context-v1",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Santa_Muerte"
+      }
+    },
+    {
+      "article": "Brian_Wilson",
+      "topic": "Brian Wilson",
+      "views": 130253,
+      "baseline": 2521,
+      "baselineDays": 7,
+      "momentum": 5066.7,
+      "alsoRanked": [
+        "Carl Wilson",
+        "Dennis Wilson",
+        "Jess Wilson"
+      ],
+      "link": "https://en.wikipedia.org/wiki/Brian_Wilson",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Brian_Wilson_of_the_Beach_Boys_in_West_Los_Angeles_1990_photographed_by_Ithaka_Darin_Pappas.jpg/330px-Brian_Wilson_of_the_Beach_Boys_in_West_Los_Angeles_1990_photographed_by_Ithaka_Darin_Pappas.jpg",
+      "sources": [
+        {
+          "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Brian_Wilson/daily/20261122/20261129",
+          "retrievedAt": "2026-11-30T10:51:06.990Z",
+          "payloadSha256": "de69a5c5475c7caa658f149845204c4fe8cf34bc86bd873d4057e03201abb67c"
+        }
+      ],
+      "context": {
+        "text": "Brian Wilson was an American musician, singer, songwriter, and record producer who co-founded the Beach Boys.",
+        "model": "google/gemini-2.5-flash",
+        "promptVersion": "trend-context-v1",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Brian_Wilson"
+      }
+    },
+    {
+      "article": "2026_Spanish_general_election",
+      "topic": "2026 Spanish general election",
+      "views": 275039,
+      "baseline": 19551,
+      "baselineDays": 7,
+      "momentum": 1306.8,
+      "link": "https://en.wikipedia.org/wiki/2026_Spanish_general_election",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Alberto_N%C3%BA%C3%B1ez_Feij%C3%B3o_2025b_%28cropped%29.jpg/330px-Alberto_N%C3%BA%C3%B1ez_Feij%C3%B3o_2025b_%28cropped%29.jpg",
+      "sources": [
+        {
+          "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/2026_Spanish_general_election/daily/20261122/20261129",
+          "retrievedAt": "2026-11-30T10:51:06.990Z",
+          "payloadSha256": "15fb02a5d017e5ed2bd471ced9aaa44b6b07812c95eb8cff557b570aa7c1f2a8"
+        }
+      ]
+    },
+    {
+      "article": "Pedro_Pascal",
+      "topic": "Pedro Pascal",
+      "views": 71770,
+      "baseline": 12718,
+      "baselineDays": 7,
+      "momentum": 464.3,
+      "link": "https://en.wikipedia.org/wiki/Pedro_Pascal",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Pedro_Pascal_at_the_2026_New_York_Film_Festival-042.jpg/330px-Pedro_Pascal_at_the_2026_New_York_Film_Festival-042.jpg",
+      "sources": [
+        {
+          "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Pedro_Pascal/daily/20261122/20261129",
+          "retrievedAt": "2026-11-30T10:51:06.990Z",
+          "payloadSha256": "b1f69498f91f0bfd5811f0acfa58ec676cce162e420942924b15bd82911a38fa"
+        }
+      ],
+      "context": {
+        "text": "Pedro Pascal is a Chilean and American actor known for his portrayals of parental figures on screen and stage.",
+        "model": "google/gemini-2.5-flash",
+        "promptVersion": "trend-context-v1",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Pedro_Pascal"
+      }
+    }
+  ],
+  "rejected": [
+    {
+      "article": ".xxx",
+      "topic": ".xxx",
+      "reason": "momentum-below-floor",
+      "views": 257864,
+      "baseline": 133754,
+      "baselineDays": 7,
+      "momentum": 92.8
+    },
+    {
+      "article": "Elizabeth_Holmes",
+      "topic": "Elizabeth Holmes",
+      "reason": "momentum-below-floor",
+      "views": 146000,
+      "baseline": 103597,
+      "baselineDays": 7,
+      "momentum": 40.9
+    },
+    {
+      "article": "Al_Jardine",
+      "topic": "Al Jardine",
+      "reason": "baseline-below-floor",
+      "views": 141007,
+      "baseline": 676,
+      "baselineDays": 7,
+      "momentum": 20754.6
+    },
+    {
+      "article": "Bronson_Reed",
+      "topic": "Bronson Reed",
+      "reason": "momentum-below-floor",
+      "views": 133186,
+      "baseline": 101000,
+      "baselineDays": 7,
+      "momentum": 31.9
+    },
+    {
+      "article": "You_Can_See_Everything",
+      "topic": "You Can See Everything",
+      "reason": "momentum-below-floor",
+      "views": 116477,
+      "baseline": 90360,
+      "baselineDays": 7,
+      "momentum": 28.9
+    },
+    {
+      "article": "Ansel_Adams",
+      "topic": "Ansel Adams",
+      "reason": "momentum-below-floor",
+      "views": 114240,
+      "baseline": 93153,
+      "baselineDays": 7,
+      "momentum": 22.6
+    },
+    {
+      "article": "Grand_Theft_Auto_VI",
+      "topic": "Grand Theft Auto VI",
+      "reason": "momentum-below-floor",
+      "views": 95496,
+      "baseline": 179633,
+      "baselineDays": 7,
+      "momentum": -46.8
+    },
+    {
+      "article": "Billy_Evans_(businessman)",
+      "topic": "Billy Evans (businessman)",
+      "reason": "momentum-below-floor",
+      "views": 80556,
+      "baseline": 51015,
+      "baselineDays": 7,
+      "momentum": 57.9
+    },
+    {
+      "article": "Rideau_Street_McDonald's",
+      "topic": "Rideau Street McDonald's",
+      "reason": "baseline-below-floor",
+      "views": 78917,
+      "baseline": 43,
+      "baselineDays": 7,
+      "momentum": 182216.5
+    }
+  ]
+}
