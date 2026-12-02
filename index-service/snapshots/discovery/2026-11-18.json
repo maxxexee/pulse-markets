@@ -18,7 +18,7 @@
       "Index_of_"
     ]
   },
-  "contextModel": "google/gemini-2.5-flash",
+  "contextModel": "google/gemini-2.5-flash-lite",
   "entries": [
     {
       "article": "Manni_L._Perez",
@@ -147,12 +147,6 @@
           "payloadSha256": "da08ac82e1b4588c9c10c12ddbf6e6e5596f499884c99c4253c08b8c3b912376"
         }
       ],
-      "context": {
-        "text": "Hunter Schafer is an American actress, model, and activist known for her activism against North Carolina's \"bathroom bill.",
-        "model": "google/gemini-2.5-flash",
-        "promptVersion": "trend-context-v1",
-        "sourceUrl": "https://en.wikipedia.org/wiki/Hunter_Schafer"
-      },
       "history": [
         {
           "day": "2026-11-11",
@@ -186,7 +180,13 @@
           "day": "2026-11-18",
           "value": 101368
         }
-      ]
+      ],
+      "context": {
+        "text": "Hunter Schafer is an American actress, model, and activist known for her role in a lawsuit against North Carolina's \"bathroom bill.\"",
+        "model": "google/gemini-2.5-flash-lite",
+        "promptVersion": "trend-context-v1",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Hunter_Schafer"
+      }
     },
     {
       "article": "Mary_Peltola",

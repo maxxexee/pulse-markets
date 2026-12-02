@@ -18,7 +18,7 @@
       "Index_of_"
     ]
   },
-  "contextModel": null,
+  "contextModel": "google/gemini-2.5-flash-lite",
   "entries": [
     {
       "article": "Riemann_hypothesis",
@@ -71,7 +71,13 @@
         }
       ],
       "leadSummary": "In mathematics, the Riemann hypothesis is the theorem that the Riemann zeta function has its zeros only at the negative even integers and at complex numbers with real part. First posed in 1859 by Bernhard Riemann, pure mathematicians considered the hypothesis to be one of the most important open problems in the field. It is important in number theory because it implies bounds on the distribution…",
-      "leadSource": "https://en.wikipedia.org/wiki/Riemann_hypothesis"
+      "leadSource": "https://en.wikipedia.org/wiki/Riemann_hypothesis",
+      "context": {
+        "text": "The Riemann hypothesis is a conjecture about the location of the zeros of the Riemann zeta function, which has implications for the distribution of prime numbers.",
+        "model": "google/gemini-2.5-flash-lite",
+        "promptVersion": "trend-context-v1",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Riemann_hypothesis"
+      }
     },
     {
       "article": "Steps_(film)",
@@ -177,7 +183,13 @@
         }
       ],
       "leadSummary": "Levent Hasan Ali Alpöge is an American and Turkish mathematician and computer scientist. He is known for using artificial intelligence (AI) to resolve major unsolved problems in mathematics. Since 2024, he has been a member of the technical staff at Anthropic, an American AI company.",
-      "leadSource": "https://en.wikipedia.org/wiki/Levent_Alp%C3%B6ge"
+      "leadSource": "https://en.wikipedia.org/wiki/Levent_Alp%C3%B6ge",
+      "context": {
+        "text": "Levent Alpöge is a mathematician and computer scientist known for using artificial intelligence to solve major mathematical problems.",
+        "model": "google/gemini-2.5-flash-lite",
+        "promptVersion": "trend-context-v1",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Levent_Alp%C3%B6ge"
+      }
     },
     {
       "article": "Joseph_Zada",
@@ -230,7 +242,13 @@
         }
       ],
       "leadSummary": "Joseph Cumpston, known professionally as Joseph Zada, is an Australian actor. He starred in television series Invisible Boys (2025), We Were Liars (2025–present) and East of Eden (2026), before gaining wider international recognition for his portrayal of Haymitch Abernathy in the 2026 film The Hunger Games: Sunrise on the Reaping.",
-      "leadSource": "https://en.wikipedia.org/wiki/Joseph_Zada"
+      "leadSource": "https://en.wikipedia.org/wiki/Joseph_Zada",
+      "context": {
+        "text": "Joseph Zada is an Australian actor known for his roles in television series and the film *The Hunger Games: Sunrise on the Reaping*.",
+        "model": "google/gemini-2.5-flash-lite",
+        "promptVersion": "trend-context-v1",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Joseph_Zada"
+      }
     },
     {
       "article": "XXX_(2002_film)",

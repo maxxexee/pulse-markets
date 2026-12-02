@@ -18,7 +18,7 @@
       "Index_of_"
     ]
   },
-  "contextModel": null,
+  "contextModel": "google/gemini-2.5-flash-lite",
   "entries": [
     {
       "article": "Michael_Caine",
@@ -74,7 +74,13 @@
         }
       ],
       "leadSummary": "Sir Michael Caine was an English actor. Known for his distinctive Cockney accent, he appeared in more than 130 films over a career that spanned eight decades and was a major figure in modern British culture. He received numerous awards including two Academy Awards, two BAFTA Awards, three Golden Globe Awards, a People's Choice Award, a Satellite Award and a Screen Actors Guild Award. As of 2017,…",
-      "leadSource": "https://en.wikipedia.org/wiki/Michael_Caine"
+      "leadSource": "https://en.wikipedia.org/wiki/Michael_Caine",
+      "context": {
+        "text": "Michael Caine was an English actor known for his distinctive Cockney accent and his extensive filmography.",
+        "model": "google/gemini-2.5-flash-lite",
+        "promptVersion": "trend-context-v1",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Michael_Caine"
+      }
     },
     {
       "article": "Warren_Buffett",
@@ -127,7 +133,13 @@
         }
       ],
       "leadSummary": "Warren Edward Buffett was an American investor and philanthropist who was the chairman and CEO of the conglomerate holding company Berkshire Hathaway. As a result of his success, Buffett was dubbed \"the greatest investor of all time\". According to Forbes, Buffett's estimated net worth in 2026 stood at US$157.5 billion, making him the seventh-richest person in the world at the time of his death.",
-      "leadSource": "https://en.wikipedia.org/wiki/Warren_Buffett"
+      "leadSource": "https://en.wikipedia.org/wiki/Warren_Buffett",
+      "context": {
+        "text": "Warren Buffett was an American investor and philanthropist known as \"the greatest investor of all time.\"",
+        "model": "google/gemini-2.5-flash-lite",
+        "promptVersion": "trend-context-v1",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Warren_Buffett"
+      }
     },
     {
       "article": "Jason_Wilcox",
@@ -180,7 +192,13 @@
         }
       ],
       "leadSummary": "Jason Malcolm Wilcox is an English football executive and former professional player who last served as the Director of Football at Premier League club Manchester United.",
-      "leadSource": "https://en.wikipedia.org/wiki/Jason_Wilcox"
+      "leadSource": "https://en.wikipedia.org/wiki/Jason_Wilcox",
+      "context": {
+        "text": "Jason Wilcox is an English football executive and former player known for his role as Director of Football at Manchester United.",
+        "model": "google/gemini-2.5-flash-lite",
+        "promptVersion": "trend-context-v1",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Jason_Wilcox"
+      }
     },
     {
       "article": "Supriya_Sule",
@@ -231,7 +249,13 @@
           "retrievedAt": "2026-12-02T13:14:42.321Z",
           "payloadSha256": "e739826b09d3dd1ce5dff9328e42c792c8cd093703266f10f5be01e42954b5bb"
         }
-      ]
+      ],
+      "context": {
+        "text": "Supriya Sule is an Indian politician and Member of Parliament known for her leadership roles in the Nationalist Congress Party.",
+        "model": "google/gemini-2.5-flash-lite",
+        "promptVersion": "trend-context-v1",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Supriya_Sule"
+      }
     },
     {
       "article": "Voltron_(film)",
@@ -337,7 +361,13 @@
         }
       ],
       "leadSummary": "Charles Ellis Schumer is an American politician serving since 1999 as the senior United States senator from New York. A member of the Democratic Party, he has led the Senate Democratic Caucus since 2017 and served as Senate majority leader from 2021 to 2025. Schumer has been reelected majority leader for the 120th Congress. He has served two stints as Senate minority leader, from 2017 to 2021 and…",
-      "leadSource": "https://en.wikipedia.org/wiki/Chuck_Schumer"
+      "leadSource": "https://en.wikipedia.org/wiki/Chuck_Schumer",
+      "context": {
+        "text": "Chuck Schumer is a U.S. senator from New York known for his leadership roles within the Democratic Party in the Senate.",
+        "model": "google/gemini-2.5-flash-lite",
+        "promptVersion": "trend-context-v1",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Chuck_Schumer"
+      }
     }
   ],
   "rejected": [

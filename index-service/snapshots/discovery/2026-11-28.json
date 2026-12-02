@@ -18,7 +18,7 @@
       "Index_of_"
     ]
   },
-  "contextModel": null,
+  "contextModel": "google/gemini-2.5-flash-lite",
   "entries": [
     {
       "article": "Teddy_Swims",
@@ -71,7 +71,13 @@
         }
       ],
       "leadSummary": "Jaten Collin Dimsdale, known professionally as Teddy Swims, is an American singer and songwriter. Known for creating genre-blending music that includes elements of R&B, soul, hip-hop, and contemporary pop, Swims originally began to attract fans by posting song covers on YouTube during 2019 and 2020. Swims' third extended play, Tough Love (2022), became his first entry on the Billboard 200.",
-      "leadSource": "https://en.wikipedia.org/wiki/Teddy_Swims"
+      "leadSource": "https://en.wikipedia.org/wiki/Teddy_Swims",
+      "context": {
+        "text": "Teddy Swims is an American singer and songwriter known for his genre-blending music.",
+        "model": "google/gemini-2.5-flash-lite",
+        "promptVersion": "trend-context-v1",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Teddy_Swims"
+      }
     },
     {
       "article": "Jess_Wilson",
@@ -177,7 +183,13 @@
         }
       ],
       "leadSummary": "Patrick Joseph Gallagher was an Irish stand-up comedian, actor, radio presenter and co-creator of the television show Naked Camera. His various characters in the programme include a mentally unstable taxi driver, ladies' man Jake Stevens and a \"Dirty Auld One\", an old woman who makes sexual comments.",
-      "leadSource": "https://en.wikipedia.org/wiki/P._J._Gallagher_(comedian)"
+      "leadSource": "https://en.wikipedia.org/wiki/P._J._Gallagher_(comedian)",
+      "context": {
+        "text": "P. J. Gallagher was an Irish comedian known for his characters on the television show *Naked Camera*.",
+        "model": "google/gemini-2.5-flash-lite",
+        "promptVersion": "trend-context-v1",
+        "sourceUrl": "https://en.wikipedia.org/wiki/P._J._Gallagher_(comedian)"
+      }
     },
     {
       "article": "2026_Victorian_state_election",
@@ -283,7 +295,13 @@
         }
       ],
       "leadSummary": "Delta Lea Goodrem is an Australian singer, songwriter and actress. She has a total of nine number-one singles and 17 top-ten hits on the ARIA Singles Chart. She has sold over eight million albums globally and overall has won three World Music Awards, 12 ARIA Music Awards, an MTV Video Music Award and several other awards.",
-      "leadSource": "https://en.wikipedia.org/wiki/Delta_Goodrem"
+      "leadSource": "https://en.wikipedia.org/wiki/Delta_Goodrem",
+      "context": {
+        "text": "Delta Goodrem is an Australian singer, songwriter, and actress known for her numerous chart-topping singles and albums.",
+        "model": "google/gemini-2.5-flash-lite",
+        "promptVersion": "trend-context-v1",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Delta_Goodrem"
+      }
     },
     {
       "article": "XHamster",
@@ -336,7 +354,13 @@
         }
       ],
       "leadSummary": "xHamster is a pornographic video sharing and streaming website based in Limassol, Cyprus. It was founded by Oleg Netepenko and Dmitri Gusev in 2005. xHamster serves user-submitted pornographic videos, webcam models, pornographic photographs, and erotic literature, and incorporates social networking features. As of October 2025, it is the 29th most-visited website in the world, and the…",
-      "leadSource": "https://en.wikipedia.org/wiki/XHamster"
+      "leadSource": "https://en.wikipedia.org/wiki/XHamster",
+      "context": {
+        "text": "XHamster is a pornographic video sharing and streaming website based in Cyprus.",
+        "model": "google/gemini-2.5-flash-lite",
+        "promptVersion": "trend-context-v1",
+        "sourceUrl": "https://en.wikipedia.org/wiki/XHamster"
+      }
     }
   ],
   "rejected": [

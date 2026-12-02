@@ -18,7 +18,7 @@
       "Index_of_"
     ]
   },
-  "contextModel": "google/gemini-2.5-flash",
+  "contextModel": "google/gemini-2.5-flash-lite",
   "entries": [
     {
       "article": "Heidi_Gardner",
@@ -114,7 +114,13 @@
         }
       ],
       "leadSummary": "Jacoby JaJuan Brissett is an American professional football quarterback for the Baltimore Ravens of the National Football League (NFL). Following a stint with the Florida Gators, he played college football for the NC State Wolfpack. He was selected in the third round of the 2016 NFL draft by the New England Patriots and was a member of the team that won Super Bowl LI. Brissett was traded after…",
-      "leadSource": "https://en.wikipedia.org/wiki/Jacoby_Brissett"
+      "leadSource": "https://en.wikipedia.org/wiki/Jacoby_Brissett",
+      "context": {
+        "text": "Jacoby Brissett is an American professional football quarterback known for playing for multiple NFL teams, most recently the Baltimore Ravens.",
+        "model": "google/gemini-2.5-flash-lite",
+        "promptVersion": "trend-context-v1",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Jacoby_Brissett"
+      }
     },
     {
       "article": "Mariella_Frostrup",

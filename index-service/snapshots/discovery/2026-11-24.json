@@ -18,7 +18,7 @@
       "Index_of_"
     ]
   },
-  "contextModel": null,
+  "contextModel": "google/gemini-2.5-flash-lite",
   "entries": [
     {
       "article": "Anthony_Russell_(murderer)",
@@ -177,7 +177,13 @@
         }
       ],
       "leadSummary": "Late on the night of December 25 or during the early morning hours of December 26, 1996, six‑year‑old JonBenét Patricia Ramsey was murdered in her family's home at 755 15th Street in Boulder, Colorado. She was reported missing early on December 26, and her body was found about seven hours later in the basement of the house. Her skull had an 8.5 inch fracture on the right side of her head, and a…",
-      "leadSource": "https://en.wikipedia.org/wiki/Killing_of_JonBen%C3%A9t_Ramsey"
+      "leadSource": "https://en.wikipedia.org/wiki/Killing_of_JonBen%C3%A9t_Ramsey",
+      "context": {
+        "text": "The killing of JonBenét Ramsey is the murder of a six-year-old girl in her family's home.",
+        "model": "google/gemini-2.5-flash-lite",
+        "promptVersion": "trend-context-v1",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Killing_of_JonBen%C3%A9t_Ramsey"
+      }
     },
     {
       "article": "Maxx_Morando",
@@ -228,7 +234,13 @@
           "day": "2026-11-24",
           "value": 55624
         }
-      ]
+      ],
+      "context": {
+        "text": "Maxx Morando is an American drummer, songwriter, and record producer.",
+        "model": "google/gemini-2.5-flash-lite",
+        "promptVersion": "trend-context-v1",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Maxx_Morando"
+      }
     },
     {
       "article": "Miss_Universe_2026",
@@ -334,7 +346,13 @@
         }
       ],
       "leadSummary": "Blood is a specialized form of connective tissue and body fluid in the circulatory system of humans and other vertebrates that delivers necessary substances such as nutrients and oxygen to the cells of the body, and transports metabolic waste products away from those same cells.",
-      "leadSource": "https://en.wikipedia.org/wiki/Blood"
+      "leadSource": "https://en.wikipedia.org/wiki/Blood",
+      "context": {
+        "text": "Blood is a fluid in vertebrates that delivers oxygen and nutrients to cells and removes waste.",
+        "model": "google/gemini-2.5-flash-lite",
+        "promptVersion": "trend-context-v1",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Blood"
+      }
     }
   ],
   "rejected": [

@@ -63,7 +63,13 @@
         }
       ],
       "leadSummary": "Richard Anthony Sterban was an American singer. In 1972, he joined the country and gospel quartet the Oak Ridge Boys, in which he sang bass.",
-      "leadSource": "https://en.wikipedia.org/wiki/Richard_Sterban"
+      "leadSource": "https://en.wikipedia.org/wiki/Richard_Sterban",
+      "context": {
+        "text": "Richard Sterban was the bass singer for the country and gospel quartet the Oak Ridge Boys.",
+        "model": "google/gemini-2.5-flash-lite",
+        "promptVersion": "trend-context-v1",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Richard_Sterban"
+      }
     },
     {
       "article": "Stephen_Thompson_(fighter)",
@@ -109,7 +115,13 @@
         }
       ],
       "leadSummary": "Stephen Randall Thompson is an American former professional mixed martial artist and former professional kickboxer. Thompson competed in the Welterweight division of the Ultimate Fighting Championship (UFC) where he was a former two-time UFC Welterweight Championship challenger. As a full-contact kickboxer, Thompson was undefeated through 37 amateur and 21 professional matches. Thompson is…",
-      "leadSource": "https://en.wikipedia.org/wiki/Stephen_Thompson_(fighter)"
+      "leadSource": "https://en.wikipedia.org/wiki/Stephen_Thompson_(fighter)",
+      "context": {
+        "text": "Stephen Thompson is a former UFC Welterweight Championship challenger and undefeated kickboxer known for his striking.",
+        "model": "google/gemini-2.5-flash-lite",
+        "promptVersion": "trend-context-v1",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Stephen_Thompson_(fighter)"
+      }
     },
     {
       "article": "Arch_Manning",
@@ -155,7 +167,13 @@
         }
       ],
       "leadSummary": "Archibald Charles Manning is an American college football quarterback for the Texas Longhorns. He is a member of the Manning family of football players.",
-      "leadSource": "https://en.wikipedia.org/wiki/Arch_Manning"
+      "leadSource": "https://en.wikipedia.org/wiki/Arch_Manning",
+      "context": {
+        "text": "Arch Manning is a college football quarterback for the Texas Longhorns, known for being part of a prominent football family.",
+        "model": "google/gemini-2.5-flash-lite",
+        "promptVersion": "trend-context-v1",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Arch_Manning"
+      }
     },
     {
       "article": "John_Mulaney",
@@ -201,7 +219,13 @@
         }
       ],
       "leadSummary": "John Edmund Mulaney is an American stand-up comedian, actor, writer, and producer. Born and raised in Chicago, Illinois, Mulaney first rose to prominence for his work as a writer for the NBC sketch comedy series Saturday Night Live from 2008 to 2013, where he contributed to numerous sketches and characters, including Stefon, a recurring character whom he and Bill Hader co-created. Since his…",
-      "leadSource": "https://en.wikipedia.org/wiki/John_Mulaney"
+      "leadSource": "https://en.wikipedia.org/wiki/John_Mulaney",
+      "context": {
+        "text": "John Mulaney is a comedian known for his writing on *Saturday Night Live* and his stand-up specials.",
+        "model": "google/gemini-2.5-flash-lite",
+        "promptVersion": "trend-context-v1",
+        "sourceUrl": "https://en.wikipedia.org/wiki/John_Mulaney"
+      }
     },
     {
       "article": "Full_Gear_(2026)",
@@ -247,7 +271,13 @@
         }
       ],
       "leadSummary": "The 2026 Full Gear was a professional wrestling pay-per-view (PPV) event produced by All Elite Wrestling (AEW). It was the eighth annual Full Gear and took place on November 14, 2026, at Mortgage Matchup Center in Phoenix, Arizona. This was the second AEW PPV to take place in Arizona; the first, the 2025 Double or Nothing, took place at Desert Diamond Arena in the nearby suburb of Glendale.",
-      "leadSource": "https://en.wikipedia.org/wiki/Full_Gear_(2026)"
+      "leadSource": "https://en.wikipedia.org/wiki/Full_Gear_(2026)",
+      "context": {
+        "text": "Full Gear is an annual professional wrestling event produced by All Elite Wrestling.",
+        "model": "google/gemini-2.5-flash-lite",
+        "promptVersion": "trend-context-v1",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Full_Gear_(2026)"
+      }
     },
     {
       "article": "Archive_of_Our_Own",
@@ -293,7 +323,14 @@
         }
       ],
       "leadSummary": "Archive of Our Own (AO3) is a nonprofit, open-source repository for fanfiction (fanfic) and other fanworks contributed by users. The site was created in 2008 by the Organization for Transformative Works.",
-      "leadSource": "https://en.wikipedia.org/wiki/Archive_of_Our_Own"
+      "leadSource": "https://en.wikipedia.org/wiki/Archive_of_Our_Own",
+      "context": {
+        "text": "Archive of Our Own is a nonprofit repository for fanfiction and other fanworks created by users.",
+        "model": "google/gemini-2.5-flash-lite",
+        "promptVersion": "trend-context-v1",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Archive_of_Our_Own"
+      }
     }
-  ]
+  ],
+  "contextModel": "google/gemini-2.5-flash-lite"
 }

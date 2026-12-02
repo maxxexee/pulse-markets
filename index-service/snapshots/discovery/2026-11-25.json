@@ -18,7 +18,7 @@
       "Index_of_"
     ]
   },
-  "contextModel": null,
+  "contextModel": "google/gemini-2.5-flash-lite",
   "entries": [
     {
       "article": "Mike_McCarthy",
@@ -71,7 +71,13 @@
         }
       ],
       "leadSummary": "Michael John McCarthy is an American professional football coach who is the head coach for the Pittsburgh Steelers of the National Football League (NFL). Previously, he served as the head coach of the Dallas Cowboys and Green Bay Packers. In 2011, McCarthy led the Packers to a win in Super Bowl XLV over his hometown Steelers. McCarthy was also the offensive coordinator for the San Francisco 49ers…",
-      "leadSource": "https://en.wikipedia.org/wiki/Mike_McCarthy"
+      "leadSource": "https://en.wikipedia.org/wiki/Mike_McCarthy",
+      "context": {
+        "text": "Mike McCarthy is an American football coach known for leading the Green Bay Packers to a Super Bowl XLV victory.",
+        "model": "google/gemini-2.5-flash-lite",
+        "promptVersion": "trend-context-v1",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Mike_McCarthy"
+      }
     },
     {
       "article": "Jennifer_Barreto",
@@ -230,7 +236,13 @@
         }
       ],
       "leadSummary": "Raheem Shaquille Sterling is a professional footballer who plays as a winger. Born in Jamaica, he has played for the England national team.",
-      "leadSource": "https://en.wikipedia.org/wiki/Raheem_Sterling"
+      "leadSource": "https://en.wikipedia.org/wiki/Raheem_Sterling",
+      "context": {
+        "text": "Raheem Sterling is a professional footballer known for playing as a winger for the England national team.",
+        "model": "google/gemini-2.5-flash-lite",
+        "promptVersion": "trend-context-v1",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Raheem_Sterling"
+      }
     },
     {
       "article": "Ezra_Frech",
@@ -336,7 +348,13 @@
         }
       ],
       "leadSummary": "Aaron Charles Rodgers is an American professional football quarterback. He played college football for the California Golden Bears, setting the school's record for lowest single-season and career interception rates before being selected by the Green Bay Packers in the first round of the 2005 NFL draft. After backing up Brett Favre for the first three years of his NFL career, Rodgers became the…",
-      "leadSource": "https://en.wikipedia.org/wiki/Aaron_Rodgers"
+      "leadSource": "https://en.wikipedia.org/wiki/Aaron_Rodgers",
+      "context": {
+        "text": "Aaron Rodgers is an American professional football quarterback known for his career with the Green Bay Packers and his four MVP awards.",
+        "model": "google/gemini-2.5-flash-lite",
+        "promptVersion": "trend-context-v1",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Aaron_Rodgers"
+      }
     }
   ],
   "rejected": [
