@@ -394,12 +394,18 @@ function wireCardRow() {
 
   let isDown = false;
   let startX = 0;
+  let pressX = 0;
   let scrollLeft = 0;
   let didDrag = false;
+
+  // A click always moves the mouse a pixel or two. Only movement past this
+  // threshold counts as a drag, or the summary never opens on a real click.
+  const DRAG_THRESHOLD = 8;
 
   row.onmousedown = (event) => {
     isDown = true;
     didDrag = false;
+    pressX = event.pageX;
     row.style.cursor = 'grabbing';
     startX = event.pageX - row.offsetLeft;
     scrollLeft = row.scrollLeft;
@@ -414,8 +420,9 @@ function wireCardRow() {
   };
   row.onmousemove = (event) => {
     if (!isDown) return;
-    event.preventDefault();
+    if (!didDrag && Math.abs(event.pageX - pressX) < DRAG_THRESHOLD) return;
     didDrag = true;
+    event.preventDefault();
     row.scrollLeft = scrollLeft - (event.pageX - row.offsetLeft - startX) * 1.5;
   };
 
