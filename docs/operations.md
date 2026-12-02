@@ -88,9 +88,9 @@ run leaves the live page showing the last successful epoch until the next one
 lands, and `/api/health` exists on the local server but not on the static site.
 Check freshness by reading `api/index/latest` and comparing its `epochDay`.
 
-GitHub Pages is no longer a target. The `gh-pages` branch and its Pages site
-still exist as a stale snapshot; nothing in this repo writes to them, and they
-should be removed in the repository settings.
+GitHub Pages is no longer a target. GitHub refuses to deactivate Pages for this
+repository, so `gh-pages` now holds a single redirect to Brimble and nothing in
+this repo writes to it. Do not publish an export there.
 
 ## Front end contract
 
