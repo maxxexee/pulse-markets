@@ -1,0 +1,479 @@
+{
+  "day": "2026-12-01",
+  "generatedAt": "2026-12-02T13:14:42.321Z",
+  "method": "wikipedia-top-v1",
+  "settings": {
+    "candidateLimit": 24,
+    "baselineWindowDays": 7,
+    "minBaselineDays": 3,
+    "minBaselineViews": 1000,
+    "minViews": 20000,
+    "minMomentum": 100,
+    "maxResults": 6,
+    "excludedTopicPrefixes": [
+      "List_of_",
+      "Lists_of_",
+      "Deaths_in_",
+      "Timeline_of_",
+      "Index_of_"
+    ]
+  },
+  "contextModel": null,
+  "entries": [
+    {
+      "article": "Michael_Caine",
+      "topic": "Michael Caine",
+      "views": 2148566,
+      "baseline": 7320,
+      "baselineDays": 7,
+      "momentum": 29252.6,
+      "history": [
+        {
+          "day": "2026-11-24",
+          "value": 6053
+        },
+        {
+          "day": "2026-11-25",
+          "value": 5265
+        },
+        {
+          "day": "2026-11-26",
+          "value": 6828
+        },
+        {
+          "day": "2026-11-27",
+          "value": 7640
+        },
+        {
+          "day": "2026-11-28",
+          "value": 9310
+        },
+        {
+          "day": "2026-11-29",
+          "value": 9434
+        },
+        {
+          "day": "2026-11-30",
+          "value": 6709
+        },
+        {
+          "day": "2026-12-01",
+          "value": 2148566
+        }
+      ],
+      "alsoRanked": [
+        "Michael Caine filmography"
+      ],
+      "link": "https://en.wikipedia.org/wiki/Michael_Caine",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Actor_Michael_Caine_1967_%28JOKAHBL3E_H04-1%29_%28cropped2%29.tif/lossy-page1-330px-Actor_Michael_Caine_1967_%28JOKAHBL3E_H04-1%29_%28cropped2%29.tif.jpg",
+      "sources": [
+        {
+          "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Michael_Caine/daily/20261124/20261201",
+          "retrievedAt": "2026-12-02T13:14:42.321Z",
+          "payloadSha256": "468beb81de97319c2403e7889cf08807374d701cad71e6d5c21f39e648afdb6a"
+        }
+      ]
+    },
+    {
+      "article": "Warren_Buffett",
+      "topic": "Warren Buffett",
+      "views": 339423,
+      "baseline": 5294,
+      "baselineDays": 7,
+      "momentum": 6311.6,
+      "history": [
+        {
+          "day": "2026-11-24",
+          "value": 5670
+        },
+        {
+          "day": "2026-11-25",
+          "value": 4662
+        },
+        {
+          "day": "2026-11-26",
+          "value": 5500
+        },
+        {
+          "day": "2026-11-27",
+          "value": 5424
+        },
+        {
+          "day": "2026-11-28",
+          "value": 4769
+        },
+        {
+          "day": "2026-11-29",
+          "value": 5986
+        },
+        {
+          "day": "2026-11-30",
+          "value": 5046
+        },
+        {
+          "day": "2026-12-01",
+          "value": 339423
+        }
+      ],
+      "link": "https://en.wikipedia.org/wiki/Warren_Buffett",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Warren_Buffett_at_the_2015_SelectUSA_Investment_Summit_%28cropped%29.jpg/330px-Warren_Buffett_at_the_2015_SelectUSA_Investment_Summit_%28cropped%29.jpg",
+      "sources": [
+        {
+          "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Warren_Buffett/daily/20261124/20261201",
+          "retrievedAt": "2026-12-02T13:14:42.321Z",
+          "payloadSha256": "893d87c06e50fc3638476e59de86fa37811b620b2ab46d36a7bedc3b8a22c297"
+        }
+      ]
+    },
+    {
+      "article": "Jason_Wilcox",
+      "topic": "Jason Wilcox",
+      "views": 83218,
+      "baseline": 1762,
+      "baselineDays": 7,
+      "momentum": 4622.2,
+      "history": [
+        {
+          "day": "2026-11-24",
+          "value": 1361
+        },
+        {
+          "day": "2026-11-25",
+          "value": 773
+        },
+        {
+          "day": "2026-11-26",
+          "value": 578
+        },
+        {
+          "day": "2026-11-27",
+          "value": 479
+        },
+        {
+          "day": "2026-11-28",
+          "value": 3054
+        },
+        {
+          "day": "2026-11-29",
+          "value": 3249
+        },
+        {
+          "day": "2026-11-30",
+          "value": 2842
+        },
+        {
+          "day": "2026-12-01",
+          "value": 83218
+        }
+      ],
+      "link": "https://en.wikipedia.org/wiki/Jason_Wilcox",
+      "imageUrl": null,
+      "sources": [
+        {
+          "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Jason_Wilcox/daily/20261124/20261201",
+          "retrievedAt": "2026-12-02T13:14:42.321Z",
+          "payloadSha256": "cc4c4cfddbae49bb13bbd01d5958f1027a0cb48660c946d9e5618638eb702971"
+        }
+      ]
+    },
+    {
+      "article": "Supriya_Sule",
+      "topic": "Supriya Sule",
+      "views": 58640,
+      "baseline": 2276,
+      "baselineDays": 7,
+      "momentum": 2476.4,
+      "history": [
+        {
+          "day": "2026-11-24",
+          "value": 626
+        },
+        {
+          "day": "2026-11-25",
+          "value": 528
+        },
+        {
+          "day": "2026-11-26",
+          "value": 866
+        },
+        {
+          "day": "2026-11-27",
+          "value": 1572
+        },
+        {
+          "day": "2026-11-28",
+          "value": 2819
+        },
+        {
+          "day": "2026-11-29",
+          "value": 3356
+        },
+        {
+          "day": "2026-11-30",
+          "value": 6165
+        },
+        {
+          "day": "2026-12-01",
+          "value": 58640
+        }
+      ],
+      "link": "https://en.wikipedia.org/wiki/Supriya_Sule",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/07/Supriya_Sule.png",
+      "sources": [
+        {
+          "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Supriya_Sule/daily/20261124/20261201",
+          "retrievedAt": "2026-12-02T13:14:42.321Z",
+          "payloadSha256": "e739826b09d3dd1ce5dff9328e42c792c8cd093703266f10f5be01e42954b5bb"
+        }
+      ]
+    },
+    {
+      "article": "Voltron_(film)",
+      "topic": "Voltron (film)",
+      "views": 68583,
+      "baseline": 3603,
+      "baselineDays": 7,
+      "momentum": 1803.5,
+      "history": [
+        {
+          "day": "2026-11-24",
+          "value": 963
+        },
+        {
+          "day": "2026-11-25",
+          "value": 869
+        },
+        {
+          "day": "2026-11-26",
+          "value": 951
+        },
+        {
+          "day": "2026-11-27",
+          "value": 1132
+        },
+        {
+          "day": "2026-11-28",
+          "value": 982
+        },
+        {
+          "day": "2026-11-29",
+          "value": 869
+        },
+        {
+          "day": "2026-11-30",
+          "value": 19455
+        },
+        {
+          "day": "2026-12-01",
+          "value": 68583
+        }
+      ],
+      "link": "https://en.wikipedia.org/wiki/Voltron_(film)",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/en/5/51/Voltron_film.jpg",
+      "sources": [
+        {
+          "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Voltron_(film)/daily/20261124/20261201",
+          "retrievedAt": "2026-12-02T13:14:42.321Z",
+          "payloadSha256": "089950d99879dfb69d9ab9f424bb87a82593568c5582c9e2dcf0baff7616e4a4"
+        }
+      ]
+    },
+    {
+      "article": "Chuck_Schumer",
+      "topic": "Chuck Schumer",
+      "views": 69635,
+      "baseline": 6175,
+      "baselineDays": 7,
+      "momentum": 1027.7,
+      "history": [
+        {
+          "day": "2026-11-24",
+          "value": 7933
+        },
+        {
+          "day": "2026-11-25",
+          "value": 7981
+        },
+        {
+          "day": "2026-11-26",
+          "value": 5873
+        },
+        {
+          "day": "2026-11-27",
+          "value": 4697
+        },
+        {
+          "day": "2026-11-28",
+          "value": 4288
+        },
+        {
+          "day": "2026-11-29",
+          "value": 5107
+        },
+        {
+          "day": "2026-11-30",
+          "value": 7346
+        },
+        {
+          "day": "2026-12-01",
+          "value": 69635
+        }
+      ],
+      "link": "https://en.wikipedia.org/wiki/Chuck_Schumer",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Chuck_Schumer_official_photo.jpg/330px-Chuck_Schumer_official_photo.jpg",
+      "sources": [
+        {
+          "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Chuck_Schumer/daily/20261124/20261201",
+          "retrievedAt": "2026-12-02T13:14:42.321Z",
+          "payloadSha256": "af19b6b0da7cd54a5d1ef498d3c3f8d490efb5c5cb150f8e6570ce1e5b98a9f6"
+        }
+      ]
+    }
+  ],
+  "rejected": [
+    {
+      "article": "Haloti_Ngata",
+      "topic": "Haloti Ngata",
+      "reason": "baseline-below-floor",
+      "views": 454711,
+      "baseline": 240,
+      "baselineDays": 7,
+      "momentum": 189475.8
+    },
+    {
+      "article": "Shakira_Baksh",
+      "topic": "Shakira Baksh",
+      "reason": "baseline-below-floor",
+      "views": 338026,
+      "baseline": 997,
+      "baselineDays": 7,
+      "momentum": 33809.2
+    },
+    {
+      "article": "Shakira_Caine",
+      "topic": "Shakira Caine",
+      "reason": "baseline-below-floor",
+      "views": 225760,
+      "baseline": 547,
+      "baselineDays": 7,
+      "momentum": 41204.8
+    },
+    {
+      "article": "Patricia_Haines",
+      "topic": "Patricia Haines",
+      "reason": "baseline-below-floor",
+      "views": 217496,
+      "baseline": 556,
+      "baselineDays": 7,
+      "momentum": 39007.9
+    },
+    {
+      "article": ".xxx",
+      "topic": ".xxx",
+      "reason": "momentum-below-floor",
+      "views": 199770,
+      "baseline": 176051,
+      "baselineDays": 7,
+      "momentum": 13.5
+    },
+    {
+      "article": "Nayirah_testimony",
+      "topic": "Nayirah testimony",
+      "reason": "baseline-below-floor",
+      "views": 124392,
+      "baseline": 158,
+      "baselineDays": 7,
+      "momentum": 78416.1
+    },
+    {
+      "article": "Stanley_Caine",
+      "topic": "Stanley Caine",
+      "reason": "baseline-below-floor",
+      "views": 97684,
+      "baseline": 339,
+      "baselineDays": 7,
+      "momentum": 28703.2
+    },
+    {
+      "article": "2026_Spanish_general_election",
+      "topic": "2026 Spanish general election",
+      "reason": "momentum-below-floor",
+      "views": 96436,
+      "baseline": 100758,
+      "baselineDays": 7,
+      "momentum": -4.3
+    },
+    {
+      "article": "The_Great_Escaper",
+      "topic": "The Great Escaper",
+      "reason": "baseline-below-floor",
+      "views": 84948,
+      "baseline": 484,
+      "baselineDays": 7,
+      "momentum": 17461.6
+    },
+    {
+      "article": "Elizabeth_Holmes",
+      "topic": "Elizabeth Holmes",
+      "reason": "momentum-below-floor",
+      "views": 82317,
+      "baseline": 116577,
+      "baselineDays": 7,
+      "momentum": -29.4
+    },
+    {
+      "article": "Hunter_Schafer",
+      "topic": "Hunter Schafer",
+      "reason": "momentum-below-floor",
+      "views": 82143,
+      "baseline": 62938,
+      "baselineDays": 7,
+      "momentum": 30.5
+    },
+    {
+      "article": "You_Can_See_Everything",
+      "topic": "You Can See Everything",
+      "reason": "momentum-below-floor",
+      "views": 80169,
+      "baseline": 99369,
+      "baselineDays": 7,
+      "momentum": -19.3
+    },
+    {
+      "article": "Grand_Theft_Auto_VI",
+      "topic": "Grand Theft Auto VI",
+      "reason": "momentum-below-floor",
+      "views": 79450,
+      "baseline": 124485,
+      "baselineDays": 7,
+      "momentum": -36.2
+    },
+    {
+      "article": "Ansel_Adams",
+      "topic": "Ansel Adams",
+      "reason": "momentum-below-floor",
+      "views": 69377,
+      "baseline": 93583,
+      "baselineDays": 7,
+      "momentum": -25.9
+    },
+    {
+      "article": "The_Hunting_Wives",
+      "topic": "The Hunting Wives",
+      "reason": "momentum-below-floor",
+      "views": 62628,
+      "baseline": 47331,
+      "baselineDays": 7,
+      "momentum": 32.3
+    },
+    {
+      "article": "Mike_Love",
+      "topic": "Mike Love",
+      "reason": "momentum-below-floor",
+      "views": 59962,
+      "baseline": 86276,
+      "baselineDays": 7,
+      "momentum": -30.5
+    }
+  ]
+}
