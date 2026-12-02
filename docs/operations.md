@@ -25,8 +25,12 @@ safe because a published day is never overwritten.
 
 - absolute `node` path, no inherited shell environment
 - `node src/cli.ts build --catch-up 7`
-- three attempts, 15 minutes apart, so a source that posts its daily figure late
-  in the morning still lands in the same run
+- a network probe before each attempt: `curl` against `https://wikimedia.org/`,
+  retried every 30 seconds for up to 5 minutes, so a job woken while the lid is
+  closed and Wi-Fi is down waits instead of spending an attempt on DNS
+- four attempts, an hour apart, so a source that posts its daily figure late in
+  the morning still lands in the same run, and so a machine that was asleep or
+  offline at the slot gets three more chances without anyone opening the laptop
 - `node src/cli.ts verify` after a successful build, logged as `verify ok` or
   `verify reported a difference`; set `VERIFY_ON_BUILD=0` to skip it
 - every line appended to `index-service/.logs/epoch-build.log`
@@ -311,4 +315,5 @@ outcome.
 | exit 1 with a source and entity named | a series could not be read | previous snapshot stays published; retry later |
 | `nothing to build: every day up to <day> is published` | the job ran and had work already done | nothing |
 | no log line at the scheduled time | launchd job not loaded, or the Mac was asleep | launchd runs a missed interval on wake; check `launchctl print` |
+| `network unreachable, waiting 30s` then `getaddrinfo ENOTFOUND` | closed-lid dark wake with Wi-Fi off, which is what happened on 2026-12-01 | the probe waits 5 minutes and the run retries hourly; after four failed attempts, open the lid and run `ops/run-epoch-build.sh` by hand |
 | `refusing to publish <day>: coverage ... below the 0.5 floor` | a source had not posted that day yet | nothing; the next run fills it, and `--catch-up 7` keeps it in the window |
