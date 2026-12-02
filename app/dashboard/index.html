@@ -62,7 +62,7 @@ a{color:inherit;text-decoration:none}
 .ch{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
 .cnt{font:12px 'DM Mono';color:var(--mu);background:var(--s2);border-radius:99px;padding:2px 10px}
 .big{font-size:64px;line-height:1;margin:8px 0 12px}.big small{font-size:.55em;color:var(--mu)}
-.cv{display:block;width:100%;height:150px;margin-top:8px}.cv.sm{height:110px}
+.cv{display:block;width:100%;height:150px;margin-top:8px}.cv.sm{height:110px}.spark{display:block;width:100%;height:30px;margin:0 0 6px}
 .axis{display:flex;justify-content:space-between;margin-top:6px}
 .row{display:flex;align-items:center;gap:12px;padding:12px;margin:0 -12px;border-radius:12px;transition:background .15s,transform .15s}
 .row:hover{background:var(--s2)}.row:active{transform:scale(.99)}
@@ -327,6 +327,7 @@ function chart(cv,p){const d=devicePixelRatio||1,w=cv.clientWidth,h=cv.clientHei
  x.lineTo(w,h);x.lineTo(0,h);const g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,'rgba(255,255,255,.14)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fill();
  x.beginPath();x.arc(w-3,sy(p[p.length-1]),3.5,0,7);x.fillStyle='#fff';x.fill()}
 function drawIndex(){const cv=$('#pc');if(!cv)return;const p=idxSeries();if(p.length<2)return;cv._p=p;chart(cv,p)}
+function drawSparks(){$$('#feed canvas.spark').forEach(cv=>{const g=GM[cv.dataset.g],p=g&&lineFor(g);if(!p||p.length<2)return;cv._p=p;chart(cv,p);ro.observe(cv)})}
 const ro=new ResizeObserver(es=>es.forEach(e=>e.target.id==='pc'?drawIndex():e.target._p&&chart(e.target,e.target._p)));
 ro.observe($('#pc'));
 
@@ -354,6 +355,9 @@ const G=TD.flatMap(d=>(d.entries||[]).map(e=>{const s=gslug(e.topic),local=TIMG[
  img:local?'images/'+local:(e.imageUrl||null),ctx:e.context&&e.context.text,model:e.context&&e.context.model,prompt:e.context&&e.context.promptVersion,link:e.link,imgSrc:e.imageSource||e.imageUrl,lead:e.leadSummary,leadSrc:e.leadSource,noimg:!local&&!e.imageUrl}}));
 const GT=G.filter(g=>g.live),GA=G.filter(g=>!g.live);
 const GM=Object.fromEntries(G.map(g=>[g.k,g]));
+// One line per topic: the measured daily series, or the board counts a topic
+// appeared on for the snapshots built before history was carried.
+const lineFor=g=>{const boards=G.filter(x=>x.a===g.a).sort((a,b)=>a.day<b.day?-1:1);return (g.h&&g.h.length>1)?g.h:(boards.length>1?boards.map(x=>x.v):null)};
 // A published picture URL can die without the signed snapshot changing, and a
 // dead background paints as an empty tile with the initials hidden. Probe each
 // remote picture and drop the card back to its initials state if it fails.
@@ -371,7 +375,7 @@ G.forEach(g=>{const k='g--'+g.k;
   baseline:g.base,baselineDays:7,value:g.v,day:g.day,end:nextEpoch(),href:'#/g/'+g.k}});
 const gini=g=>esc(g.n.split(' ').map(w=>w[0]).join('').slice(0,2));
 const gRow=g=>`<a class="row" href="#/g/${g.k}"><div class="ph th ${g.noimg?'n':''}" style="--img:${g.img?'url('+g.img+')':'none'}"><b style="font-size:14px">${gini(g)}</b></div><div class="ri"><div class="rn bb">${esc(g.n)}</div><div class="mu">${g.live?vk(g.v)+' views · '+vk(g.base)+' baseline':g.day+' · '+vk(g.v)+' views'}</div></div><span class="mono ${g.live?'up':'mu'}">+${Math.round(g.mom).toLocaleString('en-US')}%</span></a>`;
-const gCard=g=>`<a href="#/g/${g.k}" class="fc ph ${g.noimg?'n':''}" style="--img:${g.img?'url('+g.img+')':'none'}"><b style="font-size:48px">${gini(g)}</b><span class="bd ${g.mom>1000?'hot':'new'}">${g.mom>1000?'Hot':'Rising'}</span><div class="fb"><div class="rn bb">${esc(g.n)}</div><div class="mu">${vk(g.v)} views · +${Math.round(g.mom).toLocaleString('en-US')}%</div></div></a>`;
+const gCard=g=>`<a href="#/g/${g.k}" class="fc ph ${g.noimg?'n':''}" style="--img:${g.img?'url('+g.img+')':'none'}"><b style="font-size:48px">${gini(g)}</b><span class="bd ${g.mom>1000?'hot':'new'}">${g.mom>1000?'Hot':'Rising'}</span><div class="fb">${lineFor(g)?`<canvas class="spark" data-g="${esc(g.k)}" role="img" aria-label="Wikipedia views for ${esc(g.n)} over the last ${lineFor(g).length} published points"></canvas>`:''}<div class="rn bb">${esc(g.n)}</div><div class="mu">${vk(g.v)} views · +${Math.round(g.mom).toLocaleString('en-US')}%</div></div></a>`;
 function renderLive(){const p=$('#mini');if(!p)return;p.innerHTML=GT.length?GT.slice(0,3).map(gRow).join(''):'<div class="empty">No trend snapshot loaded.</div>'}
 
 // ── tweet support: two posts that mention this entity, shown beside the numbers.
@@ -470,7 +474,7 @@ function paint(){const v=stakedNow(),[w,c]=usd(v).split('.');
 let parent=0;
 function renderTrend(slug){const g=GM[slug];
  if(!g){$('#trend').innerHTML='<div class="wrap"><div class="add"><div class="mu">That topic is not in the published trend snapshot.</div></div></div>';return}
- const k='g--'+g.k,m=MK[k],series=G.filter(x=>x.a===g.a).sort((a,b)=>a.day<b.day?-1:1),line=(g.h&&g.h.length>1)?g.h:(series.length>1?series.map(x=>x.v):null),rank=g.live?GT.indexOf(g)+1:0;
+ const k='g--'+g.k,m=MK[k],series=G.filter(x=>x.a===g.a).sort((a,b)=>a.day<b.day?-1:1),line=lineFor(g),rank=g.live?GT.indexOf(g)+1:0;
  $('#trend').innerHTML=`<div class="dh ph ${g.noimg?'n':''}" style="--img:${g.img?'url('+g.img+')':'none'}"><b style="font-size:120px">${gini(g)}</b><button class="back" id="back" aria-label="Back">${ic('back')}</button><div class="hc"><div class="eyebrow"><i class="live"></i>${g.live?'Trending today':'Archived topic'} · ${vk(g.v)} views · ${esc(g.day)}</div><h1 class="ht bb">${esc(g.n)}</h1>
   <div class="tags"><span class="tag ${g.live?'surge':'cool'}">${g.live?'On the board':'Dropped off'}</span><span class="tag">${esc(g.day)}</span>${rank?`<span class="tag">#${rank} by momentum</span>`:'<span class="tag">last signed board</span>'}</div>
   <p class="dd">${vk(g.v)} Wikipedia views on ${esc(g.day)} against a ${vk(g.base)} seven-day baseline, ${Math.round(g.mom).toLocaleString('en-US')}% above it.${g.live?' Published in today\'s signed discovery snapshot.':' It is off the board now; these are the numbers from the last snapshot that carried it.'}</p></div></div>
@@ -495,6 +499,7 @@ function route(){const[a,b]=location.hash.slice(2).split('/');let s='dash',i=0;
  else if(a==='g'){s='trend';i=1;renderTrend(b)}
  if(s!=='detail'&&s!=='market'&&s!=='trend')parent=i;
  $$('.scr').forEach(e=>e.classList.toggle('on',e.id===s));$('#'+s).scrollTop=0;
+ if(s==='feed')drawSparks();
  [$('#nav'),$('#bnav')].forEach(n=>{n.style.setProperty('--i',i);$$('a',n).forEach(l=>l.classList.toggle('on',+l.dataset.i===i))});
 }
 addEventListener('hashchange',route);
