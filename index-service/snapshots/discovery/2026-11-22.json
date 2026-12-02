@@ -35,6 +35,40 @@
           "retrievedAt": "2026-11-23T19:14:39.954Z",
           "payloadSha256": "017cc5a1bcfcd33042f37cf90dfb1ba2737368f44ea7e7c092928f8fd5e486e7"
         }
+      ],
+      "history": [
+        {
+          "day": "2026-11-15",
+          "value": 1452
+        },
+        {
+          "day": "2026-11-16",
+          "value": 1965
+        },
+        {
+          "day": "2026-11-17",
+          "value": 1282
+        },
+        {
+          "day": "2026-11-18",
+          "value": 1274
+        },
+        {
+          "day": "2026-11-19",
+          "value": 1643
+        },
+        {
+          "day": "2026-11-20",
+          "value": 1822
+        },
+        {
+          "day": "2026-11-21",
+          "value": 4643
+        },
+        {
+          "day": "2026-11-22",
+          "value": 104957
+        }
       ]
     },
     {
@@ -51,6 +85,40 @@
           "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Miley_Cyrus/daily/20261115/20261122",
           "retrievedAt": "2026-11-23T19:14:39.954Z",
           "payloadSha256": "f42ff79de2c45daf5a149a8b06418cff7b8afd3c8d60a6a33a03ae8dd93ee758"
+        }
+      ],
+      "history": [
+        {
+          "day": "2026-11-15",
+          "value": 7870
+        },
+        {
+          "day": "2026-11-16",
+          "value": 7386
+        },
+        {
+          "day": "2026-11-17",
+          "value": 6578
+        },
+        {
+          "day": "2026-11-18",
+          "value": 6233
+        },
+        {
+          "day": "2026-11-19",
+          "value": 6490
+        },
+        {
+          "day": "2026-11-20",
+          "value": 10633
+        },
+        {
+          "day": "2026-11-21",
+          "value": 15018
+        },
+        {
+          "day": "2026-11-22",
+          "value": 170642
         }
       ]
     },
@@ -69,6 +137,40 @@
           "retrievedAt": "2026-11-23T19:14:39.954Z",
           "payloadSha256": "6f2f3fda9b72ee61e1404c6c9a01fcb121acabe5131730a762f7ae26f861cd0f"
         }
+      ],
+      "history": [
+        {
+          "day": "2026-11-15",
+          "value": 16207
+        },
+        {
+          "day": "2026-11-16",
+          "value": 11312
+        },
+        {
+          "day": "2026-11-17",
+          "value": 6738
+        },
+        {
+          "day": "2026-11-18",
+          "value": 7273
+        },
+        {
+          "day": "2026-11-19",
+          "value": 6720
+        },
+        {
+          "day": "2026-11-20",
+          "value": 5518
+        },
+        {
+          "day": "2026-11-21",
+          "value": 8869
+        },
+        {
+          "day": "2026-11-22",
+          "value": 71317
+        }
       ]
     },
     {
@@ -85,6 +187,40 @@
           "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Sam_Bankman-Fried/daily/20261115/20261122",
           "retrievedAt": "2026-11-23T19:14:39.954Z",
           "payloadSha256": "670faaeff92bfb81a03d053ea7b78ae7ff168f610489c78384b27e19b22b0301"
+        }
+      ],
+      "history": [
+        {
+          "day": "2026-11-15",
+          "value": 6650
+        },
+        {
+          "day": "2026-11-16",
+          "value": 6657
+        },
+        {
+          "day": "2026-11-17",
+          "value": 6076
+        },
+        {
+          "day": "2026-11-18",
+          "value": 9394
+        },
+        {
+          "day": "2026-11-19",
+          "value": 26328
+        },
+        {
+          "day": "2026-11-20",
+          "value": 47165
+        },
+        {
+          "day": "2026-11-21",
+          "value": 55395
+        },
+        {
+          "day": "2026-11-22",
+          "value": 74746
         }
       ]
     },
@@ -103,6 +239,36 @@
           "retrievedAt": "2026-11-23T19:14:39.954Z",
           "payloadSha256": "3f03ea1be7ed4f546bc331990599fc24679e8ef1ef5e9dd05a89e1b3d7e8d6d9"
         }
+      ],
+      "history": [
+        {
+          "day": "2026-11-16",
+          "value": 3794
+        },
+        {
+          "day": "2026-11-17",
+          "value": 22
+        },
+        {
+          "day": "2026-11-18",
+          "value": 23303
+        },
+        {
+          "day": "2026-11-19",
+          "value": 4916
+        },
+        {
+          "day": "2026-11-20",
+          "value": 78955
+        },
+        {
+          "day": "2026-11-21",
+          "value": 24708
+        },
+        {
+          "day": "2026-11-22",
+          "value": 71801
+        }
       ]
     },
     {
@@ -119,6 +285,40 @@
           "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Mauricio_Pochettino/daily/20261115/20261122",
           "retrievedAt": "2026-11-23T19:14:39.954Z",
           "payloadSha256": "599f59760b723767d6f4c49c1149dcd254fb451912a6b7fd3c00c9fdec8ca5bc"
+        }
+      ],
+      "history": [
+        {
+          "day": "2026-11-15",
+          "value": 35679
+        },
+        {
+          "day": "2026-11-16",
+          "value": 27566
+        },
+        {
+          "day": "2026-11-17",
+          "value": 23401
+        },
+        {
+          "day": "2026-11-18",
+          "value": 37353
+        },
+        {
+          "day": "2026-11-19",
+          "value": 31822
+        },
+        {
+          "day": "2026-11-20",
+          "value": 27206
+        },
+        {
+          "day": "2026-11-21",
+          "value": 21856
+        },
+        {
+          "day": "2026-11-22",
+          "value": 77374
         }
       ]
     }

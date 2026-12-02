@@ -118,6 +118,18 @@ test('a topic needs views, a baseline and the momentum threshold', () => {
   assert.equal(breakout?.views, 25_000);
 });
 
+test('a discovered topic carries the daily series it was measured from', () => {
+  const observations = series([1000, 1000, 1000, 25_000]);
+  const found = discoverTopics(
+    [{ article: 'Breakout', observations }],
+    '2026-11-15',
+    settings,
+  );
+  assert.deepEqual(found[0]?.history, observations);
+  assert.equal(found[0]?.history?.length, 4);
+  assert.equal(found[0]?.history?.at(-1)?.value, found[0]?.views);
+});
+
 test('results are ranked by momentum and capped', () => {
   const found = discoverTopics(
     [

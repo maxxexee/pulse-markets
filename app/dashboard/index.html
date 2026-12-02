@@ -350,7 +350,7 @@ const TODAY=TD[0]||{day:GD.day,entries:[]};
 // published after the cache was warmed still gets a photo instead of a broken
 // card. Only a topic with neither falls back to its initials.
 const TIMG=window.PULSE_TREND_IMGS||{};
-const G=TD.flatMap(d=>(d.entries||[]).map(e=>{const s=gslug(e.topic),local=TIMG[s];return {k:s+'--'+d.day,n:e.topic,v:e.views,base:e.baseline,mom:e.momentum,day:d.day,live:d.day===TODAY.day,
+const G=TD.flatMap(d=>(d.entries||[]).map(e=>{const s=gslug(e.topic),local=TIMG[s];return {k:s+'--'+d.day,a:e.article||e.topic,n:e.topic,v:e.views,h:(e.history||[]).map(p=>p.value),base:e.baseline,mom:e.momentum,day:d.day,live:d.day===TODAY.day,
  img:local?'images/'+local:(e.imageUrl||null),ctx:e.context&&e.context.text,model:e.context&&e.context.model,prompt:e.context&&e.context.promptVersion,link:e.link,imgSrc:e.imageSource||e.imageUrl,lead:e.leadSummary,leadSrc:e.leadSource,noimg:!local&&!e.imageUrl}}));
 const GT=G.filter(g=>g.live),GA=G.filter(g=>!g.live);
 const GM=Object.fromEntries(G.map(g=>[g.k,g]));
@@ -470,12 +470,12 @@ function paint(){const v=stakedNow(),[w,c]=usd(v).split('.');
 let parent=0;
 function renderTrend(slug){const g=GM[slug];
  if(!g){$('#trend').innerHTML='<div class="wrap"><div class="add"><div class="mu">That topic is not in the published trend snapshot.</div></div></div>';return}
- const k='g--'+g.k,m=MK[k],series=G.filter(x=>x.n===g.n).sort((a,b)=>a.day<b.day?-1:1),rank=g.live?GT.indexOf(g)+1:0;
+ const k='g--'+g.k,m=MK[k],series=G.filter(x=>x.a===g.a).sort((a,b)=>a.day<b.day?-1:1),line=(g.h&&g.h.length>1)?g.h:(series.length>1?series.map(x=>x.v):null),rank=g.live?GT.indexOf(g)+1:0;
  $('#trend').innerHTML=`<div class="dh ph ${g.noimg?'n':''}" style="--img:${g.img?'url('+g.img+')':'none'}"><b style="font-size:120px">${gini(g)}</b><button class="back" id="back" aria-label="Back">${ic('back')}</button><div class="hc"><div class="eyebrow"><i class="live"></i>${g.live?'Trending today':'Archived topic'} · ${vk(g.v)} views · ${esc(g.day)}</div><h1 class="ht bb">${esc(g.n)}</h1>
   <div class="tags"><span class="tag ${g.live?'surge':'cool'}">${g.live?'On the board':'Dropped off'}</span><span class="tag">${esc(g.day)}</span>${rank?`<span class="tag">#${rank} by momentum</span>`:'<span class="tag">last signed board</span>'}</div>
   <p class="dd">${vk(g.v)} Wikipedia views on ${esc(g.day)} against a ${vk(g.base)} seven-day baseline, ${Math.round(g.mom).toLocaleString('en-US')}% above it.${g.live?' Published in today\'s signed discovery snapshot.':' It is off the board now; these are the numbers from the last snapshot that carried it.'}</p></div></div>
  <div class="dbody"><div class="dl"><div class="s3"><div class="c"><div class="v">${vk(g.v)}</div><div class="lbl">Wikipedia views</div></div><div class="c"><div class="v">${vk(g.base)}</div><div class="lbl">7-day baseline</div></div><div class="c"><div class="v up">+${Math.round(g.mom).toLocaleString('en-US')}%</div><div class="lbl">Momentum</div></div></div>
-  ${series.length>1?`<div class="c"><div class="ch"><span class="lbl">Wikipedia views · ${series.length} boards</span><span class="mu mono">${vk(series[series.length-1].v)}</span></div><canvas class="cv sm" id="dc" role="img" aria-label="Wikipedia pageviews for ${esc(g.n)} across the boards that carried it"></canvas></div>`:`<div class="note">This topic has only ever appeared on one published board, so there is no view history to draw yet.</div>`}
+  ${line?`<div class="c"><div class="ch"><span class="lbl">Wikipedia views · ${(g.h&&g.h.length>1)?g.h.length+' days':series.length+' boards'}</span><span class="mu mono">${vk(line[line.length-1])}</span></div><canvas class="cv sm" id="dc" role="img" aria-label="Wikipedia pageviews for ${esc(g.n)} over the last ${line.length} published points"></canvas></div>`:`<div class="note">No daily view series was published for this topic, and it has appeared on one board, so there is nothing to draw yet.</div>`}
   ${g.ctx?`<div class="sec" style="margin-top:22px"><h2 class="lbl">Summary</h2><span class="mu mono">${esc(g.model||'model')} · ${esc(g.prompt||'')}</span></div><p class="dd" style="margin-top:0">${esc(g.ctx)}</p><div class="note mono" style="font-size:11px">generated at build time · <a class="mu" href="${esc(g.link||'#')}" target="_blank" rel="noopener">source article</a>${g.imgSrc?` · <a class="mu" href="${esc(g.imgSrc)}" target="_blank" rel="noopener">image</a>`:''}</div>`
    :g.lead?`<div class="sec" style="margin-top:22px"><h2 class="lbl">Summary</h2></div><div class="mu mono" style="font-size:11px;margin:-6px 0 10px">Wikipedia lead · no model summary generated for this topic</div><p class="dd" style="margin-top:0">${esc(g.lead)}</p><div class="note mono" style="font-size:11px">verbatim from the article · <a class="mu" href="${esc(g.leadSrc||g.link||'#')}" target="_blank" rel="noopener">source</a></div>`
    :'<div class="note">No summary was generated for this topic, and its article has no lead to fall back on. The measured numbers above are unaffected.</div>'}</div>
@@ -486,7 +486,7 @@ function renderTrend(slug){const g=GM[slug];
   <div class="timer"><div class="lbl">Epoch closes in</div><div class="bb" data-end="${m.end}">${clock(m.end)}</div></div>
   <div class="note">Discovery topic, not a published threshold spec. This build has no wallet, so RIDE and FADE stake nothing.</div></div></div>`;
  const cv=$('#trend #dc');
- if(cv){cv._p=series.map(x=>x.v);ro.observe(cv);requestAnimationFrame(()=>chart(cv,cv._p))}}
+ if(cv&&line){cv._p=line;ro.observe(cv);requestAnimationFrame(()=>chart(cv,cv._p))}}
 
 function route(){const[a,b]=location.hash.slice(2).split('/');let s='dash',i=0;
  if(a==='trending'){s='feed';i=1}

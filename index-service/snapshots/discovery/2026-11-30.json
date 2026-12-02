@@ -35,6 +35,40 @@
           "retrievedAt": "2026-12-01T23:39:35.082Z",
           "payloadSha256": "2a13c34082b70fa8ad72c1912aa650f79b4c17b41f0182239ae9ee1f63afebe8"
         }
+      ],
+      "history": [
+        {
+          "day": "2026-11-23",
+          "value": 1271
+        },
+        {
+          "day": "2026-11-24",
+          "value": 1632
+        },
+        {
+          "day": "2026-11-25",
+          "value": 1531
+        },
+        {
+          "day": "2026-11-26",
+          "value": 1640
+        },
+        {
+          "day": "2026-11-27",
+          "value": 1880
+        },
+        {
+          "day": "2026-11-28",
+          "value": 1635
+        },
+        {
+          "day": "2026-11-29",
+          "value": 2473
+        },
+        {
+          "day": "2026-11-30",
+          "value": 77518
+        }
       ]
     },
     {
@@ -51,6 +85,40 @@
           "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/The_Sound_of_Music_(film)/daily/20261123/20261130",
           "retrievedAt": "2026-12-01T23:39:35.082Z",
           "payloadSha256": "63383c70b5ba19c3ff8fedcfd9ba15aeabde4be7022b88993943e4660953d39e"
+        }
+      ],
+      "history": [
+        {
+          "day": "2026-11-23",
+          "value": 3171
+        },
+        {
+          "day": "2026-11-24",
+          "value": 2616
+        },
+        {
+          "day": "2026-11-25",
+          "value": 2670
+        },
+        {
+          "day": "2026-11-26",
+          "value": 3486
+        },
+        {
+          "day": "2026-11-27",
+          "value": 5864
+        },
+        {
+          "day": "2026-11-28",
+          "value": 8082
+        },
+        {
+          "day": "2026-11-29",
+          "value": 4948
+        },
+        {
+          "day": "2026-11-30",
+          "value": 60115
         }
       ]
     },
@@ -69,6 +137,40 @@
           "retrievedAt": "2026-12-01T23:39:35.082Z",
           "payloadSha256": "7662f8d02e4bba6bbfefd06e3b9203b6347b785b50e24a999855d0ca122c851a"
         }
+      ],
+      "history": [
+        {
+          "day": "2026-11-23",
+          "value": 2720
+        },
+        {
+          "day": "2026-11-24",
+          "value": 2782
+        },
+        {
+          "day": "2026-11-25",
+          "value": 3149
+        },
+        {
+          "day": "2026-11-26",
+          "value": 3802
+        },
+        {
+          "day": "2026-11-27",
+          "value": 6593
+        },
+        {
+          "day": "2026-11-28",
+          "value": 8252
+        },
+        {
+          "day": "2026-11-29",
+          "value": 50070
+        },
+        {
+          "day": "2026-11-30",
+          "value": 113008
+        }
       ]
     },
     {
@@ -85,6 +187,40 @@
           "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Alberto_N%C3%BA%C3%B1ez_Feij%C3%B3o/daily/20261123/20261130",
           "retrievedAt": "2026-12-01T23:39:35.082Z",
           "payloadSha256": "9809ac8cb3e89cc735e2d5afc6afece1634b15a0c5f17dbef46688346c80d014"
+        }
+      ],
+      "history": [
+        {
+          "day": "2026-11-23",
+          "value": 2165
+        },
+        {
+          "day": "2026-11-24",
+          "value": 2679
+        },
+        {
+          "day": "2026-11-25",
+          "value": 2831
+        },
+        {
+          "day": "2026-11-26",
+          "value": 3700
+        },
+        {
+          "day": "2026-11-27",
+          "value": 5743
+        },
+        {
+          "day": "2026-11-28",
+          "value": 6211
+        },
+        {
+          "day": "2026-11-29",
+          "value": 55238
+        },
+        {
+          "day": "2026-11-30",
+          "value": 109057
         }
       ]
     },
@@ -103,6 +239,40 @@
           "retrievedAt": "2026-12-01T23:39:35.082Z",
           "payloadSha256": "25cbf9550a0c98dd128b3b0a35d63b93a3809d88b5b3fd5d91170a178facbff8"
         }
+      ],
+      "history": [
+        {
+          "day": "2026-11-23",
+          "value": 2985
+        },
+        {
+          "day": "2026-11-24",
+          "value": 3108
+        },
+        {
+          "day": "2026-11-25",
+          "value": 3142
+        },
+        {
+          "day": "2026-11-26",
+          "value": 3947
+        },
+        {
+          "day": "2026-11-27",
+          "value": 7635
+        },
+        {
+          "day": "2026-11-28",
+          "value": 7445
+        },
+        {
+          "day": "2026-11-29",
+          "value": 38459
+        },
+        {
+          "day": "2026-11-30",
+          "value": 90840
+        }
       ]
     },
     {
@@ -119,6 +289,40 @@
           "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Grover_Cleveland/daily/20261123/20261130",
           "retrievedAt": "2026-12-01T23:39:35.082Z",
           "payloadSha256": "feaddfbba9be9a2bc87494bb60eaf7d4c3371665f40faabe3d89b64a607530e6"
+        }
+      ],
+      "history": [
+        {
+          "day": "2026-11-23",
+          "value": 13227
+        },
+        {
+          "day": "2026-11-24",
+          "value": 8697
+        },
+        {
+          "day": "2026-11-25",
+          "value": 6212
+        },
+        {
+          "day": "2026-11-26",
+          "value": 5600
+        },
+        {
+          "day": "2026-11-27",
+          "value": 5398
+        },
+        {
+          "day": "2026-11-28",
+          "value": 5163
+        },
+        {
+          "day": "2026-11-29",
+          "value": 5192
+        },
+        {
+          "day": "2026-11-30",
+          "value": 65882
         }
       ]
     }

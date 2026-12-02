@@ -34,7 +34,41 @@
         "model": "google/gemini-2.5-flash",
         "promptVersion": "trend-context-v1",
         "sourceUrl": "https://en.wikipedia.org/wiki/Heidi_Gardner"
-      }
+      },
+      "history": [
+        {
+          "day": "2026-11-10",
+          "value": 1693
+        },
+        {
+          "day": "2026-11-11",
+          "value": 1646
+        },
+        {
+          "day": "2026-11-12",
+          "value": 1420
+        },
+        {
+          "day": "2026-11-13",
+          "value": 1298
+        },
+        {
+          "day": "2026-11-14",
+          "value": 1320
+        },
+        {
+          "day": "2026-11-15",
+          "value": 1719
+        },
+        {
+          "day": "2026-11-16",
+          "value": 1789
+        },
+        {
+          "day": "2026-11-17",
+          "value": 83061
+        }
+      ]
     },
     {
       "article": "Jacoby_Brissett",
@@ -44,7 +78,41 @@
       "baselineDays": 7,
       "momentum": 2066.7,
       "link": "https://en.wikipedia.org/wiki/Jacoby_Brissett",
-      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Jacoby_Brissett_2026_Hall_of_Fame_%284%29_9856741_%28cropped%29.jpg/330px-Jacoby_Brissett_2026_Hall_of_Fame_%284%29_9856741_%28cropped%29.jpg"
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Jacoby_Brissett_2026_Hall_of_Fame_%284%29_9856741_%28cropped%29.jpg/330px-Jacoby_Brissett_2026_Hall_of_Fame_%284%29_9856741_%28cropped%29.jpg",
+      "history": [
+        {
+          "day": "2026-11-10",
+          "value": 5765
+        },
+        {
+          "day": "2026-11-11",
+          "value": 3644
+        },
+        {
+          "day": "2026-11-12",
+          "value": 3641
+        },
+        {
+          "day": "2026-11-13",
+          "value": 3071
+        },
+        {
+          "day": "2026-11-14",
+          "value": 2068
+        },
+        {
+          "day": "2026-11-15",
+          "value": 3446
+        },
+        {
+          "day": "2026-11-16",
+          "value": 9322
+        },
+        {
+          "day": "2026-11-17",
+          "value": 95821
+        }
+      ]
     },
     {
       "article": "Mariella_Frostrup",
@@ -60,7 +128,41 @@
         "model": "google/gemini-2.5-flash",
         "promptVersion": "trend-context-v1",
         "sourceUrl": "https://en.wikipedia.org/wiki/Mariella_Frostrup"
-      }
+      },
+      "history": [
+        {
+          "day": "2026-11-10",
+          "value": 1666
+        },
+        {
+          "day": "2026-11-11",
+          "value": 5997
+        },
+        {
+          "day": "2026-11-12",
+          "value": 2821
+        },
+        {
+          "day": "2026-11-13",
+          "value": 1580
+        },
+        {
+          "day": "2026-11-14",
+          "value": 1465
+        },
+        {
+          "day": "2026-11-15",
+          "value": 2606
+        },
+        {
+          "day": "2026-11-16",
+          "value": 31135
+        },
+        {
+          "day": "2026-11-17",
+          "value": 85178
+        }
+      ]
     },
     {
       "article": "Ade_Adepitan",
@@ -76,7 +178,41 @@
         "model": "google/gemini-2.5-flash",
         "promptVersion": "trend-context-v1",
         "sourceUrl": "https://en.wikipedia.org/wiki/Ade_Adepitan"
-      }
+      },
+      "history": [
+        {
+          "day": "2026-11-10",
+          "value": 3090
+        },
+        {
+          "day": "2026-11-11",
+          "value": 8813
+        },
+        {
+          "day": "2026-11-12",
+          "value": 5330
+        },
+        {
+          "day": "2026-11-13",
+          "value": 7716
+        },
+        {
+          "day": "2026-11-14",
+          "value": 4965
+        },
+        {
+          "day": "2026-11-15",
+          "value": 6463
+        },
+        {
+          "day": "2026-11-16",
+          "value": 41464
+        },
+        {
+          "day": "2026-11-17",
+          "value": 70088
+        }
+      ]
     },
     {
       "article": "James_Bond",
@@ -92,7 +228,41 @@
         "model": "google/gemini-2.5-flash",
         "promptVersion": "trend-context-v1",
         "sourceUrl": "https://en.wikipedia.org/wiki/James_Bond"
-      }
+      },
+      "history": [
+        {
+          "day": "2026-11-10",
+          "value": 4911
+        },
+        {
+          "day": "2026-11-11",
+          "value": 4091
+        },
+        {
+          "day": "2026-11-12",
+          "value": 3958
+        },
+        {
+          "day": "2026-11-13",
+          "value": 4573
+        },
+        {
+          "day": "2026-11-14",
+          "value": 4915
+        },
+        {
+          "day": "2026-11-15",
+          "value": 4614
+        },
+        {
+          "day": "2026-11-16",
+          "value": 76019
+        },
+        {
+          "day": "2026-11-17",
+          "value": 75962
+        }
+      ]
     },
     {
       "article": "Suki_Waterhouse",
@@ -108,7 +278,41 @@
         "model": "google/gemini-2.5-flash",
         "promptVersion": "trend-context-v1",
         "sourceUrl": "https://en.wikipedia.org/wiki/Suki_Waterhouse"
-      }
+      },
+      "history": [
+        {
+          "day": "2026-11-10",
+          "value": 7635
+        },
+        {
+          "day": "2026-11-11",
+          "value": 5603
+        },
+        {
+          "day": "2026-11-12",
+          "value": 4986
+        },
+        {
+          "day": "2026-11-13",
+          "value": 11025
+        },
+        {
+          "day": "2026-11-14",
+          "value": 10728
+        },
+        {
+          "day": "2026-11-15",
+          "value": 9432
+        },
+        {
+          "day": "2026-11-16",
+          "value": 378948
+        },
+        {
+          "day": "2026-11-17",
+          "value": 297037
+        }
+      ]
     }
   ]
 }

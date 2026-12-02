@@ -35,6 +35,40 @@
           "retrievedAt": "2026-11-29T16:16:22.957Z",
           "payloadSha256": "96866675257640b343e951b00426f38f3544d45b2a460006e4c16bf6420b34b7"
         }
+      ],
+      "history": [
+        {
+          "day": "2026-11-21",
+          "value": 2956
+        },
+        {
+          "day": "2026-11-22",
+          "value": 2672
+        },
+        {
+          "day": "2026-11-23",
+          "value": 2156
+        },
+        {
+          "day": "2026-11-24",
+          "value": 1994
+        },
+        {
+          "day": "2026-11-25",
+          "value": 2147
+        },
+        {
+          "day": "2026-11-26",
+          "value": 4299
+        },
+        {
+          "day": "2026-11-27",
+          "value": 2951
+        },
+        {
+          "day": "2026-11-28",
+          "value": 65068
+        }
       ]
     },
     {
@@ -51,6 +85,40 @@
           "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Jess_Wilson/daily/20261121/20261128",
           "retrievedAt": "2026-11-29T16:16:22.957Z",
           "payloadSha256": "c7a8f6f5d5c621a831b500dcd83b80a3496ab84ae3606d569d00d38e96075f19"
+        }
+      ],
+      "history": [
+        {
+          "day": "2026-11-21",
+          "value": 4532
+        },
+        {
+          "day": "2026-11-22",
+          "value": 5720
+        },
+        {
+          "day": "2026-11-23",
+          "value": 5112
+        },
+        {
+          "day": "2026-11-24",
+          "value": 5566
+        },
+        {
+          "day": "2026-11-25",
+          "value": 5497
+        },
+        {
+          "day": "2026-11-26",
+          "value": 8803
+        },
+        {
+          "day": "2026-11-27",
+          "value": 16794
+        },
+        {
+          "day": "2026-11-28",
+          "value": 140649
         }
       ]
     },
@@ -69,6 +137,40 @@
           "retrievedAt": "2026-11-29T16:16:22.957Z",
           "payloadSha256": "d4d5752d90048ec016ba808e5badbda8761746b08f42a7779368631b1d64969f"
         }
+      ],
+      "history": [
+        {
+          "day": "2026-11-21",
+          "value": 36
+        },
+        {
+          "day": "2026-11-22",
+          "value": 31
+        },
+        {
+          "day": "2026-11-23",
+          "value": 34
+        },
+        {
+          "day": "2026-11-24",
+          "value": 232
+        },
+        {
+          "day": "2026-11-25",
+          "value": 64
+        },
+        {
+          "day": "2026-11-26",
+          "value": 39
+        },
+        {
+          "day": "2026-11-27",
+          "value": 62769
+        },
+        {
+          "day": "2026-11-28",
+          "value": 156034
+        }
       ]
     },
     {
@@ -85,6 +187,40 @@
           "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/2026_Victorian_state_election/daily/20261121/20261128",
           "retrievedAt": "2026-11-29T16:16:22.957Z",
           "payloadSha256": "7d2df53c7b21fcd259a0ec74f3dc2903d61eebaad8f98e9d1709edc00c62663c"
+        }
+      ],
+      "history": [
+        {
+          "day": "2026-11-21",
+          "value": 5145
+        },
+        {
+          "day": "2026-11-22",
+          "value": 5451
+        },
+        {
+          "day": "2026-11-23",
+          "value": 5283
+        },
+        {
+          "day": "2026-11-24",
+          "value": 5406
+        },
+        {
+          "day": "2026-11-25",
+          "value": 5675
+        },
+        {
+          "day": "2026-11-26",
+          "value": 7929
+        },
+        {
+          "day": "2026-11-27",
+          "value": 12040
+        },
+        {
+          "day": "2026-11-28",
+          "value": 106115
         }
       ]
     },
@@ -103,6 +239,40 @@
           "retrievedAt": "2026-11-29T16:16:22.957Z",
           "payloadSha256": "80fbc9130a7af42ed319ee142b4399098041f6bdee500e3b91fe5396fbe89405"
         }
+      ],
+      "history": [
+        {
+          "day": "2026-11-21",
+          "value": 12072
+        },
+        {
+          "day": "2026-11-22",
+          "value": 13459
+        },
+        {
+          "day": "2026-11-23",
+          "value": 4099
+        },
+        {
+          "day": "2026-11-24",
+          "value": 5598
+        },
+        {
+          "day": "2026-11-25",
+          "value": 1902
+        },
+        {
+          "day": "2026-11-26",
+          "value": 1495
+        },
+        {
+          "day": "2026-11-27",
+          "value": 1481
+        },
+        {
+          "day": "2026-11-28",
+          "value": 89864
+        }
       ]
     },
     {
@@ -119,6 +289,40 @@
           "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/XHamster/daily/20261121/20261128",
           "retrievedAt": "2026-11-29T16:16:22.957Z",
           "payloadSha256": "580feeb82b8f88de462227378ec22c5b0b0ae5372ea70a27a4cab6aa77448326"
+        }
+      ],
+      "history": [
+        {
+          "day": "2026-11-21",
+          "value": 9878
+        },
+        {
+          "day": "2026-11-22",
+          "value": 9504
+        },
+        {
+          "day": "2026-11-23",
+          "value": 8957
+        },
+        {
+          "day": "2026-11-24",
+          "value": 8707
+        },
+        {
+          "day": "2026-11-25",
+          "value": 8662
+        },
+        {
+          "day": "2026-11-26",
+          "value": 8779
+        },
+        {
+          "day": "2026-11-27",
+          "value": 10409
+        },
+        {
+          "day": "2026-11-28",
+          "value": 85122
         }
       ]
     }
