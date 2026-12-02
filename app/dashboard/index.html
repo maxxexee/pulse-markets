@@ -156,7 +156,6 @@ a{color:inherit;text-decoration:none}
 .in{width:100%;height:48px;background:var(--s2);border:1px solid #2c2c2c;border-radius:12px;padding:0 14px;font:14px 'DM Mono';color:var(--tx);outline:0;transition:border-color .2s}
 .in:focus{border-color:#777}.in::placeholder{color:#555}
 .fld{margin-bottom:16px}.fld .lbl{display:block;margin-bottom:6px}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
 .cc{padding:7px 12px;border-radius:8px;border:1px solid #2c2c2c;background:var(--s2);color:#bbb;font-size:12px;transition:all .15s}
 .cc:hover{border-color:#666;color:#fff}.cc[aria-pressed=true]{border-color:#fff;color:#fff;background:#222}
 .wbal{display:flex;justify-content:space-between;align-items:center;padding:20px 24px;border-bottom:1px solid var(--ln)}
@@ -183,20 +182,18 @@ a{color:inherit;text-decoration:none}
 .ok-i{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;margin-bottom:8px;animation:pop .5s var(--ease)}
 @keyframes pop{from{transform:scale(.6);opacity:0}}
 /* bottom nav + toast */
-.bn{display:none;position:relative;grid-template-columns:repeat(4,1fr);flex-shrink:0;border-top:1px solid var(--ln);background:rgba(7,7,7,.96);backdrop-filter:blur(16px);padding-bottom:env(safe-area-inset-bottom)}
+.bn{display:none;position:relative;grid-template-columns:repeat(3,1fr);flex-shrink:0;border-top:1px solid var(--ln);background:rgba(7,7,7,.96);backdrop-filter:blur(16px);padding-bottom:env(safe-area-inset-bottom)}
 .bn a,.bn button{height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:11px;font-weight:500;color:var(--mu);transition:color .2s,transform .15s}
 .bn .i{width:21px;height:21px;transition:transform .35s var(--ease)}
 .bn a.on{color:#fff}.bn a.on .i{transform:translateY(-2px)}
 .bn a:active,.bn button:active{transform:scale(.92)}
-.bn .plus{width:34px;height:26px;border-radius:9px;background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.2);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:#fff;display:grid;place-items:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
-.bn .plus .i{width:17px;height:17px;stroke-width:2.2}
-.bn-ind{position:absolute;top:-1px;left:0;width:25%;transform:translateX(calc(var(--i,0)*100%));transition:transform .4s var(--ease)}
+.bn-ind{position:absolute;top:-1px;left:0;width:33.333%;transform:translateX(calc(var(--i,0)*100%));transition:transform .4s var(--ease)}
 .bn-ind::after{content:"";display:block;width:28px;height:2px;margin:0 auto;border-radius:2px;background:#fff}
 .toast{position:fixed;left:50%;bottom:24px;z-index:300;transform:translate(-50%,16px);opacity:0;pointer-events:none;background:var(--s2);border:1px solid #333;border-radius:10px;padding:10px 18px;font-size:13px;white-space:nowrap;transition:opacity .25s,transform .35s var(--ease)}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 @media(min-width:768px){.ov{align-items:center}.sh{border-bottom:1px solid var(--ln);border-radius:20px;transform:translateY(16px) scale(.97);opacity:0;transition:transform .4s var(--ease),opacity .25s}.ov.open .sh{transform:none;opacity:1}}
 @media(min-width:960px){.g8{grid-column:span 8}.g4{grid-column:span 4}.dbody{grid-template-columns:1fr 340px;align-items:start}.rail{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));overflow:visible;margin:0;padding:0}.fc{flex:none}}
-@media(max-width:767px){.tb,.cp-h,.search{display:none}.bn{display:grid}.top{padding-inline:16px;gap:10px}.tnav{padding-inline:4px}.wrap{padding:16px}.big{font-size:56px}.sp{display:none}.toast{bottom:calc(76px + env(safe-area-inset-bottom))}.hero,.dh{padding:20px 16px}}
+@media(max-width:767px){.tb,.search{display:none}.bn{display:grid}.top{padding-inline:16px;gap:10px}.tnav{padding-inline:4px}.wrap{padding:16px}.big{font-size:56px}.sp{display:none}.toast{bottom:calc(76px + env(safe-area-inset-bottom))}.hero,.dh{padding:20px 16px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 </head>
@@ -205,7 +202,6 @@ a{color:inherit;text-decoration:none}
 <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
 <symbol id="i-trend" viewBox="0 0 24 24"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></symbol>
 <symbol id="i-wallet" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="14" rx="2"/><path d="M2 10h20M16 14h2"/></symbol>
-<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
 <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
 <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5m7 7-7-7 7-7"/></symbol>
 <symbol id="i-up" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
@@ -220,7 +216,6 @@ a{color:inherit;text-decoration:none}
       <a class="logo" href="#/" aria-label="Pulse home">PULSE<svg width="38" height="15" viewBox="0 0 44 18" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path class="ekg" d="M0 9h7l3-6 4 12 3-8 3 2h24"/></svg></a>
       <form class="search" role="search" onsubmit="return false"><svg class="i"><use href="#i-search"/></svg><input id="q" type="search" placeholder="Search pulses…" aria-label="Search pulses" autocomplete="off"><kbd>/</kbd></form>
       <div class="tr"><div class="tb"><b data-bal></b></div><span class="chip up" data-plc></span>
-        <button class="btn glass sm cp-h" data-open="cp"><svg class="i" style="width:14px;height:14px"><use href="#i-plus"/></svg>Create pulse</button>
         <button class="ava" data-open="wl" aria-label="Open wallet"><span id="ini">M</span></button></div>
     </header>
     <nav class="tnav" id="nav" aria-label="Main">
@@ -229,11 +224,11 @@ a{color:inherit;text-decoration:none}
     </nav>
     <section class="scr on" id="dash">
       <div class="wrap"><div class="grid">
-        <div class="c g12"><div class="lbl">Portfolio value</div><div class="big bb" data-bal="big"></div>
-          <div><span class="chip up" data-plc></span> <span class="mu">&nbsp;All time</span></div>
-          <canvas class="cv" id="pc" role="img" aria-label="Portfolio value, last 7 days"></canvas>
-          <div class="axis mu"><span>7 days ago</span><span>Now</span></div></div>
-        <div class="c g8 eq"><div class="ch"><h2 class="lbl">Active positions</h2><span class="cnt" id="cnt"></span></div><div id="plist" class="list"></div></div>
+        <div class="c g12"><div class="lbl">Staked in vaults</div><div class="big bb" data-bal="big"></div>
+          <div><span class="chip up" data-plc></span> <span class="mu">&nbsp;read from devnet</span></div>
+          <canvas class="cv" id="pc" role="img" aria-label="PULSE attention index across published epochs"></canvas>
+          <div class="axis mu"><span>First published epoch</span><span>Latest</span></div></div>
+        <div class="c g8 eq"><div class="ch"><h2 class="lbl">Vaults on devnet</h2><span class="cnt" id="cnt"></span></div><div id="plist" class="list"></div></div>
         <div class="c g4 eq"><div class="ch"><h2 class="lbl">Trending now</h2><a class="mu" href="#/trending">View all</a></div><div id="mini" class="list"></div></div>
         <div class="c g12"><div class="ch"><h2 class="lbl">Live markets</h2><span class="mu mono" id="mkcount"></span></div><div id="mlist" class="list"></div></div>
       </div></div>
@@ -245,30 +240,18 @@ a{color:inherit;text-decoration:none}
     <nav class="bn" id="bnav" aria-label="Main"><i class="bn-ind"></i>
       <a href="#/" data-i="0"><svg class="i"><use href="#i-grid"/></svg>Portfolio</a>
       <a href="#/trending" data-i="1"><svg class="i"><use href="#i-trend"/></svg>Trending</a>
-      <button data-open="cp"><span class="plus"><svg class="i"><use href="#i-plus"/></svg></span>Create</button>
       <button data-open="wl"><svg class="i"><use href="#i-wallet"/></svg>Wallet</button>
     </nav>
   </div>
 </div>
-
-<!-- Create pulse -->
-<div class="ov" id="cp" role="dialog" aria-modal="true" aria-labelledby="cp-t"><div class="sh">
-  <div class="sh-h"><div><div class="bb" id="cp-t">CREATE PULSE</div><div class="mu">Turn a moment into a market</div></div><button class="x" data-close aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div>
-  <div class="pad">
-    <div class="lbl" style="margin-bottom:10px">Trending suggestions</div><div class="chips" id="cp-sug"></div>
-    <div class="fld"><label class="lbl" for="cp-in">Or name your own</label><input class="in" id="cp-in" maxlength="40" placeholder="e.g. Taylor Swift tour" autocomplete="off"></div>
-    <div class="lbl" style="margin-bottom:10px">Category</div><div class="chips" id="cp-cat"></div>
-    <button class="btn w f" id="cp-go" disabled>LAUNCH PULSE</button>
-  </div>
-</div></div>
 
 <!-- Wallet -->
 <div class="ov" id="wl" role="dialog" aria-modal="true" aria-labelledby="wl-t"><div class="sh">
   <div class="sh-h"><div class="bb" id="wl-t">WALLET</div><button class="x" data-close aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div>
   <div class="wbal"><div><div class="lbl">Total balance</div><div class="bb" data-bal></div></div><div class="sol" data-sol></div></div>
   <div class="tabs" id="wtabs" role="tablist"><button role="tab" aria-selected="true" data-t="0">Deposit</button><button role="tab" aria-selected="false" data-t="1">Withdraw</button><button role="tab" aria-selected="false" data-t="2">History</button></div>
-  <div class="pad pane on" id="wp0"><div class="lbl" style="margin-bottom:8px">Your SOL deposit address</div><div class="addr">3xK9mRvTfWpLbQcNzGhYdUeJoSaKiX1f4Rp</div>
-    <button class="btn o f" id="copy">COPY ADDRESS</button><p class="mu" style="text-align:center;margin-top:12px">Send only SOL to this address.</p></div>
+  <div class="pad pane on" id="wp0"><div class="lbl" style="margin-bottom:8px">Deposit address</div><div class="addr">No wallet connected in this build</div>
+    <button class="btn o f" id="copy" disabled>NO ADDRESS</button><p class="mu" style="text-align:center;margin-top:12px">Nothing here holds funds. Do not send anything to an address from this page.</p></div>
   <div class="pad pane" id="wp1"><div class="fld"><label class="lbl" for="w-d">Destination address</label><input class="in" id="w-d" placeholder="Solana wallet address" autocomplete="off" spellcheck="false"></div>
     <div class="fld"><label class="lbl" for="w-a">Amount (SOL)</label><input class="in" id="w-a" inputmode="decimal" placeholder="0.00" autocomplete="off"></div>
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px"><span class="mu">Available <b data-sol="n"></b></span><button class="cc" id="w-max">MAX</button></div>
@@ -280,9 +263,9 @@ a{color:inherit;text-decoration:none}
 <div class="ov" id="tx" role="dialog" aria-modal="true" aria-labelledby="tx-t"><div class="sh">
   <div id="tx-f">
     <div class="sh-h"><div><div class="bb" id="tx-t"></div><div class="mu" id="tx-m"></div></div><button class="x" data-close aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div>
-    <div class="amt"><div class="mu">Amount in USD</div><label><span id="tx-d">$</span><input id="tx-a" inputmode="decimal" placeholder="0" autocomplete="off" aria-label="Amount in USD"></label><div class="mu">Available <b data-cash></b></div></div>
+    <div class="amt"><div class="mu">Amount in USD</div><label><span id="tx-d">$</span><input id="tx-a" inputmode="decimal" placeholder="0" autocomplete="off" aria-label="Amount in USD"></label><div class="mu">Wallet <b data-cash></b></div></div>
     <div class="quick" id="quick"><button data-q="10">$10</button><button data-q="25">$25</button><button data-q="50">$50</button><button data-q="100">$100</button><button data-q="max">MAX</button></div>
-    <dl class="sum"><div><dt class="mu">Position</dt><dd id="tx-p">—</dd></div><div><dt class="mu">Est. payout</dt><dd id="tx-e" class="up">—</dd></div><div><dt class="mu">Network fee</dt><dd>~$0.02</dd></div></dl>
+    <dl class="sum"><div><dt class="mu">Position</dt><dd id="tx-p">—</dd></div><div><dt class="mu">Payout</dt><dd id="tx-e">pot × stake ÷ winning stake</dd></div></dl>
     <div class="pad"><button class="btn f" id="tx-ok" disabled></button></div>
   </div>
   <div class="ok" id="tx-s" hidden><div class="ok-i" id="tx-si"></div><div class="bb" style="font-size:32px">POSITION OPEN</div><div class="mono" id="tx-sa"></div><div class="mu" id="tx-ss"></div><button class="btn o f" data-close style="margin-top:12px">DONE</button></div>
@@ -295,11 +278,7 @@ a{color:inherit;text-decoration:none}
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const usd=n=>'$'+Math.abs(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
-const sgn=n=>(n<0?'−':'+')+usd(n);
 const ic=n=>`<svg class="i"><use href="#i-${n}"/></svg>`;
-const rng=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
-const hash=s=>[...s].reduce((a,c)=>Math.imul(a,31)+c.charCodeAt(0)|0,7);
-function series(seed,n,start,end,vol){const r=rng(hash(seed));let v=start;const o=Array.from({length:n},()=>v+=(r()-.5)*vol),d=end-o[n-1];return o.map((x,i)=>x+d*i/(n-1))}
 
 // ── data: real PULSE index constituents (pulse-data.js); trading state below is demo
 const IX=((window.PULSE_INDEX||{}).snapshot||window.PULSE_INDEX||{}),HIST=window.PULSE_INDEX_HISTORY||[],MKTS=window.PULSE_MARKETS||[];
@@ -322,25 +301,22 @@ const M=((SIG&&SIG.entities)||[]).slice().sort((a,b)=>b.score-a.score).map((e,i)
   value:e.value,baseline:e.baseline,baselineDays:e.baselineDays,level:e.level,weight:w,day:e.day}});
 const MK=Object.fromEntries(M.map(m=>(m.v0=m.v,[m.k,m])));
 const APEX=['jensen-huang','anthropic','solana'];
-const SUG=['TAYLOR SWIFT','TRUMP TARIFFS','COPA AMERICA','PAPAL ELECTION','META AI','BITCOIN 100K','UKRAINE PEACE','APPLE VISION 2'];
-const CATS=['Celebrity','Politics','Sports','Tech','Finance','Culture'];
-const START=1500,now=Date.now();
+const now=Date.now();
 M.forEach(m=>m.end=nextEpoch());
-const S={cash:2113.24,sol:2.4,wins:8,losses:3,users:[],hist:[],
- pos:[{id:'elon-ride',k:'elon-musk',side:'ride',stake:800,pnl:124.4},{id:'openai-fade',k:'openai',side:'fade',stake:600,pnl:88},{id:'nvidia-ride',k:'nvidia',side:'ride',stake:700,pnl:-32.1}]};
-S.pos.forEach(p=>p.h=series(p.id,20,0,p.pnl,Math.max(10,p.stake*.03)));
-const val=()=>S.cash+S.pos.reduce((a,p)=>a+p.stake+p.pnl,0);
-// 7-day portfolio path: 15% growth with two real drawdowns and per-step noise, so the
-// line has texture instead of being a straight ramp. Anchored to end on the live value.
-const pf=(()=>{const r=rng(hash('pf')),n=48,end=val(),step=Math.pow(1/0.855,1/n)-1,o=[];let v=end*0.855;
- const dip=i=>i===15?-.042:i===16?-.024:i===17?-.008:i===27?-.021:i===28?-.011:0;
- for(let i=0;i<n;i++){v*=1+step+(r()-.5)*.024+dip(i);o.push(v)}
- const k=end-o[n-1];return o.map((x,i)=>x+k*Math.pow(i/(n-1),1.5))})();
+const S={hist:[]};
+// The vaults the resolver last read, and the day it read them. Nothing on this
+// page calls an RPC: the numbers are the ones in the published file, so a stale
+// read shows its own date instead of passing itself off as live.
+const VDOC=window.PULSE_VAULTS||null,VS=(VDOC&&VDOC.vaults)||[];
+const units=(n,d)=>Number(n)/10**d;
+const amt=(n,d)=>units(n,d).toFixed(2);
+const val=()=>VS.reduce((a,v)=>a+(v.state?units(v.state.stakeTotal,v.state.decimals):0),0);
+const idxSeries=()=>HIST.map(h=>h.score).filter(n=>typeof n==='number');
+const stakedNow=val;
 
 const img=m=>m.i?`url(images/${m.i})`:'none';
 const ini=m=>m.n.split(' ').map(w=>w[0]).join('').slice(0,2);
 const ph=(m,cls='')=>{const lg=cls==='fc'&&LGO[m.k];return `class="${cls} ph ${m.i||lg?'':'n'}${lg?' lg':''}" style="--img:${lg?'url(images/'+LGO[m.k]+')':img(m)}"`};
-const pts=h=>{const mx=Math.max(...h),mn=Math.min(...h);return h.map((v,i)=>(i/(h.length-1)*64).toFixed(1)+','+(22-(v-mn)/(mx-mn||1)*20).toFixed(1)).join(' ')};
 const clock=end=>{let s=Math.max(0,Math.round((end-Date.now())/1000));return`${s/3600|0}:${String(s/60%60|0).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`};
 
 // ── charts (retina aware, redraw on resize)
@@ -350,14 +326,22 @@ function chart(cv,p){const d=devicePixelRatio||1,w=cv.clientWidth,h=cv.clientHei
  x.beginPath();p.forEach((v,i)=>i?x.lineTo(sx(i),sy(v)):x.moveTo(0,sy(v)));x.strokeStyle='#fff';x.lineWidth=1.8;x.lineJoin='round';x.stroke();
  x.lineTo(w,h);x.lineTo(0,h);const g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,'rgba(255,255,255,.14)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fill();
  x.beginPath();x.arc(w-3,sy(p[p.length-1]),3.5,0,7);x.fillStyle='#fff';x.fill()}
-const ro=new ResizeObserver(es=>es.forEach(e=>e.target.id==='pc'?chart(e.target,pf):e.target._p&&chart(e.target,e.target._p)));
+function drawIndex(){const cv=$('#pc');if(!cv)return;const p=idxSeries();if(p.length<2)return;cv._p=p;chart(cv,p)}
+const ro=new ResizeObserver(es=>es.forEach(e=>e.target.id==='pc'?drawIndex():e.target._p&&chart(e.target,e.target._p)));
 ro.observe($('#pc'));
 
 // ── renders
-const row=p=>{const m=MK[p.k];return`<a class="row" href="${m.href||'#/m/'+m.k}"><div ${ph(m,'th')}><b style="font-size:16px">${ini(m)}</b></div><div class="ri"><div class="rn bb">${esc(m.n)}</div><div class="mu">${esc(m.g.join(' · '))}</div></div><span class="pill ${p.side}">${p.side.toUpperCase()}</span>
- <svg class="sp" viewBox="0 0 64 24" data-s="${p.id}" stroke="${p.pnl<0?'var(--dn)':'var(--up)'}"><polyline points="${pts(p.h)}"/></svg>
- <div class="rp"><div class="mono ${p.pnl<0?'dn':'up'}" data-p="${p.id}">${sgn(p.pnl)}</div><div class="mono mu" data-end="${m.end}">${clock(m.end)}</div></div></a>`};
-function renderPos(){$('#plist').innerHTML=S.pos.length?S.pos.map(row).join(''):'<div class="empty">No open positions yet.</div>';$('#cnt').textContent=S.pos.length+' open'}
+const PHASE={staking:'STAKING','below-minimum':'NO MARKET','ready-to-launch':'LAUNCH PENDING',trading:'TRADING','awaiting-resolution':'RESOLVING',settled:'SETTLED',voided:'VOIDED'};
+const livePhase=p=>p==='staking'||p==='ready-to-launch'||p==='trading'||p==='settled';
+const vRow=v=>{const s=v.state,r=v.readout;
+ if(!s||!r)return `<div class="row"><div class="ri"><div class="rn bb">${esc(v.topic)}</div><div class="mu">${esc(v.error||'not read from chain')}</div></div><span class="pill fade">UNREAD</span></div>`;
+ const odds=s.settled?`side ${s.winningSide===1?'YES':s.winningSide===2?'NO':'—'}`:s.launched?`opened ${(s.priceBps/100).toFixed(2)}`:'not launched';
+ return `<a class="row" href="https://solscan.io/account/${esc(s.vault)}?cluster=devnet" target="_blank" rel="noopener"><div class="ri"><div class="rn bb">${esc(v.topic)}</div>
+ <div class="mu">pot ${amt(s.stakeTotal,s.decimals)} · yes ${amt(s.yesTotal,s.decimals)} / no ${amt(s.noTotal,s.decimals)} · ${esc(v.epochDay)}</div>
+ <div class="mu">${esc(r.reason)}</div></div><span class="pill ${livePhase(r.phase)?'ride':'fade'}">${esc(PHASE[r.phase]||r.phase)}</span>
+ <div class="rp"><div class="mono">${odds}</div><div class="mono mu">${s.commitCount} stake${s.commitCount===1?'':'s'}</div></div></a>`};
+function renderPos(){$('#plist').innerHTML=VS.length?VS.map(vRow).join(''):'<div class="empty">No vault state published yet. Run the resolver vault-state command to write one.</div>';
+ $('#cnt').textContent=VS.length?VS.length+' vault'+(VS.length===1?'':'s')+(VDOC&&VDOC.checkedAt?' · read '+VDOC.checkedAt.slice(0,10):''):'none published'}
 // ── discovered trends: every published day, so a topic that drops off stays readable
 const GD=window.PULSE_DISCOVERY||{},gslug=t=>t.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const TD=(window.PULSE_TREND_DAYS&&window.PULSE_TREND_DAYS.length)?window.PULSE_TREND_DAYS:[{day:GD.day,entries:GD.entries||[]}];
@@ -432,7 +416,7 @@ function renderFeed(){const m=M[0];
  <div class="sec"><h2 class="lbl">Index constituents</h2><span class="mu mono">${IX?IX.epochDay+' · '+IX.definitionId:'offline'}</span></div><div class="rail">${M.filter(x=>x.k!==m.k).map(x=>card(x,`${vk(x.value)} views · score ${x.r}`,x.s)).join('')}</div>
  <div class="sec"><h2 class="lbl">Trending today</h2><span class="mu mono">${TODAY.day||'offline'}${GD.contextModel?' · '+GD.contextModel:' · signed snapshot'}</span></div>${GT.length?`<div class="rail">${GT.map(gCard).join('')}</div>`:'<div class="add"><div class="mu">No discovery snapshot loaded.</div></div>'}
  <div class="sec"><h2 class="lbl">Archive</h2><span class="mu mono">${GA.length} topics · last ${Math.max(0,TD.length-1)} boards</span></div>${GA.length?GA.slice(0,6).map(gRow).join('')+(GA.length>6?`<div id="arc-more" hidden>${GA.slice(6).map(gRow).join('')}</div><button class="btn glass" id="arc-btn" style="margin-top:12px;width:100%">Show all ${GA.length} archived topics</button>`:''):'<div class="empty">Nothing archived yet.</div>'}<div class="note">A topic that drops off the board keeps its page and the numbers from the last signed snapshot that carried it, so it stays readable after the hype passes.</div><div class="note">Wikipedia pageviews against a 7-day per-article baseline. A topic qualifies at 20K+ views and 100%+ momentum, with at least 3 baseline days and 1K+ baseline views; the top 6 by momentum are published in a signed snapshot, with the image and the summary generated at build time. These are the ones that come and go.</div>
- <div class="sec" id="mine"><h2 class="lbl">Your pulses</h2></div>${S.users.length?`<div class="rail">${S.users.map(x=>card(x,`${x.v}K · score ${x.r}`,'user')).join('')}</div>`:`<div class="add"><div><div class="rn bb">NO PULSES YET</div><div class="mu">Turn something trending into a market of your own.</div></div><button class="btn glass" data-open="cp">${ic('plus')}CREATE PULSE</button></div>`}</div>`}
+</div>`}
 
 // ── threshold markets: real specs from pulse-markets, resolved against the epoch snapshot
 const mktSlug=s=>s.threshold+'-'+s.epochDay;
@@ -460,7 +444,7 @@ function renderMarket(slug){const x=MKTS.find(y=>mktSlug(y.spec)===slug);
   <div class="hun"><div class="ava">${esc(s.signer.slice(0,1).toUpperCase())}</div><div><div class="mono" style="font-size:13px">${esc(s.definitionId)}</div><div class="mu">signed spec · ${esc(s.epochDay)}</div></div><div class="mono up">${x.epochScore==null?'—':x.epochScore.toFixed(2)}</div></div>
   <div class="pair"><button class="btn w" data-tx="ride" data-k="${k}">${ic('up')}RIDE</button><button class="btn o" data-tx="fade" data-k="${k}">${ic('dn')}FADE</button></div>
   <div class="timer"><div class="lbl">Epoch closes in</div><div class="bb" data-end="${m.end}">${clock(m.end)}</div></div>
-  <div class="note">RIDE and FADE open a demo position in your portfolio at score ${m.r}; nothing is sent on chain.</div></div></div>`}
+  <div class="note">This build has no wallet. RIDE and FADE show the vault mechanics; nothing is staked and nothing is sent on chain.</div></div></div>`}
 
 function renderDetail(k){const m=MK[k],sc=m.level>=2?'up':m.level<1.1?'dn':'mu',eh=EH(k);
  $('#detail').innerHTML=`<div ${ph(m,'dh')}><b style="font-size:120px">${ini(m)}</b><button class="back" id="back" aria-label="Back">${ic('back')}</button><div class="hc"><div class="eyebrow"><i class="live"></i>Constituent #${m.rk} · ${esc(m.day)}</div><h1 class="ht bb">${esc(m.t)}</h1>
@@ -475,12 +459,12 @@ function renderDetail(k){const m=MK[k],sc=m.level>=2?'up':m.level<1.1?'dn':'mu',
  const cv=$('#detail #dc');cv._p=eh.length>1?eh.map(x=>x.value):[m.value];ro.observe(cv);requestAnimationFrame(()=>chart(cv,cv._p))}
 
 // ── global paint: every balance figure derives from one function
-function paint(){const v=val(),pl=v-START,[w,c]=usd(v).split('.');pf[pf.length-1]=v;
+function paint(){const v=stakedNow(),[w,c]=usd(v).split('.');
  $$('[data-bal]').forEach(e=>e.innerHTML=e.dataset.bal?`${w}<small>.${c}</small>`:usd(v));
- $$('[data-plc]').forEach(e=>{e.textContent=`${sgn(pl)} · ${Math.round(pl/START*100)}%`;e.className='chip '+(pl<0?'dn':'up')});
- $$('[data-cash]').forEach(e=>e.textContent=usd(S.cash));
- $$('[data-sol]').forEach(e=>e.textContent=S.sol.toFixed(4)+(e.dataset.sol?'':' SOL'));
- chart($('#pc'),pf)}
+ $$('[data-plc]').forEach(e=>{e.textContent=VS.length?`${VS.length} vault${VS.length===1?'':'s'} · ${VDOC&&VDOC.checkedAt?VDOC.checkedAt.slice(0,10):'unread'}`:'no vault read';e.className='chip mu'});
+ $$('[data-cash]').forEach(e=>e.textContent='not connected');
+ $$('[data-sol]').forEach(e=>e.textContent='—');
+ drawIndex()}
 
 // ── router + nav
 let parent=0;
@@ -500,7 +484,7 @@ function renderTrend(slug){const g=GM[slug];
   ${socStrip('g:'+gslug(g.n))}
   <div class="pair"><button class="btn w" data-tx="ride" data-k="${k}">${ic('up')}RIDE</button><button class="btn o" data-tx="fade" data-k="${k}">${ic('dn')}FADE</button></div>
   <div class="timer"><div class="lbl">Epoch closes in</div><div class="bb" data-end="${m.end}">${clock(m.end)}</div></div>
-  <div class="note">Discovery topic, not a published threshold spec. RIDE and FADE open a demo position in your portfolio at score ${m.r}; nothing is sent on chain.</div></div></div>`;
+  <div class="note">Discovery topic, not a published threshold spec. This build has no wallet, so RIDE and FADE stake nothing.</div></div></div>`;
  const cv=$('#trend #dc');
  if(cv){cv._p=series.map(x=>x.v);ro.observe(cv);requestAnimationFrame(()=>chart(cv,cv._p))}}
 
@@ -521,34 +505,18 @@ function openM(id){const o=$('#'+id);opener=document.activeElement;o.classList.a
 function closeM(o){if(!o)return;o.classList.remove('open');opener&&opener.focus&&opener.focus()}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-open],[data-tx],[data-close]');
  if(e.target.classList.contains('ov'))return closeM(e.target);if(!t)return;
- if(t.dataset.open){t.dataset.open==='cp'&&cpReset();openM(t.dataset.open)}else if(t.dataset.close!==undefined)closeM(t.closest('.ov'));else tx(t.dataset.tx,t.dataset.k)});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeM(topM());if(e.key==='Enter'&&e.target.id==='cp-in')$('#cp-go').click()});
+ if(t.dataset.open)openM(t.dataset.open);else if(t.dataset.close!==undefined)closeM(t.closest('.ov'));else tx(t.dataset.tx,t.dataset.k)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeM(topM())});
 let tt;const toast=m=>{const e=$('#toast');e.textContent=m;e.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('show'),3200)};
-
-// ── create pulse
-let cat='Celebrity';
-$('#cp-sug').innerHTML=SUG.map(s=>`<button class="cc" aria-pressed="false">${s}</button>`).join('');
-$('#cp-cat').innerHTML=CATS.map(c=>`<button class="cc" aria-pressed="${c===cat}">${c}</button>`).join('');
-const cpIn=$('#cp-in'),cpOk=()=>$('#cp-go').disabled=cpIn.value.trim().length<2;
-$('#cp-sug').onclick=e=>{const b=e.target.closest('button');if(!b)return;cpIn.value=b.textContent;cpOk();sync()};
-function sync(){$$('#cp-sug button').forEach(b=>b.setAttribute('aria-pressed',b.textContent===cpIn.value.trim().toUpperCase()))}
-cpIn.oninput=()=>{cpOk();sync()};
-$('#cp-cat').onclick=e=>{const b=e.target.closest('button');if(!b)return;cat=b.textContent;$$('#cp-cat button').forEach(x=>x.setAttribute('aria-pressed',x===b))};
-function cpReset(){cpIn.value='';cpOk();sync();$('#cp-go').textContent='LAUNCH PULSE'}
-$('#cp-go').onclick=()=>{const name=cpIn.value.trim().toUpperCase();if(name.length<2)return;const b=$('#cp-go');b.disabled=true;b.textContent='CREATING…';
- setTimeout(()=>{const r=n=>Math.round(Math.random()*n),v=20+r(40),k='u'+Date.now();
-  const m={k,n:name,t:name,g:[cat,'New'],v,v0:v,r:40+r(20),s:'new',rk:S.users.length+9,ts:30+r(40),se:'Neutral',level:1,weight:0,baselineDays:0,baseline:v*1000,value:v*1000,day:new Date().toISOString().slice(0,10),c:86399,end:Date.now()+86399e3,i:'',d:'Market created by you. Attention tracking runs from creation; there is no pinned snapshot history for it yet.'};
-  M.push(m);MK[k]=m;S.users.push(m);closeM($('#cp'));renderFeed();location.hash='#/trending';toast(`${name} is live`);setTimeout(()=>$('#mine').scrollIntoView({behavior:'smooth'}),350)},650)};
 
 // ── wallet
 function wTab(i){$('#wtabs').style.setProperty('--i',i);$$('#wtabs button').forEach((b,j)=>b.setAttribute('aria-selected',i===j));$$('.pane').forEach((p,j)=>p.classList.toggle('on',i===j))}
 $('#wtabs').onclick=e=>{const b=e.target.closest('button');b&&wTab(+b.dataset.t)};
-$('#copy').onclick=e=>{navigator.clipboard?.writeText('3xK9mRvTfWpLbQcNzGhYdUeJoSaKiX1f4Rp').catch(()=>{});e.target.textContent='COPIED';setTimeout(()=>e.target.textContent='COPY ADDRESS',1800)};
-const wd=$('#w-d'),wa=$('#w-a'),wOk=()=>{const a=parseFloat(wa.value)||0;$('#w-go').disabled=!(a>0&&a<=S.sol&&wd.value.trim().length>=32)};
+const wd=$('#w-d'),wa=$('#w-a'),wOk=()=>{$('#w-go').disabled=true};
 wd.oninput=wOk;wa.oninput=()=>{wa.value=wa.value.replace(/[^\d.]/g,'');wOk()};
-$('#w-max').onclick=()=>{wa.value=S.sol.toFixed(4);wOk()};
+$('#w-max').onclick=()=>{wa.value='0';wOk()};
 function hist(){$('#wp2').innerHTML=S.hist.length?S.hist.map(h=>`<div class="hr"><span>${h.t}<br><span class="mu">${h.when}</span></span><span class="dn">−${h.a} SOL</span></div>`).join(''):'<div class="empty">No transactions yet</div>'}
-$('#w-go').onclick=()=>{const a=parseFloat(wa.value);S.sol-=a;S.hist.unshift({t:'Withdraw',a:a.toFixed(4),when:new Date().toLocaleTimeString()});hist();paint();wTab(2);toast(`Withdrawal of ${a.toFixed(4)} SOL submitted`);wd.value=wa.value='';wOk()};
+$('#w-go').onclick=()=>{toast('This build has no wallet, so nothing can be withdrawn.')};
 hist();
 
 // ── trade
@@ -557,23 +525,18 @@ function tx(side,k){Object.assign(T,{side,k});const r=side==='ride';
  $('#tx-t').textContent=r?'RIDE':'FADE';$('#tx-t').className='bb '+(r?'up':'dn');$('#tx-m').textContent=MK[k].t;
  const ok=$('#tx-ok');ok.textContent='CONFIRM '+(r?'RIDE':'FADE');ok.className='btn f '+(r?'w':'r');
  $('#tx-f').hidden=false;$('#tx-s').hidden=true;ta.value='';tAmt();openM('tx')}
-function tAmt(){ta.value=ta.value.replace(/[^\d.]/g,'');const a=parseFloat(ta.value)||0,m=MK[T.k],sh=T.side==='ride'?m.r:100-m.r,x=100/sh;
+function tAmt(){ta.value=ta.value.replace(/[^\d.]/g,'');const a=parseFloat(ta.value)||0;
  ta.style.width=Math.max(1,ta.value.length)+'ch';$('#tx-d').className=a?T.side:'';
- $('#tx-ok').disabled=!(a>0&&a<=S.cash);$('#tx-p').textContent=a?`${usd(a)} · ${T.side.toUpperCase()}`:'—';$('#tx-e').textContent=a?`${usd(a*x)} (${x.toFixed(2)}x)`:'—';
- $$('#quick button').forEach(b=>b.classList.toggle('on',a>0&&(b.dataset.q==='max'?a===Math.floor(S.cash):+b.dataset.q===a)))}
+ $('#tx-ok').disabled=!(a>0);$('#tx-p').textContent=a?`${usd(a)} · ${T.side.toUpperCase()}`:'—';
+ $('#tx-e').textContent=a?'pot × stake ÷ winning stake':'—';
+ $$('#quick button').forEach(b=>b.classList.toggle('on',a>0&&+b.dataset.q===a))}
 ta.oninput=tAmt;
-$('#quick').onclick=e=>{const b=e.target.closest('button');if(!b)return;ta.value=b.dataset.q==='max'?Math.floor(S.cash):b.dataset.q;tAmt()};
-$('#tx-ok').onclick=()=>{const a=parseFloat(ta.value),m=MK[T.k],id=T.k+'-'+T.side,x=100/(T.side==='ride'?m.r:100-m.r);
- S.cash-=a;const p=S.pos.find(p=>p.id===id);p?p.stake+=a:S.pos.push({id,k:T.k,side:T.side,stake:a,pnl:0,h:Array(20).fill(0)});
- renderPos();paint();const r=T.side==='ride',c=r?'var(--up)':'var(--dn)';
- $('#tx-si').style.cssText=`background:${r?'var(--upd)':'var(--dnd)'};color:${c}`;$('#tx-si').innerHTML=ic('ok').replace('class="i"','class="i" style="width:28px;height:28px;stroke-width:2.4"');
- $('#tx-sa').style.color=c;$('#tx-sa').textContent=`${usd(a)} · ${T.side.toUpperCase()}`;$('#tx-ss').innerHTML=`${esc(m.t)}<br>Est. payout ${usd(a*x)}`;
- $('#tx-f').hidden=true;$('#tx-s').hidden=false;toast('Position added to your portfolio')};
+$('#quick').onclick=e=>{const b=e.target.closest('button');if(!b)return;ta.value=b.dataset.q==='max'?'100':b.dataset.q;tAmt()};
+$('#tx-ok').onclick=()=>{const a=parseFloat(ta.value)||0;closeM($('#tx'));
+ toast(`No vault is open for ${MK[T.k].n}, so ${usd(a)} was not staked.`) };
 
-// ── live simulation (balance is always derived, so trades and withdrawals persist)
-setInterval(()=>{S.pos.forEach(p=>{p.pnl+=(Math.random()-.47)*p.stake*.004;p.h.push(p.pnl);p.h.shift();
-  const e=$(`[data-p="${p.id}"]`);if(e){e.textContent=sgn(p.pnl);e.className='mono '+(p.pnl<0?'dn':'up')}
-  const s=$(`[data-s="${p.id}"]`);if(s){s.setAttribute('stroke',p.pnl<0?'var(--dn)':'var(--up)');s.firstElementChild.setAttribute('points',pts(p.h))}});paint()},3000);
+// No simulation loop: a position only changes when the chain does, and the
+// chain is read once per publish, so a ticking number here would be invented.
 setInterval(()=>$$('[data-end]').forEach(e=>e.textContent=clock(+e.dataset.end)),1000);
 
 // ── boot

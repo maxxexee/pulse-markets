@@ -4,7 +4,7 @@ Living document. It states where the product is, what is proven, what is still
 invented, and what happens next. Update it when the state changes rather than
 adding a second copy.
 
-Last updated: 2026-11-30.
+Last updated: 2026-12-02.
 
 ## What the product is
 
@@ -39,6 +39,24 @@ and after confirm both, so the payout formula is measured, not assumed.
 The opening price was 0.20 because the stakes split 5 to 20. Nothing set that
 price by hand.
 
+That same vault is what the dashboard now shows. `resolver vault-state` reads the
+registered vaults over RPC, writes `markets/vault-state.json`, and the export
+carries it to the page as `window.PULSE_VAULTS`. The read comes back 5 yes / 20
+no, opened at 0.20, settled yes, 25.00 pool, which is the run above. The file
+keeps a `checkedAt` because a page that shows a chain number has to say when it
+looked.
+
+The dashboard renders those rows as they are: pot, both sides, opening odds, and
+a phase with the sentence that explains it (staking, no market yet, launch
+pending, trading, resolving, settled, voided). The live mark is not shown and is
+not invented: pm-AMM stores reserves, not a price, and inverting its curve on the
+page would put an approximation where a measured figure belongs.
+
+The page has no create flow. Opening a pulse is `resolver vault-open`, which
+signs with a keypair, and the dashboard only reads the result. A browser button
+cannot do that without a wallet and the program client, so the fabricated create
+flow was removed instead of faked.
+
 ## Program limits found the hard way
 
 All three come from the deployed pm-AMM program, not from this repo:
@@ -64,28 +82,31 @@ transaction, but any vault already in that state is stuck for the grace period.
 - No real USDC anywhere. The devnet run used a test mint created for the purpose,
   `DAmJXCEBFggX9cKkpYTseaLtrsbnecJ8gZoCGGucfKCJ`, because the published devnet
   mUSDC mint's authority is not ours.
-- The dashboard does not touch any of this yet.
+- The dashboard reads vault state but sends no transaction.
 
 ## What is still fake or stale
 
-- `app/dashboard/index.html` invents PnL with `(Math.random() - 0.47) * stake * 0.004`
-  every 3 seconds and quotes a payout of `100 / score`. Both must go.
-- `app/dashboard/pulse-data.js` on disk trails the published snapshots. It is
-  generated; regenerate rather than hand-edit.
+- The wallet modal has no wallet. The deposit pane no longer prints an address
+  (it used to print an invented one under "Send only SOL to this address"), and
+  withdrawal is disabled. The balance header shows staked total, not a balance.
+- `markets/vault-state.json` is a read, not a subscription. It is only as fresh
+  as the last `resolver vault-state` run, and the page prints `checkedAt` for
+  that reason. Nothing refreshes it on a schedule yet.
+- `app/dashboard/pulse-data.js` on disk trails the published snapshots until the
+  next export. It is generated; regenerate rather than hand-edit.
 - Local regenerated snapshot files can disagree with the published chain for the
   same day (seen on 2026-11-22 through 2026-11-28). The published files are
   canonical because `prevDigest` chains them. Do not overwrite published days
   with a local re-run; the chain breaks.
-- `index-service/snapshots` has no published file for 2026-11-20. The chain skips
-  that day and 2026-11-21 links to 2026-11-19.
 - A leftover devnet test vault from the fast-loop attempt holds 5 yes and 20 no
   and can never launch. Test tokens only, refundable after its 7 day grace.
 
 ## Next steps, in order
 
-1. Wire the dashboard to real vaults. Read the vault and market PDAs over RPC for
-   pot, sides, opening price and mark. Replace the random PnL with the live
-   position, and show why a position is or is not tradeable yet.
+1. ~~Wire the dashboard to real vaults.~~ Done for the rows: `resolver vault-state`
+   reads pot, sides, opening odds and phase from the vault account. Still missing
+   the live mark (deliberate: pm-AMM stores reserves, not a price) and any
+   refresh schedule for `vault-state.json`.
 2. Prove `vault-resolve --spec --trends` on devnet. One vault, one day, no
    `--side`. This is the only step in the loop not yet observed.
 3. Put the rungs in. Three markets per topic per day at 100, 250 and 500 percent,
@@ -94,8 +115,6 @@ transaction, but any vault already in that state is stuck for the grace period.
 4. Handle the two resolution trust gaps before real money: an independent
    challenge window or a multisig resolver. pm-AMM resolution is an admin action
    with no dispute path, and this design makes that explicit rather than hidden.
-5. Empty-pool policy. Below `minTotal` a vault does not launch. The UI must show
-   that as "no market yet" and never as a bet.
 
 ## Rules that already bind this work
 

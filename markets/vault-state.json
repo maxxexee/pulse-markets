@@ -1,0 +1,45 @@
+{
+  "schema": "pulse.vaults/1",
+  "checkedAt": "2026-12-02T00:30:51.508Z",
+  "rpcUrl": "https://api.devnet.solana.com",
+  "programId": "GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y",
+  "vaults": [
+    {
+      "vault": "7q1FnvySyY1mDGQQD2Kpqx2YwS6MtVaNEhxTWqiKHKx",
+      "topic": "Grand Theft Auto VI",
+      "kind": "trend",
+      "epochDay": "2026-12-01",
+      "threshold": 300,
+      "comparison": "above",
+      "note": "devnet end-to-end run recorded in docs/plan.md: 5 yes against 20 no, opened at 0.20, resolved yes, 25 pot claimed",
+      "state": {
+        "vault": "7q1FnvySyY1mDGQQD2Kpqx2YwS6MtVaNEhxTWqiKHKx",
+        "authority": "AQ3T2eBduTxP4efJEJ6dASnFj3REBVyZEKLdT58xCatr",
+        "collateralMint": "DAmJXCEBFggX9cKkpYTseaLtrsbnecJ8gZoCGGucfKCJ",
+        "name": "PULSE GTA VI above 300 on 2026-12-01",
+        "decimals": 6,
+        "commitEndTs": 1795988722,
+        "marketEndTs": 1795992422,
+        "yesTotal": "5000000",
+        "noTotal": "20000000",
+        "stakeTotal": "25000000",
+        "minTotal": "20000000",
+        "commitCount": 2,
+        "launched": true,
+        "priceBps": 2000,
+        "market": "gZBGKW1pf42xXSqEGZKQVbGWkAtNTJw2P6oAxHpzKbY",
+        "winningSide": 1,
+        "settled": true,
+        "payoutPool": "25000000",
+        "paidOut": "25000000",
+        "refunding": false,
+        "voided": false
+      },
+      "error": null,
+      "readout": {
+        "phase": "settled",
+        "reason": "Settled yes from a 25.00 pool. The pot is frozen."
+      }
+    }
+  ]
+}

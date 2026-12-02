@@ -82,9 +82,14 @@ claimed the 25 pot while the 20 claimed nothing. The opening price is the stakes
 not a setting. Settlement reads the same signed epoch as the market record, so
 the chain outcome cannot disagree with it.
 
-The app pages are still a demo: the dashboard quotes an invented payout and a
-random walk for PnL, and reads no chain state. [`docs/plan.md`](docs/plan.md)
-holds the current state, the gaps, and the next steps.
+The dashboard's vault list is read from the chain, not invented. `vault-state`
+takes the hand-written registry in `markets/vaults.json`, reads each vault
+account over RPC, and writes `markets/vault-state.json`; the export carries that
+file to the page, which prints the pot, both sides, the opening odds and a phase
+with its reason, plus the `checkedAt` of the read. There is no wallet, no order
+path and no live mark: pm-AMM stores reserves, not a price.
+[`docs/plan.md`](docs/plan.md) holds the current state, the gaps, and the next
+steps.
 
 Index definition, version `pulse-attention-v6`. The full definition, including
 anchors and weights, is embedded in every snapshot beside its SHA-256
@@ -165,6 +170,7 @@ cd resolver
 node src/cli.ts create  --threshold 55 --comparison above --day 2026-11-20 --signer <base58> \
                         --definition-sha256 <64 hex>   # optional: pin the exact terms
 node src/cli.ts resolve --spec market.json --snapshot ../index-service/snapshots/2026-11-20.json
+node src/cli.ts vault-state   # reads markets/vaults.json, writes markets/vault-state.json
 
 # A discovered topic settles on the signed trend epoch, not the index score.
 node src/cli.ts create  --kind trend --article Grand_Theft_Auto_VI --threshold 300 \
