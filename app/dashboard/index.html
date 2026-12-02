@@ -174,12 +174,16 @@ a{color:inherit;text-decoration:none}
 .wbal{display:flex;justify-content:space-between;align-items:center;padding:20px 24px;border-bottom:1px solid var(--ln)}
 .wbal .bb{font-size:42px;line-height:1}
 .sol{font:12px 'DM Mono';color:var(--sol);background:rgba(153,69,255,.12);border-radius:8px;padding:6px 12px}
-.tabs{position:relative;display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--ln)}
-.tabs::after{content:"";position:absolute;bottom:-1px;left:0;width:33.333%;height:2px;background:#fff;transform:translateX(calc(var(--i,0)*100%));transition:transform .35s var(--ease)}
+.tabs{position:relative;display:grid;grid-template-columns:repeat(2,1fr);border-bottom:1px solid var(--ln)}
+.tabs::after{content:"";position:absolute;bottom:-1px;left:0;width:50%;height:2px;background:#fff;transform:translateX(calc(var(--i,0)*100%));transition:transform .35s var(--ease)}
 .tabs button{height:44px;font-size:13px;font-weight:500;color:var(--mu);transition:color .2s}
 .tabs button[aria-selected=true]{color:#fff}
 .pane{display:none}.pane.on{display:block;animation:in .3s var(--ease)}
 .addr{font:13px/1.6 'DM Mono';word-break:break-all;background:var(--s2);border:1px solid #2c2c2c;border-radius:12px;padding:14px;margin-bottom:12px}
+.srow{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--ln);font-size:13px}.srow:last-of-type{border-bottom:0}
+.srow .mono{color:#ccc}
+.sbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.snote{font-size:12px;line-height:1.6;color:var(--mu);margin-top:14px}
 .hr{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--ln);font:13px 'DM Mono'}.hr:last-child{border:0}
 .amt{padding:28px 24px 20px;text-align:center;border-bottom:1px solid var(--ln)}
 .amt label{display:flex;justify-content:center;align-items:center;margin:8px 0;font:56px/1 'Bebas Neue';cursor:text}
@@ -222,12 +226,13 @@ a{color:inherit;text-decoration:none}
 <symbol id="i-ok" viewBox="0 0 24 24"><path d="m20 6-11 11-5-5"/></symbol>
 <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
 <symbol id="i-markets" viewBox="0 0 24 24"><path d="M20.6 13.4 13 21l-9-9V3h9l7.6 7.6a2 2 0 0 1 0 2.8Z"/><circle cx="7.5" cy="7.5" r="1.2"/></symbol>
+<symbol id="i-cog" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H10a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V10a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></symbol>
 </defs></svg>
 
 <div class="app">
   <div class="main">
     <header class="top">
-      <a class="logo" href="#/" aria-label="Pulse home"><img src="images/logo.png" alt="PULSE" width="87" height="46" decoding="async"></a>
+      <a class="logo" href="#/" aria-label="Pulse home"><img src="../images/logo.png" alt="PULSE" width="87" height="46" decoding="async"></a>
       <form class="search" role="search" onsubmit="return false"><svg class="i"><use href="#i-search"/></svg><input id="q" type="search" placeholder="Search pulses…" aria-label="Search pulses" autocomplete="off"><kbd>/</kbd></form>
       <div class="tr"><div class="tb"><b data-bal></b></div><span class="chip mu" data-plc></span>
         <button class="ava" data-open="wl" aria-label="Open wallet"><span id="ini">M</span></button></div>
@@ -236,6 +241,7 @@ a{color:inherit;text-decoration:none}
       <a href="#/" data-i="0">Portfolio</a>
       <a href="#/trending" data-i="1">Trending</a>
       <a href="#/markets" data-i="2">Live markets</a>
+      <a href="#/settings" data-i="3">Settings</a>
     </nav>
     <section class="scr on" id="dash">
       <div class="wrap"><div class="grid">
@@ -254,6 +260,19 @@ a{color:inherit;text-decoration:none}
           <div class="note">Each vault is read from devnet. A pulse you just opened shows in your positions first.</div></div>
       </div></div>
     </section>
+    <section class="scr" id="settings">
+      <div class="wrap"><div class="grid">
+        <div class="c g4"><div class="ch"><h2 class="lbl">Wallet</h2><span class="mu mono">devnet</span></div>
+          <div class="addr" id="set-addr">Connecting your Pulse wallet...</div>
+          <div class="srow"><span class="mu">Balance</span><span class="mono" data-set-cash>&mdash;</span></div>
+          <div class="srow"><span class="mu">Solana</span><span class="mono" data-set-sol>&mdash;</span></div>
+          <div class="sbtns"><button class="btn o" data-open="wl" data-tab="0">Add funds</button><button class="btn o" data-open="wl" data-tab="1">Withdraw</button></div>
+          <p class="snote">Test tokens only. The wallet service holds the key, so this page never sees it.</p></div>
+        <div class="c g8"><div class="ch"><h2 class="lbl">Activity</h2><span class="cnt" id="set-count"></span></div>
+          <div id="set-act"></div>
+          <p class="snote">Every stake this wallet opened, settled or open. Each row opens the vault on Solscan.</p></div>
+      </div></div>
+    </section>
     <section class="scr" id="feed"></section>
     <section class="scr" id="detail"></section>
     <section class="scr" id="market"></section>
@@ -262,7 +281,7 @@ a{color:inherit;text-decoration:none}
       <a href="#/" data-i="0"><svg class="i"><use href="#i-grid"/></svg>Portfolio</a>
       <a href="#/trending" data-i="1"><svg class="i"><use href="#i-trend"/></svg>Trending</a>
       <a href="#/markets" data-i="2"><svg class="i"><use href="#i-markets"/></svg>Markets</a>
-      <button data-open="wl"><svg class="i"><use href="#i-wallet"/></svg>Wallet</button>
+      <a href="#/settings" data-i="3"><svg class="i"><use href="#i-cog"/></svg>Settings</a>
     </nav>
   </div>
 </div>
@@ -271,14 +290,13 @@ a{color:inherit;text-decoration:none}
 <div class="ov" id="wl" role="dialog" aria-modal="true" aria-labelledby="wl-t"><div class="sh">
   <div class="sh-h"><div class="bb" id="wl-t">WALLET</div><button class="x" data-close aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div>
   <div class="wbal"><div><div class="lbl">Total balance</div><div class="bb" data-bal></div></div><div class="sol" data-sol></div></div>
-  <div class="tabs" id="wtabs" role="tablist"><button role="tab" aria-selected="true" data-t="0">Deposit</button><button role="tab" aria-selected="false" data-t="1">Withdraw</button><button role="tab" aria-selected="false" data-t="2">Activity</button></div>
+  <div class="tabs" id="wtabs" role="tablist"><button role="tab" aria-selected="true" data-t="0">Add funds</button><button role="tab" aria-selected="false" data-t="1">Withdraw</button></div>
   <div class="pad pane on" id="wp0"><div class="lbl" style="margin-bottom:8px">Wallet</div><div class="addr" id="w-addr">Connecting your Pulse wallet...</div>
     <button class="btn p f" id="w-connect">COPY ADDRESS</button><p class="mu" style="text-align:center;margin-top:12px">Devnet only. Test tokens, not real funds. Withdrawals are not enabled.</p></div>
   <div class="pad pane" id="wp1"><div class="fld"><label class="lbl" for="w-d">Destination address</label><input class="in" id="w-d" placeholder="Solana wallet address" autocomplete="off" spellcheck="false"></div>
     <div class="fld"><label class="lbl" for="w-a">Amount (SOL)</label><input class="in" id="w-a" inputmode="decimal" placeholder="0.00" autocomplete="off"></div>
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px"><span class="mu">Available <b data-sol="n"></b></span><button class="cc" id="w-max">MAX</button></div>
     <button class="btn p f" id="w-go" disabled>WITHDRAW SOL</button></div>
-  <div class="pad pane" id="wp2"></div>
 </div></div>
 
 <!-- Trade -->
@@ -429,10 +447,11 @@ const histRow=p=>{const r=pnlOf(p),s=p.state,ph=phaseOfDoc(p);
  const label=r?(r.won?'WON':'LOST'):ph==='settled'?'SETTLED':ph==='voided'?'VOIDED':ph==='staking'?'STAKING':'OPEN';
  return `<a class="row" href="https://solscan.io/account/${esc(p.vault)}?cluster=devnet" target="_blank" rel="noopener"><div class="ri"><div class="rn bb">${esc(p.topic)}</div><div class="mu">${[p.side?p.side.toUpperCase():'',p.amount?usd(p.amount):'',esc(p.epochDay)].filter(Boolean).join(' · ')}</div></div><div class="rp"><div class="mono ${r?(r.pnl>=0?'up':'dn'):'mu'}">${r?signedMoney(r.pnl):label}</div><div class="mono mu">${r?label:(s?'':'UNREAD')}</div></div></a>`};
 // Settled bets and open stakes in one list, the way an exchange shows activity.
-// A closed position is history, so it belongs here rather than beside the open
-// positions as if it were still something to act on.
-function renderActivity(rows){const el=$('#wp2');if(!el)return;
- el.innerHTML=rows.length?`<div class="lbl" style="margin-bottom:8px">Your activity</div>`+rows.map(histRow).join(''):'<div class="empty">No activity yet. Stakes you open show up here.</div>'}
+// A closed position is history, so it belongs on the settings screen rather than
+// beside the open positions as if it were still something to act on.
+function renderActivity(rows){const el=$('#set-act');if(!el)return;
+ el.innerHTML=rows.length?rows.map(histRow).join(''):'<div class="empty">No activity yet. Stakes you open show up here.</div>';
+ const n=$('#set-count');if(n)n.textContent=rows.length?rows.length+(rows.length===1?' entry':' entries'):'empty'}
 function renderPositions(){const all=positions(),closed=all.filter(p=>['settled','voided'].includes(phaseOfDoc(p))),open=all.filter(p=>!closed.includes(p));
  $('#plist').innerHTML=open.length?open.map(posRow).join(''):'<div class="empty">No open positions. Ride or fade a pulse to open one.</div>';
  $('#pcount').textContent=open.length?open.length+' open':'none open';
@@ -614,6 +633,7 @@ function renderTrend(slug){const g=GM[slug];
 function route(){const[a,b]=location.hash.slice(2).split('/');let s='dash',i=0;
  if(a==='trending'){s='feed';i=1}
  else if(a==='markets'){s='markets';i=2}
+ else if(a==='settings'){s='settings';i=3}
  else if(a==='m'&&MK[b]){s='detail';i=parent;renderDetail(b)}
  else if(a==='t'){s='market';i=2;renderMarket(b)}
  else if(a==='g'){s='trend';i=1;renderTrend(b)}
@@ -630,7 +650,9 @@ function openM(id){const o=$('#'+id);opener=document.activeElement;o.classList.a
 function closeM(o){if(!o)return;o.classList.remove('open');opener&&opener.focus&&opener.focus()}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-open],[data-tx],[data-close]');
  if(e.target.classList.contains('ov'))return closeM(e.target);if(!t)return;
- if(t.dataset.open)openM(t.dataset.open);else if(t.dataset.close!==undefined)closeM(t.closest('.ov'));else tx(t.dataset.tx,t.dataset.k)});
+ if(t.dataset.open)openM(t.dataset.open);else if(t.dataset.close!==undefined)closeM(t.closest('.ov'));else tx(t.dataset.tx,t.dataset.k);
+ // Settings sends Add funds and Withdraw to the wallet sheet's own tabs.
+ if(t.dataset.open==='wl'&&t.dataset.tab)wTab(+t.dataset.tab)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeM(topM())});
 let tt;const toast=m=>{const e=$('#toast');e.textContent=m;e.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('show'),3200)};
 
@@ -725,15 +747,19 @@ async function syncWallet(){
  try{const w=await PW().wallet();
   WALLET=w.address;
   $('#w-addr').textContent=WALLET;
+  $('#set-addr').textContent=WALLET;
   $('#w-connect').textContent='COPY ADDRESS';
   $('#ini').textContent=WALLET.slice(0,1).toUpperCase();
   $$('[data-bal]').forEach(e=>e.textContent=usd(w.collateral));
   $$('[data-sol]').forEach(e=>e.textContent=w.sol.toFixed(3)+' SOL');
+  $$('[data-set-cash]').forEach(e=>e.textContent=usd(w.collateral));
+  $$('[data-set-sol]').forEach(e=>e.textContent=w.sol.toFixed(3)+' SOL');
   $$('[data-cash]').forEach(e=>e.textContent=usd(w.collateral));
   // The wallet address is what identifies this account's vaults.
   renderPositions();
  }catch(e){
   $('#w-addr').textContent='Wallet unavailable';
+  $('#set-addr').textContent='Wallet unavailable';
   $$('[data-bal]').forEach(e=>e.textContent='—');$$('[data-sol]').forEach(e=>e.textContent='—');$$('[data-cash]').forEach(e=>e.textContent='—');
   toast(e.message||'The wallet service is unavailable')}}
 $('#w-connect').onclick=async()=>{

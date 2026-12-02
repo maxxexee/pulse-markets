@@ -6,15 +6,16 @@
   <meta name="theme-color" content="#080808" />
   <title>PULSE — Trade What Trends</title>
   <meta name="description" content="PULSE scores cultural attention from measured Wikipedia and Hacker News activity, signs the result once a day, and publishes it as an index you can check." />
-  <link rel="canonical" href="https://maxxexee.github.io/pulse-markets/app/" />
+  <link rel="canonical" href="https://pulse-markets.brimble.app/app/" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="preload" as="image" href="sample.webp" />
+  <link rel="stylesheet" href="dashboard/fonts/fonts.css" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="PULSE" />
   <meta property="og:title" content="PULSE, trade what trends" />
   <meta property="og:description" content="A signed daily attention index on Solana, built from Wikipedia pageviews and Hacker News stories." />
-  <meta property="og:url" content="https://maxxexee.github.io/pulse-markets/app/" />
-  <meta property="og:image" content="https://maxxexee.github.io/pulse-markets/app/sample.webp" />
+  <meta property="og:url" content="https://pulse-markets.brimble.app/app/" />
+  <meta property="og:image" content="https://pulse-markets.brimble.app/app/sample.webp" />
   <meta name="twitter:card" content="summary_large_image" />
 
 
@@ -24,13 +25,18 @@
     }
 
     :root {
-      --void: #080808;
+      --void: #070707;
+      --surface: #0f0f0f;
+      --surface-2: #171717;
       --border: #222222;
-      --text: #E8E4DC;
-      --text-dim: #6B6760;
+      --text: #f4f4f4;
+      --text-dim: #8d8d8d;
       --text-faint: #333230;
-      --font-display: -apple-system, 'SF Pro Display', BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
-      --font-body: -apple-system, 'SF Pro Text', BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+      --up: #46a17a;
+      --dn: #bd6e71;
+      --font-display: 'Bebas Neue', -apple-system, sans-serif;
+      --font-body: 'DM Sans', -apple-system, 'Helvetica Neue', sans-serif;
+      --font-mono: 'DM Mono', ui-monospace, monospace;
     }
 
     html {
@@ -81,11 +87,11 @@
       inset: 0;
       background: linear-gradient(
         to bottom,
-        rgba(8,8,8,0.45) 0%,
-        rgba(8,8,8,0.28) 15%,
-        rgba(8,8,8,0.42) 50%,
-        rgba(8,8,8,0.72) 75%,
-        rgba(8,8,8,0.97) 100%
+        rgba(7,7,7,0.72) 0%,
+        rgba(7,7,7,0.5) 18%,
+        rgba(7,7,7,0.62) 50%,
+        rgba(7,7,7,0.86) 78%,
+        #070707 100%
       );
       z-index: 1;
     }
@@ -111,31 +117,12 @@
     .nav-logo {
       display: flex;
       align-items: center;
-      gap: 9px;
       text-decoration: none;
-    }
-
-    .pulse-dot {
-      width: 5px;
-      height: 5px;
-      border-radius: 50%;
-      background: var(--text);
-      opacity: 0.9;
-      animation: blink 2.4s ease-in-out infinite;
     }
 
     @keyframes blink {
       0%, 100% { opacity: 0.9; }
       50% { opacity: 0.2; }
-    }
-
-    .nav-logo-wordmark {
-      font-family: var(--font-display);
-      font-weight: 300;
-      font-size: 1.5rem;
-      letter-spacing: 0.22em;
-      color: var(--text);
-      text-transform: uppercase;
     }
 
     .nav-links {
@@ -1011,18 +998,8 @@
     .footer-logo {
       display: flex;
       align-items: center;
-      gap: 9px;
       text-decoration: none;
       width: max-content;
-    }
-
-    .footer-logo-wordmark {
-      font-family: var(--font-display);
-      font-weight: 300;
-      font-size: 1.1rem;
-      letter-spacing: 0.22em;
-      color: #ffffff;
-      text-transform: uppercase;
     }
 
     .footer-meta {
@@ -1206,6 +1183,187 @@
       .ticker-track { animation: none !important; }
       .ticker-wrap { overflow-x: auto; }
     }
+
+    /* The dashboard's surface, type and radii, so signing in does not land a
+       visitor on a different-looking product. Palette tokens live in :root;
+       this block covers the radii, labels and accents the rules above set by
+       hand. */
+    .nav-logo img { display: block; height: 46px; width: auto; }
+    .footer-logo img { display: block; height: 34px; width: auto; }
+
+    .nav {
+      padding: 20px 40px;
+      background: linear-gradient(to bottom, rgba(7,7,7,0.92), rgba(7,7,7,0));
+    }
+    .nav-links a {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+    }
+
+    .nav-signin {
+      display: inline-flex;
+      align-items: center;
+      height: 34px;
+      padding: 0 16px;
+      border-radius: 9px;
+      font-family: var(--font-body);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+    }
+
+    /* The collage is texture here, not the message: pushed far down so the
+       headline and nav hold their contrast the way the dashboard does. */
+    .hero-bg { filter: grayscale(1) brightness(0.34) blur(1.5px); }
+
+    .hero-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      color: var(--text-dim);
+    }
+
+    .hero-headline {
+      font-weight: 400;
+      letter-spacing: 0.02em;
+      line-height: 0.98;
+      text-transform: uppercase;
+    }
+
+    .hero-sub {
+      font-size: 0.93rem;
+      line-height: 1.65;
+      color: #c2c2c2;
+      max-width: 44ch;
+    }
+
+    .hero-form {
+      border-radius: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    .hero-input { font-size: 0.9rem; border-right: 1px solid var(--border); }
+
+    .hero-submit {
+      background: #e9e9e9;
+      color: #080808;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+    }
+
+    .hero-submit:hover { background: #ffffff; }
+
+    .waitlist-count,
+    .hero-disclaimer {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-dim);
+    }
+
+    /* The inline tints on these faces came from the old warm palette. */
+    .waitlist-avatars .avatar {
+      background: #171717 !important;
+      border-color: #2c2c2c;
+      color: #a8a8a8;
+    }
+
+    .ticker-label {
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      letter-spacing: 0.12em;
+      color: var(--text);
+    }
+
+    .ticker-item { font-family: var(--font-mono); font-size: 0.72rem; }
+    .trend-move { font-family: var(--font-mono); }
+    .trend-move.up { color: var(--up); }
+    .trend-move.down { color: var(--dn); }
+
+    .section-title { font-size: 1.6rem; letter-spacing: 0.04em; }
+
+    .section-meta {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.06em;
+      color: var(--text-dim);
+    }
+
+    .trend-card {
+      border-radius: 14px;
+      border-color: var(--border);
+      transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.2s;
+    }
+
+    .trend-card:hover { transform: translateY(-4px); border-color: #444444; }
+    .trend-card-name { font-size: 1.25rem; letter-spacing: 0.04em; }
+    .trend-card-sub { font-size: 0.72rem; color: var(--text-dim); }
+
+    .trend-card-badge {
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.08em;
+      border-radius: 99px;
+    }
+
+    .trend-card-badge.hot {
+      background: rgba(189, 110, 113, 0.14);
+      color: var(--dn);
+      border-color: rgba(189, 110, 113, 0.3);
+    }
+
+    .trend-card-move { font-family: var(--font-mono); font-weight: 500; }
+
+    .how-title { font-size: 2.1rem; letter-spacing: 0.04em; }
+    .how-eyebrow { font-family: var(--font-mono); letter-spacing: 0.12em; }
+    .how-grid { gap: 16px; }
+
+    .how-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px 24px 32px;
+    }
+
+    .how-card:first-child,
+    .how-card:last-child { border-radius: 16px; }
+
+    .how-card:hover { background: var(--surface-2); }
+    .how-step { font-size: 3.4rem; color: #242424; letter-spacing: 0.02em; }
+    .how-card:hover .how-step { color: var(--text); }
+    .how-card-title { font-size: 1.35rem; letter-spacing: 0.04em; }
+    .how-card-body { font-size: 0.85rem; color: var(--text-dim); }
+
+    .how-card-action {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      letter-spacing: 0.08em;
+      color: var(--text-dim);
+    }
+
+    .modal { border-radius: 18px; }
+    .modal-img-title { font-size: 1.9rem; letter-spacing: 0.04em; }
+
+    .modal-tag,
+    .modal-move,
+    .modal-stat-label,
+    .modal-stat-val { font-family: var(--font-mono); }
+
+    .modal-btn-primary,
+    .modal-btn-secondary { border-radius: 9px; }
+
+    .modal-btn-primary { font-weight: 600; letter-spacing: 0.09em; }
+
+    .footer-col-title { font-family: var(--font-mono); letter-spacing: 0.08em; }
+    .footer-meta,
+    .footer-legal { font-family: var(--font-mono); }
+
+    @media (max-width: 768px) {
+      .nav { padding: 18px 20px; }
+      .nav-logo img { height: 38px; }
+      .hero-headline { font-size: clamp(2.9rem, 12vw, 4.2rem); }
+    }
   </style>
 </head>
 <body>
@@ -1214,9 +1372,8 @@
     <div class="hero-bg"></div>
 
     <nav class="nav">
-      <a href="./index.html" class="nav-logo">
-        <span class="pulse-dot"></span>
-        <span class="nav-logo-wordmark">Pulse</span>
+      <a href="./index.html" class="nav-logo" aria-label="Pulse home">
+        <img src="images/logo.png" alt="PULSE" width="87" height="46" decoding="async" />
       </a>
 
       <ul class="nav-links">
@@ -1330,9 +1487,8 @@
       <div class="footer-top">
 
         <div class="footer-brand">
-          <a href="./index.html" class="footer-logo">
-            <span class="pulse-dot"></span>
-            <span class="footer-logo-wordmark">Pulse</span>
+          <a href="./index.html" class="footer-logo" aria-label="Pulse home">
+            <img src="images/logo.png" alt="PULSE" width="64" height="34" decoding="async" />
           </a>
           <div>
             <div class="footer-meta">
