@@ -255,8 +255,8 @@ a{color:inherit;text-decoration:none}
   <div class="sh-h"><div class="bb" id="wl-t">WALLET</div><button class="x" data-close aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div>
   <div class="wbal"><div><div class="lbl">Total balance</div><div class="bb" data-bal></div></div><div class="sol" data-sol></div></div>
   <div class="tabs" id="wtabs" role="tablist"><button role="tab" aria-selected="true" data-t="0">Deposit</button><button role="tab" aria-selected="false" data-t="1">Withdraw</button><button role="tab" aria-selected="false" data-t="2">History</button></div>
-  <div class="pad pane on" id="wp0"><div class="lbl" style="margin-bottom:8px">Wallet</div><div class="addr" id="w-addr">No wallet connected</div>
-    <button class="btn p f" id="w-connect">CONNECT WALLET</button><p class="mu" style="text-align:center;margin-top:12px">Devnet only. The page builds the transaction and your wallet signs it; no key is ever sent here.</p></div>
+  <div class="pad pane on" id="wp0"><div class="lbl" style="margin-bottom:8px">Wallet</div><div class="addr" id="w-addr">Connecting your Pulse wallet...</div>
+    <button class="btn p f" id="w-connect">COPY ADDRESS</button><p class="mu" style="text-align:center;margin-top:12px">Devnet only. Pulse holds this wallet's key so it works with your Pulse account; it holds test tokens, not funds. Withdrawal is not wired.</p></div>
   <div class="pad pane" id="wp1"><div class="fld"><label class="lbl" for="w-d">Destination address</label><input class="in" id="w-d" placeholder="Solana wallet address" autocomplete="off" spellcheck="false"></div>
     <div class="fld"><label class="lbl" for="w-a">Amount (SOL)</label><input class="in" id="w-a" inputmode="decimal" placeholder="0.00" autocomplete="off"></div>
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px"><span class="mu">Available <b data-sol="n"></b></span><button class="cc" id="w-max">MAX</button></div>
@@ -290,7 +290,7 @@ a{color:inherit;text-decoration:none}
     <pre class="cr-out" id="cr-out"></pre>
     <button class="btn w f" id="cr-go" disabled>CREATE PULSE</button>
     <div class="pair" style="margin-top:10px"><button class="btn o f" id="cr-copy">COPY COMMAND</button><button class="btn glass f" data-close>CLOSE</button></div>
-    <p class="mu" style="margin-top:12px">Connect a wallet and this opens the vault on devnet, with the resolver named so the signed snapshot settles it. Without a wallet it checks the same rules and prints the resolver command instead.</p>
+    <p class="mu" style="margin-top:12px">Your Pulse wallet opens the vault on devnet, with the resolver named so the signed snapshot settles it. Without a wallet service it checks the same rules and prints the resolver command instead.</p>
   </div>
 </div></div>
 
@@ -299,11 +299,14 @@ a{color:inherit;text-decoration:none}
 <script src="pulse-rules.js"></script>
 <script src="pulse-tx.js"></script>
 <script src="pulse-data.js"></script>
+<script src="wallet-config.js"></script>
+<script type="module" src="wallet-client.js"></script>
 <script>
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const usd=n=>'$'+Math.abs(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
 const ic=n=>`<svg class="i"><use href="#i-${n}"/></svg>`;
+function PW(){if(!window.PulseWallet)throw new Error('Sign in to use your Pulse wallet.');return window.PulseWallet}
 
 // ── data: real PULSE index constituents (pulse-data.js); trading state below is demo
 const IX=((window.PULSE_INDEX||{}).snapshot||window.PULSE_INDEX||{}),HIST=window.PULSE_INDEX_HISTORY||[],MKTS=window.PULSE_MARKETS||[];
@@ -488,7 +491,7 @@ function renderMarket(slug){const x=MKTS.find(y=>mktSlug(y.spec)===slug);
   <div class="hun"><div class="ava">${esc(s.signer.slice(0,1).toUpperCase())}</div><div><div class="mono" style="font-size:13px">${esc(s.definitionId)}</div><div class="mu">signed spec · ${esc(s.epochDay)}</div></div><div class="mono up">${x.epochScore==null?'—':x.epochScore.toFixed(2)}</div></div>
   <div class="pair"><button class="btn w" data-tx="ride" data-k="${k}">${ic('up')}RIDE</button><button class="btn o" data-tx="fade" data-k="${k}">${ic('dn')}FADE</button></div>
   <div class="timer"><div class="lbl">Epoch closes in</div><div class="bb" data-end="${m.end}">${clock(m.end)}</div></div>
-  <div class="note">RIDE stakes yes, FADE stakes no. Both send a devnet transaction your wallet signs.</div></div></div>`}
+  <div class="note">RIDE stakes yes, FADE stakes no. Both are signed by your Pulse account's devnet wallet.</div></div></div>`}
 
 function renderDetail(k){const m=MK[k],sc=m.level>=2?'up':m.level<1.1?'dn':'mu',eh=EH(k);
  $('#detail').innerHTML=`<div ${ph(m,'dh')}><b style="font-size:120px">${ini(m)}</b><button class="back" id="back" aria-label="Back">${ic('back')}</button><div class="hc"><div class="eyebrow"><i class="live"></i>Constituent #${m.rk} · ${esc(m.day)}</div><h1 class="ht bb">${esc(m.t)}</h1>
@@ -604,16 +607,16 @@ function crReport(r, vault, signature){
 CR.go.onclick=async()=>{const r=crCheck();if(!r||!r.ok)return;
  const topic=r.article.replaceAll('_',' ').replaceAll('"',''),day=crDay(),threshold=CR.th.value.trim();
  const name=`PULSE ${topic} ${crCmp} ${threshold || 0} on ${day}`;
- if(!(TX&&WALLET)){
+ if(!WALLET){
   CR.out.textContent=`node src/cli.ts vault-open --name "${name}" --commit-secs 3600 --market-secs 86400 --min-total 20 --lp-bps 5000`+
    `\n\n${crCommands(r,'<address>')}`+
    `\n\nPulse id: ${r.articleId}`;
   CR.out.classList.add('on');
-  toast('Connect a wallet to open this pulse on chain.');
+  toast('Sign in to open this pulse on chain.');
   return}
  const go=CR.go,label=go.textContent;go.disabled=true;go.textContent='SENDING...';
  try{
-  const opened=await TX.openPulse({name,commitSecs:300,marketSecs:86400,minTotal:20,lpBps:5000,resolver:TX.RESOLVER_AUTHORITY});
+  const opened=await PW().create({name,commitSecs:300,marketSecs:86400,minTotal:20,lpBps:5000});
   const entry=crReport(r,opened.vault,opened.signature);
   rememberVault({vault:opened.vault,topic,epochDay:day,threshold:Number(threshold)||0,comparison:crCmp});
   CR.v.innerHTML=`<span class="good">Open on devnet: <a href="${opened.explorer}" target="_blank" rel="noopener">${opened.signature.slice(0,18)}...</a></span>`+
@@ -640,24 +643,27 @@ function hist(){$('#wp2').innerHTML=S.hist.length?S.hist.map(h=>`<div class="hr"
 $('#w-go').onclick=()=>{toast('Withdrawal is not wired. This page signs vault creation and stakes only.')};
 hist();
 
-// ── wallet: the page builds the transaction, the wallet signs it
+// ── wallet: the wallet service signs for the signed-in account
 async function syncWallet(){
- if(!TX)return;
- WALLET=TX.connectedAddress();
- $('#w-addr').textContent=WALLET||'No wallet connected';
- $('#w-connect').textContent=WALLET?'RECONNECT':'CONNECT WALLET';
- $('#ini').textContent=WALLET?WALLET.slice(0,1).toUpperCase():'M';
- if(!WALLET){$$('[data-bal]').forEach(e=>e.textContent='—');$$('[data-sol]').forEach(e=>e.textContent='—');$$('[data-cash]').forEach(e=>e.textContent='—');return}
- try{const b=await TX.balances(WALLET);
-  $$('[data-bal]').forEach(e=>e.textContent=usd(b.collateral));
-  $$('[data-sol]').forEach(e=>e.textContent=b.sol.toFixed(3)+' SOL');
-  $$('[data-cash]').forEach(e=>e.textContent=usd(b.collateral))}
- catch(e){$$('[data-cash]').forEach(x=>x.textContent='unread from devnet')}}
+ WALLET=null;
+ try{const w=await PW().wallet();
+  WALLET=w.address;
+  $('#w-addr').textContent=WALLET;
+  $('#w-connect').textContent='COPY ADDRESS';
+  $('#ini').textContent=WALLET.slice(0,1).toUpperCase();
+  $$('[data-bal]').forEach(e=>e.textContent=usd(w.collateral));
+  $$('[data-sol]').forEach(e=>e.textContent=w.sol.toFixed(3)+' SOL');
+  $$('[data-cash]').forEach(e=>e.textContent=usd(w.collateral));
+ }catch(e){
+  $('#w-addr').textContent='Wallet unavailable';
+  $$('[data-bal]').forEach(e=>e.textContent='—');$$('[data-sol]').forEach(e=>e.textContent='—');$$('[data-cash]').forEach(e=>e.textContent='—');
+  toast(e.message||'The wallet service is unavailable')}}
 $('#w-connect').onclick=async()=>{
- if(!TX){toast('The transaction bundle is missing from this copy.');return}
- try{await TX.connect();await syncWallet();toast('Wallet connected: '+short(WALLET))}
- catch(e){toast(e.message||'Wallet connection failed')}};
-syncWallet();
+ if(!WALLET){await syncWallet();return}
+ try{await navigator.clipboard.writeText(WALLET);toast('Wallet address copied')}
+ catch(e){toast('Copy failed; select the address')}};
+addEventListener('pulse-wallet-ready',syncWallet);
+if(window.PulseWallet)syncWallet();
 
 // ── trade
 const T={side:'ride',k:'',mode:'none',vault:null,view:null},ta=$('#tx-a');
@@ -686,7 +692,7 @@ async function armLaunch(vault){
    btn.disabled=left>0;btn.textContent=left>0?`OPENS IN ${left}s`:'LAUNCH PULSE';if(left<=0)clearInterval(launchTimer)};
   tick();launchTimer=setInterval(tick,1000);
   btn.onclick=async()=>{btn.disabled=true;btn.textContent='LAUNCHING...';
-   try{const r=await TX.launch(vault);btn.textContent='LAUNCHED';
+   try{const r=await PW().launch(vault);btn.textContent='LAUNCHED';
     $('#tx-sa').insertAdjacentHTML('beforeend',`<br><a href="${r.explorer}" target="_blank" rel="noopener">launch tx ${r.signature.slice(0,24)}...</a>`);
     toast('Pulse launched at the stake-implied odds')}
    catch(e){btn.textContent='LAUNCH PULSE';btn.disabled=false;toast(e.message||'Launch failed')}};
@@ -704,8 +710,8 @@ $('#tx-ok').onclick=async()=>{
   if(k.startsWith('t--')){toast(`${n} settles from the signed snapshot, so no vault stakes it.`);return}
   if(T.view){toast(`${n} is an index constituent, so a pulse on it is refused.`);return}
   toast('No vault is attached to this row.');return}
- if(!TX){toast('The transaction bundle is missing from this copy.');return}
- if(!WALLET){toast('Connect a wallet first.');$('#w-connect').click();return}
+ if(!TX){toast('The chain reads are missing from this copy.');return}
+ if(!WALLET){toast('Sign in to use your Pulse wallet.');return}
  if(!(amount>0)){toast('Enter an amount to stake.');return}
  const ok=$('#tx-ok'),label=ok.textContent;ok.disabled=true;ok.textContent='SENDING...';
  try{
@@ -713,11 +719,11 @@ $('#tx-ok').onclick=async()=>{
   if(T.mode==='open'){
    const view=T.view,topic=view.n,day=view.day;
    if(!day){toast('This topic has no board day to settle on.');return}
-   const opened=await TX.openPulse({name:`PULSE ${topic} above 100 on ${day}`,commitSecs:300,marketSecs:86400,minTotal:20,lpBps:5000,resolver:TX.RESOLVER_AUTHORITY});
+   const opened=await PW().create({name:`PULSE ${topic} above 100 on ${day}`,commitSecs:300,marketSecs:86400,minTotal:20,lpBps:5000});
    vault=opened.vault;signatures.push(opened.signature);
    rememberVault({vault,topic,epochDay:day,threshold:100,comparison:'above'});
   }
-  const stake=await TX.bet(vault,side,amount);signatures.push(stake.signature);
+  const stake=await PW().stake(vault,side,amount);signatures.push(stake.signature);
   txDone(vault,signatures,side,amount);
  }catch(e){toast(e.message||'The transaction failed')}
  finally{ok.textContent=label;ok.disabled=false}};

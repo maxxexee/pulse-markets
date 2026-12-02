@@ -3,6 +3,29 @@ import { defineConfig } from "@neon/config/v1";
 export default defineConfig({
   // Declare your Neon services here
   auth: true,
+  functions: {
+    /**
+     * The custodial devnet wallet for a signed-in Pulse account.
+     *
+     * The two secrets are read from the deploying environment and never
+     * committed. The mint and the resolver are public addresses, pinned here so
+     * a deploy cannot silently point the service at another mint or resolver.
+     */
+    wallet: {
+      name: "pulse wallet",
+      source: "wallet-service/src/index.ts",
+      env: {
+        PULSE_WALLET_KEY: { value: process.env.PULSE_WALLET_KEY, required: true },
+        PULSE_SPONSOR_KEY: { value: process.env.PULSE_SPONSOR_KEY, required: true },
+        PULSE_COLLATERAL_MINT: "FLPyUfeBk3fviNUYm1GvZXqEZrPap1DMbKpVaZThiznc",
+        PULSE_COLLATERAL_DECIMALS: "6",
+        PULSE_RESOLVER: "HtKksj7hpYiHRcUt2ET21JD8V47B16ztYcs84HUv6dLP",
+        PULSE_DEMO_LAMPORTS: "50000000",
+        PULSE_DEMO_TOKENS: "50000000",
+        PULSE_MAX_STAKE: "1000000000",
+      },
+    },
+  },
   // Branch policy: per-branch tuning
   branch: (branch) => {
     if (branch.isDefault) {

@@ -52,10 +52,49 @@ pending, trading, resolving, settled, voided). The live mark is not shown and is
 not invented: pm-AMM stores reserves, not a price, and inverting its curve on the
 page would put an approximation where a measured figure belongs.
 
-The page has no create flow. Opening a pulse is `resolver vault-open`, which
-signs with a keypair, and the dashboard only reads the result. A browser button
-cannot do that without a wallet and the program client, so the fabricated create
-flow was removed instead of faked.
+The page builds vault creation, stakes and launch itself: the three
+instructions are encoded against the published IDL in
+`index-service/src/app/pulse-tx.ts`, because the SDK cannot be bundled for a
+browser, and `resolver/test/pulse-tx.test.ts` compares those bytes, the account
+list and every PDA against the SDK. A wallet signs them. The page resolves
+nothing, settles nothing and moves no funds out. Opening from the page names
+`HtKksj7hpYiHRcUt2ET21JD8V47B16ztYcs84HUv6dLP` as the resolver.
+
+### Proven on 2026-12-02: settlement from the signed trend epoch
+
+The step left open below ran on devnet through the same CLI, with a test mint
+created for it, `FLPyUfeBk3fviNUYm1GvZXqEZrPap1DMbKpVaZThiznc` (6 decimals,
+100.00 held by the wallet):
+
+| Step | Result |
+| --- | --- |
+| `vault-open` | vault `7H9iVcGmYjSXhkqycUeSbf9ZFmRcmcm6QWKK3hFwiVVF`, 240s stake window, 3600s market, min 20 |
+| `vault-bet` yes 5 | `2d6JYu2QKV8WJDGS2kknENWnuuxnBTqHhBjLyd9gGbeNm3RTWtW34YFsd9Zcj9R8mMvLD4G9vV1uy1sqUps7DTjY` |
+| `vault-bet` no 20 | `2evgyiuGHKvDVfCG4s88caHYhUwiv8GTz24EtsEojqdSfnHZGchWhNgAwB6hxPMyqfzxwYuGonwmrG9CH1Cx9ke3` |
+| `vault-launch` | market `4Wm4oJLZPz14uhum3K3wwQHoeHxpUVtTBSe71uX7SDfu`, opened at 0.20 |
+| `vault-resolve` before `end_ts` | refused, `MarketNotExpired` 6003 |
+| `vault-resolve --kind trend --spec ... --trends ...` | yes, `4G7L1AcYtoejx58RL9ms8XRPkAWKMQZjasKdJBtMwu3jFp1AmfV1v1n5ZqThJbXydm8MiTj7MhnJZweR1YwAUhPW` |
+| `vault-settle` | `4awGrchzV5b1KvfpsGXMHoBJT6Xyk3narVUZEw6URavTvg8mJvPbZKS3uHkvatNMiZSFjMmBrf5xa3FXMF9H66Tp` |
+| `vault-claim` | `5n2vxYErHkhfkbHHphRmaHqXSqcyEDwigFExbqgCQDj4LhgmpWyiyQA3EUPiYJfEpLs62upDUM7AcAQcza4fdoJV` |
+
+No `--side` was passed. The terms were
+`markets/trend-michael-caine-above-20000-2026-12-01.json`: Michael Caine above
+20000 percent momentum on 2026-12-01, pinned to the `discovery-v1` digest and
+the signer `BDFyypNLd5eGdxSjtCUGasgjZm1MFU6WBAbpt1c6ncmc`. The outcome was
+computed from `index-service/snapshots/trends/2026-12-01.json`, which lists
+2,148,566 views over 7 baseline days and a momentum of 29252.6, above 20000.
+
+Before and after read back from the vault: yes 5 against no 20, opened at
+0.20, `winningSide` 1, settled, pool 25.00, paid out 25.00. The wallet's
+token balance was 100.00 before the stakes, 75.00 while the market ran, and
+100.00 after the claim, so the pot paid and the losing 20.00 was kept.
+
+The first `vault-open` in this run went to the default collateral mint
+`3WQ8hCqTNwjrh8WzE2XyoZoUrd1miPcwWfMkmFPUMEWZ` because
+`PULSE_USDC_MINT` was not set. This wallet holds none of that mint, so the
+stake failed with insufficient funds. That vault,
+`53qgvAda353WMxdkxVa7aKPBmfuyPYUXqirrtMxLFWsH`, holds no stake and cannot
+be staked into from this wallet.
 
 ## Program limits found the hard way
 
@@ -75,20 +114,60 @@ transaction, but any vault already in that state is stuck for the grace period.
 
 ## Not proven
 
-- `vault-resolve --spec ... --trends ...` settles from the signed snapshot and
-  reuses the same decision as `resolve`. It typechecks and the decision function
-  is covered by tests, but it has not been run against a chain. The devnet run
-  used `--side yes`.
-- No real USDC anywhere. The devnet run used a test mint created for the purpose,
-  `DAmJXCEBFggX9cKkpYTseaLtrsbnecJ8gZoCGGucfKCJ`, because the published devnet
-  mUSDC mint's authority is not ours.
-- The dashboard reads vault state but sends no transaction.
+- No real USDC anywhere. Each devnet run used a test mint created for the
+  purpose: `DAmJXCEBFggX9cKkpYTseaLtrsbnecJ8gZoCGGucfKCJ` for the 2026-11-29
+  run and `FLPyUfeBk3fviNUYm1GvZXqEZrPap1DMbKpVaZThiznc` for the 2026-12-02
+  one. The wallet that owns the 11-29 vault and mint,
+  `AQ3T2eBduTxP4efJEJ6dASnFj3REBVyZEKLdT58xCatr`, is not on this machine.
+- A market created before its settlement day ends and resolved after it. The
+  2026-12-02 run created the terms after 2026-12-01 had closed, because that
+  was the only signed trend epoch available. The settlement path is proven;
+  that ordering is not.
+- A pulse opened from the page and resolved by its named resolver,
+  `HtKksj7hpYiHRcUt2ET21JD8V47B16ztYcs84HUv6dLP`. No key for that address is
+  in this repo, so that path has not been run end to end.
+
+## Wallet service
+
+A signed-in account gets a devnet wallet without installing anything: the
+`wallet` Neon Function provisions a keypair on first view, seals the secret with
+AES-256-GCM bound to the account id, and signs creation, stakes and launch
+server-side. The page sends `{vault, side, amount}` or `{vault}`; it cannot send
+a transaction or a key. CORS is an allow-list, and the Neon Auth JWT is checked
+against the branch's JWKS before any row is read.
+
+The 2026-12-02 run through the real handler, store and chain, on devnet:
+
+- two accounts provisioned and funded from the sponsor (0.05 SOL and 50 test
+  collateral each),
+- pulse `GNobggFdUrBnih7o7rwmbRn7FV3Q73CLqDxXwug5dczo` created, both sides staked
+  5, then launch
+  `3m18ZBzALBNNHgCZEuE8BQVFZuVL7EKwrZpKUyfxD8f9YAg8j26hepcPnreH4C2iBxA6HrvVYhk3d4UGSViWJsLR`,
+  market `8pjYKsEUj7YCTWu4FoiqxLUjw7fZxyz1z2LPLoFeTrLB`, `launched` true,
+  `priceBps` 5000.
+
+Deploy with the wallet secrets in the environment:
+
+```
+PULSE_WALLET_KEY=<32 random bytes, base64>
+PULSE_SPONSOR_KEY=<sponsor secret key, base64>
+neon deploy --env .env.local
+```
+
+Keep `PULSE_WALLET_KEY` stable: it seals every stored secret, so rotating it
+makes the existing wallets unreadable. `neon.ts` declares the function and pins
+the test mint and resolver. The export
+writes `PULSE_WALLET_URL` into `dashboard/wallet-config.js`; until that variable
+is set, the site publishes without a wallet and says so instead of failing the
+index. The JWT check has not been run against a real Neon Auth token: the Neon
+CLI is not signed in on this machine, so no function is deployed yet.
 
 ## What is still fake or stale
 
-- The wallet modal connects a real wallet (Phantom or Solflare) and prints its
-  devnet balances, but withdrawal is still disabled: the page builds vault
-  creation, stakes and launch only. Nothing here moves funds out.
+- The dashboard wallet is custodial: a Neon Function holds the key of each
+  signed-in account's devnet wallet and signs creation, stakes and launch. The
+  page only sends intents. Withdrawal is still disabled, so nothing moves funds
+  out, and the wallet holds test tokens only.
 - `markets/vault-state.json` is a read, not a subscription. It is only as fresh
   as the last `resolver vault-state` run, and the page prints `checkedAt` for
   that reason. Nothing refreshes it on a schedule yet.
@@ -108,8 +187,8 @@ transaction, but any vault already in that state is stuck for the grace period.
    reads pot, sides, opening odds and phase from the vault account. Still missing
    the live mark (deliberate: pm-AMM stores reserves, not a price) and any
    refresh schedule for `vault-state.json`.
-2. Prove `vault-resolve --spec --trends` on devnet. One vault, one day, no
-   `--side`. This is the only step in the loop not yet observed.
+2. ~~Prove `vault-resolve --spec --trends` on devnet.~~ Done 2026-12-02, see
+   the run above: one vault, one day, no `--side`.
 3. Put the rungs in. Three markets per topic per day at 100, 250 and 500 percent,
    each its own vault. Without rungs, a saturated top market is dead for the rest
    of the day.

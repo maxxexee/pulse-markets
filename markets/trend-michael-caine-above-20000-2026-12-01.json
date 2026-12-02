@@ -1,0 +1,15 @@
+{
+  "kind": "trend-momentum",
+  "definitionId": "discovery-v1",
+  "definitionSha256": "e250e2deca5505f8d4bdc2ca36a8cc567111e767c26c25283eb50f2579651fe0",
+  "signer": "BDFyypNLd5eGdxSjtCUGasgjZm1MFU6WBAbpt1c6ncmc",
+  "article": "Michael_Caine",
+  "topic": "Michael Caine",
+  "threshold": 20000,
+  "comparison": "above",
+  "epochDay": "2026-12-01",
+  "minViews": 20000,
+  "minBaselineDays": 3,
+  "createdAt": "2026-12-02T16:00:00.000Z",
+  "id": "8645f1179c9e710dcd0ba1e24504d35656eb5b96f4297c69544a6c5e1633d264"
+}

@@ -28,8 +28,9 @@ Example market:
    once the epoch closes. Resolution rules and the dispute window are written
    into the market metadata at creation time.
 3. **Markets UI.** The market list with each spec's terms and a settlement
-   preview against the published snapshot. Read only in this version: no wallet,
-   no orders, because there is nothing on chain to trade against yet.
+   preview against the published snapshot. Each signed-in account gets a
+   provisioned devnet wallet, and the wallet function signs its stakes and
+   launches; withdrawal is not wired.
 
 ## Repo layout
 
@@ -38,6 +39,7 @@ packages/
   index-core/    published terms, scoring, snapshot and verification shared by
                  the index service and the resolver
 index-service/   index computation, signed epoch snapshots, public pages
+wallet-service/  custodial devnet wallet: one keypair per signed-in account
 app/             landing page and markets front end, served at /app/
 resolver/        market factory and settlement
 markets/         published market specs, one JSON file each
@@ -89,15 +91,17 @@ file to the page, which prints the pot, both sides, the opening odds and a phase
 with its reason, plus the `checkedAt` of the read. pm-AMM stores reserves, not a
 price, so there is no live mark and none is invented.
 
-The page also sends transactions. Connect a wallet and RIDE or FADE stakes that
-side of the pulse, opening the vault first when the topic has no pulse yet; both
-buttons return the signature and a Solscan link. Creating a pulse from the form
-runs the same check as every other caller, then opens the vault on devnet with
-the resolver named, so the outcome still comes from the signed snapshot and not
-from whoever clicked. The instructions are encoded in
-`index-service/src/app/pulse-tx.ts`, and `resolver/test/pulse-tx.test.ts` builds
-the same three through the SDK and compares the bytes, the account list and the
-PDA derivations.
+The page also sends transactions, but it never holds a key. A signed-in account
+asks the `wallet` Neon Function for its provisioned devnet wallet, then sends
+intents: RIDE or FADE stakes that side of a pulse, opening the vault first when
+the topic has no pulse yet; both buttons return the signature and a Solscan
+link. Creating a pulse runs the same check as every other caller, then opens the
+vault on devnet with the resolver named, so the outcome still comes from the
+signed snapshot and not from whoever clicked. The service builds and signs every
+transaction; the page sends a vault, a side and an amount, never a transaction
+or a key. The instruction encoders live in `packages/pm-amm-tx`, and
+`resolver/test/pulse-tx.test.ts` builds the same three through the SDK and
+compares the bytes, the account list and the PDA derivations.
 
 What the page does not do: resolve or settle (that reads the signed epoch, so it
 stays in the resolver CLI), withdrawals, and any mainnet path. Devnet only.

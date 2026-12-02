@@ -324,6 +324,7 @@ async function vaultStep(
       ...(resolver === undefined ? {} : { resolver }),
     });
     process.stdout.write(`${JSON.stringify(vault, null, 2)}\n`);
+    return;
   }
   const vault = required(values, 'vault');
   const config = chainConfigFromEnv(process.env);

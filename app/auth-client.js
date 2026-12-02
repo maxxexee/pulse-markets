@@ -80,6 +80,19 @@ export function signInWithGoogle() {
   );
 }
 
+/**
+ * Mints the short-lived token the wallet service verifies.
+ *
+ * Neon Auth keeps the session; this only reads its bearer token, so the page
+ * never sees a wallet key.
+ */
+export function getToken() {
+  return run(
+    () => client.getSession(),
+    (data) => ({ ok: true, token: data?.session?.token ?? null }),
+  );
+}
+
 export function getCurrentUser() {
   return run(
     () => client.getSession(),
