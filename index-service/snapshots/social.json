@@ -1,6 +1,6 @@
 {
   "schema": "pulse.social.panel/2",
-  "fetchedAt": "2026-12-02T23:25:31.587Z",
+  "fetchedAt": "2026-12-02T23:28:58.541Z",
   "query": "(\"Jensen Huang\" OR Nvidia OR OpenAI OR \"Sam Altman\" OR Anthropic OR \"Elon Musk\" OR Solana) lang:en",
   "settlementWeight": 0,
   "posts": [
@@ -704,6 +704,16 @@
           "source": "bluesky"
         },
         {
+          "id": "at://did:plc:3i4ezbrmg4mxm5l4eaijajq2/app.bsky.feed.post/3n3g7yueo722n",
+          "author": "mary1kathy.bsky.social",
+          "text": "NVIDIA is the new Iran Contra. Convince me I’m wrong!",
+          "createdAt": "2026-11-29T03:00:07.969Z",
+          "likes": 776,
+          "views": null,
+          "url": "https://bsky.app/profile/mary1kathy.bsky.social/post/3n3g7yueo722n",
+          "source": "bluesky"
+        },
+        {
           "id": "at://did:plc:pnx2fjuannbdpy3337ggthpp/app.bsky.feed.post/3n3oxz6hx722z",
           "author": "peark.es",
           "text": "Congress is *pissed* (Meeks is D, NY-05, Ranking Member on Foreign Affairs) *REP. MEEKS: NEW CONGRESS TO HOLD MORE NVIDIA HEARINGS IN 2027 *MEEKS: NEXT NVIDIA HEARINGS TO BE PUBLIC *MEEKS: WE WILL COMPARE TETER'S AND HUANG'S TESTIMONIES *NVIDIA SHARES EXTEND DROP AFTER COMMENTS FROM REP. MEEKS",
@@ -774,16 +784,6 @@
           "source": "bluesky"
         },
         {
-          "id": "at://did:plc:vnpzk7bvjpv3l4kxqw2z4thg/app.bsky.feed.post/3n3mlxllt7sgh",
-          "author": "katie0martin.ft.com",
-          "text": "uwu smol beans over at [[[checks notes]]] Nvidia",
-          "createdAt": "2026-12-01T15:50:08.547Z",
-          "likes": 166,
-          "views": null,
-          "url": "https://bsky.app/profile/katie0martin.ft.com/post/3n3mlxllt7sgh",
-          "source": "bluesky"
-        },
-        {
           "id": "at://did:plc:sgti3jsgu3luif24tokvth3a/app.bsky.feed.post/3n3p4sh54ak2u",
           "author": "joshtpm.bsky.social",
           "text": "JD Vance’s Role in the Nvidia Affair Revealed in Closed Door Testimony talkingpointsmemo.com/news/jd-vanc...",
@@ -806,7 +806,7 @@
       ],
       "totals": {
         "posts": 24,
-        "likes": 23179,
+        "likes": 23789,
         "views": 0
       }
     },
@@ -1457,13 +1457,13 @@
           "source": "bluesky"
         },
         {
-          "id": "at://did:plc:2yic3k6fcbmgwo43irk63pvs/app.bsky.feed.post/3n3ihf43e2k2w",
-          "author": "walmsley.bsky.social",
-          "text": "yeah to the degree that the maximal bull case for anthropic is right \"anthropic\" as a company is not going to meaningfully exist",
-          "createdAt": "2026-11-30T00:17:34.379Z",
-          "likes": 27,
+          "id": "at://did:plc:gw7tgw4tidntjbjwtdvxszwh/app.bsky.feed.post/3n3kkrxm4ak2c",
+          "author": "ruiners.bsky.social",
+          "text": "Anthropic has the best marketing department ever.",
+          "createdAt": "2026-11-30T20:23:46.594Z",
+          "likes": 19,
           "views": null,
-          "url": "https://bsky.app/profile/walmsley.bsky.social/post/3n3ihf43e2k2w",
+          "url": "https://bsky.app/profile/ruiners.bsky.social/post/3n3kkrxm4ak2c",
           "source": "bluesky"
         },
         {
@@ -1479,7 +1479,7 @@
       ],
       "totals": {
         "posts": 24,
-        "likes": 19942,
+        "likes": 19934,
         "views": 0
       }
     },
@@ -1769,6 +1769,16 @@
           "source": "bluesky"
         },
         {
+          "id": "at://did:plc:hlod3gl5ewwglnr4yarddcrk/app.bsky.feed.post/3n3lzahn4cl2o",
+          "author": "btcwhalealerts.com",
+          "text": "🟢 7.45M USDC ($7.5M) ← Binance To 8DfHuY…m8hU. Could head to Kamino or MarginFi for yield — Solana lending TVL is rising. ◎ https://swisswhaleintelligence.com/sol/ #Solana #USDC #Crypto",
+          "createdAt": "2026-12-01T10:15:05.195583+00:00",
+          "likes": 1,
+          "views": null,
+          "url": "https://bsky.app/profile/btcwhalealerts.com/post/3n3lzahn4cl2o",
+          "source": "bluesky"
+        },
+        {
           "id": "at://did:plc:2b4sg433ajebfh32vpwzy5c7/app.bsky.feed.post/3n3p6tv4ham2a",
           "author": "thebitcoinstrategy.bsky.social",
           "text": "📊 Solana Funds Mostly Stayed In a record month of crypto fund selling, Solana funds lost about 6.5 % of what they held, the least of the three. Investors pulled about $7.9 billion out of US crypto funds in… #solana #bitcoin #cryptofunds Try Premium for 7 days: https://mybtcguy.com/sC9uhJW2",
@@ -1786,16 +1796,6 @@
           "likes": 1,
           "views": null,
           "url": "https://bsky.app/profile/btcwhalealerts.com/post/3n3lf4qp64e2y",
-          "source": "bluesky"
-        },
-        {
-          "id": "at://did:plc:hlod3gl5ewwglnr4yarddcrk/app.bsky.feed.post/3n3lzahn4cl2o",
-          "author": "btcwhalealerts.com",
-          "text": "🟢 7.45M USDC ($7.5M) ← Binance To 8DfHuY…m8hU. Could head to Kamino or MarginFi for yield — Solana lending TVL is rising. ◎ https://swisswhaleintelligence.com/sol/ #Solana #USDC #Crypto",
-          "createdAt": "2026-12-01T10:15:05.195583+00:00",
-          "likes": 1,
-          "views": null,
-          "url": "https://bsky.app/profile/btcwhalealerts.com/post/3n3lzahn4cl2o",
           "source": "bluesky"
         },
         {
@@ -1847,11 +1847,21 @@
           "views": null,
           "url": "https://bsky.app/profile/btcwhalealerts.com/post/3n3iklxkoo22b",
           "source": "bluesky"
+        },
+        {
+          "id": "at://did:plc:hlod3gl5ewwglnr4yarddcrk/app.bsky.feed.post/3n3ojpfe27s2z",
+          "author": "btcwhalealerts.com",
+          "text": "🔴 50.0K SOL ($3.6M) → Coinbase From QdiTeP…6c7V. Cash-out or repositioning? ◎ https://swisswhaleintelligence.com/sol/ #Solana #Crypto",
+          "createdAt": "2026-12-02T10:15:05.472023+00:00",
+          "likes": 1,
+          "views": null,
+          "url": "https://bsky.app/profile/btcwhalealerts.com/post/3n3ojpfe27s2z",
+          "source": "bluesky"
         }
       ],
       "totals": {
-        "posts": 14,
-        "likes": 18,
+        "posts": 15,
+        "likes": 19,
         "views": 0
       }
     },
@@ -2181,16 +2191,6 @@
           "source": "bluesky"
         },
         {
-          "id": "at://did:plc:e6n7jxtu2qrhwvp3j6ib6sq6/app.bsky.feed.post/3n3nx22qbuc2p",
-          "author": "proptermalone.bsky.social",
-          "text": "I did not know the thing about Warren Buffett and abortion funding and that’s pretty amazing",
-          "createdAt": "2026-12-02T04:41:02.430Z",
-          "likes": 407,
-          "views": null,
-          "url": "https://bsky.app/profile/proptermalone.bsky.social/post/3n3nx22qbuc2p",
-          "source": "bluesky"
-        },
-        {
           "id": "at://did:plc:lzsxyxqebfmpx6jia6wjqgtx/app.bsky.feed.post/3n3nf6osetk2c",
           "author": "jonathanslater.bsky.social",
           "text": "Warren Buffett dies at 96!",
@@ -2271,6 +2271,16 @@
           "source": "bluesky"
         },
         {
+          "id": "at://did:plc:pmhyscv7t7incelmoevkijpr/app.bsky.feed.post/3n3nebgyxvs25",
+          "author": "artcandee.bsky.social",
+          "text": "Whoa. Warren Buffett died today.",
+          "createdAt": "2026-12-01T23:05:09.084Z",
+          "likes": 101,
+          "views": null,
+          "url": "https://bsky.app/profile/artcandee.bsky.social/post/3n3nebgyxvs25",
+          "source": "bluesky"
+        },
+        {
           "id": "at://did:plc:tjugpqcqj4zhgnc2dw6iezwj/app.bsky.feed.post/3n3nipdomas22",
           "author": "bigdirtyfry.bsky.social",
           "text": "RIP Warren Buffett",
@@ -2283,7 +2293,7 @@
       ],
       "totals": {
         "posts": 19,
-        "likes": 26095,
+        "likes": 25789,
         "views": 0
       }
     },
@@ -2824,6 +2834,16 @@
           "source": "bluesky"
         },
         {
+          "id": "at://did:plc:evum3ztvjvpmuc72fd5lhvjd/app.bsky.feed.post/3n3b4c73vtk2a",
+          "author": "chuckwendig.bsky.social",
+          "text": "I am not Chuck Schumer",
+          "createdAt": "2026-11-27T02:10:27.549Z",
+          "likes": 1826,
+          "views": null,
+          "url": "https://bsky.app/profile/chuckwendig.bsky.social/post/3n3b4c73vtk2a",
+          "source": "bluesky"
+        },
+        {
           "id": "at://did:plc:uyh5huzxtthtkg6htsgt56lh/app.bsky.feed.post/3n3mpnzyw4s2e",
           "author": "thegodshow.com",
           "text": "The American people deserve better than Chuck Schumer.",
@@ -2861,16 +2881,6 @@
           "likes": 1275,
           "views": null,
           "url": "https://bsky.app/profile/bencollins.bsky.social/post/3n3n7x3us322r",
-          "source": "bluesky"
-        },
-        {
-          "id": "at://did:plc:nn67jpy6ty37zmce2sn57n7g/app.bsky.feed.post/3n3mpb4pcfk2e",
-          "author": "alexrochonva.bsky.social",
-          "text": "Never let Hakeem Jeffries and Chuck Schumer forget that their approval ratings are lower than Donald Trump.",
-          "createdAt": "2026-12-01T16:49:09.701Z",
-          "likes": 997,
-          "views": null,
-          "url": "https://bsky.app/profile/alexrochonva.bsky.social/post/3n3mpb4pcfk2e",
           "source": "bluesky"
         },
         {
@@ -2996,7 +3006,7 @@
       ],
       "totals": {
         "posts": 23,
-        "likes": 48741,
+        "likes": 49570,
         "views": 0
       }
     }
