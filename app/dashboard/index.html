@@ -564,9 +564,13 @@ const crPublished=[...new Set(TD.flatMap(d=>(d.entries||[]).map(e=>e.article||e.
 const crTaken=[...VS.map(v=>({topic:v.topic,epochDay:v.epochDay})),
  ...MKTS.filter(m=>m.spec.kind==='trend-momentum').map(m=>({article:m.spec.article,topic:m.spec.topic,epochDay:m.spec.epochDay}))];
 let crCmp='above';
-const crDay=()=>CR.d.value.trim()||GD.day||'';
+// A pulse has to settle after the newest signed board, or its outcome is already
+// published and it could never trade.
+const crNext=()=>{const d=TODAY.day||GD.day;if(!d)return new Date().toISOString().slice(0,10);
+ return new Date(Date.parse(d+'T00:00:00Z')+864e5).toISOString().slice(0,10)};
+const crDay=()=>CR.d.value.trim()||crNext();
 function crCheck(){if(RULES===null)return null;
- return RULES.checkPulseCreation({article:CR.a.value,epochDay:crDay(),basket:crBasket,published:crPublished,taken:crTaken})}
+ return RULES.checkPulseCreation({article:CR.a.value,epochDay:crDay(),basket:crBasket,published:crPublished,latestBoardDay:TODAY.day||GD.day||'',taken:crTaken})}
 function crShow(){const r=crCheck();
  CR.out.classList.remove('on');CR.out.textContent='';
  if(r===null){CR.v.innerHTML='<span class="bad">Creation rules are not bundled in this copy, so nothing can be checked.</span>';CR.go.disabled=true;return}
@@ -585,7 +589,7 @@ $$('#cr [data-cmp]').forEach(b=>b.onclick=()=>{crCmp=b.dataset.cmp;
  $$('#cr [data-cmp]').forEach(o=>o.setAttribute('aria-pressed',String(o===b)))});
 CR.a.addEventListener('input',crShow);CR.d.addEventListener('input',crShow);
 CR.th.addEventListener('input',()=>{CR.th.value=CR.th.value.replace(/[^\d.]/g,'');crShow()});
-CR.d.value=GD.day||'';
+CR.d.value=crNext();
 crShow();
 
 // ── wallet
@@ -618,8 +622,8 @@ $('#tx-ok').onclick=()=>{const k=T.k,n=MK[k].n;closeM($('#tx'));
  const view=G.find(x=>'g--'+x.k===k),vault=view?VS.find(v=>v.topic.toLowerCase()===view.n.toLowerCase()):null;
  if(vault){location.hash='#/';toast(vault.readout?vault.readout.reason:'That pulse has not been read from chain yet.');return}
  if(k.startsWith('t--')){toast(`${n} settles from the signed snapshot, so no vault stakes it.`);return}
- if(view){CR.a.value=view.a;CR.d.value=view.day;openM('cr');
-  CR.sub.textContent=`No pulse on ${n} yet. Opening one for ${view.day}; nothing is staked in this build.`;return}
+ if(view){CR.a.value=view.a;CR.d.value=crNext();openM('cr');
+  CR.sub.textContent=`No pulse on ${n} yet. Opening one for ${CR.d.value}; it resolves NO if the topic is not on that day's board.`;return}
  toast(`${n} is an index constituent, so a pulse on it is refused.`)};
 
 // No simulation loop: a position only changes when the chain does, and the
