@@ -1,0 +1,126 @@
+{
+  "trends": {
+    "schema": "pulse-trends/1",
+    "epochDay": "2026-12-01",
+    "generatedAt": "2026-12-02T13:14:47.279Z",
+    "method": "wikipedia-top-v1",
+    "definitionId": "discovery-v1",
+    "definitionSha256": "e250e2deca5505f8d4bdc2ca36a8cc567111e767c26c25283eb50f2579651fe0",
+    "settings": {
+      "candidateLimit": 24,
+      "baselineWindowDays": 7,
+      "minBaselineDays": 3,
+      "minBaselineViews": 1000,
+      "minViews": 20000,
+      "minMomentum": 100,
+      "maxResults": 6,
+      "excludedTopicPrefixes": [
+        "List_of_",
+        "Lists_of_",
+        "Deaths_in_",
+        "Timeline_of_",
+        "Index_of_"
+      ]
+    },
+    "entries": [
+      {
+        "article": "Michael_Caine",
+        "topic": "Michael Caine",
+        "views": 2148566,
+        "baseline": 7320,
+        "baselineDays": 7,
+        "momentum": 29252.6,
+        "sources": [
+          {
+            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Michael_Caine/daily/20261124/20261201",
+            "retrievedAt": "2026-12-02T13:14:42.321Z",
+            "payloadSha256": "468beb81de97319c2403e7889cf08807374d701cad71e6d5c21f39e648afdb6a"
+          }
+        ]
+      },
+      {
+        "article": "Warren_Buffett",
+        "topic": "Warren Buffett",
+        "views": 339423,
+        "baseline": 5294,
+        "baselineDays": 7,
+        "momentum": 6311.6,
+        "sources": [
+          {
+            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Warren_Buffett/daily/20261124/20261201",
+            "retrievedAt": "2026-12-02T13:14:42.321Z",
+            "payloadSha256": "893d87c06e50fc3638476e59de86fa37811b620b2ab46d36a7bedc3b8a22c297"
+          }
+        ]
+      },
+      {
+        "article": "Jason_Wilcox",
+        "topic": "Jason Wilcox",
+        "views": 83218,
+        "baseline": 1762,
+        "baselineDays": 7,
+        "momentum": 4622.2,
+        "sources": [
+          {
+            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Jason_Wilcox/daily/20261124/20261201",
+            "retrievedAt": "2026-12-02T13:14:42.321Z",
+            "payloadSha256": "cc4c4cfddbae49bb13bbd01d5958f1027a0cb48660c946d9e5618638eb702971"
+          }
+        ]
+      },
+      {
+        "article": "Supriya_Sule",
+        "topic": "Supriya Sule",
+        "views": 58640,
+        "baseline": 2276,
+        "baselineDays": 7,
+        "momentum": 2476.4,
+        "sources": [
+          {
+            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Supriya_Sule/daily/20261124/20261201",
+            "retrievedAt": "2026-12-02T13:14:42.321Z",
+            "payloadSha256": "e739826b09d3dd1ce5dff9328e42c792c8cd093703266f10f5be01e42954b5bb"
+          }
+        ]
+      },
+      {
+        "article": "Voltron_(film)",
+        "topic": "Voltron (film)",
+        "views": 68583,
+        "baseline": 3603,
+        "baselineDays": 7,
+        "momentum": 1803.5,
+        "sources": [
+          {
+            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Voltron_(film)/daily/20261124/20261201",
+            "retrievedAt": "2026-12-02T13:14:42.321Z",
+            "payloadSha256": "089950d99879dfb69d9ab9f424bb87a82593568c5582c9e2dcf0baff7616e4a4"
+          }
+        ]
+      },
+      {
+        "article": "Chuck_Schumer",
+        "topic": "Chuck Schumer",
+        "views": 69635,
+        "baseline": 6175,
+        "baselineDays": 7,
+        "momentum": 1027.7,
+        "sources": [
+          {
+            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Chuck_Schumer/daily/20261124/20261201",
+            "retrievedAt": "2026-12-02T13:14:42.321Z",
+            "payloadSha256": "af19b6b0da7cd54a5d1ef498d3c3f8d490efb5c5cb150f8e6570ce1e5b98a9f6"
+          }
+        ]
+      }
+    ],
+    "prevDigest": "6969879001014ab2810b75b1225aa34026b2ebfc40c3d81e14d2ff69b7b0b3c5"
+  },
+  "attestation": {
+    "alg": "ed25519",
+    "publicKey": "BDFyypNLd5eGdxSjtCUGasgjZm1MFU6WBAbpt1c6ncmc",
+    "signature": "Fqn49r1cxzF2UsV/ZuCxRRVUKjDJQoAktava2QibQap+9i4DAQ1Ob/i2tlNf+2TknLkOoxoh4AHFtyYGCvmDAg==",
+    "payloadSha256": "b4fbcb688966e82765c63aeda7ed2a8210d7dd77bc1075e3925055c9f74633b8",
+    "canonicalization": "json-sorted-keys-v1"
+  }
+}
