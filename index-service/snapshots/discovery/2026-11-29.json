@@ -1,6 +1,6 @@
 {
   "day": "2026-11-29",
-  "generatedAt": "2026-11-30T10:51:06.990Z",
+  "generatedAt": "2026-11-30T20:15:09.384Z",
   "method": "wikipedia-top-v1",
   "settings": {
     "candidateLimit": 24,
@@ -18,7 +18,7 @@
       "Index_of_"
     ]
   },
-  "contextModel": "google/gemini-2.5-flash",
+  "contextModel": null,
   "entries": [
     {
       "article": "Mike_Love",
@@ -32,16 +32,10 @@
       "sources": [
         {
           "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Mike_Love/daily/20261122/20261129",
-          "retrievedAt": "2026-11-30T10:51:06.990Z",
+          "retrievedAt": "2026-11-30T20:15:09.384Z",
           "payloadSha256": "3d54a5763eeef272e025a1a1c386044dda0afe81f919130a7d2ed47bdd961b5f"
         }
-      ],
-      "context": {
-        "text": "Mike Love was an American singer and songwriter who co-founded the Beach Boys and sang lead on many of their recordings.",
-        "model": "google/gemini-2.5-flash",
-        "promptVersion": "trend-context-v1",
-        "sourceUrl": "https://en.wikipedia.org/wiki/Mike_Love"
-      }
+      ]
     },
     {
       "article": "The_Beach_Boys",
@@ -55,16 +49,10 @@
       "sources": [
         {
           "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/The_Beach_Boys/daily/20261122/20261129",
-          "retrievedAt": "2026-11-30T10:51:06.990Z",
+          "retrievedAt": "2026-11-30T20:15:09.384Z",
           "payloadSha256": "488829bed327360ad419578104702e6aed5a8976740b569f2ff7529d5777076a"
         }
-      ],
-      "context": {
-        "text": "The Beach Boys was an American rock band known for their vocal harmonies and \"California sound\" reflecting youth culture.",
-        "model": "google/gemini-2.5-flash",
-        "promptVersion": "trend-context-v1",
-        "sourceUrl": "https://en.wikipedia.org/wiki/The_Beach_Boys"
-      }
+      ]
     },
     {
       "article": "Santa_Muerte",
@@ -78,16 +66,10 @@
       "sources": [
         {
           "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Santa_Muerte/daily/20261122/20261129",
-          "retrievedAt": "2026-11-30T10:51:06.990Z",
+          "retrievedAt": "2026-11-30T20:15:09.384Z",
           "payloadSha256": "de4c6054cb7d7b2d3fb099611cc1a7aafd38373336ad78d0cc39f97e978e922d"
         }
-      ],
-      "context": {
-        "text": "Santa Muerte is a female deity and folk saint in Mexican folk Catholicism, a personification of death associated with healing, protection, and the afterlife.",
-        "model": "google/gemini-2.5-flash",
-        "promptVersion": "trend-context-v1",
-        "sourceUrl": "https://en.wikipedia.org/wiki/Santa_Muerte"
-      }
+      ]
     },
     {
       "article": "Brian_Wilson",
@@ -106,16 +88,10 @@
       "sources": [
         {
           "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Brian_Wilson/daily/20261122/20261129",
-          "retrievedAt": "2026-11-30T10:51:06.990Z",
+          "retrievedAt": "2026-11-30T20:15:09.384Z",
           "payloadSha256": "de69a5c5475c7caa658f149845204c4fe8cf34bc86bd873d4057e03201abb67c"
         }
-      ],
-      "context": {
-        "text": "Brian Wilson was an American musician, singer, songwriter, and record producer who co-founded the Beach Boys.",
-        "model": "google/gemini-2.5-flash",
-        "promptVersion": "trend-context-v1",
-        "sourceUrl": "https://en.wikipedia.org/wiki/Brian_Wilson"
-      }
+      ]
     },
     {
       "article": "2026_Spanish_general_election",
@@ -129,7 +105,7 @@
       "sources": [
         {
           "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/2026_Spanish_general_election/daily/20261122/20261129",
-          "retrievedAt": "2026-11-30T10:51:06.990Z",
+          "retrievedAt": "2026-11-30T20:15:09.384Z",
           "payloadSha256": "15fb02a5d017e5ed2bd471ced9aaa44b6b07812c95eb8cff557b570aa7c1f2a8"
         }
       ]
@@ -146,16 +122,10 @@
       "sources": [
         {
           "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Pedro_Pascal/daily/20261122/20261129",
-          "retrievedAt": "2026-11-30T10:51:06.990Z",
+          "retrievedAt": "2026-11-30T20:15:09.384Z",
           "payloadSha256": "b1f69498f91f0bfd5811f0acfa58ec676cce162e420942924b15bd82911a38fa"
         }
-      ],
-      "context": {
-        "text": "Pedro Pascal is a Chilean and American actor known for his portrayals of parental figures on screen and stage.",
-        "model": "google/gemini-2.5-flash",
-        "promptVersion": "trend-context-v1",
-        "sourceUrl": "https://en.wikipedia.org/wiki/Pedro_Pascal"
-      }
+      ]
     }
   ],
   "rejected": [

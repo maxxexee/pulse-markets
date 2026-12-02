@@ -2,7 +2,7 @@
   "snapshot": {
     "schema": "pulse.index.snapshot/4",
     "epochDay": "2026-11-29",
-    "generatedAt": "2026-11-30T10:50:56.917Z",
+    "generatedAt": "2026-11-30T20:14:55.844Z",
     "definitionId": "pulse-attention-v6",
     "definition": {
       "schema": "pulse.index.definition/2",
@@ -246,7 +246,7 @@
       "seriesExpected": 21,
       "coverageRatio": 0.8571,
       "weightScored": 0.9671,
-      "oldestSourceAt": "2026-11-30T10:50:57.704Z"
+      "oldestSourceAt": "2026-11-30T20:14:55.892Z"
     },
     "series": [
       {
@@ -545,7 +545,7 @@
         "urls": [
           "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Jensen_Huang/daily/20261129/20261129"
         ],
-        "retrievedAt": "2026-11-30T10:50:57.791Z",
+        "retrievedAt": "2026-11-30T20:14:55.892Z",
         "payloadSha256": "8e4a155bc75aaaaa71c05279bd9962e45f737c7006e4329f8ba3e4376258d3d7",
         "observations": 1,
         "firstDay": "2026-11-29",
@@ -557,7 +557,7 @@
         "urls": [
           "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Nvidia/daily/20261129/20261129"
         ],
-        "retrievedAt": "2026-11-30T10:50:57.704Z",
+        "retrievedAt": "2026-11-30T20:14:56.010Z",
         "payloadSha256": "810ac883fef5c022abed4ce6bcabb3639c47a612e12a210d288054ba414ff2a0",
         "observations": 1,
         "firstDay": "2026-11-29",
@@ -569,7 +569,7 @@
         "urls": [
           "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/OpenAI/daily/20261129/20261129"
         ],
-        "retrievedAt": "2026-11-30T10:50:57.942Z",
+        "retrievedAt": "2026-11-30T20:14:56.160Z",
         "payloadSha256": "fe3d8fefe50c6bc0e83f75a8c75eb953b656385561fec4a98392a81109334d1a",
         "observations": 1,
         "firstDay": "2026-11-29",
@@ -581,7 +581,7 @@
         "urls": [
           "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Sam_Altman/daily/20261129/20261129"
         ],
-        "retrievedAt": "2026-11-30T10:50:58.086Z",
+        "retrievedAt": "2026-11-30T20:14:56.310Z",
         "payloadSha256": "21e2261752a62f1200fb4c8f8acf059c93fef48accad498f0d6693ed4a93252e",
         "observations": 1,
         "firstDay": "2026-11-29",
@@ -593,7 +593,7 @@
         "urls": [
           "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Anthropic/daily/20261129/20261129"
         ],
-        "retrievedAt": "2026-11-30T10:50:58.244Z",
+        "retrievedAt": "2026-11-30T20:14:56.470Z",
         "payloadSha256": "2b3b52219c4b9cf432be2be948e3e7b515c0113b7232a4fe999994e695f408d8",
         "observations": 1,
         "firstDay": "2026-11-29",
@@ -605,7 +605,7 @@
         "urls": [
           "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Elon_Musk/daily/20261129/20261129"
         ],
-        "retrievedAt": "2026-11-30T10:50:58.391Z",
+        "retrievedAt": "2026-11-30T20:14:56.610Z",
         "payloadSha256": "ee5846b51709d22dcbcf99a142de7bb6938fa8c5a142097b28b53da2a6ce0953",
         "observations": 1,
         "firstDay": "2026-11-29",
@@ -617,7 +617,7 @@
         "urls": [
           "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Solana_(blockchain_platform)/daily/20261129/20261129"
         ],
-        "retrievedAt": "2026-11-30T10:50:58.450Z",
+        "retrievedAt": "2026-11-30T20:14:56.767Z",
         "payloadSha256": "b6c1f2cdb40f8e158fa9a475ecc2367c86ac93418200a3e6e99ee83e21b9d767",
         "observations": 1,
         "firstDay": "2026-11-29",
@@ -634,7 +634,7 @@
           "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/ru.wikipedia/all-access/user/%D0%A5%D1%83%D0%B0%D0%BD%D0%B3%2C_%D0%94%D0%B6%D0%B5%D0%BD%D1%81%D0%B5%D0%BD/daily/20261129/20261129",
           "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/zh.wikipedia/all-access/user/%E9%BB%83%E4%BB%81%E5%8B%B3/daily/20261129/20261129"
         ],
-        "retrievedAt": "2026-11-30T10:51:00.066Z",
+        "retrievedAt": "2026-11-30T20:14:58.272Z",
         "payloadSha256": "43ab4186396c5c8ee684c4ddd0f4f8d82f2c76a1ae84a998abbe351b6ec34d55",
         "observations": 1,
         "firstDay": "2026-11-29",
@@ -651,7 +651,7 @@
           "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/ru.wikipedia/all-access/user/Nvidia/daily/20261129/20261129",
           "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/zh.wikipedia/all-access/user/%E8%8B%B1%E4%BC%9F%E8%BE%BE/daily/20261129/20261129"
         ],
-        "retrievedAt": "2026-11-30T10:51:00.373Z",
+        "retrievedAt": "2026-11-30T20:14:58.574Z",
         "payloadSha256": "195abf4bcda1a1cfc66cd42dcd9464b9cf80471ec7c0d0db007c392789564c7e",
         "observations": 1,
         "firstDay": "2026-11-29",
@@ -668,7 +668,7 @@
           "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/ru.wikipedia/all-access/user/OpenAI/daily/20261129/20261129",
           "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/zh.wikipedia/all-access/user/OpenAI/daily/20261129/20261129"
         ],
-        "retrievedAt": "2026-11-30T10:51:01.887Z",
+        "retrievedAt": "2026-11-30T20:15:00.076Z",
         "payloadSha256": "b7ff599c1333e9294cc212f23bbfdb00b8075fa1baec2d8540a406a9cab905d8",
         "observations": 1,
         "firstDay": "2026-11-29",
@@ -685,7 +685,7 @@
           "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/ru.wikipedia/all-access/user/%D0%90%D0%BB%D1%8C%D1%82%D0%BC%D0%B0%D0%BD%2C_%D0%A1%D1%8D%D0%BC/daily/20261129/20261129",
           "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/zh.wikipedia/all-access/user/%E8%90%A8%E5%A7%86%C2%B7%E5%A5%A5%E5%B0%94%E7%89%B9%E6%9B%BC/daily/20261129/20261129"
         ],
-        "retrievedAt": "2026-11-30T10:51:02.194Z",
+        "retrievedAt": "2026-11-30T20:15:00.380Z",
         "payloadSha256": "3f6f1234f828d52eb6a3a1a4a0387d94f66e36df736115a7921e8e76c6a86806",
         "observations": 1,
         "firstDay": "2026-11-29",
@@ -702,7 +702,7 @@
           "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/ru.wikipedia/all-access/user/Anthropic/daily/20261129/20261129",
           "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/zh.wikipedia/all-access/user/Anthropic/daily/20261129/20261129"
         ],
-        "retrievedAt": "2026-11-30T10:51:03.703Z",
+        "retrievedAt": "2026-11-30T20:15:01.897Z",
         "payloadSha256": "2eca35341e3dad548e6c702efc002ddd058e16cd8ca2a25b582b6ce6fd19e6cb",
         "observations": 1,
         "firstDay": "2026-11-29",
@@ -719,7 +719,7 @@
           "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/ru.wikipedia/all-access/user/%D0%9C%D0%B0%D1%81%D0%BA%2C_%D0%98%D0%BB%D0%BE%D0%BD/daily/20261129/20261129",
           "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/zh.wikipedia/all-access/user/%E5%9F%83%E9%9A%86%C2%B7%E9%A9%AC%E6%96%AF%E5%85%8B/daily/20261129/20261129"
         ],
-        "retrievedAt": "2026-11-30T10:51:04.022Z",
+        "retrievedAt": "2026-11-30T20:15:02.184Z",
         "payloadSha256": "18b7618eedb56a886001e7b917af01ae359447d4e534fdf7bcbeb772bfb7c222",
         "observations": 1,
         "firstDay": "2026-11-29",
@@ -735,7 +735,7 @@
           "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/ja.wikipedia/all-access/user/%E3%82%BD%E3%83%A9%E3%83%8A/daily/20261129/20261129",
           "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/ru.wikipedia/all-access/user/Solana/daily/20261129/20261129"
         ],
-        "retrievedAt": "2026-11-30T10:51:04.919Z",
+        "retrievedAt": "2026-11-30T20:15:03.091Z",
         "payloadSha256": "8a87f44d0b858a924c50c06ec1357ed7f57bedf97cbd921461ef18662094ac00",
         "observations": 1,
         "firstDay": "2026-11-29",
@@ -747,8 +747,8 @@
         "urls": [
           "https://hn.algolia.com/api/v1/search?query=Jensen%20Huang&tags=story&hitsPerPage=0&numericFilters=created_at_i%3E%3D1795910400%2Ccreated_at_i%3C1795996800"
         ],
-        "retrievedAt": "2026-11-30T10:51:05.849Z",
-        "payloadSha256": "34e28a21c88a1e39241154082c829a82a30fbf6e9b4d82fb1c36e355a3e9714d",
+        "retrievedAt": "2026-11-30T20:15:05.045Z",
+        "payloadSha256": "1b453add6a521e67b306d5ff74b67f93c857b54c056634e390d28cbd200d9d3d",
         "observations": 1,
         "firstDay": "2026-11-29",
         "lastDay": "2026-11-29"
@@ -759,8 +759,8 @@
         "urls": [
           "https://hn.algolia.com/api/v1/search?query=Nvidia&tags=story&hitsPerPage=0&numericFilters=created_at_i%3E%3D1795910400%2Ccreated_at_i%3C1795996800"
         ],
-        "retrievedAt": "2026-11-30T10:51:05.336Z",
-        "payloadSha256": "37d701ac95d6517c273c3d9aea9197159e587728afc8bf1a68432ac2a95b6d32",
+        "retrievedAt": "2026-11-30T20:15:04.846Z",
+        "payloadSha256": "cdc2e3d3c85c30a1822b5e716970e68f3948e79a1f4a28aed43f6fc55b686240",
         "observations": 1,
         "firstDay": "2026-11-29",
         "lastDay": "2026-11-29"
@@ -771,8 +771,8 @@
         "urls": [
           "https://hn.algolia.com/api/v1/search?query=OpenAI&tags=story&hitsPerPage=0&numericFilters=created_at_i%3E%3D1795910400%2Ccreated_at_i%3C1795996800"
         ],
-        "retrievedAt": "2026-11-30T10:51:05.881Z",
-        "payloadSha256": "cad6350c4d737dfc6a9d7284c30c941979f7ce5b8385daf5e5d0f80dc52e69ac",
+        "retrievedAt": "2026-11-30T20:15:05.161Z",
+        "payloadSha256": "66522870a1f8a9071fcce3c02fa6e01d4155764f4d0ff144e1d5e04732b76479",
         "observations": 1,
         "firstDay": "2026-11-29",
         "lastDay": "2026-11-29"
@@ -783,8 +783,8 @@
         "urls": [
           "https://hn.algolia.com/api/v1/search?query=Sam%20Altman&tags=story&hitsPerPage=0&numericFilters=created_at_i%3E%3D1795910400%2Ccreated_at_i%3C1795996800"
         ],
-        "retrievedAt": "2026-11-30T10:51:06.377Z",
-        "payloadSha256": "20efe83f44a3f9dba707036d2e3668064cf6c91366d2af3063af393ef7605de6",
+        "retrievedAt": "2026-11-30T20:15:07.087Z",
+        "payloadSha256": "f5772ffb60ed65976f79c52d67f9d010e3f6dfd652351903410744ffc5ad4510",
         "observations": 1,
         "firstDay": "2026-11-29",
         "lastDay": "2026-11-29"
@@ -795,8 +795,8 @@
         "urls": [
           "https://hn.algolia.com/api/v1/search?query=Anthropic&tags=story&hitsPerPage=0&numericFilters=created_at_i%3E%3D1795910400%2Ccreated_at_i%3C1795996800"
         ],
-        "retrievedAt": "2026-11-30T10:51:06.405Z",
-        "payloadSha256": "ee02b2c3ef013c148b9622f9512dc1c9cdf62085ee3185472f036dfa7f385e7b",
+        "retrievedAt": "2026-11-30T20:15:07.346Z",
+        "payloadSha256": "521550b747af7d974cb46977fd67cc819314fd09c340e3720e8a323d5ca305ec",
         "observations": 1,
         "firstDay": "2026-11-29",
         "lastDay": "2026-11-29"
@@ -807,8 +807,8 @@
         "urls": [
           "https://hn.algolia.com/api/v1/search?query=Elon%20Musk&tags=story&hitsPerPage=0&numericFilters=created_at_i%3E%3D1795910400%2Ccreated_at_i%3C1795996800"
         ],
-        "retrievedAt": "2026-11-30T10:51:06.745Z",
-        "payloadSha256": "b3e7c5cca5d69a4d9c82ee53fb5ebdf301412c10d4fde2951a386a30b3985c7b",
+        "retrievedAt": "2026-11-30T20:15:09.377Z",
+        "payloadSha256": "bc610dbffc0f408f0848bd1dd8d47c08db9ca37758989c2d6bf109d3537c39eb",
         "observations": 1,
         "firstDay": "2026-11-29",
         "lastDay": "2026-11-29"
@@ -819,8 +819,8 @@
         "urls": [
           "https://hn.algolia.com/api/v1/search?query=Solana&tags=story&hitsPerPage=0&numericFilters=created_at_i%3E%3D1795910400%2Ccreated_at_i%3C1795996800"
         ],
-        "retrievedAt": "2026-11-30T10:51:06.931Z",
-        "payloadSha256": "a746770cf55a8fa7aef540c4147e30e54a570dc59b75821c1ff1a5f00cceeb8e",
+        "retrievedAt": "2026-11-30T20:15:07.799Z",
+        "payloadSha256": "7f9cc1170352f04f38d6a5a70ac5cbaa6ea6e538f6d1b895ee5c6d8c0374ccf4",
         "observations": 1,
         "firstDay": "2026-11-29",
         "lastDay": "2026-11-29"
@@ -830,8 +830,8 @@
   "attestation": {
     "alg": "ed25519",
     "publicKey": "BDFyypNLd5eGdxSjtCUGasgjZm1MFU6WBAbpt1c6ncmc",
-    "signature": "mppnXr5ZJZ1UWHK+gBG+TDSe65B23Vt6X0C7PqGjR8JgHUYaunDGKTRvZGEtA/vy+sgNPSVm1Eb6DkYFfGqgAQ==",
-    "payloadSha256": "057df734a78614885e45bc0743c752ccf2e0c24e4b50a935beb6c1c445d53f93",
+    "signature": "Urca1NfXuod96IrkY2Rh7pEicxjEZtyUv6phuPeAle2cyn6sKJrEymsANF9e9/kkfPS8jV6p5mCnro3AQAIJBA==",
+    "payloadSha256": "a8840b9b028f1dde2a8bfc82c0d642f317b36f72053a41ce14e3d84ff0479d20",
     "canonicalization": "json-sorted-keys-v1"
   }
 }
