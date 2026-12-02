@@ -437,9 +437,20 @@ function loadSocial(){
   .then(()=>{if(/^#\/(m|g)\//.test(location.hash))route()})}
 const card=(m,meta,b)=>`<a ${ph(m,'fc')} href="#/m/${m.k}"><b style="font-size:48px">${ini(m)}</b><span class="bd ${b}">${{hot:'Hot',cool:'Cooling',new:'Steady',user:'Live'}[b]}</span><div class="fb"><div class="rn bb">${esc(m.n)}</div><div class="mu">${meta}</div></div></a>`;
 let QG='';
+// "gta" is how the Grand Theft Auto VI vault gets named out loud, so a query also
+// matches the initials of a topic's words.
+const acr=s=>s.toLowerCase().replace(/[^a-z0-9 ]+/g,' ').split(/\s+/).filter(Boolean).map(w=>w[0]).join('');
+const hit=(name,q)=>name.toLowerCase().includes(q)||(q.length>1&&acr(name).startsWith(q));
 function renderFeed(){const m=M[0];
- if(QG){const t=QG.toLowerCase(),hits=M.filter(x=>(x.n+' '+x.g.join(' ')).toLowerCase().includes(t)),lh=GSEARCH.filter(e=>e.n.toLowerCase().includes(t)),n=hits.length+lh.length;
+ if(QG){const t=QG.toLowerCase(),hits=M.filter(x=>hit(x.n+' '+x.g.join(' '),t)),lh=GSEARCH.filter(e=>hit(e.n,t)),
+  // Vaults and published specs are pulses too, so a search for GTA has to find
+  // the one that is open, not only the topics a board happened to measure.
+  vh=VS.filter(v=>hit(v.topic,t)),
+  mh=MKTS.filter(x=>hit('index '+x.spec.comparison+' '+x.spec.threshold+' '+x.spec.epochDay,t)),
+  n=hits.length+lh.length+vh.length+mh.length;
   $('#feed').innerHTML=`<div class="wrap"><div class="sec" style="margin-top:28px"><h2 class="lbl">${n} result${n===1?'':'s'} for “${esc(QG)}”</h2></div>${lh.length?`<div class="sec" style="margin:0 0 2px"><span class="lbl">Trending and archive</span></div>${lh.map(gRow).join('')}`:''}
+  ${vh.length?`<div class="sec" style="margin:18px 0 2px"><span class="lbl">Vaults</span></div>${vh.map(vRow).join('')}`:''}
+  ${mh.length?`<div class="sec" style="margin:18px 0 2px"><span class="lbl">Markets</span></div>${mh.map(mktRow).join('')}`:''}
   ${hits.length?`<div class="rail">${hits.map(x=>card(x,`${vk(x.value)} views · score ${x.r}`,x.s)).join('')}</div>`:n?'':'<div class="add"><div class="mu">Nothing matches that. Try a person, topic or category.</div></div>'}</div>`;return}
  $('#feed').innerHTML=`<div ${ph(m,'hero')}>${m.i?'':`<b style="font-size:160px">${ini(m)}</b>`}<div class="hc"><div class="eyebrow"><i class="live"></i>Top constituent · <span data-v="${m.k}">${vk(m.value)}</span> views · ${esc(m.day)}</div><h2 class="ht bb">${m.t}</h2>
   <div class="tags"><span class="tag surge">${esc(m.se)}</span>${m.g.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
