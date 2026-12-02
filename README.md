@@ -86,10 +86,23 @@ The dashboard's vault list is read from the chain, not invented. `vault-state`
 takes the hand-written registry in `markets/vaults.json`, reads each vault
 account over RPC, and writes `markets/vault-state.json`; the export carries that
 file to the page, which prints the pot, both sides, the opening odds and a phase
-with its reason, plus the `checkedAt` of the read. There is no wallet, no order
-path and no live mark: pm-AMM stores reserves, not a price.
+with its reason, plus the `checkedAt` of the read. pm-AMM stores reserves, not a
+price, so there is no live mark and none is invented.
+
+The page also sends transactions. Connect a wallet and RIDE or FADE stakes that
+side of the pulse, opening the vault first when the topic has no pulse yet; both
+buttons return the signature and a Solscan link. Creating a pulse from the form
+runs the same check as every other caller, then opens the vault on devnet with
+the resolver named, so the outcome still comes from the signed snapshot and not
+from whoever clicked. The instructions are encoded in
+`index-service/src/app/pulse-tx.ts`, and `resolver/test/pulse-tx.test.ts` builds
+the same three through the SDK and compares the bytes, the account list and the
+PDA derivations.
+
+What the page does not do: resolve or settle (that reads the signed epoch, so it
+stays in the resolver CLI), withdrawals, and any mainnet path. Devnet only.
 [`docs/plan.md`](docs/plan.md) holds the current state, the gaps, and the next
-steps.
+steps; [`docs/demo.md`](docs/demo.md) is the run sheet for a live demo.
 
 Index definition, version `pulse-attention-v6`. The full definition, including
 anchors and weights, is embedded in every snapshot beside its SHA-256

@@ -86,9 +86,9 @@ transaction, but any vault already in that state is stuck for the grace period.
 
 ## What is still fake or stale
 
-- The wallet modal has no wallet. The deposit pane no longer prints an address
-  (it used to print an invented one under "Send only SOL to this address"), and
-  withdrawal is disabled. The balance header shows staked total, not a balance.
+- The wallet modal connects a real wallet (Phantom or Solflare) and prints its
+  devnet balances, but withdrawal is still disabled: the page builds vault
+  creation, stakes and launch only. Nothing here moves funds out.
 - `markets/vault-state.json` is a read, not a subscription. It is only as fresh
   as the last `resolver vault-state` run, and the page prints `checkedAt` for
   that reason. Nothing refreshes it on a schedule yet.
