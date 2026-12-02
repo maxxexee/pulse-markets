@@ -42,7 +42,41 @@
         "model": "google/gemini-2.5-flash",
         "promptVersion": "trend-context-v1",
         "sourceUrl": "https://en.wikipedia.org/wiki/Manni_L._Perez"
-      }
+      },
+      "history": [
+        {
+          "day": "2026-11-11",
+          "value": 14
+        },
+        {
+          "day": "2026-11-12",
+          "value": 17
+        },
+        {
+          "day": "2026-11-13",
+          "value": 4
+        },
+        {
+          "day": "2026-11-14",
+          "value": 9
+        },
+        {
+          "day": "2026-11-15",
+          "value": 8
+        },
+        {
+          "day": "2026-11-16",
+          "value": 6
+        },
+        {
+          "day": "2026-11-17",
+          "value": 31969
+        },
+        {
+          "day": "2026-11-18",
+          "value": 67267
+        }
+      ]
     },
     {
       "article": "Grand_Theft_Auto_VI",
@@ -58,6 +92,40 @@
           "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Grand_Theft_Auto_VI/daily/20261111/20261118",
           "retrievedAt": "2026-11-19T17:37:58.826Z",
           "payloadSha256": "1b2a4fcbf8c4c62679638e8c1d01322764ea8e10e384413e91fb5a5f6ac4286f"
+        }
+      ],
+      "history": [
+        {
+          "day": "2026-11-11",
+          "value": 62961
+        },
+        {
+          "day": "2026-11-12",
+          "value": 73739
+        },
+        {
+          "day": "2026-11-13",
+          "value": 74974
+        },
+        {
+          "day": "2026-11-14",
+          "value": 72813
+        },
+        {
+          "day": "2026-11-15",
+          "value": 82149
+        },
+        {
+          "day": "2026-11-16",
+          "value": 106689
+        },
+        {
+          "day": "2026-11-17",
+          "value": 153037
+        },
+        {
+          "day": "2026-11-18",
+          "value": 519632
         }
       ]
     },
@@ -82,7 +150,41 @@
         "model": "google/gemini-2.5-flash",
         "promptVersion": "trend-context-v1",
         "sourceUrl": "https://en.wikipedia.org/wiki/Hunter_Schafer"
-      }
+      },
+      "history": [
+        {
+          "day": "2026-11-11",
+          "value": 10224
+        },
+        {
+          "day": "2026-11-12",
+          "value": 10822
+        },
+        {
+          "day": "2026-11-13",
+          "value": 14258
+        },
+        {
+          "day": "2026-11-14",
+          "value": 14894
+        },
+        {
+          "day": "2026-11-15",
+          "value": 16979
+        },
+        {
+          "day": "2026-11-16",
+          "value": 15627
+        },
+        {
+          "day": "2026-11-17",
+          "value": 43124
+        },
+        {
+          "day": "2026-11-18",
+          "value": 101368
+        }
+      ]
     },
     {
       "article": "Mary_Peltola",
@@ -105,7 +207,41 @@
         "model": "google/gemini-2.5-flash",
         "promptVersion": "trend-context-v1",
         "sourceUrl": "https://en.wikipedia.org/wiki/Mary_Peltola"
-      }
+      },
+      "history": [
+        {
+          "day": "2026-11-11",
+          "value": 16195
+        },
+        {
+          "day": "2026-11-12",
+          "value": 24211
+        },
+        {
+          "day": "2026-11-13",
+          "value": 17027
+        },
+        {
+          "day": "2026-11-14",
+          "value": 43567
+        },
+        {
+          "day": "2026-11-15",
+          "value": 33825
+        },
+        {
+          "day": "2026-11-16",
+          "value": 19863
+        },
+        {
+          "day": "2026-11-17",
+          "value": 20539
+        },
+        {
+          "day": "2026-11-18",
+          "value": 133395
+        }
+      ]
     },
     {
       "article": "Hakeem_Jeffries",
@@ -121,6 +257,40 @@
           "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Hakeem_Jeffries/daily/20261111/20261118",
           "retrievedAt": "2026-11-19T17:37:58.826Z",
           "payloadSha256": "5de6414933da0d43f20e6b034a1fe38485e480723c52f628c426e4a4fdee0d87"
+        }
+      ],
+      "history": [
+        {
+          "day": "2026-11-11",
+          "value": 34100
+        },
+        {
+          "day": "2026-11-12",
+          "value": 21791
+        },
+        {
+          "day": "2026-11-13",
+          "value": 21946
+        },
+        {
+          "day": "2026-11-14",
+          "value": 17986
+        },
+        {
+          "day": "2026-11-15",
+          "value": 12843
+        },
+        {
+          "day": "2026-11-16",
+          "value": 11380
+        },
+        {
+          "day": "2026-11-17",
+          "value": 11730
+        },
+        {
+          "day": "2026-11-18",
+          "value": 92218
         }
       ]
     },
@@ -145,7 +315,41 @@
         "model": "google/gemini-2.5-flash",
         "promptVersion": "trend-context-v1",
         "sourceUrl": "https://en.wikipedia.org/wiki/Tatyana_Ali"
-      }
+      },
+      "history": [
+        {
+          "day": "2026-11-11",
+          "value": 51410
+        },
+        {
+          "day": "2026-11-12",
+          "value": 13447
+        },
+        {
+          "day": "2026-11-13",
+          "value": 8514
+        },
+        {
+          "day": "2026-11-14",
+          "value": 6540
+        },
+        {
+          "day": "2026-11-15",
+          "value": 4571
+        },
+        {
+          "day": "2026-11-16",
+          "value": 3896
+        },
+        {
+          "day": "2026-11-17",
+          "value": 4825
+        },
+        {
+          "day": "2026-11-18",
+          "value": 63987
+        }
+      ]
     }
   ]
 }

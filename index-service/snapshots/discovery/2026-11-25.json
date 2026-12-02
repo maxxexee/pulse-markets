@@ -35,6 +35,40 @@
           "retrievedAt": "2026-11-26T17:43:50.520Z",
           "payloadSha256": "d399f01560b3234585ff7088f3d45a80320a8344ad6b2cc135a3aa49b8df4c41"
         }
+      ],
+      "history": [
+        {
+          "day": "2026-11-18",
+          "value": 755
+        },
+        {
+          "day": "2026-11-19",
+          "value": 625
+        },
+        {
+          "day": "2026-11-20",
+          "value": 512
+        },
+        {
+          "day": "2026-11-21",
+          "value": 405
+        },
+        {
+          "day": "2026-11-22",
+          "value": 2734
+        },
+        {
+          "day": "2026-11-23",
+          "value": 1347
+        },
+        {
+          "day": "2026-11-24",
+          "value": 672
+        },
+        {
+          "day": "2026-11-25",
+          "value": 128019
+        }
       ]
     },
     {
@@ -51,6 +85,40 @@
           "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Jennifer_Barreto/daily/20261118/20261125",
           "retrievedAt": "2026-11-26T17:43:50.520Z",
           "payloadSha256": "cb74cd23c4fc80600fb951fc115e311163aee7e6fc0255a8f55666392e281175"
+        }
+      ],
+      "history": [
+        {
+          "day": "2026-11-18",
+          "value": 1031
+        },
+        {
+          "day": "2026-11-19",
+          "value": 641
+        },
+        {
+          "day": "2026-11-20",
+          "value": 637
+        },
+        {
+          "day": "2026-11-21",
+          "value": 823
+        },
+        {
+          "day": "2026-11-22",
+          "value": 2026
+        },
+        {
+          "day": "2026-11-23",
+          "value": 4375
+        },
+        {
+          "day": "2026-11-24",
+          "value": 3895
+        },
+        {
+          "day": "2026-11-25",
+          "value": 149785
         }
       ]
     },
@@ -69,6 +137,40 @@
           "retrievedAt": "2026-11-26T17:43:50.520Z",
           "payloadSha256": "640ccdb0a15a05d931f7ec465c8d3aa79f240081ea7ce5d035ac5b4c862160c3"
         }
+      ],
+      "history": [
+        {
+          "day": "2026-11-18",
+          "value": 1136
+        },
+        {
+          "day": "2026-11-19",
+          "value": 1150
+        },
+        {
+          "day": "2026-11-20",
+          "value": 1269
+        },
+        {
+          "day": "2026-11-21",
+          "value": 1302
+        },
+        {
+          "day": "2026-11-22",
+          "value": 1744
+        },
+        {
+          "day": "2026-11-23",
+          "value": 2709
+        },
+        {
+          "day": "2026-11-24",
+          "value": 4232
+        },
+        {
+          "day": "2026-11-25",
+          "value": 93312
+        }
       ]
     },
     {
@@ -85,6 +187,40 @@
           "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Raheem_Sterling/daily/20261118/20261125",
           "retrievedAt": "2026-11-26T17:43:50.520Z",
           "payloadSha256": "3a06b830a6ddc86476c96b3e58f3b05f879b5d6efba500acc7b2e934d1c656eb"
+        }
+      ],
+      "history": [
+        {
+          "day": "2026-11-18",
+          "value": 1549
+        },
+        {
+          "day": "2026-11-19",
+          "value": 1917
+        },
+        {
+          "day": "2026-11-20",
+          "value": 1526
+        },
+        {
+          "day": "2026-11-21",
+          "value": 1953
+        },
+        {
+          "day": "2026-11-22",
+          "value": 2882
+        },
+        {
+          "day": "2026-11-23",
+          "value": 2301
+        },
+        {
+          "day": "2026-11-24",
+          "value": 2354
+        },
+        {
+          "day": "2026-11-25",
+          "value": 71889
         }
       ]
     },
@@ -103,6 +239,40 @@
           "retrievedAt": "2026-11-26T17:43:50.520Z",
           "payloadSha256": "a9d5b6336f32590f67f48d1ebab535adf4f4d0c0044c81d233cc2c55d6e61e46"
         }
+      ],
+      "history": [
+        {
+          "day": "2026-11-18",
+          "value": 37416
+        },
+        {
+          "day": "2026-11-19",
+          "value": 8729
+        },
+        {
+          "day": "2026-11-20",
+          "value": 4833
+        },
+        {
+          "day": "2026-11-21",
+          "value": 3521
+        },
+        {
+          "day": "2026-11-22",
+          "value": 2865
+        },
+        {
+          "day": "2026-11-23",
+          "value": 2499
+        },
+        {
+          "day": "2026-11-24",
+          "value": 4685
+        },
+        {
+          "day": "2026-11-25",
+          "value": 260732
+        }
       ]
     },
     {
@@ -119,6 +289,40 @@
           "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Aaron_Rodgers/daily/20261118/20261125",
           "retrievedAt": "2026-11-26T17:43:50.520Z",
           "payloadSha256": "6cd2328b78502ca097b291f24fcdb7a232ddd245e84a296339bf8c5e374b70ab"
+        }
+      ],
+      "history": [
+        {
+          "day": "2026-11-18",
+          "value": 4798
+        },
+        {
+          "day": "2026-11-19",
+          "value": 3752
+        },
+        {
+          "day": "2026-11-20",
+          "value": 3730
+        },
+        {
+          "day": "2026-11-21",
+          "value": 3254
+        },
+        {
+          "day": "2026-11-22",
+          "value": 16866
+        },
+        {
+          "day": "2026-11-23",
+          "value": 7055
+        },
+        {
+          "day": "2026-11-24",
+          "value": 4358
+        },
+        {
+          "day": "2026-11-25",
+          "value": 120910
         }
       ]
     }

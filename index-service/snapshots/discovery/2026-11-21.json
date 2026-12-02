@@ -35,6 +35,40 @@
           "retrievedAt": "2026-11-22T17:19:55.149Z",
           "payloadSha256": "b93f43c8f982bb7eb33ace48e3a41063d20a6a89b9bae5a23723236ef7ace881"
         }
+      ],
+      "history": [
+        {
+          "day": "2026-11-14",
+          "value": 1265
+        },
+        {
+          "day": "2026-11-15",
+          "value": 1168
+        },
+        {
+          "day": "2026-11-16",
+          "value": 1517
+        },
+        {
+          "day": "2026-11-17",
+          "value": 1173
+        },
+        {
+          "day": "2026-11-18",
+          "value": 1054
+        },
+        {
+          "day": "2026-11-19",
+          "value": 964
+        },
+        {
+          "day": "2026-11-20",
+          "value": 295157
+        },
+        {
+          "day": "2026-11-21",
+          "value": 388288
+        }
       ]
     },
     {
@@ -51,6 +85,40 @@
           "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Steps_(film)/daily/20261114/20261121",
           "retrievedAt": "2026-11-22T17:19:55.149Z",
           "payloadSha256": "915bf1f06b7fa18700fdad81d83bd6dc5eaa62d30edd8abee64313097c3d1233"
+        }
+      ],
+      "history": [
+        {
+          "day": "2026-11-14",
+          "value": 4086
+        },
+        {
+          "day": "2026-11-15",
+          "value": 4781
+        },
+        {
+          "day": "2026-11-16",
+          "value": 4402
+        },
+        {
+          "day": "2026-11-17",
+          "value": 5212
+        },
+        {
+          "day": "2026-11-18",
+          "value": 6341
+        },
+        {
+          "day": "2026-11-19",
+          "value": 7068
+        },
+        {
+          "day": "2026-11-20",
+          "value": 40742
+        },
+        {
+          "day": "2026-11-21",
+          "value": 67976
         }
       ]
     },
@@ -69,6 +137,40 @@
           "retrievedAt": "2026-11-22T17:19:55.149Z",
           "payloadSha256": "1d540d47d6333ffb620f1c6b496840b709b9a315639829a5046335e70334ddba"
         }
+      ],
+      "history": [
+        {
+          "day": "2026-11-14",
+          "value": 219
+        },
+        {
+          "day": "2026-11-15",
+          "value": 317
+        },
+        {
+          "day": "2026-11-16",
+          "value": 318
+        },
+        {
+          "day": "2026-11-17",
+          "value": 345
+        },
+        {
+          "day": "2026-11-18",
+          "value": 378
+        },
+        {
+          "day": "2026-11-19",
+          "value": 969
+        },
+        {
+          "day": "2026-11-20",
+          "value": 124632
+        },
+        {
+          "day": "2026-11-21",
+          "value": 102891
+        }
       ]
     },
     {
@@ -85,6 +187,40 @@
           "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Joseph_Zada/daily/20261114/20261121",
           "retrievedAt": "2026-11-22T17:19:55.149Z",
           "payloadSha256": "815a3f1e9e315c1404ce56f1cc892cbd85602b6ae7cd5fabf127c77a79b5b5e5"
+        }
+      ],
+      "history": [
+        {
+          "day": "2026-11-14",
+          "value": 11134
+        },
+        {
+          "day": "2026-11-15",
+          "value": 12430
+        },
+        {
+          "day": "2026-11-16",
+          "value": 10803
+        },
+        {
+          "day": "2026-11-17",
+          "value": 30292
+        },
+        {
+          "day": "2026-11-18",
+          "value": 33342
+        },
+        {
+          "day": "2026-11-19",
+          "value": 36994
+        },
+        {
+          "day": "2026-11-20",
+          "value": 57846
+        },
+        {
+          "day": "2026-11-21",
+          "value": 82604
         }
       ]
     },
@@ -106,6 +242,40 @@
           "retrievedAt": "2026-11-22T17:19:55.149Z",
           "payloadSha256": "709cda0fad6ad1438801fae71af2223d4b584fc55a0ce3085c536ac2a61858de"
         }
+      ],
+      "history": [
+        {
+          "day": "2026-11-14",
+          "value": 41477
+        },
+        {
+          "day": "2026-11-15",
+          "value": 35227
+        },
+        {
+          "day": "2026-11-16",
+          "value": 30896
+        },
+        {
+          "day": "2026-11-17",
+          "value": 30444
+        },
+        {
+          "day": "2026-11-18",
+          "value": 18430
+        },
+        {
+          "day": "2026-11-19",
+          "value": 26639
+        },
+        {
+          "day": "2026-11-20",
+          "value": 50006
+        },
+        {
+          "day": "2026-11-21",
+          "value": 92338
+        }
       ]
     },
     {
@@ -122,6 +292,40 @@
           "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Sunrise_on_the_Reaping/daily/20261114/20261121",
           "retrievedAt": "2026-11-22T17:19:55.149Z",
           "payloadSha256": "fb8e730c61e630d2c74df06c3be463672401b57bdc8f5a01654d35ed07199637"
+        }
+      ],
+      "history": [
+        {
+          "day": "2026-11-14",
+          "value": 16042
+        },
+        {
+          "day": "2026-11-15",
+          "value": 18381
+        },
+        {
+          "day": "2026-11-16",
+          "value": 17837
+        },
+        {
+          "day": "2026-11-17",
+          "value": 37293
+        },
+        {
+          "day": "2026-11-18",
+          "value": 41336
+        },
+        {
+          "day": "2026-11-19",
+          "value": 42694
+        },
+        {
+          "day": "2026-11-20",
+          "value": 60334
+        },
+        {
+          "day": "2026-11-21",
+          "value": 71460
         }
       ]
     }

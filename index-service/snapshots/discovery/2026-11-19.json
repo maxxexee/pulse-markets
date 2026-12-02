@@ -44,7 +44,41 @@
         "model": "google/gemini-2.5-flash",
         "promptVersion": "trend-context-v1",
         "sourceUrl": "https://en.wikipedia.org/wiki/Stephen_Wilson_Jr."
-      }
+      },
+      "history": [
+        {
+          "day": "2026-11-12",
+          "value": 4228
+        },
+        {
+          "day": "2026-11-13",
+          "value": 3820
+        },
+        {
+          "day": "2026-11-14",
+          "value": 3882
+        },
+        {
+          "day": "2026-11-15",
+          "value": 5055
+        },
+        {
+          "day": "2026-11-16",
+          "value": 4093
+        },
+        {
+          "day": "2026-11-17",
+          "value": 4076
+        },
+        {
+          "day": "2026-11-18",
+          "value": 4930
+        },
+        {
+          "day": "2026-11-19",
+          "value": 327962
+        }
+      ]
     },
     {
       "article": "Fiona_(hippopotamus)",
@@ -67,7 +101,41 @@
         "model": "google/gemini-2.5-flash",
         "promptVersion": "trend-context-v1",
         "sourceUrl": "https://en.wikipedia.org/wiki/Fiona_(hippopotamus)"
-      }
+      },
+      "history": [
+        {
+          "day": "2026-11-12",
+          "value": 66
+        },
+        {
+          "day": "2026-11-13",
+          "value": 79
+        },
+        {
+          "day": "2026-11-14",
+          "value": 76
+        },
+        {
+          "day": "2026-11-15",
+          "value": 60
+        },
+        {
+          "day": "2026-11-16",
+          "value": 253
+        },
+        {
+          "day": "2026-11-17",
+          "value": 895
+        },
+        {
+          "day": "2026-11-18",
+          "value": 6615
+        },
+        {
+          "day": "2026-11-19",
+          "value": 83965
+        }
+      ]
     },
     {
       "article": "Leigh_Nash",
@@ -90,7 +158,41 @@
         "model": "google/gemini-2.5-flash",
         "promptVersion": "trend-context-v1",
         "sourceUrl": "https://en.wikipedia.org/wiki/Leigh_Nash"
-      }
+      },
+      "history": [
+        {
+          "day": "2026-11-12",
+          "value": 1953
+        },
+        {
+          "day": "2026-11-13",
+          "value": 1735
+        },
+        {
+          "day": "2026-11-14",
+          "value": 1920
+        },
+        {
+          "day": "2026-11-15",
+          "value": 2297
+        },
+        {
+          "day": "2026-11-16",
+          "value": 1875
+        },
+        {
+          "day": "2026-11-17",
+          "value": 1953
+        },
+        {
+          "day": "2026-11-18",
+          "value": 3150
+        },
+        {
+          "day": "2026-11-19",
+          "value": 95384
+        }
+      ]
     },
     {
       "article": "International_Men's_Day",
@@ -106,6 +208,40 @@
           "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/International_Men's_Day/daily/20261112/20261119",
           "retrievedAt": "2026-11-20T13:10:35.142Z",
           "payloadSha256": "9854faefd0ac6791171922152e8d2133bad2e87d8e797c85d2b8209f4564b73a"
+        }
+      ],
+      "history": [
+        {
+          "day": "2026-11-12",
+          "value": 1059
+        },
+        {
+          "day": "2026-11-13",
+          "value": 1001
+        },
+        {
+          "day": "2026-11-14",
+          "value": 790
+        },
+        {
+          "day": "2026-11-15",
+          "value": 1162
+        },
+        {
+          "day": "2026-11-16",
+          "value": 2014
+        },
+        {
+          "day": "2026-11-17",
+          "value": 3762
+        },
+        {
+          "day": "2026-11-18",
+          "value": 19004
+        },
+        {
+          "day": "2026-11-19",
+          "value": 118074
         }
       ]
     },
@@ -130,7 +266,41 @@
         "model": "google/gemini-2.5-flash",
         "promptVersion": "trend-context-v1",
         "sourceUrl": "https://en.wikipedia.org/wiki/Ella_Langley"
-      }
+      },
+      "history": [
+        {
+          "day": "2026-11-12",
+          "value": 6858
+        },
+        {
+          "day": "2026-11-13",
+          "value": 7508
+        },
+        {
+          "day": "2026-11-14",
+          "value": 7840
+        },
+        {
+          "day": "2026-11-15",
+          "value": 8485
+        },
+        {
+          "day": "2026-11-16",
+          "value": 18565
+        },
+        {
+          "day": "2026-11-17",
+          "value": 17325
+        },
+        {
+          "day": "2026-11-18",
+          "value": 13322
+        },
+        {
+          "day": "2026-11-19",
+          "value": 189264
+        }
+      ]
     },
     {
       "article": "Susan_Smith",
@@ -146,6 +316,40 @@
           "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Susan_Smith/daily/20261112/20261119",
           "retrievedAt": "2026-11-20T13:10:35.142Z",
           "payloadSha256": "b7f2d1e9d25bae7390204d1ac41f84ddd02a51dd5040c97d53f9bedcc9543b67"
+        }
+      ],
+      "history": [
+        {
+          "day": "2026-11-12",
+          "value": 1643
+        },
+        {
+          "day": "2026-11-13",
+          "value": 1117
+        },
+        {
+          "day": "2026-11-14",
+          "value": 1275
+        },
+        {
+          "day": "2026-11-15",
+          "value": 8541
+        },
+        {
+          "day": "2026-11-16",
+          "value": 9083
+        },
+        {
+          "day": "2026-11-17",
+          "value": 11542
+        },
+        {
+          "day": "2026-11-18",
+          "value": 17276
+        },
+        {
+          "day": "2026-11-19",
+          "value": 81561
         }
       ]
     }

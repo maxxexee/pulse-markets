@@ -66,6 +66,8 @@ export interface DiscoveredTopic {
   readonly baselineDays: number;
   /** Percent change from baseline to the discovery day, one decimal. */
   readonly momentum: number;
+  /** Daily views that produced the numbers above, oldest first. */
+  readonly history?: readonly DailyObservation[];
   /** Pages collapsed into this one because they told the same story. */
   readonly alsoRanked?: readonly string[];
 }
@@ -245,6 +247,7 @@ function assess(
       baseline: Math.round(baseline ?? 0),
       baselineDays: prior.length,
       momentum,
+      history: candidate.observations,
     },
   };
 }

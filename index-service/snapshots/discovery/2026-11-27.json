@@ -35,6 +35,40 @@
           "retrievedAt": "2026-11-28T16:11:21.583Z",
           "payloadSha256": "87f10ee18a2243778cb4d3f864e81b5520cde2a5a19fae0fc3f5da33f694bd10"
         }
+      ],
+      "history": [
+        {
+          "day": "2026-11-20",
+          "value": 711
+        },
+        {
+          "day": "2026-11-21",
+          "value": 686
+        },
+        {
+          "day": "2026-11-22",
+          "value": 711
+        },
+        {
+          "day": "2026-11-23",
+          "value": 758
+        },
+        {
+          "day": "2026-11-24",
+          "value": 741
+        },
+        {
+          "day": "2026-11-25",
+          "value": 592
+        },
+        {
+          "day": "2026-11-26",
+          "value": 8553
+        },
+        {
+          "day": "2026-11-27",
+          "value": 84827
+        }
       ]
     },
     {
@@ -51,6 +85,40 @@
           "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Joe_Milton/daily/20261120/20261127",
           "retrievedAt": "2026-11-28T16:11:21.583Z",
           "payloadSha256": "0aec89cc31532c8633b14e167893aece1fc844cdf98936daee01a0b8ef97d247"
+        }
+      ],
+      "history": [
+        {
+          "day": "2026-11-20",
+          "value": 1331
+        },
+        {
+          "day": "2026-11-21",
+          "value": 1078
+        },
+        {
+          "day": "2026-11-22",
+          "value": 24014
+        },
+        {
+          "day": "2026-11-23",
+          "value": 7633
+        },
+        {
+          "day": "2026-11-24",
+          "value": 2635
+        },
+        {
+          "day": "2026-11-25",
+          "value": 2686
+        },
+        {
+          "day": "2026-11-26",
+          "value": 75672
+        },
+        {
+          "day": "2026-11-27",
+          "value": 385182
         }
       ]
     },
@@ -69,6 +137,40 @@
           "retrievedAt": "2026-11-28T16:11:21.583Z",
           "payloadSha256": "f2373a34081613389efd45561e808697268700e851ec43f53e827ce9ad12d1b8"
         }
+      ],
+      "history": [
+        {
+          "day": "2026-11-20",
+          "value": 436
+        },
+        {
+          "day": "2026-11-21",
+          "value": 333
+        },
+        {
+          "day": "2026-11-22",
+          "value": 744
+        },
+        {
+          "day": "2026-11-23",
+          "value": 558
+        },
+        {
+          "day": "2026-11-24",
+          "value": 485
+        },
+        {
+          "day": "2026-11-25",
+          "value": 40140
+        },
+        {
+          "day": "2026-11-26",
+          "value": 29831
+        },
+        {
+          "day": "2026-11-27",
+          "value": 117924
+        }
       ]
     },
     {
@@ -85,6 +187,40 @@
           "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Josh_Allen/daily/20261120/20261127",
           "retrievedAt": "2026-11-28T16:11:21.583Z",
           "payloadSha256": "4d76b45db9b2b8ab1a7ec139a52cc95e203670dcc6762e1fe060c3f0ac723664"
+        }
+      ],
+      "history": [
+        {
+          "day": "2026-11-20",
+          "value": 6440
+        },
+        {
+          "day": "2026-11-21",
+          "value": 4890
+        },
+        {
+          "day": "2026-11-22",
+          "value": 8730
+        },
+        {
+          "day": "2026-11-23",
+          "value": 10237
+        },
+        {
+          "day": "2026-11-24",
+          "value": 8311
+        },
+        {
+          "day": "2026-11-25",
+          "value": 8495
+        },
+        {
+          "day": "2026-11-26",
+          "value": 11762
+        },
+        {
+          "day": "2026-11-27",
+          "value": 61088
         }
       ]
     },
@@ -103,6 +239,40 @@
           "retrievedAt": "2026-11-28T16:11:21.583Z",
           "payloadSha256": "63b4338e3325d113368464c0a2a6bb02601d9295435eac5615d2c05b31142dfb"
         }
+      ],
+      "history": [
+        {
+          "day": "2026-11-20",
+          "value": 1905
+        },
+        {
+          "day": "2026-11-21",
+          "value": 3699
+        },
+        {
+          "day": "2026-11-22",
+          "value": 42384
+        },
+        {
+          "day": "2026-11-23",
+          "value": 37522
+        },
+        {
+          "day": "2026-11-24",
+          "value": 11414
+        },
+        {
+          "day": "2026-11-25",
+          "value": 6192
+        },
+        {
+          "day": "2026-11-26",
+          "value": 4252
+        },
+        {
+          "day": "2026-11-27",
+          "value": 86276
+        }
       ]
     },
     {
@@ -119,6 +289,40 @@
           "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/The_Hunting_Wives/daily/20261120/20261127",
           "retrievedAt": "2026-11-28T16:11:21.583Z",
           "payloadSha256": "0d29b3d96fc66fd70fca38bc237f6e6e09888337db00e46ff01f253da917907e"
+        }
+      ],
+      "history": [
+        {
+          "day": "2026-11-20",
+          "value": 6511
+        },
+        {
+          "day": "2026-11-21",
+          "value": 6404
+        },
+        {
+          "day": "2026-11-22",
+          "value": 6883
+        },
+        {
+          "day": "2026-11-23",
+          "value": 7886
+        },
+        {
+          "day": "2026-11-24",
+          "value": 7931
+        },
+        {
+          "day": "2026-11-25",
+          "value": 10716
+        },
+        {
+          "day": "2026-11-26",
+          "value": 32718
+        },
+        {
+          "day": "2026-11-27",
+          "value": 62529
         }
       ]
     }

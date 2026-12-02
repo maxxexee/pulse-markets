@@ -35,6 +35,40 @@
           "retrievedAt": "2026-11-24T18:54:01.845Z",
           "payloadSha256": "3c1b92e75ffe3cf6406442218ed2c4d9133b9221cceaa858341c9b7e9bb427ff"
         }
+      ],
+      "history": [
+        {
+          "day": "2026-11-16",
+          "value": 2644
+        },
+        {
+          "day": "2026-11-17",
+          "value": 1338
+        },
+        {
+          "day": "2026-11-18",
+          "value": 1031
+        },
+        {
+          "day": "2026-11-19",
+          "value": 1671
+        },
+        {
+          "day": "2026-11-20",
+          "value": 1532
+        },
+        {
+          "day": "2026-11-21",
+          "value": 2103
+        },
+        {
+          "day": "2026-11-22",
+          "value": 2548
+        },
+        {
+          "day": "2026-11-23",
+          "value": 107625
+        }
       ]
     },
     {
@@ -51,6 +85,40 @@
           "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Linux/daily/20261116/20261123",
           "retrievedAt": "2026-11-24T18:54:01.845Z",
           "payloadSha256": "b7def327abc5d70fd8e04bb1f2e2e855182d509dc27e0b371d0fdbea27a8b557"
+        }
+      ],
+      "history": [
+        {
+          "day": "2026-11-16",
+          "value": 7263
+        },
+        {
+          "day": "2026-11-17",
+          "value": 8825
+        },
+        {
+          "day": "2026-11-18",
+          "value": 5682
+        },
+        {
+          "day": "2026-11-19",
+          "value": 3049
+        },
+        {
+          "day": "2026-11-20",
+          "value": 2758
+        },
+        {
+          "day": "2026-11-21",
+          "value": 2641
+        },
+        {
+          "day": "2026-11-22",
+          "value": 2951
+        },
+        {
+          "day": "2026-11-23",
+          "value": 177023
         }
       ]
     },
@@ -69,6 +137,40 @@
           "retrievedAt": "2026-11-24T18:54:01.845Z",
           "payloadSha256": "5bd33059b3893ac4df34f42c43ef97b29f4d72f81da27e7cdd5282a9e321ab93"
         }
+      ],
+      "history": [
+        {
+          "day": "2026-11-16",
+          "value": 4457
+        },
+        {
+          "day": "2026-11-17",
+          "value": 10811
+        },
+        {
+          "day": "2026-11-18",
+          "value": 7542
+        },
+        {
+          "day": "2026-11-19",
+          "value": 4832
+        },
+        {
+          "day": "2026-11-20",
+          "value": 6099
+        },
+        {
+          "day": "2026-11-21",
+          "value": 4637
+        },
+        {
+          "day": "2026-11-22",
+          "value": 4496
+        },
+        {
+          "day": "2026-11-23",
+          "value": 180275
+        }
       ]
     },
     {
@@ -85,6 +187,40 @@
           "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Molly_Meldrum/daily/20261116/20261123",
           "retrievedAt": "2026-11-24T18:54:01.845Z",
           "payloadSha256": "76fb2b72a4cd571b168feb9bf9762c4a3726c719ac094d7d32f32964d4e34a8e"
+        }
+      ],
+      "history": [
+        {
+          "day": "2026-11-16",
+          "value": 107
+        },
+        {
+          "day": "2026-11-17",
+          "value": 102
+        },
+        {
+          "day": "2026-11-18",
+          "value": 165
+        },
+        {
+          "day": "2026-11-19",
+          "value": 130
+        },
+        {
+          "day": "2026-11-20",
+          "value": 113
+        },
+        {
+          "day": "2026-11-21",
+          "value": 107
+        },
+        {
+          "day": "2026-11-22",
+          "value": 37182
+        },
+        {
+          "day": "2026-11-23",
+          "value": 112186
         }
       ]
     },
@@ -103,6 +239,40 @@
           "retrievedAt": "2026-11-24T18:54:01.845Z",
           "payloadSha256": "87774d202239c4a22f46bec84341443a98c7ce84acd4140d31719cbe4f92fe89"
         }
+      ],
+      "history": [
+        {
+          "day": "2026-11-16",
+          "value": 23
+        },
+        {
+          "day": "2026-11-17",
+          "value": 24
+        },
+        {
+          "day": "2026-11-18",
+          "value": 24
+        },
+        {
+          "day": "2026-11-19",
+          "value": 14
+        },
+        {
+          "day": "2026-11-20",
+          "value": 22
+        },
+        {
+          "day": "2026-11-21",
+          "value": 16
+        },
+        {
+          "day": "2026-11-22",
+          "value": 61753
+        },
+        {
+          "day": "2026-11-23",
+          "value": 124318
+        }
       ]
     },
     {
@@ -119,6 +289,40 @@
           "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Miley_Cyrus/daily/20261116/20261123",
           "retrievedAt": "2026-11-24T18:54:01.845Z",
           "payloadSha256": "dd9075462e4c019e19020775d47761875fec21d54670570abfd733c9212efcc8"
+        }
+      ],
+      "history": [
+        {
+          "day": "2026-11-16",
+          "value": 7386
+        },
+        {
+          "day": "2026-11-17",
+          "value": 6578
+        },
+        {
+          "day": "2026-11-18",
+          "value": 6233
+        },
+        {
+          "day": "2026-11-19",
+          "value": 6490
+        },
+        {
+          "day": "2026-11-20",
+          "value": 10633
+        },
+        {
+          "day": "2026-11-21",
+          "value": 15018
+        },
+        {
+          "day": "2026-11-22",
+          "value": 170642
+        },
+        {
+          "day": "2026-11-23",
+          "value": 116713
         }
       ]
     }
