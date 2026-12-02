@@ -24,10 +24,14 @@ export function chatConfigFromEnv(env: NodeJS.ProcessEnv = process.env): ChatCon
   if (apiKey === undefined || apiKey.trim() === '') {
     return null;
   }
+  const base = env['PULSE_SUMMARY_API_BASE'] ?? '';
+  const model = env['PULSE_SUMMARY_MODEL'] ?? '';
   return {
-    apiKey,
-    baseUrl: env['PULSE_SUMMARY_API_BASE'] ?? DEFAULT_BASE_URL,
-    model: env['PULSE_SUMMARY_MODEL'] ?? DEFAULT_MODEL,
+    apiKey: apiKey.trim(),
+    // An empty variable is how a workflow passes an unset secret, so it has to
+    // fall back to the default rather than becoming an empty base URL.
+    baseUrl: base.trim() === '' ? DEFAULT_BASE_URL : base.trim().replace(/\/+$/, ''),
+    model: model.trim() === '' ? DEFAULT_MODEL : model.trim(),
   };
 }
 

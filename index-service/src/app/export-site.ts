@@ -165,6 +165,17 @@ export async function exportStatic(options: ExportOptions): Promise<number> {
   for (const [target, body] of await appFiles(options.appDir)) {
     files.set(target, body);
   }
+  // The dashboard reads one generated script, so the export writes it from the
+  // same snapshots it is publishing. Shipping the checked-in copy would let a
+  // signed epoch go out beside a board that still shows an older day.
+  files.set(
+    'app/dashboard/pulse-data.js',
+    await dashboardData({
+      snapshotsDir: options.snapshotsDir,
+      marketsDir: options.marketsDir,
+      imagesDir: join(options.appDir, 'dashboard', 'images'),
+    }),
+  );
   // The dashboard reads this one script rather than the JSON routes, so it is
   // rebuilt from the snapshots on every export. A committed copy would only be
   // the day someone last ran the pipeline by hand.
