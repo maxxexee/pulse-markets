@@ -179,6 +179,10 @@ test('discovered topics are ranked with the basket and flagged as discovery', as
             baseline: 23761,
             baselineDays: 7,
             momentum: 1251.6,
+            history: [
+              { day: '2026-11-14', value: 23761 },
+              { day: '2026-11-15', value: 321149 },
+            ],
             link: 'https://en.wikipedia.org/wiki/UFC_334',
             imageUrl: null,
           },
@@ -206,6 +210,10 @@ test('discovered topics are ranked with the basket and flagged as discovery', as
     assert.equal(discovered?.discovered, true);
     assert.equal(discovered?.status, 'surging');
     assert.equal(discovered?.imageUrl, undefined);
+    assert.deepEqual(discovered?.history, [
+      { day: '2026-11-14', value: 23761 },
+      { day: '2026-11-15', value: 321149 },
+    ]);
     assert.deepEqual(discovered?.sources, [
       {
         source: 'wikipedia',

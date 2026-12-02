@@ -5,6 +5,7 @@ import { ENTITY_IMAGES } from '../config/entity-images.ts';
 import { coverageRatioOf } from '@pulse/index-core/coverage.ts';
 import { addDays } from '@pulse/index-core/dates.ts';
 import { MOMENTUM_WINDOW_DAYS } from '@pulse/index-core/momentum.ts';
+import type { DailyObservation } from '@pulse/index-core/observation.ts';
 import type { EntityScore } from '@pulse/index-core/scoring.ts';
 import type { IndexSnapshot, SignalSeries } from '@pulse/index-core/snapshot.ts';
 import { readDiscovery } from './discovery.ts';
@@ -39,6 +40,8 @@ export interface Trend {
   readonly baseline?: number;
   /** Days averaged into the baseline, for discovered topics. */
   readonly baselineDays?: number;
+  /** Daily views behind the topic, oldest first, for discovered topics. */
+  readonly history?: readonly DailyObservation[];
   /** One generated sentence of context, only for discovered topics. */
   readonly context?: string;
 }
@@ -221,6 +224,7 @@ export async function trendsPayload(args: {
     ...(entry.via === undefined ? {} : { discoveredVia: entry.via }),
     baseline: entry.baseline,
     baselineDays: entry.baselineDays,
+    ...(entry.history === undefined ? {} : { history: entry.history }),
     ...(entry.context === undefined ? {} : { context: entry.context.text }),
     ...(entry.imageUrl === null ? {} : { imageUrl: entry.imageUrl }),
   }));
