@@ -378,6 +378,10 @@ const TIMG=window.PULSE_TREND_IMGS||{};
 const G=TD.flatMap(d=>(d.entries||[]).map(e=>{const s=gslug(e.topic),local=TIMG[s];return {k:s+'--'+d.day,a:e.article||e.topic,n:e.topic,v:e.views,h:(e.history||[]).map(p=>p.value),base:e.baseline,mom:e.momentum,day:d.day,live:d.day===TODAY.day,
  img:local?'images/'+local:(e.imageUrl||null),ctx:e.context&&e.context.text,model:e.context&&e.context.model,prompt:e.context&&e.context.promptVersion,link:e.link,imgSrc:e.imageSource||e.imageUrl,lead:e.leadSummary,leadSrc:e.leadSource,noimg:!local&&!e.imageUrl}}));
 const GT=G.filter(g=>g.live),GA=G.filter(g=>!g.live);
+// Search covers every published board, one row per topic at its newest board, so
+// a topic searched the day after it drops off still has a page to open.
+const GSEARCH=(()=>{const seen=new Set();
+ return G.filter(g=>{if(seen.has(g.a))return false;seen.add(g.a);return true})})();
 const GM=Object.fromEntries(G.map(g=>[g.k,g]));
 // One line per topic: the measured daily series, or the board counts a topic
 // appeared on for the snapshots built before history was carried.
@@ -434,8 +438,8 @@ function loadSocial(){
 const card=(m,meta,b)=>`<a ${ph(m,'fc')} href="#/m/${m.k}"><b style="font-size:48px">${ini(m)}</b><span class="bd ${b}">${{hot:'Hot',cool:'Cooling',new:'Steady',user:'Live'}[b]}</span><div class="fb"><div class="rn bb">${esc(m.n)}</div><div class="mu">${meta}</div></div></a>`;
 let QG='';
 function renderFeed(){const m=M[0];
- if(QG){const t=QG.toLowerCase(),hits=M.filter(x=>(x.n+' '+x.g.join(' ')).toLowerCase().includes(t)),lh=GALL.filter(e=>e.n.toLowerCase().includes(t)),n=hits.length+lh.length;
-  $('#feed').innerHTML=`<div class="wrap"><div class="sec" style="margin-top:28px"><h2 class="lbl">${n} result${n===1?'':'s'} for “${esc(QG)}”</h2></div>${lh.length?`<div class="sec" style="margin:0 0 2px"><span class="lbl">Trending today</span></div>${lh.map(gRow).join('')}`:''}
+ if(QG){const t=QG.toLowerCase(),hits=M.filter(x=>(x.n+' '+x.g.join(' ')).toLowerCase().includes(t)),lh=GSEARCH.filter(e=>e.n.toLowerCase().includes(t)),n=hits.length+lh.length;
+  $('#feed').innerHTML=`<div class="wrap"><div class="sec" style="margin-top:28px"><h2 class="lbl">${n} result${n===1?'':'s'} for “${esc(QG)}”</h2></div>${lh.length?`<div class="sec" style="margin:0 0 2px"><span class="lbl">Trending and archive</span></div>${lh.map(gRow).join('')}`:''}
   ${hits.length?`<div class="rail">${hits.map(x=>card(x,`${vk(x.value)} views · score ${x.r}`,x.s)).join('')}</div>`:n?'':'<div class="add"><div class="mu">Nothing matches that. Try a person, topic or category.</div></div>'}</div>`;return}
  $('#feed').innerHTML=`<div ${ph(m,'hero')}>${m.i?'':`<b style="font-size:160px">${ini(m)}</b>`}<div class="hc"><div class="eyebrow"><i class="live"></i>Top constituent · <span data-v="${m.k}">${vk(m.value)}</span> views · ${esc(m.day)}</div><h2 class="ht bb">${m.t}</h2>
   <div class="tags"><span class="tag surge">${esc(m.se)}</span>${m.g.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
