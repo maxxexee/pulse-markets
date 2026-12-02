@@ -50,12 +50,28 @@ function promptFor(args: {
   ].join('\n');
 }
 
+/** Opening marks that can wrap a whole sentence, with their closing partner. */
+const QUOTE_PAIRS: Readonly<Record<string, string>> = {
+  '"': '"',
+  "'": "'",
+  '“': '”',
+  '‘': '’',
+};
+
+/**
+ * Drops one wrapping pair of quotes. A lone trailing quote stays: a sentence
+ * that ends inside a quotation is balanced copy, and stripping the closing mark
+ * was leaving notes with an unclosed quote.
+ */
+function unwrapQuotes(text: string): string {
+  const first = text.charAt(0);
+  const last = text.charAt(text.length - 1);
+  return QUOTE_PAIRS[first] === last ? text.slice(1, -1) : text;
+}
+
 /** Rejects anything that is not one clean, number-free sentence. */
 export function cleanNote(raw: string): string | null {
-  const text = raw
-    .replace(/\s+/g, ' ')
-    .replace(/^[\s"'“”]+|[\s"'“”]+$/g, '')
-    .trim();
+  const text = unwrapQuotes(raw.replace(/\s+/g, ' ').trim()).trim();
   if (text === '') {
     return null;
   }

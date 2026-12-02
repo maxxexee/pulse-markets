@@ -58,6 +58,12 @@ test('a note must be one number-free sentence', () => {
   assert.equal(cleanNote('word '.repeat(35).trim()), 'word '.repeat(35).trim());
 });
 
+test('a quote that ends the sentence keeps its closing mark', () => {
+  const quoted = 'Warren Buffett is an investor known as "the greatest investor of all time."';
+  assert.equal(cleanNote(quoted), quoted);
+  assert.equal(cleanNote('  "English actor."  '), 'English actor.');
+});
+
 test('a note is grounded in the article and records its provenance', async () => {
   const stub = stubFetch({
     extract: article,

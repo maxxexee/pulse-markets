@@ -18,7 +18,7 @@
       "Index_of_"
     ]
   },
-  "contextModel": "google/gemini-2.5-flash",
+  "contextModel": "google/gemini-2.5-flash-lite",
   "entries": [
     {
       "article": "Deshaun_Watson",
@@ -71,7 +71,13 @@
         }
       ],
       "leadSummary": "Derrick Deshaun Watson is an American professional football quarterback for the Cleveland Browns of the National Football League (NFL). He played college football for the Clemson Tigers, leading the team to a national championship in 2016. Watson was selected in the first round of the 2017 NFL draft by the Houston Texans.",
-      "leadSource": "https://en.wikipedia.org/wiki/Deshaun_Watson"
+      "leadSource": "https://en.wikipedia.org/wiki/Deshaun_Watson",
+      "context": {
+        "text": "Deshaun Watson is an American professional football quarterback known for playing for the Cleveland Browns and leading Clemson to a national championship.",
+        "model": "google/gemini-2.5-flash-lite",
+        "promptVersion": "trend-context-v1",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Deshaun_Watson"
+      }
     },
     {
       "article": "The_Sound_of_Music_(film)",
@@ -177,7 +183,13 @@
         }
       ],
       "leadSummary": "Vox is a nationalist, far-right and Eurosceptic political party in Spain. Founded in 2013, it is led by party president Santiago Abascal, and vice president and secretary-general Ignacio Garriga.",
-      "leadSource": "https://en.wikipedia.org/wiki/Vox_(political_party)"
+      "leadSource": "https://en.wikipedia.org/wiki/Vox_(political_party)",
+      "context": {
+        "text": "Vox is a nationalist, far-right, and Eurosceptic political party in Spain.",
+        "model": "google/gemini-2.5-flash-lite",
+        "promptVersion": "trend-context-v1",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Vox_(political_party)"
+      }
     },
     {
       "article": "Alberto_Núñez_Feijóo",
@@ -230,7 +242,13 @@
         }
       ],
       "leadSummary": "Alberto Núñez Feijóo is a Spanish politician who is the leader of the Spanish opposition and president of the People's Party since 2022. He is expected to become the next prime minister of Spain following PP's victory in the 2026 Spanish general election.",
-      "leadSource": "https://en.wikipedia.org/wiki/Alberto_N%C3%BA%C3%B1ez_Feij%C3%B3o"
+      "leadSource": "https://en.wikipedia.org/wiki/Alberto_N%C3%BA%C3%B1ez_Feij%C3%B3o",
+      "context": {
+        "text": "Alberto Núñez Feijóo is a Spanish politician who is the leader of the Spanish opposition and president of the People's Party.",
+        "model": "google/gemini-2.5-flash-lite",
+        "promptVersion": "trend-context-v1",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Alberto_N%C3%BA%C3%B1ez_Feij%C3%B3o"
+      }
     },
     {
       "article": "Pedro_Sánchez",
@@ -283,7 +301,13 @@
         }
       ],
       "leadSummary": "Pedro Sánchez Pérez-Castejón is a Spanish politician who has been the prime minister of Spain since 2018. A member of the Spanish Socialist Workers' Party (PSOE), he also served as Secretary-General of the party from 2017 to 2026, having previously held that office from 2014 to 2016, and was the ninth president of the Socialist International from 2022 to 2026.",
-      "leadSource": "https://en.wikipedia.org/wiki/Pedro_S%C3%A1nchez"
+      "leadSource": "https://en.wikipedia.org/wiki/Pedro_S%C3%A1nchez",
+      "context": {
+        "text": "Pedro Sánchez is the prime minister of Spain, known for his leadership of the Spanish Socialist Workers' Party.",
+        "model": "google/gemini-2.5-flash-lite",
+        "promptVersion": "trend-context-v1",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Pedro_S%C3%A1nchez"
+      }
     },
     {
       "article": "Grover_Cleveland",

@@ -18,7 +18,7 @@
       "Index_of_"
     ]
   },
-  "contextModel": null,
+  "contextModel": "google/gemini-2.5-flash-lite",
   "entries": [
     {
       "article": "Fred_Warner_(American_football)",
@@ -124,7 +124,13 @@
         }
       ],
       "leadSummary": "Linux is a family of free and open-source software Unix-like operating systems based on the Linux kernel, which was first released on 17 September 1991 by Linus Torvalds. Some members of the family are typically packaged as a distribution, which includes the kernel alongside supporting system software and libraries developed by third parties—such as GNU, Red Hat, and X.Org—to create a complete…",
-      "leadSource": "https://en.wikipedia.org/wiki/Linux"
+      "leadSource": "https://en.wikipedia.org/wiki/Linux",
+      "context": {
+        "text": "Linux is a family of free and open-source Unix-like operating systems.",
+        "model": "google/gemini-2.5-flash-lite",
+        "promptVersion": "trend-context-v1",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Linux"
+      }
     },
     {
       "article": "Moon",
@@ -177,7 +183,13 @@
         }
       ],
       "leadSummary": "The Moon is the only natural satellite of Earth. It orbits Earth in an elliptical path, at a distance that varies over the year, averaging around 378,000 kilometers (235,000 mi). It completes an orbit in relation to Earth and the Sun (synodically) every 29.5 days. The Moon and Earth are bound by gravitational attraction, which is stronger on the sides facing each other. The resulting tidal forces…",
-      "leadSource": "https://en.wikipedia.org/wiki/Moon"
+      "leadSource": "https://en.wikipedia.org/wiki/Moon",
+      "context": {
+        "text": "The Moon is Earth's only natural satellite, known for its gravitational pull that drives Earth's tides.",
+        "model": "google/gemini-2.5-flash-lite",
+        "promptVersion": "trend-context-v1",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Moon"
+      }
     },
     {
       "article": "Molly_Meldrum",
@@ -230,7 +242,13 @@
         }
       ],
       "leadSummary": "Ian Alexander \"Molly\" Meldrum was an Australian television presenter, music critic, journalist, record producer and musical businessman. He was the talent coordinator, on-air interviewer and news presenter of the music television program Countdown (1974–1987). He became widely recognised for his Stetson hats, which he had regularly worn in public from the 1980s.",
-      "leadSource": "https://en.wikipedia.org/wiki/Molly_Meldrum"
+      "leadSource": "https://en.wikipedia.org/wiki/Molly_Meldrum",
+      "context": {
+        "text": "Molly Meldrum was an Australian television presenter and music critic known for his role on the show *Countdown* and his signature Stetson hats.",
+        "model": "google/gemini-2.5-flash-lite",
+        "promptVersion": "trend-context-v1",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Molly_Meldrum"
+      }
     },
     {
       "article": "Russian_corvette_Merkury",
@@ -283,7 +301,13 @@
         }
       ],
       "leadSummary": "Merkury is a Steregushchiy-class corvette of the Russian Navy. It was named Retivy (Ретивый) before 2021.",
-      "leadSource": "https://en.wikipedia.org/wiki/Russian_corvette_Merkury"
+      "leadSource": "https://en.wikipedia.org/wiki/Russian_corvette_Merkury",
+      "context": {
+        "text": "The Russian corvette Merkury is a Steregushchiy-class warship of the Russian Navy.",
+        "model": "google/gemini-2.5-flash-lite",
+        "promptVersion": "trend-context-v1",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Russian_corvette_Merkury"
+      }
     },
     {
       "article": "Miley_Cyrus",
@@ -336,7 +360,13 @@
         }
       ],
       "leadSummary": "Miley Ray Cyrus is an American singer, songwriter, and actress. An influential figure in popular music, Cyrus is known for her evolving artistry and image reinventions. She was an established child actress before developing a successful entertainment career as an adult. Cyrus emerged as a teen idol with her portrayal of Miley Stewart in the Disney Channel television series Hannah Montana…",
-      "leadSource": "https://en.wikipedia.org/wiki/Miley_Cyrus"
+      "leadSource": "https://en.wikipedia.org/wiki/Miley_Cyrus",
+      "context": {
+        "text": "Miley Cyrus is an American singer, songwriter, and actress known for her evolving artistry and image reinventions.",
+        "model": "google/gemini-2.5-flash-lite",
+        "promptVersion": "trend-context-v1",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Miley_Cyrus"
+      }
     }
   ],
   "rejected": [

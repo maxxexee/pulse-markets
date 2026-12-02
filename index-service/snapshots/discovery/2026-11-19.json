@@ -18,7 +18,7 @@
       "Index_of_"
     ]
   },
-  "contextModel": "google/gemini-2.5-flash",
+  "contextModel": "google/gemini-2.5-flash-lite",
   "entries": [
     {
       "article": "Stephen_Wilson_Jr.",
@@ -263,12 +263,6 @@
           "payloadSha256": "69bd930b41a43dc5b999ae06d67eee45646fe3f469943ce268acc2bfa95ba57e"
         }
       ],
-      "context": {
-        "text": "Ella Langley is an American singer-songwriter known for her breakthrough country hits \"You Look Like You Love Me\" and \"Weren't for the Wind.",
-        "model": "google/gemini-2.5-flash",
-        "promptVersion": "trend-context-v1",
-        "sourceUrl": "https://en.wikipedia.org/wiki/Ella_Langley"
-      },
       "history": [
         {
           "day": "2026-11-12",
@@ -302,7 +296,13 @@
           "day": "2026-11-19",
           "value": 189264
         }
-      ]
+      ],
+      "context": {
+        "text": "Ella Langley is an American singer-songwriter known for her breakthrough hits \"You Look Like You Love Me\" and \"Weren't for the Wind.\"",
+        "model": "google/gemini-2.5-flash-lite",
+        "promptVersion": "trend-context-v1",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Ella_Langley"
+      }
     },
     {
       "article": "Susan_Smith",
@@ -355,7 +355,13 @@
         }
       ],
       "leadSummary": "Susan Leigh Smith is an American woman who was convicted of murdering her two sons, three-year-old Michael and one-year-old Alexander, in 1994, by strapping her children in their car seats, and rolling her car into John D. Long Lake in South Carolina.",
-      "leadSource": "https://en.wikipedia.org/wiki/Susan_Smith"
+      "leadSource": "https://en.wikipedia.org/wiki/Susan_Smith",
+      "context": {
+        "text": "Susan Smith is known for murdering her two young sons by drowning them in a car.",
+        "model": "google/gemini-2.5-flash-lite",
+        "promptVersion": "trend-context-v1",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Susan_Smith"
+      }
     }
   ],
   "rejected": [

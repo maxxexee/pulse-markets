@@ -63,7 +63,13 @@
         }
       ],
       "leadSummary": "Saturn Devouring His Son is a painting by Spanish artist Francisco Goya. The work is one of the 14 so-called Black Paintings that Goya painted directly on the walls of his house some time between 1820 and 1823. It was transferred to canvas after Goya's death and is now in the Museo del Prado in Madrid.",
-      "leadSource": "https://en.wikipedia.org/wiki/Saturn_Devouring_His_Son"
+      "leadSource": "https://en.wikipedia.org/wiki/Saturn_Devouring_His_Son",
+      "context": {
+        "text": "Saturn Devouring His Son is a painting by Francisco Goya depicting the god Saturn eating his child.",
+        "model": "google/gemini-2.5-flash-lite",
+        "promptVersion": "trend-context-v1",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Saturn_Devouring_His_Son"
+      }
     },
     {
       "article": "Robert_Pattinson",
@@ -109,7 +115,13 @@
         }
       ],
       "leadSummary": "Robert Douglas Thomas Pattinson is an English actor and producer. Pattinson is known for his performances in both major studio productions and independent films, often portraying eccentric characters. Included on yearly lists of the world's highest-paid actors, he was ranked by Time as one of the 100 most influential people in the world and featured in the Forbes Celebrity 100 in 2010.",
-      "leadSource": "https://en.wikipedia.org/wiki/Robert_Pattinson"
+      "leadSource": "https://en.wikipedia.org/wiki/Robert_Pattinson",
+      "context": {
+        "text": "Robert Pattinson is an English actor known for his roles in major studio productions and independent films, often playing eccentric characters.",
+        "model": "google/gemini-2.5-flash-lite",
+        "promptVersion": "trend-context-v1",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Robert_Pattinson"
+      }
     },
     {
       "article": "69th_Annual_Grammy_Awards",
@@ -201,7 +213,13 @@
         }
       ],
       "leadSummary": "Elizabeth Alice Pattinson is an English singer.",
-      "leadSource": "https://en.wikipedia.org/wiki/Lizzy_Pattinson"
+      "leadSource": "https://en.wikipedia.org/wiki/Lizzy_Pattinson",
+      "context": {
+        "text": "Elizabeth Alice Pattinson is an English singer.",
+        "model": "google/gemini-2.5-flash-lite",
+        "promptVersion": "trend-context-v1",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Lizzy_Pattinson"
+      }
     },
     {
       "article": "Robert_Pattinson_filmography",
@@ -247,7 +265,13 @@
         }
       ],
       "leadSummary": "Robert Pattinson is an English actor and producer known for his work in a diverse range of characters from independent films to major studio features. He made early screen appearances in supporting roles, including in Vanity Fair (2004) and as Cedric Diggory in the fantasy film Harry Potter and the Goblet of Fire (2005), before achieving global recognition as Edward Cullen in The The Twilight…",
-      "leadSource": "https://en.wikipedia.org/wiki/Robert_Pattinson_filmography"
+      "leadSource": "https://en.wikipedia.org/wiki/Robert_Pattinson_filmography",
+      "context": {
+        "text": "Robert Pattinson is an English actor known for his roles in the Harry Potter and Twilight franchises.",
+        "model": "google/gemini-2.5-flash-lite",
+        "promptVersion": "trend-context-v1",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Robert_Pattinson_filmography"
+      }
     },
     {
       "article": "Suki_Waterhouse",
@@ -293,7 +317,14 @@
         }
       ],
       "leadSummary": "Alice Suki Waterhouse is an English model, actress, and singer. Waterhouse began a career in modelling at the age of 16, and she went on to model for several major fashion labels such as Burberry, Tommy Hilfiger, Hugo Boss, Laura Mercier, and Ferragamo. Her first feature film as an actress was a minor role in Pusher (2012), and she has since appeared in films such as Love, Rosie (2014), The…",
-      "leadSource": "https://en.wikipedia.org/wiki/Suki_Waterhouse"
+      "leadSource": "https://en.wikipedia.org/wiki/Suki_Waterhouse",
+      "context": {
+        "text": "Suki Waterhouse is an English model and actress known for her roles in films and the miniseries *Daisy Jones & the Six*.",
+        "model": "google/gemini-2.5-flash-lite",
+        "promptVersion": "trend-context-v1",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Suki_Waterhouse"
+      }
     }
-  ]
+  ],
+  "contextModel": "google/gemini-2.5-flash-lite"
 }
