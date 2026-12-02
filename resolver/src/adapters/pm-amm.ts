@@ -153,8 +153,31 @@ interface PmAmmSend {
   claimBet(betVault: unknown): Promise<string>;
 }
 
-interface PmAmmClientLike {
+export interface PmAmmClientLike {
   readonly send: PmAmmSend;
+  fetchBetVault(pda: unknown): Promise<BetVaultLike | null>;
+}
+
+/** The vault fields the site reads, as the program returns them. */
+export interface BetVaultLike {
+  readonly authority: { toBase58(): string };
+  readonly collateralMint: { toBase58(): string };
+  readonly name: readonly number[];
+  readonly commitEndTs: { toString(): string };
+  readonly marketEndTs: { toString(): string };
+  readonly yesTotal: { toString(): string };
+  readonly noTotal: { toString(): string };
+  readonly minTotal: { toString(): string };
+  readonly commitCount: number;
+  readonly launched: boolean;
+  readonly priceBps: number;
+  readonly market: { toBase58(): string };
+  readonly winningSide: number;
+  readonly settled: boolean;
+  readonly payoutPool: { toString(): string };
+  readonly paidOut: { toString(): string };
+  readonly refunding: boolean;
+  readonly voided: boolean;
 }
 
 interface PmAmmSdk {
@@ -174,7 +197,7 @@ interface Web3 {
   PublicKey: new (value: string) => unknown;
 }
 
-async function loadClient(config: ChainConfig): Promise<PmAmmClientLike> {
+export async function loadClient(config: ChainConfig): Promise<PmAmmClientLike> {
   const sdk = require('@pm-amm/sdk') as PmAmmSdk;
   const anchor = require('@anchor-lang/core') as AnchorCore;
   const web3 = require('@solana/web3.js') as Web3;
@@ -203,6 +226,7 @@ async function loadClient(config: ChainConfig): Promise<PmAmmClientLike> {
     new web3.PublicKey(config.collateralMint),
   );
 }
+
 
 function sendFailure(action: string, error: unknown): ChainError {
   const detail = error instanceof Error ? error.message : String(error);

@@ -20,6 +20,8 @@ import { resolveTrendMarket } from './domain/trend-resolution.ts';
 import { readSignedSnapshot, SnapshotReadError } from './adapters/snapshot.ts';
 import { readSignedTrendEpochFile, TrendEpochReadError } from './adapters/trends.ts';
 import { TREND_DEFINITION_ID } from '@pulse/index-core/trend-epoch.ts';
+import { readVaultState } from './adapters/bet-vault.ts';
+import { parseVaultRegistry, vaultDocument } from './app/vault-registry.ts';
 import {
   ChainError,
   chainConfigFromEnv,
@@ -49,6 +51,7 @@ Bet vault, the flow that settles from the pot:
     --trends snapshots/trends/2026-12-01.json
   node src/cli.ts vault-settle --vault <betVault>
   node src/cli.ts vault-claim --vault <betVault>
+  node src/cli.ts vault-state [--registry ../markets/vaults.json] [--out ../markets/vault-state.json]
 
 vault-resolve settles from the signed snapshot when --spec and --trends are given,
 and takes --side yes|no when the outcome is already known. The resolver key must be
@@ -263,10 +266,37 @@ function parseVaultValues(rest: string[]): Record<string, string | boolean | und
       'market-secs': { type: 'string' },
       'min-total': { type: 'string' },
       'lp-bps': { type: 'string' },
+      registry: { type: 'string' },
+      out: { type: 'string' },
     },
     allowPositionals: false,
   });
   return values;
+}
+
+/**
+ * Reads every registered vault and writes the file the site's dashboard shows.
+ *
+ * One unreadable vault is written as a row with its error, not as a failed file:
+ * a single bad address must not blank the page, and the row is the report.
+ */
+async function writeVaultState(
+  values: Record<string, string | boolean | undefined>,
+): Promise<void> {
+  const registryPath = optional(values, 'registry') ?? '../markets/vaults.json';
+  const outPath = optional(values, 'out') ?? '../markets/vault-state.json';
+  const raw: unknown = JSON.parse(await readFile(registryPath, 'utf8'));
+  const entries = parseVaultRegistry(raw);
+  const config = chainConfigFromEnv(process.env);
+  const document = await vaultDocument(
+    entries,
+    (entry) => readVaultState(config, entry.vault),
+    { checkedAt: new Date().toISOString(), rpcUrl: config.rpcUrl, programId: config.programId },
+    Math.floor(Date.now() / 1000),
+  );
+  await writeFile(outPath, `${JSON.stringify(document, null, 2)}\n`, 'utf8');
+  const read = document.vaults.filter((vault) => vault.state !== null).length;
+  process.stdout.write(`wrote ${document.vaults.length} vaults to ${outPath}: ${read} read\n`);
 }
 
 /**
@@ -279,6 +309,10 @@ async function vaultStep(
   command: string,
   values: Record<string, string | boolean | undefined>,
 ): Promise<void> {
+  if (command === 'vault-state') {
+    await writeVaultState(values);
+    return;
+  }
   if (command === 'vault-open') {
     const resolver = optional(values, 'resolver');
     const vault = await createVaultOnChain(chainConfigFromEnv(process.env), {
