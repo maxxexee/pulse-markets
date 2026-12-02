@@ -2,7 +2,7 @@ import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { chatConfigFromEnv, type ChatConfig } from '../adapters/chat-completion.ts';
 import { fetchPageviews } from '../adapters/wikipedia-pageviews.ts';
-import { fetchTopArticles } from '../adapters/wikipedia-top.ts';
+import { fetchArticleExtract, fetchTopArticles } from '../adapters/wikipedia-top.ts';
 import { resolveTrendArticle } from '../adapters/wikipedia-search.ts';
 import { fetchXTrends, xTrendsKey, X_TRENDS_WOEIDS } from '../adapters/x-trends.ts';
 import type { EntityDefinition } from '../config/entities.ts';
@@ -32,6 +32,10 @@ export interface DiscoveryEntry extends DiscoveredTopic {
   readonly imageSource?: string;
   /** Generated context sentence, absent when no model was configured or it failed. */
   readonly context?: ContextNote;
+  /** The article's own opening, present when no context note was written. */
+  readonly leadSummary?: string;
+  /** Page the lead was read from, for a reader to check. */
+  readonly leadSource?: string;
   /** Present when the candidate came from the X trend list, not the Wikipedia ranking. */
   readonly via?: 'x';
   /** Pageview sources behind the numbers, so the signed epoch can be checked. */
@@ -101,10 +105,52 @@ async function resolveImages(
   );
 }
 
+/** Longest lead kept on a card; the full article is one click away. */
+const MAX_LEAD_CHARS = 400;
+
+/**
+ * The article's own opening for topics the model did not write a note for.
+ *
+ * A build without a key, or a completion that fails, must not leave a card with
+ * nothing to read. The lead is used verbatim and labelled as Wikipedia's, and
+ * one unreadable article is skipped rather than failing the day.
+ */
+async function leadFallbacks(args: {
+  readonly topics: readonly DiscoveredTopic[];
+  readonly fetchImpl?: typeof fetch;
+  readonly log?: (line: string) => void;
+}): Promise<ReadonlyMap<string, { readonly text: string; readonly url: string }>> {
+  if (args.topics.length === 0) {
+    return new Map();
+  }
+  const log = args.log ?? (() => undefined);
+  const options = args.fetchImpl === undefined ? {} : { fetchImpl: args.fetchImpl };
+  const written = await mapWithConcurrency(args.topics, 2, async (topic) => {
+    try {
+      const article = await fetchArticleExtract(topic.article, options);
+      if (article === null || article.extract === '') {
+        return null;
+      }
+      const text = article.extract.length > MAX_LEAD_CHARS
+        ? `${article.extract.slice(0, MAX_LEAD_CHARS).replace(/\s+\S*$/, '')}…`
+        : article.extract;
+      return [topic.article, { text, url: article.url }] as const;
+    } catch (error) {
+      log(`lead skipped for ${topic.article}: ${error instanceof Error ? error.message : String(error)}`);
+      return null;
+    }
+  });
+  return new Map(
+    written.filter(
+      (entry): entry is readonly [string, { readonly text: string; readonly url: string }] => entry !== null,
+    ),
+  );
+}
+
 /**
  * Joins each topic with its lead image and, when a model is configured, one
  * sentence of context. Context is optional by design: a build without a key
- * publishes the same numbers with no notes rather than failing.
+ * publishes the same numbers with a Wikipedia lead rather than failing.
  */
 async function buildEntries(args: {
   readonly topics: readonly DiscoveredTopic[];
@@ -124,8 +170,15 @@ async function buildEntries(args: {
         ...(args.fetchImpl === undefined ? {} : { fetchImpl: args.fetchImpl }),
         ...(args.log === undefined ? {} : { log: args.log }),
       });
+  // Whatever the model did not cover still gets the article's own opening.
+  const leads = await leadFallbacks({
+    topics: args.topics.filter((topic) => !notes.has(topic.article)),
+    ...(args.fetchImpl === undefined ? {} : { fetchImpl: args.fetchImpl }),
+    ...(args.log === undefined ? {} : { log: args.log }),
+  });
   return args.topics.map((topic, index) => {
     const context = notes.get(topic.article);
+    const lead = context === undefined ? leads.get(topic.article) : undefined;
     const image = args.images[index] ?? { url: null, source: null };
     return {
       ...topic,
@@ -134,6 +187,7 @@ async function buildEntries(args: {
       ...(image.source === null ? {} : { imageSource: image.source }),
       sources: args.sourcesByArticle.get(topic.article) ?? [],
       ...(context === undefined ? {} : { context }),
+      ...(lead === undefined ? {} : { leadSummary: lead.text, leadSource: lead.url }),
     };
   });
 }
