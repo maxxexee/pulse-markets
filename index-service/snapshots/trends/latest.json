@@ -114,13 +114,13 @@
         ]
       }
     ],
-    "prevDigest": "8e17a065f1a000811dd96dfe46ef39e0b6f2e28ceee4d22aca1af9cd10346040"
+    "prevDigest": "20527cedb4f88aa5afdf980403b24e6da49a57bed4776ce16c532c402c47b8db"
   },
   "attestation": {
     "alg": "ed25519",
     "publicKey": "BDFyypNLd5eGdxSjtCUGasgjZm1MFU6WBAbpt1c6ncmc",
-    "signature": "7aw0tGRzVchUSKfQEtmw8HTU/FWJMrnNdCFuchKbQWluq33vNbiK0U70c/Wjyr7TbiNbam2A40a7zjr8kckBBQ==",
-    "payloadSha256": "a5f0e5a10622b3cce22e4ace6ae4ac361631bc38dba2504b5589b27a5bfe6393",
+    "signature": "7JEvDYYAh62jIRb5D/QqnMQ78GfleARx+YWWRLZc8ds/U2+2Lbmn8Um2x1reMVJuWa6NIwBIdLMV+VB36OwyCQ==",
+    "payloadSha256": "6969879001014ab2810b75b1225aa34026b2ebfc40c3d81e14d2ff69b7b0b3c5",
     "canonicalization": "json-sorted-keys-v1"
   }
 }

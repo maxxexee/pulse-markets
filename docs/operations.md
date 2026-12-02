@@ -4,49 +4,45 @@ How the index publishes itself, and how to keep the signing key.
 
 ## The daily job
 
+`.github/workflows/publish.yml` is the only publisher. It runs at 07:17 UTC and
+on demand:
+
 ```
-ops/install-epoch-build.sh [utc_hour] [utc_minute]   # default 09:15 UTC
-ops/uninstall-epoch-build.sh
+gh workflow run publish.yml
 ```
 
-The installer renders `ops/com.pulse.epoch-build.plist.template` into
-`~/Library/LaunchAgents/com.pulse.epoch-build.plist`, loads it with
-`launchctl bootstrap`, and prints the local clock time that matches the UTC
-slot, because launchd schedules in local time and epochs are UTC days. Re-run
-the installer to change the slot.
-
-09:15 UTC is deliberate. A build publishes the previous UTC day, and the build
+07:17 UTC is deliberate. A build publishes the previous UTC day, and the build
 refuses to publish a day it cannot fully read, so the slot has to be late enough
 that Wikipedia's daily pageview counts are final. Wikipedia and Hacker News
 story counts for day D land during D+1; rebuilding a day after a failure is
 safe because a published day is never overwritten.
 
-`ops/run-epoch-build.sh` is what launchd runs:
+One builder exists because two would sign the same UTC day with different bytes.
+A local build starts from whatever days the checkout has, and a day rebuilt
+after a source revision produces a different payload hash. Both records carry
+the same signer, so only the chain can tell them apart, and a day built twice
+breaks the link. On 2026-12-02 a local launchd copy did exactly that and blocked
+the publish; the local job has been removed. Dispatch the workflow instead of
+running `build` by hand when a published day is missing.
 
-- absolute `node` path, no inherited shell environment
-- `node src/cli.ts build --catch-up 7`
-- a network probe before each attempt: `curl` against `https://wikimedia.org/`,
-  retried every 30 seconds for up to 5 minutes, so a job woken while the lid is
-  closed and Wi-Fi is down waits instead of spending an attempt on DNS
-- four attempts, an hour apart, so a source that posts its daily figure late in
-  the morning still lands in the same run, and so a machine that was asleep or
-  offline at the slot gets three more chances without anyone opening the laptop
-- `node src/cli.ts verify` after a successful build, logged as `verify ok` or
-  `verify reported a difference`; set `VERIFY_ON_BUILD=0` to skip it
-- every line appended to `index-service/.logs/epoch-build.log`
-- exit 1 if all attempts fail; nothing is published in that case
+Each run:
 
-`--catch-up 7` fills any day in the trailing week that has no snapshot, so a
-laptop asleep for two nights heals itself rather than leaving a hole in the
-momentum reference. A published day is skipped unless `--force` is passed, so a
-rerun can never replace a signed epoch.
+- restores the signing key from the `INDEX_SIGNER_PEM` secret
+- `node src/cli.ts build --catch-up N` fills missing days in the trailing window
+- refreshes the display-only social panel, which cannot fail the job
+- `verify-chain` stops the run when a trend epoch does not commit to its
+  predecessor
+- `health --max-age-days 2` stops the run when the newest index is stale
+- exports the static site, deploys it to Brimble, and commits the signed days
+  back to `main` so the next run starts from them
 
-The verify step rebuilds the newest published epoch from the sources it names
-and compares every score against the signed record. It does not fail the job,
-because a difference usually means Wikipedia or Hacker News revised a daily
-figure after publication, and the snapshot is already signed and cannot be
-rewritten. The log line is the signal: a steady run logs `verify ok`, and a run
-after a source revision logs the differing values on the lines above it.
+A published day is skipped unless `--force` is passed, so a rerun can never
+replace a signed epoch.
+
+`node src/cli.ts verify` is manual now. It rebuilds the newest published epoch
+from the sources it names and compares every score against the signed record. A
+difference usually means Wikipedia or Hacker News revised a daily figure after
+publication, and the snapshot is already signed and cannot be rewritten.
 
 ## The index definition
 
@@ -73,27 +69,28 @@ not settle a market that pins the new ones.
 
 ## Publishing the site
 
-Live at <https://maxxexee.github.io/pulse-markets/> and
-<https://maxxexee.github.io/pulse-markets/markets.html>.
-
-```
-ops/deploy-pages.sh
-```
+Live at <https://pulse-markets.brimble.app/> and
+<https://pulse-markets.brimble.app/markets.html>.
 
 `node src/cli.ts export --out DIR` writes the pages and every JSON route as
-plain files, and the deploy script force-pushes that directory to `gh-pages`,
-which GitHub Pages serves. The pages ask for `./api/...`, so the same build works
-served from this machine and from the project subpath on Pages.
+plain files, and the publish workflow deploys that directory with the Brimble
+CLI. The pages ask for `./api/...`, so the same build works served from this
+machine and from Brimble.
 
-The daily run deploys after a successful build, so the site follows the index.
-Set `DEPLOY_ON_BUILD=0` to stop that. Two consequences worth knowing: the site is
-a copy from deploy time, so a failed build leaves the live page showing the last
-successful epoch until the next one lands, and `/api/health` exists on the local
-server but not on the static site. Check freshness on a static deployment by
-reading `api/index/latest` and comparing its `epochDay`.
+The deploy follows a successful build, so the site follows the index. Asset URLs
+are version-stamped with their content digest because Brimble caches them. The
+workflow reads the live asset version and the live epoch back after the upload,
+because the CLI routinely returns 504 after the files are already live; a
+matching pair is what decides the deploy succeeded.
 
-Because `gh-pages` is replaced wholesale, anything committed there by hand is
-lost on the next deploy.
+Two consequences worth knowing: the site is a copy from deploy time, so a failed
+run leaves the live page showing the last successful epoch until the next one
+lands, and `/api/health` exists on the local server but not on the static site.
+Check freshness by reading `api/index/latest` and comparing its `epochDay`.
+
+GitHub Pages is no longer a target. The `gh-pages` branch and its Pages site
+still exist as a stale snapshot; nothing in this repo writes to them, and they
+should be removed in the repository settings.
 
 ## Front end contract
 
@@ -243,14 +240,15 @@ stands, which is exactly what a reader checking the index needs to know.
 ## Checking it works
 
 ```
-launchctl print gui/$UID/com.pulse.epoch-build | head -20
-launchctl kickstart -k gui/$UID/com.pulse.epoch-build
-tail -f index-service/.logs/epoch-build.log
+gh run list --workflow=publish.yml --limit 5
+gh run view <run-id> --log-failed
+gh workflow run publish.yml
 ```
 
-A healthy run ends with `build ok` and a fresh `snapshots/<day>.json`. A run
-that never reaches that line is a failure and the previous snapshot is still
-serving, which is correct but silent, so watch the log or ask the index itself:
+A healthy run ends with the deploy step matching the live epoch and asset to the
+build, and a fresh `snapshots/<day>.json` committed back to `main`. A run that
+fails before the deploy leaves the previous snapshot serving, which is correct
+but silent, so check the run or ask the index itself:
 
 ```
 node src/cli.ts health                    # exits 1 unless the latest snapshot is current
@@ -279,8 +277,11 @@ Custody rules:
 - Keep one offline copy. The key is small and static; a password manager entry
   or a hardware token holding the PEM text is enough. Losing the machine with no
   backup means a new signer and every existing market pointing at a dead one.
-- Only this job needs read access. Do not copy it into a CI runner, a
-  container image, or a deploy bundle.
+- Only the publish workflow needs read access. It lives in the
+  `INDEX_SIGNER_PEM` repository secret and is written to
+  `index-service/.keys/index-signer.pem` inside the job, then discarded with the
+  runner. Do not add it to any other workflow, a container image, or a deploy
+  bundle.
 - On a shared machine its parent directory should be `0700` as well as the file
   being `0600`.
 
@@ -314,6 +315,6 @@ outcome.
 | `HTTP 429` / `HTTP 403` from a source | upstream throttling | the job retries; if a full day is missed, `--catch-up 7` recovers it |
 | exit 1 with a source and entity named | a series could not be read | previous snapshot stays published; retry later |
 | `nothing to build: every day up to <day> is published` | the job ran and had work already done | nothing |
-| no log line at the scheduled time | launchd job not loaded, or the Mac was asleep | launchd runs a missed interval on wake; check `launchctl print` |
-| `network unreachable, waiting 30s` then `getaddrinfo ENOTFOUND` | closed-lid dark wake with Wi-Fi off, which is what happened on 2026-12-01 | the probe waits 5 minutes and the run retries hourly; after four failed attempts, open the lid and run `ops/run-epoch-build.sh` by hand |
+| no run at the scheduled time | schedules are disabled after 60 days without repository activity, or the workflow was turned off | `gh run list --workflow=publish.yml`, then `gh workflow run publish.yml` |
+| `chain broken` | a day commits to a payload that is no longer published | re-sign or remove the day, never deploy past the check |
 | `refusing to publish <day>: coverage ... below the 0.5 floor` | a source had not posted that day yet | nothing; the next run fills it, and `--catch-up 7` keeps it in the window |

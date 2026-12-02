@@ -94,10 +94,11 @@ transaction, but any vault already in that state is stuck for the grace period.
   that reason. Nothing refreshes it on a schedule yet.
 - `app/dashboard/pulse-data.js` on disk trails the published snapshots until the
   next export. It is generated; regenerate rather than hand-edit.
-- Local regenerated snapshot files can disagree with the published chain for the
-  same day (seen on 2026-11-22 through 2026-11-28). The published files are
-  canonical because `prevDigest` chains them. Do not overwrite published days
-  with a local re-run; the chain breaks.
+- The local launchd publisher signed 2026-11-29 with different bytes than the
+  CI build, and the merge that kept both left 2026-11-30 committing to a payload
+  that was no longer published. The 2026-11-30 trend epoch was re-signed against
+  the published 11-29 payload on 2026-12-02 and the local job was removed.
+  `.github/workflows/publish.yml` is the only builder now.
 - A leftover devnet test vault from the fast-loop attempt holds 5 yes and 20 no
   and can never launch. Test tokens only, refundable after its 7 day grace.
 
