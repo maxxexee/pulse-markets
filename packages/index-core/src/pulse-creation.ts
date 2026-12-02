@@ -194,19 +194,24 @@ function collisionRejections(
  * is already open for that day.
  */
 export function checkPulseCreation(input: PulseCreationInput): PulseCreationResult {
-  const title = parseArticleTitle(input.article);
-  const articleIdValue = `wiki:${title ?? input.article.trim()}`;
+  // The same function runs in the browser, where a caller can hand over a field
+  // that was never filled in. Missing input is a rejection, not a crash.
+  const article = typeof input.article === 'string' ? input.article : '';
+  const epochDay = typeof input.epochDay === 'string' ? input.epochDay : '';
+  const checked: PulseCreationInput = { ...input, article, epochDay };
+  const title = parseArticleTitle(article);
+  const articleIdValue = `wiki:${title ?? article.trim()}`;
   const rejections: PulseRejection[] = [];
   if (title === null) {
     rejections.push({
       kind: 'invalid-article',
-      message: `Not a Wikipedia article: ${input.article.trim() || 'empty input'}. Paste a title or an article URL.`,
+      message: `Not a Wikipedia article: ${article.trim() || 'empty input'}. Paste a title or an article URL.`,
     });
   }
-  if (!isValidDay(input.epochDay)) {
+  if (!isValidDay(epochDay)) {
     rejections.push({
       kind: 'invalid-day',
-      message: `Settle day must be YYYY-MM-DD, got ${input.epochDay.trim() || 'nothing'}.`,
+      message: `Settle day must be YYYY-MM-DD, got ${epochDay.trim() || 'nothing'}.`,
     });
   }
   if (title === null) {
@@ -214,8 +219,8 @@ export function checkPulseCreation(input: PulseCreationInput): PulseCreationResu
   }
   const label = title.replaceAll('_', ' ');
   rejections.push(
-    ...coverageRejections(input, articleIdValue, label),
-    ...collisionRejections(input, articleIdValue, title, label),
+    ...coverageRejections(checked, articleIdValue, label),
+    ...collisionRejections(checked, articleIdValue, title, label),
   );
   if (rejections.length > 0) {
     return { ok: false, articleId: articleIdValue, rejections };

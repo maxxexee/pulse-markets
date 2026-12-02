@@ -135,6 +135,22 @@ test('a source that carries an article title is keyed on it, not the label', () 
   assert.equal(result.ok, false);
 });
 
+test('a missing field is a rejection, not a crash', () => {
+  const result = checkPulseCreation({
+    article: 'The_Sound_of_Music_(film)',
+    epochDay: undefined as unknown as string,
+    basket,
+    published,
+    taken: [],
+  });
+  assert.equal(result.ok, false);
+  if (result.ok) return;
+  assert.deepEqual(
+    result.rejections.map((rejection) => rejection.kind),
+    ['invalid-day'],
+  );
+});
+
 test('every reason is reported at once', () => {
   const result = checkPulseCreation({
     article: 'Special:Search',
