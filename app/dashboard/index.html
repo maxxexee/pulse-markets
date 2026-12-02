@@ -107,6 +107,11 @@ a{color:inherit;text-decoration:none}
 .bd{position:absolute;top:10px;right:10px;z-index:1;font-size:10px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:99px;background:rgba(0,0,0,.6);backdrop-filter:blur(6px)}
 .bd.hot{color:var(--up)}.bd.cool{color:var(--dn)}.bd.new{color:#fff}
 .add{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;border:1px dashed #333;border-radius:14px;padding:20px;width:100%}
+.cr-v{display:grid;gap:6px;margin:0 0 14px;font-size:13px;line-height:1.5;min-height:44px}
+.cr-v .good{color:var(--up)}.cr-v .bad{color:var(--dn)}
+.cr-v .why{font:11px 'DM Mono';color:var(--mu);word-break:break-word}
+.cr-out{display:none;font:12px/1.7 'DM Mono';white-space:pre-wrap;word-break:break-word;background:var(--s2);border:1px solid #2c2c2c;border-radius:12px;padding:14px;margin-bottom:12px}
+.cr-out.on{display:block}
 /* detail */
 .dh{height:min(48vh,440px);display:flex;align-items:flex-end;padding:24px}
 .dh .hc{max-width:1072px}
@@ -228,7 +233,7 @@ a{color:inherit;text-decoration:none}
           <div><span class="chip up" data-plc></span> <span class="mu">&nbsp;read from devnet</span></div>
           <canvas class="cv" id="pc" role="img" aria-label="PULSE attention index across published epochs"></canvas>
           <div class="axis mu"><span>First published epoch</span><span>Latest</span></div></div>
-        <div class="c g8 eq"><div class="ch"><h2 class="lbl">Vaults on devnet</h2><span class="cnt" id="cnt"></span></div><div id="plist" class="list"></div></div>
+        <div class="c g8 eq"><div class="ch"><h2 class="lbl">Vaults on devnet</h2><span style="display:flex;align-items:center;gap:10px"><span class="cnt" id="cnt"></span><button class="btn glass sm" data-open="cr">Create pulse</button></span></div><div id="plist" class="list"></div></div>
         <div class="c g4 eq"><div class="ch"><h2 class="lbl">Trending now</h2><a class="mu" href="#/trending">View all</a></div><div id="mini" class="list"></div></div>
         <div class="c g12"><div class="ch"><h2 class="lbl">Live markets</h2><span class="mu mono" id="mkcount"></span></div><div id="mlist" class="list"></div></div>
       </div></div>
@@ -271,8 +276,27 @@ a{color:inherit;text-decoration:none}
   <div class="ok" id="tx-s" hidden><div class="ok-i" id="tx-si"></div><div class="bb" style="font-size:32px">POSITION OPEN</div><div class="mono" id="tx-sa"></div><div class="mu" id="tx-ss"></div><button class="btn o f" data-close style="margin-top:12px">DONE</button></div>
 </div></div>
 
+<!-- Create pulse -->
+<div class="ov" id="cr" role="dialog" aria-modal="true" aria-labelledby="cr-t"><div class="sh">
+  <div class="sh-h"><div><div class="bb" id="cr-t">CREATE PULSE</div><div class="mu">one article, one epoch</div></div><button class="x" data-close aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div>
+  <div class="pad">
+    <div class="fld"><label class="lbl" for="cr-a">Wikipedia article</label><input class="in" id="cr-a" placeholder="The Sound of Music (film), or an article URL" autocomplete="off" spellcheck="false"></div>
+    <div class="fld"><label class="lbl" for="cr-d">Epoch day it settles on</label><input class="in" id="cr-d" placeholder="YYYY-MM-DD" autocomplete="off" spellcheck="false"></div>
+    <div class="pair">
+      <div class="fld"><label class="lbl" for="cr-th">Momentum threshold %</label><input class="in" id="cr-th" inputmode="decimal" value="100" autocomplete="off"></div>
+      <div class="fld"><span class="lbl">Resolves yes when momentum is</span><div style="display:flex;gap:8px"><button class="cc" data-cmp="above" aria-pressed="true">above</button><button class="cc" data-cmp="below" aria-pressed="false">below</button></div></div>
+    </div>
+    <div class="cr-v" id="cr-v" role="status" aria-live="polite"></div>
+    <pre class="cr-out" id="cr-out"></pre>
+    <button class="btn w f" id="cr-go" disabled>CREATE PULSE</button>
+    <div class="pair" style="margin-top:10px"><button class="btn o f" id="cr-copy">COPY COMMAND</button><button class="btn glass f" data-close>CLOSE</button></div>
+    <p class="mu" style="margin-top:12px">This build has no wallet. Creation checks the pulse against the signed boards and the open vaults, then prints the resolver command; nothing is sent on chain.</p>
+  </div>
+</div></div>
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<script src="pulse-rules.js"></script>
 <script src="pulse-data.js"></script>
 <script>
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -506,13 +530,48 @@ addEventListener('hashchange',route);
 
 // ── modals
 let opener;const topM=()=>$$('.ov.open').pop();
-function openM(id){const o=$('#'+id);opener=document.activeElement;o.classList.add('open');setTimeout(()=>($('input:not([type=hidden])',o)||$('.x',o)).focus({preventScroll:true}),150);paint()}
+function openM(id){const o=$('#'+id);opener=document.activeElement;o.classList.add('open');setTimeout(()=>($('input:not([type=hidden])',o)||$('.x',o)).focus({preventScroll:true}),150);paint();if(id==='cr')crShow()}
 function closeM(o){if(!o)return;o.classList.remove('open');opener&&opener.focus&&opener.focus()}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-open],[data-tx],[data-close]');
  if(e.target.classList.contains('ov'))return closeM(e.target);if(!t)return;
  if(t.dataset.open)openM(t.dataset.open);else if(t.dataset.close!==undefined)closeM(t.closest('.ov'));else tx(t.dataset.tx,t.dataset.k)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeM(topM())});
 let tt;const toast=m=>{const e=$('#toast');e.textContent=m;e.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('show'),3200)};
+
+// ── create a pulse: the core rules, bundled as PulseRules, decide what is allowed
+const RULES=window.PulseRules||null;
+const CR={a:$('#cr-a'),d:$('#cr-d'),th:$('#cr-th'),go:$('#cr-go'),v:$('#cr-v'),out:$('#cr-out')};
+const crBasket=window.PULSE_BASKET||[];
+// Every article any signed board has measured, so a pulse is only offered on a
+// page that can settle.
+const crPublished=[...new Set(TD.flatMap(d=>(d.entries||[]).map(e=>e.article||e.topic)))];
+// Open vaults and published trend specs, keyed the same way by the rules.
+const crTaken=[...VS.map(v=>({topic:v.topic,epochDay:v.epochDay})),
+ ...MKTS.filter(m=>m.spec.kind==='trend-momentum').map(m=>({article:m.spec.article,topic:m.spec.topic,epochDay:m.spec.epochDay}))];
+let crCmp='above';
+const crDay=()=>CR.d.value.trim()||GD.day||'';
+function crCheck(){if(RULES===null)return null;
+ return RULES.checkPulseCreation({article:CR.a.value,epochDay:crDay(),basket:crBasket,published:crPublished,taken:crTaken})}
+function crShow(){const r=crCheck();
+ CR.out.classList.remove('on');CR.out.textContent='';
+ if(r===null){CR.v.innerHTML='<span class="bad">Creation rules are not bundled in this copy, so nothing can be checked.</span>';CR.go.disabled=true;return}
+ if(r.ok){CR.v.innerHTML=`<span class="good">Ready: ${esc(r.article.replaceAll('_',' '))} on ${esc(crDay())}</span><span class="why">${esc(r.articleId)} · story ${esc(r.storyKey)}</span>`;CR.go.disabled=false}
+ else{CR.v.innerHTML=r.rejections.map(x=>`<span class="bad">${esc(x.message)}</span>`).join('');CR.go.disabled=true}}
+CR.go.onclick=()=>{const r=crCheck();if(!r||!r.ok)return;
+ const topic=r.article.replaceAll('_',' ').replaceAll('"',''),day=crDay(),threshold=CR.th.value.trim();
+ const name=`PULSE ${topic} ${crCmp} ${threshold} on ${day}`;
+ CR.out.textContent=`node src/cli.ts vault-open --name "${name}" --commit-secs 3600 --market-secs 86400 --min-total 20 --lp-bps 5000`+
+  `\n\nVault registry entry in markets/vaults.json:\n{"vault":"<address>","topic":"${topic}","kind":"trend","epochDay":"${day}","threshold":${threshold || 0},"comparison":"${crCmp}"}`+
+  `\n\nPulse id: ${r.articleId}`;
+ CR.out.classList.add('on')};
+$('#cr-copy').onclick=()=>{if(!CR.out.textContent)return toast('Nothing to copy yet');
+ navigator.clipboard.writeText(CR.out.textContent).then(()=>toast('Command copied'),()=>toast('Copy failed; select the command instead'))};
+$$('#cr [data-cmp]').forEach(b=>b.onclick=()=>{crCmp=b.dataset.cmp;
+ $$('#cr [data-cmp]').forEach(o=>o.setAttribute('aria-pressed',String(o===b)))});
+CR.a.addEventListener('input',crShow);CR.d.addEventListener('input',crShow);
+CR.th.addEventListener('input',()=>{CR.th.value=CR.th.value.replace(/[^\d.]/g,'');crShow()});
+CR.d.value=GD.day||'';
+crShow();
 
 // ── wallet
 function wTab(i){$('#wtabs').style.setProperty('--i',i);$$('#wtabs button').forEach((b,j)=>b.setAttribute('aria-selected',i===j));$$('.pane').forEach((p,j)=>p.classList.toggle('on',i===j))}

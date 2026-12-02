@@ -10,6 +10,7 @@ export * from './health.ts';
 export * from './index-definition.ts';
 export * from './momentum.ts';
 export * from './observation.ts';
+export * from './pulse-creation.ts';
 export * from './schedule.ts';
 export * from './scoring.ts';
 export * from './snapshot.ts';

@@ -2,6 +2,7 @@ import { readdir, readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { isValidDay } from '@pulse/index-core/dates.ts';
 import type { IndexSnapshot } from '@pulse/index-core/snapshot.ts';
+import { ENTITY_BASKET } from '../config/entities.ts';
 
 /**
  * The dashboard reads one generated script, not the JSON routes, so the numbers
@@ -214,6 +215,9 @@ export async function dashboardData(options: DashboardDataOptions): Promise<stri
     `window.PULSE_TREND_DAYS = ${compact(boards)};`,
     `window.PULSE_TREND_IMGS = ${compact(await trendImages(options.imagesDir))};`,
     `window.PULSE_IMGS = ${compact(await entityImages(options.imagesDir))};`,
+    // The creatable-pulse form refuses a constituent, so the page needs the
+    // basket's article titles as well as the entity ids the index publishes.
+    `window.PULSE_BASKET = ${compact(ENTITY_BASKET.map((entity) => entity.wikipediaArticle))};`,
     '',
   ].join('\n');
 }

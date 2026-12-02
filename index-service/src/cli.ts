@@ -9,6 +9,7 @@ import {
   verifySignedSnapshot,
 } from './adapters/attestation.ts';
 import { buildAuthClient } from './app/auth-bundle.ts';
+import { buildPulseRules } from './app/pulse-rules.ts';
 import { buildSnapshot } from './app/build-snapshot.ts';
 import { calibrate } from './app/calibrate.ts';
 import {
@@ -539,9 +540,10 @@ async function main(): Promise<void> {
     await discover(typeof values.day === 'string' ? values.day : await defaultDay());
     return;
   }
-  // Both commands serve the app files, so the auth bundle has to exist first.
+  // Both commands serve the app files, so the generated bundles have to exist first.
   if (command === 'export' || command === 'serve') {
     await buildAuthClient(APP_DIR, REPO_ROOT);
+    await buildPulseRules(APP_DIR, REPO_ROOT);
   }
   if (command === 'export') {
     await exportCommand(values.out);
