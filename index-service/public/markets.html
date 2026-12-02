@@ -3,7 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>PULSE markets</title>
+    <title>Markets | PULSE</title>
+    <meta name="description" content="The PULSE markets preview: the published index, the thresholds markets are written against, and how each one would resolve." />
+    <meta name="theme-color" content="#070707" />
+    <link rel="icon" href="./app/favicon.svg" type="image/svg+xml" />
     <style>
       :root {
         color-scheme: dark;
@@ -12,8 +15,8 @@
         --line: #23262b;
         --text: #e8eaed;
         --muted: #8b9099;
-        --accent: #5eead4;
-        --yes: #5eead4;
+        --accent: #6ee79a;
+        --yes: #6ee79a;
         --no: #fca5a5;
         --wait: #fcd34d;
       }
@@ -64,16 +67,28 @@
       footer { margin-top: 40px; color: var(--muted); font-size: 13px; }
       .warn { color: var(--wait); }
     </style>
+    <link rel="stylesheet" href="./app/fonts.css" />
+    <link rel="stylesheet" href="./app/shell.css" />
   </head>
   <body>
     <main>
-      <header>
-        <h1>PULSE markets</h1>
-        <div class="nav">
-          <a href="./orderbook.html">demo orderbook</a> &middot;
-          <a href="./index.html">index method and sources</a>
-        </div>
+      <header class="site-header">
+        <a class="site-logo" href="./app/" aria-label="PULSE home">
+          <img src="./app/images/logo.png" alt="PULSE" width="68" height="36" />
+        </a>
+        <nav class="site-nav" aria-label="Primary">
+          <a href="./app/">Home</a>
+          <a href="./index.html">Index</a>
+          <a href="./markets.html">Markets</a>
+          <a href="./orderbook.html">Orderbook</a>
+          <a class="site-cta" href="./app/signup.html">Get access</a>
+        </nav>
       </header>
+
+      <div class="site-sub">
+        <h1>Markets</h1>
+        <div class="nav"><a href="./index.html">index method and sources</a></div>
+      </div>
 
       <div class="hero">
         <div class="score" id="index-score">--</div>
@@ -87,9 +102,15 @@
       <h2>Markets</h2>
       <div id="markets"><div class="empty">Loading markets.</div></div>
 
-      <footer>
-        Settlement preview only. A market settles when the resolver checks the
-        signed snapshot for its epoch; nothing on this page can settle it.
+      <footer class="site-footer">
+        <p>
+          Settlement preview only. A market settles when the resolver checks the
+          signed snapshot for its epoch; nothing on this page can settle it.
+        </p>
+        <div class="site-footer-links">
+          <a href="./app/">Back to PULSE</a>
+          <a href="./app/signup.html">Get access</a>
+        </div>
       </footer>
     </main>
 
@@ -157,12 +178,12 @@
               .join(' ');
             const polyline =
               segment.points.length > 1
-                ? `<polyline fill="none" stroke="#5eead4" stroke-width="1.5" points="${line}" />`
+                ? `<polyline fill="none" stroke="#6ee79a" stroke-width="1.5" points="${line}" />`
                 : '';
             const dots = segment.points
               .map((point) => {
                 const [x, y] = coordinates.get(point).split(',');
-                return `<circle cx="${x}" cy="${y}" r="1.8" fill="#5eead4"><title>${esc(point.day)}: ${fmt(point.index)} (${esc(point.definitionId || 'terms unknown')})</title></circle>`;
+                return `<circle cx="${x}" cy="${y}" r="1.8" fill="#6ee79a"><title>${esc(point.day)}: ${fmt(point.index)} (${esc(point.definitionId || 'terms unknown')})</title></circle>`;
               })
               .join('');
             return polyline + dots;

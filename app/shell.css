@@ -1,0 +1,129 @@
+/* Shared chrome for the signed-index pages. They are linked from the landing
+   page, so they carry its logo, palette and type instead of looking like a
+   separate product. Each page's own rules come first; this sheet loads after
+   them and only maps the tokens plus the header, subhead and footer. */
+
+:root {
+  color-scheme: dark;
+  --bg: #070707;
+  --panel: #0f0f0f;
+  --line: #222222;
+  --text: #f4f4f4;
+  --muted: #8d8d8d;
+  --accent: #6ee79a;
+  --yes: #6ee79a;
+  --no: #bd6e71;
+  --wait: #c9b06a;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+}
+
+code {
+  font-family: 'DM Mono', ui-monospace, monospace;
+}
+
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+  flex-wrap: wrap;
+}
+
+.site-logo img { display: block; height: 36px; width: auto; }
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  flex-wrap: wrap;
+}
+
+.site-nav a {
+  font-family: 'DM Mono', ui-monospace, monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.site-nav a:hover { color: var(--text); }
+
+.site-nav a.site-cta {
+  display: inline-flex;
+  align-items: center;
+  height: 32px;
+  padding: 0 14px;
+  border-radius: 9px;
+  background: #e9e9e9;
+  color: #080808;
+  font-family: 'DM Sans', -apple-system, sans-serif;
+  font-weight: 600;
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  text-transform: none;
+}
+
+.site-nav a.site-cta:hover { background: #ffffff; color: #080808; }
+
+.site-sub {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin: 28px 0 4px;
+}
+
+.site-sub h1 {
+  margin: 0;
+  font-family: 'DM Sans', -apple-system, sans-serif;
+  font-size: 1.5rem;
+  font-weight: 300;
+  letter-spacing: 0.01em;
+  text-transform: none;
+  color: var(--text);
+}
+
+.site-sub .epoch,
+.site-sub .nav { font-size: 0.72rem; color: var(--muted); }
+.site-sub .nav a { color: var(--muted); }
+.site-sub .nav a:hover { color: var(--text); }
+
+.site-footer {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin-top: 48px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+
+.site-footer p { margin: 0; max-width: 62ch; }
+
+.site-footer-links { display: flex; gap: 18px; }
+
+.site-footer-links a {
+  color: var(--text);
+  text-decoration: none;
+  border-bottom: 1px solid #333333;
+}
+
+.site-footer-links a:hover { border-color: var(--muted); }
+
+@media (max-width: 640px) {
+  .site-header { gap: 12px; }
+  .site-logo img { height: 30px; }
+  .site-nav { gap: 14px; }
+  .site-nav a { font-size: 0.64rem; }
+  .site-sub h1 { font-size: 1.25rem; }
+}

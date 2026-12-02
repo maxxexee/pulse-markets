@@ -3,20 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#080808" />
-  <title>PULSE — Trade What Trends</title>
-  <meta name="description" content="PULSE scores cultural attention from measured Wikipedia and Hacker News activity, signs the result once a day, and publishes it as an index you can check." />
+  <meta name="theme-color" content="#070707" />
+  <title>PULSE | Trade what the world is talking about</title>
+  <meta name="description" content="PULSE scores cultural attention every day, signs the result, and publishes it as an index anyone can check. Trade what the world is talking about." />
   <link rel="canonical" href="https://pulse-markets.brimble.app/app/" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="preload" as="image" href="sample.webp" />
-  <link rel="stylesheet" href="dashboard/fonts/fonts.css" />
+  <link rel="stylesheet" href="fonts.css" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="PULSE" />
-  <meta property="og:title" content="PULSE, trade what trends" />
-  <meta property="og:description" content="A signed daily attention index on Solana, built from Wikipedia pageviews and Hacker News stories." />
+  <meta property="og:title" content="PULSE | Trade what the world is talking about" />
+  <meta property="og:description" content="A signed daily attention index, published so anyone can check the number behind the market." />
   <meta property="og:url" content="https://pulse-markets.brimble.app/app/" />
   <meta property="og:image" content="https://pulse-markets.brimble.app/app/sample.webp" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="PULSE | Trade what the world is talking about" />
+  <meta name="twitter:description" content="A signed daily attention index, published so anyone can check the number behind the market." />
 
 
   <style>
@@ -1323,6 +1325,56 @@
     .footer-meta,
     .footer-legal { font-family: var(--font-mono); }
 
+    /* Small-screen menu. Wide screens keep the inline links. */
+    .nav-toggle {
+      display: none;
+      width: 38px;
+      height: 38px;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 5px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 9px;
+      cursor: pointer;
+    }
+    .nav-toggle span {
+      display: block;
+      width: 16px;
+      height: 1.5px;
+      background: var(--text);
+      transition: transform 0.22s ease, opacity 0.22s ease;
+    }
+    .nav-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+    .nav-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+    .nav-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+    .nav-panel {
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 20px;
+      right: 20px;
+      z-index: 200;
+      display: flex;
+      flex-direction: column;
+      padding: 8px;
+      background: #0c0c0c;
+      border: 1px solid #262626;
+      border-radius: 12px;
+      box-shadow: 0 24px 48px rgba(0,0,0,0.6);
+    }
+    .nav-panel a {
+      padding: 12px 12px;
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      color: var(--text);
+      text-decoration: none;
+      border-radius: 8px;
+    }
+    .nav-panel a:hover { background: rgba(255,255,255,0.06); }
+    .nav-panel[hidden] { display: none; }
+
     /* ── MOTION ── */
     @keyframes riseIn {
       from { opacity: 0; transform: translateY(16px); }
@@ -1375,6 +1427,8 @@
     @media (max-width: 768px) {
       .nav { padding: 18px 20px; }
       .nav-logo img { height: 38px; }
+      .nav-toggle { display: flex; }
+      .nav-signin { display: none; }
     }
   </style>
 </head>
@@ -1395,6 +1449,18 @@
       </ul>
 
       <a href="./signup.html" class="nav-signin">Sign in</a>
+
+      <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false"
+              aria-controls="navPanel" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <div class="nav-panel" id="navPanel" hidden>
+        <a href="../markets.html">Markets</a>
+        <a href="#trending">Trending</a>
+        <a href="#how">How it works</a>
+        <a href="./signup.html">Sign in</a>
+      </div>
     </nav>
 
     <div class="hero-body">
@@ -1582,6 +1648,33 @@
   </div>
 
     <script>
+      /* Small-screen menu. The same three links are inline on wide screens. */
+      (function () {
+        var toggle = document.getElementById('navToggle');
+        var panel = document.getElementById('navPanel');
+        if (!toggle || !panel) return;
+
+        function setOpen(open) {
+          toggle.setAttribute('aria-expanded', String(open));
+          toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+          panel.hidden = !open;
+          document.body.classList.toggle('menu-open', open);
+        }
+
+        toggle.addEventListener('click', function () {
+          setOpen(toggle.getAttribute('aria-expanded') !== 'true');
+        });
+        panel.addEventListener('click', function (event) {
+          if (event.target.closest('a')) setOpen(false);
+        });
+        document.addEventListener('keydown', function (event) {
+          if (event.key === 'Escape') setOpen(false);
+        });
+        window.addEventListener('resize', function () {
+          if (window.innerWidth > 768) setOpen(false);
+        });
+      })();
+
       /* Section reveals. Without this, the CSS above never hides anything. */
       (function () {
         if (!('IntersectionObserver' in window)) return;
