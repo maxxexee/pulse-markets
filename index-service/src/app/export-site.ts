@@ -179,6 +179,13 @@ async function pageFiles(publicDir: string): Promise<Map<string, string>> {
  */
 export async function exportStatic(options: ExportOptions): Promise<number> {
   const files = new Map<string, string | Uint8Array>(await pageFiles(options.publicDir));
+  // The index page is published from its own directory so /index/ resolves on
+  // the host. The verification page gets the same, because its nav link is
+  // /verify/ and the host serves no path it has no file for.
+  const verifyPage = files.get('verify.html');
+  if (typeof verifyPage === 'string') {
+    files.set('verify/index.html', verifyPage);
+  }
   files.set('index.html', await rootPage(options.appDir));
   for (const [target, body] of await appFiles(options.appDir)) {
     files.set(target, body);

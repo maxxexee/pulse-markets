@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Verify the index | PULSE</title>
+    <meta
+      name="description"
+      content="Today's index fingerprint: what it covers, and the one command that checks it."
+    />
+    <meta name="theme-color" content="#070707" />
+    <link rel="icon" href="/app/favicon.svg" type="image/svg+xml" />
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #08090b;
+        --text: #e8eaed;
+        --muted: #8b9099;
+        --faint: rgba(232, 234, 237, 0.45);
+        --accent: #6ee79a;
+        --hair: rgba(255, 255, 255, 0.07);
+        --glass: linear-gradient(158deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.012) 58%, rgba(255, 255, 255, 0.035));
+        --glass-edge: rgba(255, 255, 255, 0.09);
+        --glass-inset: inset 0 1px 0 rgba(255, 255, 255, 0.10), inset 0 -1px 0 rgba(0, 0, 0, 0.30);
+        --glass-shadow: 0 18px 46px rgba(0, 0, 0, 0.45);
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        padding: 40px 24px 72px;
+        background: var(--bg);
+        color: var(--text);
+        font: 15px/1.55 ui-sans-serif, -apple-system, "Segoe UI", Roboto, sans-serif;
+        font-variant-numeric: tabular-nums;
+        -webkit-font-smoothing: antialiased;
+      }
+      body::before {
+        content: '';
+        position: fixed;
+        inset: -15vmax;
+        z-index: -1;
+        pointer-events: none;
+        background:
+          radial-gradient(38vmax 38vmax at 16% -8%, rgba(110, 231, 154, 0.13), transparent 62%),
+          radial-gradient(46vmax 46vmax at 92% 6%, rgba(110, 231, 154, 0.06), transparent 66%),
+          radial-gradient(40vmax 40vmax at 50% 108%, rgba(110, 231, 154, 0.05), transparent 62%);
+      }
+      main { max-width: 880px; margin: 0 auto; }
+      a { color: var(--accent); text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+
+      .glass {
+        background: var(--glass);
+        border: 1px solid var(--glass-edge);
+        border-radius: 18px;
+        box-shadow: var(--glass-shadow), var(--glass-inset);
+        backdrop-filter: blur(22px) saturate(1.25);
+        -webkit-backdrop-filter: blur(22px) saturate(1.25);
+      }
+
+      .print { padding: 22px 24px 20px; margin-top: 22px; }
+      .print-label {
+        font-size: 11px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--faint);
+      }
+      /* Eight characters at a time, because 64 in a row cannot be read back. */
+      .fingerprint {
+        margin: 10px 0 0;
+        font: 500 clamp(15px, 3vw, 21px)/1.5 ui-monospace, SFMono-Regular, Menlo, monospace;
+        letter-spacing: 0.02em;
+        overflow-wrap: anywhere;
+      }
+      .print-row {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        flex-wrap: wrap;
+        margin-top: 16px;
+      }
+      .copy {
+        font: inherit;
+        font-size: 13px;
+        color: var(--text);
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid var(--glass-edge);
+        border-radius: 99px;
+        padding: 7px 16px;
+        cursor: pointer;
+      }
+      .copy:hover { background: rgba(255, 255, 255, 0.1); }
+      .copy:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+      .copy:disabled { color: var(--muted); cursor: default; }
+      .print-meta { color: var(--muted); font-size: 13px; }
+      .plain { margin: 16px 0 0; color: var(--muted); font-size: 14px; }
+      .plain strong { color: var(--text); font-weight: 500; }
+
+      h2 {
+        font-size: 12px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--muted);
+        font-weight: 500;
+        margin: 40px 0 12px;
+      }
+      .cards {
+        display: grid;
+        gap: 12px;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      }
+      .card {
+        padding: 16px 18px;
+        border: 1px solid var(--hair);
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.025);
+      }
+      .card h3 {
+        margin: 0 0 6px;
+        font-size: 12px;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--muted);
+        font-weight: 500;
+      }
+      .card p { margin: 0; font-size: 13.5px; }
+
+      .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+      .steps li {
+        display: grid;
+        grid-template-columns: 26px 1fr;
+        gap: 12px;
+        padding: 16px 18px;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid var(--hair);
+        border-radius: 12px;
+      }
+      .step-no { color: var(--accent); font-size: 13px; font-weight: 600; line-height: 1.6; }
+      .steps p { margin: 0; font-size: 14px; }
+      .steps p + p, .steps p + pre { margin-top: 10px; }
+      pre {
+        margin: 0;
+        padding: 12px 14px;
+        border-radius: 10px;
+        background: rgba(0, 0, 0, 0.35);
+        border: 1px solid var(--hair);
+        overflow-x: auto;
+        font: 12.5px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace;
+      }
+      pre code { background: none; }
+
+      table { width: 100%; border-collapse: collapse; }
+      th {
+        text-align: right;
+        font-weight: 500;
+        font-size: 11px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--faint);
+        padding: 8px 0 6px;
+        border-bottom: 1px solid var(--hair);
+      }
+      th:first-child, td:first-child { text-align: left; }
+      td {
+        text-align: right;
+        padding: 9px 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.045);
+        font-size: 13.5px;
+      }
+      td code { font-size: 12.5px; color: var(--muted); }
+      .empty { padding: 18px; color: var(--muted); font-size: 14px; }
+    </style>
+    <link rel="stylesheet" href="/app/fonts.css" />
+    <link rel="stylesheet" href="/app/shell.css" />
+  </head>
+  <body>
+    <main>
+      <header class="site-header">
+        <a class="site-logo" href="/" aria-label="PULSE home">
+          <img src="/app/images/logo.png" alt="PULSE" width="68" height="36" />
+        </a>
+        <nav class="site-nav" aria-label="Primary">
+          <a href="/">Home</a>
+          <a href="/index/">Index</a>
+          <a href="/markets.html">Markets</a>
+          <a href="/orderbook.html">Orderbook</a>
+          <a href="/verify/" aria-current="page">Verify</a>
+          <a class="site-cta" href="/app/signup.html">Get access</a>
+        </nav>
+      </header>
+
+      <div class="site-sub">
+        <h1>Verify</h1>
+        <div class="nav"><a href="/index/">how the index is built</a></div>
+      </div>
+
+      <section class="print glass" aria-labelledby="today">
+        <div class="print-label" id="today">Today's fingerprint</div>
+        <div class="fingerprint" id="fingerprint">loading</div>
+        <div class="print-row">
+          <button class="copy" id="copy" type="button" disabled>Copy fingerprint</button>
+          <span class="print-meta" id="print-meta">reading the signed file</span>
+        </div>
+        <p class="plain">
+          One hash of every number on the index today.
+          <strong>Change one number, and this changes with it.</strong>
+        </p>
+      </section>
+
+      <h2>What you are looking at</h2>
+      <div class="cards">
+        <div class="card">
+          <h3>One signed file a day</h3>
+          <p>
+            Each day publishes exactly one file: the scores, the sources behind
+            them, and the rules they were measured under.
+          </p>
+        </div>
+        <div class="card">
+          <h3>The fingerprint is a hash</h3>
+          <p>
+            It is the SHA-256 of that whole file. Two copies with the same
+            numbers always have the same fingerprint.
+          </p>
+        </div>
+        <div class="card">
+          <h3>The signature is Ed25519</h3>
+          <p>
+            The file is signed with the key below, and a market settles on this
+            fingerprint, so the same number appears on both sides.
+          </p>
+        </div>
+      </div>
+
+      <h2>Check it in two steps</h2>
+      <ol class="steps">
+        <li>
+          <span class="step-no">1</span>
+          <div>
+            <p>Open the signed file. It holds the numbers, the fingerprint and the signature.</p>
+            <p><a id="file-link" href="/api/index/latest">the signed file for today</a></p>
+          </div>
+        </li>
+        <li>
+          <span class="step-no">2</span>
+          <div>
+            <p>In a checkout of the repository, run the check. It prints the fingerprint it computed from the file.</p>
+            <pre><code>cd index-service
+node src/cli.ts verify</code></pre>
+            <p>
+              It has to print the same fingerprint as the one above. If the two
+              differ, this page and the file disagree, and the file is what
+              settles.
+            </p>
+          </div>
+        </li>
+      </ol>
+
+      <h2>Every published day</h2>
+      <div id="days"><div class="empty">Loading the published days.</div></div>
+
+      <h2>What this proves</h2>
+      <div class="cards">
+        <div class="card">
+          <h3>Proves</h3>
+          <p>
+            The numbers went out together, in one file, and nobody changed them
+            afterwards. A market that settled on this fingerprint settled on
+            these numbers.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Does not prove</h3>
+          <p>
+            That the sources were read honestly, or that the file is recorded on
+            chain. PULSE holds the signing key, so this is a receipt, not
+            trustless proof.
+          </p>
+        </div>
+      </div>
+
+      <footer class="site-footer">
+        <p>
+          The limit above is written down in the operations notes rather than
+          left for a reader to discover.
+        </p>
+        <div class="site-footer-links">
+          <a href="/">Back to PULSE</a>
+          <a href="/markets.html">Markets</a>
+        </div>
+      </footer>
+    </main>
+
+    <script>
+      const esc = (value) =>
+        String(value ?? '').replace(/[&<>"']/g, (character) => `&#${character.charCodeAt(0)};`);
+
+      const fmt = (value, digits = 2) =>
+        typeof value === 'number' ? value.toFixed(digits) : '--';
+
+      /** Groups of eight, because 64 characters in a row cannot be read back. */
+      function groups(hash) {
+        return hash.replace(/(.{8})(?=.)/g, '$1 ');
+      }
+
+      let fingerprint = '';
+
+      async function getJson(path) {
+        const response = await fetch(path, { cache: 'no-store' });
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status} for ${path}`);
+        }
+        return response.json();
+      }
+
+      function renderFingerprint(attestation, snapshot) {
+        const hash = attestation.payloadSha256;
+        if (typeof hash !== 'string' || hash.length !== 64) {
+          throw new Error('the signed file carries no fingerprint');
+        }
+        fingerprint = hash;
+        document.getElementById('fingerprint').textContent = groups(hash);
+        const copy = document.getElementById('copy');
+        copy.disabled = false;
+        copy.textContent = 'Copy fingerprint';
+        const key = String(attestation.publicKey ?? '');
+        document.getElementById('print-meta').textContent =
+          `epoch ${snapshot.epochDay} \u00b7 signed by ${key.slice(0, 8)}\u2026 \u00b7 ed25519`;
+        const link = document.getElementById('file-link');
+        link.textContent = `the signed file for ${snapshot.epochDay}`;
+        link.href = `/api/index/snapshot/${encodeURIComponent(snapshot.epochDay)}`;
+      }
+
+      function renderDays(days) {
+        const root = document.getElementById('days');
+        const published = (Array.isArray(days) ? days : []).filter(
+          (day) => typeof day.payloadSha256 === 'string',
+        );
+        if (published.length === 0) {
+          root.innerHTML = '<div class="empty">No published day carries a fingerprint yet.</div>';
+          return;
+        }
+        const rows = published
+          .slice()
+          .reverse()
+          .map((day) => {
+            const hash = day.payloadSha256;
+            return (
+              `<tr>` +
+              `<td><a href="/api/index/snapshot/${encodeURIComponent(day.day)}">${esc(day.day)}</a></td>` +
+              `<td>${fmt(day.index)}</td>` +
+              `<td><code title="${esc(hash)}">${esc(groups(hash).slice(0, 19))}&hellip;</code></td>` +
+              `</tr>`
+            );
+          })
+          .join('');
+        root.innerHTML =
+          `<table><thead><tr><th>Epoch day</th><th>Index</th><th>Fingerprint</th></tr></thead>` +
+          `<tbody>${rows}</tbody></table>`;
+      }
+
+      async function main() {
+        const latest = await getJson('/api/index/latest');
+        renderFingerprint(latest.attestation ?? {}, latest.snapshot ?? {});
+        try {
+          const history = await getJson('/api/index/history');
+          renderDays(history.days ?? []);
+        } catch {
+          renderDays([]);
+        }
+      }
+
+      document.getElementById('copy').addEventListener('click', async () => {
+        const button = document.getElementById('copy');
+        try {
+          await navigator.clipboard.writeText(fingerprint);
+          button.textContent = 'Copied';
+        } catch {
+          button.textContent = 'Select the fingerprint and copy it';
+        }
+      });
+
+      main().catch((error) => {
+        document.getElementById('fingerprint').textContent = 'unavailable';
+        document.getElementById('print-meta').textContent =
+          `could not read the signed file: ${error.message}`;
+        document.getElementById('days').innerHTML =
+          '<div class="empty">Could not load the published days.</div>';
+      });
+    </script>
+  </body>
+</html>
