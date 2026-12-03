@@ -7,6 +7,7 @@ import { dashboardData } from './dashboard-data.ts';
 import { rejectionsPayload } from './discovery.ts';
 import { basketPayload, historyPayload, marketsPayload } from './payloads.ts';
 import { publishedArtifacts } from './published-artifacts.ts';
+import { ROOT_REDIRECT } from './root-page.ts';
 import { trendsPayload } from './trends.ts';
 
 export interface ExportOptions {
@@ -84,11 +85,16 @@ function digestOf(body: string | Uint8Array): string {
   return hash.digest('hex').slice(0, 10);
 }
 
-/** Resolves a relative reference against the file that made it, or null. */
+/**
+ * Resolves a reference against the file that made it, or null. A root-absolute
+ * reference names a published file from the output root, so it is resolved
+ * there rather than under the page's own directory.
+ */
 function resolveRef(fromPath: string, ref: string): string | null {
   const clean = ref.split('?')[0]?.split('#')[0] ?? '';
   if (clean === '' || clean.startsWith('//') || /^[a-z][a-z0-9+.-]*:/i.test(clean)) return null;
   if (!VERSIONED_EXTENSIONS.some((extension) => clean.endsWith(extension))) return null;
+  if (clean.startsWith('/')) return posix.normalize(clean.slice(1));
   return posix.normalize(posix.join(posix.dirname(fromPath), clean));
 }
 
@@ -147,21 +153,33 @@ function versionAssetReferences(files: Map<string, string | Uint8Array>): void {
 }
 
 /**
+ * The pages served from the output root. The index page is published at /index/
+ * because the root belongs to the hero's front door; its own links are
+ * root-absolute, so the move is only this mapping.
+ */
+async function pageFiles(publicDir: string): Promise<Map<string, string>> {
+  const pages = (await readdir(publicDir)).filter((name) => name.endsWith('.html')).sort();
+  if (!pages.includes('index.html')) {
+    throw new Error(`missing page: ${join(publicDir, 'index.html')}`);
+  }
+  const files = new Map<string, string>();
+  for (const name of pages) {
+    const target = name === 'index.html' ? 'index/index.html' : name;
+    files.set(target, await readFile(join(publicDir, name), 'utf8'));
+  }
+  return files;
+}
+
+/**
  * Writes the site and every JSON route as static files.
  *
- * The page asks for the same relative paths either way, so one build serves both
- * from the server and from a plain file host. No route here does per-request
- * work, which is why the export cannot fall behind the server.
+ * Every page asks for root-absolute paths, so one build serves both from the
+ * server and from a plain file host. No route here does per-request work,
+ * which is why the export cannot fall behind the server.
  */
 export async function exportStatic(options: ExportOptions): Promise<number> {
-  const files = new Map<string, string | Uint8Array>();
-  const pages = (await readdir(options.publicDir)).filter((name) => name.endsWith('.html')).sort();
-  if (!pages.includes('index.html')) {
-    throw new Error(`missing page: ${join(options.publicDir, 'index.html')}`);
-  }
-  for (const name of pages) {
-    files.set(name, await readFile(join(options.publicDir, name), 'utf8'));
-  }
+  const files = new Map<string, string | Uint8Array>(await pageFiles(options.publicDir));
+  files.set('index.html', ROOT_REDIRECT);
   for (const [target, body] of await appFiles(options.appDir)) {
     files.set(target, body);
   }

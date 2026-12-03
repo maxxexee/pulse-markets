@@ -40,7 +40,8 @@ packages/
                  the index service and the resolver
 index-service/   index computation, signed epoch snapshots, public pages
 wallet-service/  custodial devnet wallet: one keypair per signed-in account
-app/             landing page and markets front end, served at /app/
+app/             landing page and markets front end, served at /app/; the root
+                 redirects to it
 resolver/        market factory and settlement
 markets/         published market specs, one JSON file each
 docs/            index definition, snapshot format, resolution rules, operations
@@ -65,9 +66,9 @@ for (const day of await readHistory({ baseUrl: 'https://pulsemarkets.tech' })) {
 }
 ```
 
-Live: [index](https://pulsemarkets.tech/) ·
-[markets](https://pulsemarkets.tech/markets.html) ·
-[app](https://pulsemarkets.tech/app/)
+Live: [app](https://pulsemarkets.tech/) ·
+[index](https://pulsemarkets.tech/index/) ·
+[markets](https://pulsemarkets.tech/markets.html)
 
 ## Status
 

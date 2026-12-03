@@ -1,7 +1,8 @@
 # app
 
 The PULSE landing page and markets front end, served at `/app/` on the deployed
-site. Plain HTML, CSS and two small scripts (`pulse-live.js` for the feed,
+site. The domain's root is a redirect to this page, so `pulsemarkets.tech` lands
+on the hero. Plain HTML, CSS and two small scripts (`pulse-live.js` for the feed,
 `footer-field.js` for the canvas strip above the footer): no build step, no
 dependencies.
 

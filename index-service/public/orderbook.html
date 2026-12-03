@@ -6,7 +6,7 @@
     <title>Orderbook | PULSE</title>
     <meta name="description" content="The PULSE orderbook: the published index against a market's line, and the book it implies." />
     <meta name="theme-color" content="#070707" />
-    <link rel="icon" href="./app/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/app/favicon.svg" type="image/svg+xml" />
     <style>
       :root {
         color-scheme: dark;
@@ -149,27 +149,27 @@
       footer { margin-top: 30px; color: var(--faint); font-size: 12.5px; }
       .empty { padding: 28px 0; color: var(--muted); }
     </style>
-    <link rel="stylesheet" href="./app/fonts.css" />
-    <link rel="stylesheet" href="./app/shell.css" />
+    <link rel="stylesheet" href="/app/fonts.css" />
+    <link rel="stylesheet" href="/app/shell.css" />
   </head>
   <body>
     <main>
       <header class="site-header">
-        <a class="site-logo" href="./app/" aria-label="PULSE home">
-          <img src="./app/images/logo.png" alt="PULSE" width="68" height="36" />
+        <a class="site-logo" href="/app/" aria-label="PULSE home">
+          <img src="/app/images/logo.png" alt="PULSE" width="68" height="36" />
         </a>
         <nav class="site-nav" aria-label="Primary">
-          <a href="./app/">Home</a>
-          <a href="./index.html">Index</a>
-          <a href="./markets.html">Markets</a>
-          <a href="./orderbook.html">Orderbook</a>
-          <a class="site-cta" href="./app/signup.html">Get access</a>
+          <a href="/app/">Home</a>
+          <a href="/index/">Index</a>
+          <a href="/markets.html">Markets</a>
+          <a href="/orderbook.html">Orderbook</a>
+          <a class="site-cta" href="/app/signup.html">Get access</a>
         </nav>
       </header>
 
       <div class="site-sub">
         <h1>Orderbook</h1>
-        <div class="nav"><a href="./markets.html">markets</a></div>
+        <div class="nav"><a href="/markets.html">markets</a></div>
       </div>
 
       <p class="note">
@@ -227,8 +227,8 @@
       <footer class="site-footer">
         <p>Depth and quote are illustrative. The chart is the published index.</p>
         <div class="site-footer-links">
-          <a href="./app/">Back to PULSE</a>
-          <a href="./app/signup.html">Get access</a>
+          <a href="/app/">Back to PULSE</a>
+          <a href="/app/signup.html">Get access</a>
         </div>
       </footer>
     </main>
@@ -547,9 +547,9 @@
 
       async function main() {
         const [latest, history, marketList] = await Promise.all([
-          getJson('./api/index/latest').catch(() => null),
-          getJson('./api/index/history').catch(() => ({ days: [] })),
-          getJson('./api/markets').catch(() => ({ markets: [], unreadable: [] })),
+          getJson('/api/index/latest').catch(() => null),
+          getJson('/api/index/history').catch(() => ({ days: [] })),
+          getJson('/api/markets').catch(() => ({ markets: [], unreadable: [] })),
         ]);
         LATEST = latest;
         HISTORY = history.days || [];
@@ -567,7 +567,7 @@
         const uniqueDays = [...new Set(MARKETS.map((market) => market.epochDay))];
         const loaded = await Promise.all(uniqueDays.map(async (day) => {
           try {
-            return [day, await getJson(`./api/index/snapshot/${encodeURIComponent(day)}`)];
+            return [day, await getJson(`/api/index/snapshot/${encodeURIComponent(day)}`)];
           } catch {
             return [day, null];
           }
