@@ -1,45 +1,44 @@
+import { readFile } from 'node:fs/promises';
+import { join, posix } from 'node:path';
+
+/** References that already resolve from any page: absolute, in-page or a scheme. */
+const RESOLVES_ANYWHERE = /^(?:[/#]|[a-z][a-z0-9+.-]*:)/i;
+
 /**
- * What the root serves. The hero is published at /app/ beside the files it
- * loads, so the domain landing on the hero is a redirect to that page instead
- * of a second copy of it. Both the dev server and the export answer the root
- * with this string, so the two cannot disagree.
- *
- * The card tags repeat the hero's, because a link preview seeks the root and
- * does not follow a meta refresh: without them the domain would preview as a
- * bare title while the page it opens carries the real card.
+ * Resolves a reference the hero made against app/, the directory it is
+ * published from, so the same markup can be served from the root.
  */
-export const ROOT_REDIRECT = `<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#070707" />
-    <title>PULSE | Trade what the world is talking about</title>
-    <meta
-      name="description"
-      content="A signed daily attention index, published so anyone can check the number behind the market."
-    />
-    <link rel="canonical" href="https://pulsemarkets.tech/app/" />
-    <link rel="icon" href="/app/favicon.svg" type="image/svg+xml" />
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="PULSE" />
-    <meta property="og:title" content="PULSE | Trade what the world is talking about" />
-    <meta
-      property="og:description"
-      content="PULSE scores attention every day, signs the result, and publishes an index anyone can check."
-    />
-    <meta property="og:url" content="https://pulsemarkets.tech/" />
-    <meta property="og:image" content="https://pulsemarkets.tech/app/sample.webp" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="PULSE | Trade what the world is talking about" />
-    <meta
-      name="twitter:description"
-      content="PULSE scores attention every day, signs the result, and publishes an index anyone can check."
-    />
-    <meta http-equiv="refresh" content="0; url=/app/" />
-  </head>
-  <body>
-    <a href="/app/">PULSE</a>
-  </body>
-</html>
-`;
+function rebase(ref: string): string {
+  if (ref === '' || RESOLVES_ANYWHERE.test(ref)) return ref;
+  const resolved = posix.normalize(posix.join('/app', ref));
+  // The hero's own links point at itself; at the root that is the root.
+  return resolved === '/app/index.html' ? '/' : resolved;
+}
+
+/**
+ * Rewrites the page's relative references, in attributes and in its inline
+ * styles, to the paths they name from the root.
+ */
+function rebaseReferences(page: string): string {
+  return page
+    .replace(/\b(src|href)=(["'])([^"']+)\2/g, (whole, name: string, quote: string, ref: string) => {
+      const next = rebase(ref);
+      return next === ref ? whole : `${name}=${quote}${next}${quote}`;
+    })
+    .replace(/url\((["']?)([^"')]+)\1\)/g, (whole, quote: string, ref: string) => {
+      const next = rebase(ref);
+      return next === ref ? whole : `url(${quote}${next}${quote})`;
+    });
+}
+
+/**
+ * The hero page as the domain's root serves it.
+ *
+ * The source is app/index.html, published beside the files it loads, so every
+ * relative reference is resolved there and written out absolute. The copy at
+ * /app/ keeps the source markup, and both name the root as their canonical,
+ * so the old path stays an alias for links that still use it.
+ */
+export async function rootPage(appDir: string): Promise<string> {
+  return rebaseReferences(await readFile(join(appDir, 'index.html'), 'utf8'));
+}

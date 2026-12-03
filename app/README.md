@@ -1,10 +1,11 @@
 # app
 
-The PULSE landing page and markets front end, served at `/app/` on the deployed
-site. The domain's root is a redirect to this page, so `pulsemarkets.tech` lands
-on the hero. Plain HTML, CSS and two small scripts (`pulse-live.js` for the feed,
-`footer-field.js` for the canvas strip above the footer): no build step, no
-dependencies.
+The PULSE landing page and markets front end, served at the site's root on the
+deployed site and again at `/app/`, so links written against the old path still
+land on the hero. The export writes the root copy with its references resolved
+from `app/`, since the files it loads stay there. Plain HTML, CSS and two small
+scripts (`pulse-live.js` for the feed, `footer-field.js` for the canvas strip
+above the footer): no build step, no dependencies.
 
 ## Where it came from
 

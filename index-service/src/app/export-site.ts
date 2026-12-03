@@ -7,7 +7,7 @@ import { dashboardData } from './dashboard-data.ts';
 import { rejectionsPayload } from './discovery.ts';
 import { basketPayload, historyPayload, marketsPayload } from './payloads.ts';
 import { publishedArtifacts } from './published-artifacts.ts';
-import { ROOT_REDIRECT } from './root-page.ts';
+import { rootPage } from './root-page.ts';
 import { trendsPayload } from './trends.ts';
 
 export interface ExportOptions {
@@ -179,7 +179,7 @@ async function pageFiles(publicDir: string): Promise<Map<string, string>> {
  */
 export async function exportStatic(options: ExportOptions): Promise<number> {
   const files = new Map<string, string | Uint8Array>(await pageFiles(options.publicDir));
-  files.set('index.html', ROOT_REDIRECT);
+  files.set('index.html', await rootPage(options.appDir));
   for (const [target, body] of await appFiles(options.appDir)) {
     files.set(target, body);
   }

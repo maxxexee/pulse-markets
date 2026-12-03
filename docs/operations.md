@@ -69,10 +69,14 @@ not settle a market that pins the new ones.
 
 ## Publishing the site
 
-Live at <https://pulsemarkets.tech/>, which redirects to the hero page at
-<https://pulsemarkets.tech/app/>, and at
+Live at <https://pulsemarkets.tech/>, the hero page, and at
 <https://pulsemarkets.tech/index/> and
 <https://pulsemarkets.tech/markets.html>.
+
+The hero is also published at <https://pulsemarkets.tech/app/> for links that
+still name that path. The export resolves the root copy's references from
+`app/`, because the files it loads are published there, and both copies name
+the root as their canonical.
 
 The custom domain points at the Brimble project, so it serves the same directory
 the deploy uploads. The built-in <https://pulse-markets.brimble.app/> answers
