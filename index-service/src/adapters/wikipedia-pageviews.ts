@@ -5,7 +5,8 @@ import { HttpError, fetchText } from './http.ts';
 
 export { DEFAULT_USER_AGENT } from './http.ts';
 
-const API_ROOT = 'https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article';
+const PAGEVIEWS_ROOT = 'https://wikimedia.org/api/rest_v1/metrics/pageviews';
+const API_ROOT = `${PAGEVIEWS_ROOT}/per-article`;
 
 export type WikipediaErrorKind = 'unknown-article' | 'request-failed' | 'malformed-response';
 
@@ -44,6 +45,37 @@ export function pageviewsUrl(
 ): string {
   const title = encodeURIComponent(article.replaceAll(' ', '_'));
   return `${API_ROOT}/${project}/all-access/user/${title}/daily/${toCompact(startDay)}/${toCompact(endDay)}`;
+}
+
+/**
+ * Whether a project has published one completed day of pageviews at all.
+ *
+ * The per-article endpoint answers 404 both for an article that does not exist
+ * and for a day the pipeline has not loaded, so its body cannot tell them
+ * apart. The project's top list can: it is served for every loaded day and for
+ * none that is still missing.
+ */
+export async function projectDayPublished(
+  day: string,
+  options: { fetchImpl?: typeof fetch; project?: string } = {},
+): Promise<boolean> {
+  const compact = toCompact(day);
+  const project = options.project ?? 'en.wikipedia';
+  const url =
+    `${PAGEVIEWS_ROOT}/top/${project}/all-access/` +
+    `${compact.slice(0, 4)}/${compact.slice(4, 6)}/${compact.slice(6, 8)}`;
+  try {
+    await fetchText(url, options.fetchImpl);
+    return true;
+  } catch (error) {
+    if (error instanceof HttpError) {
+      if (error.status === 404) {
+        return false;
+      }
+      throw new WikipediaError('request-failed', error.message);
+    }
+    throw error;
+  }
 }
 
 /**

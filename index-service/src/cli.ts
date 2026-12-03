@@ -7,12 +7,13 @@ import {
   loadSignerIfPresent,
   signSnapshot,
   verifySignedSnapshot,
+  type SignedSnapshot,
 } from './adapters/attestation.ts';
 import { buildAuthClient } from './app/auth-bundle.ts';
 import { buildPulseRules } from './app/pulse-rules.ts';
 import { buildPulseTx } from './app/pulse-tx-bundle.ts';
 import { buildWalletConfig } from './app/wallet-config.ts';
-import { buildSnapshot } from './app/build-snapshot.ts';
+import { buildSnapshot, SourceDayPending } from './app/build-snapshot.ts';
 import { calibrate } from './app/calibrate.ts';
 import {
   latestDiscoveryDay,
@@ -140,7 +141,14 @@ async function loadDefinition(id: string): Promise<IndexDefinition> {
   return definition;
 }
 
-async function build(day: string, force: boolean, definitionId: string): Promise<void> {
+/** What a build of one day did, so the run can report it and pick a discovery day. */
+type BuildOutcome = 'published' | 'already-published' | 'pending';
+
+async function build(
+  day: string,
+  force: boolean,
+  definitionId: string,
+): Promise<BuildOutcome> {
   if (!isValidDay(day)) {
     throw new Error(`invalid --day: ${day}`);
   }
@@ -148,19 +156,30 @@ async function build(day: string, force: boolean, definitionId: string): Promise
   const dayPath = join(SNAPSHOTS_DIR, `${day}.json`);
   if (!force && existsSync(dayPath)) {
     console.log(`epoch ${day} already published, leaving it untouched (--force to replace)`);
-    return;
+    return 'already-published';
   }
 
   const newestPublished = (await publishedDays()).at(-1) ?? null;
   const reference = await loadReference(addDays(day, -MOMENTUM_WINDOW_DAYS));
   const definition = await loadDefinition(definitionId);
-  const snapshot = await buildSnapshot({
-    entities: ENTITY_BASKET,
-    definition,
-    targetDay: day,
-    now: new Date(),
-    history: reference === null ? [] : [reference],
-  });
+  let snapshot: IndexSnapshot;
+  try {
+    snapshot = await buildSnapshot({
+      entities: ENTITY_BASKET,
+      definition,
+      targetDay: day,
+      now: new Date(),
+      history: reference === null ? [] : [reference],
+    });
+  } catch (error) {
+    if (!(error instanceof SourceDayPending)) {
+      throw error;
+    }
+    // A day the source has not caught up to is not a failed deployment: the
+    // signed epoch already live keeps serving, and the next run publishes it.
+    console.log(`${error.message}; the live epoch stays as it was`);
+    return 'pending';
+  }
 
   const coverage = snapshot.coverage;
   if (coverage.coverageRatio < MIN_PUBLISH_CONFIDENCE) {
@@ -183,6 +202,17 @@ async function build(day: string, force: boolean, definitionId: string): Promise
     await writeFile(join(SNAPSHOTS_DIR, 'latest.json'), body);
   }
 
+  printBuildReport(day, snapshot, signed);
+  return 'published';
+}
+
+/** Prints one published epoch, with the coverage and momentum it was read under. */
+function printBuildReport(
+  day: string,
+  snapshot: IndexSnapshot,
+  signed: SignedSnapshot,
+): void {
+  const coverage = snapshot.coverage;
   console.log(`epoch ${day}  index ${snapshot.index.score ?? 'n/a'}`);
   const momentum = snapshot.momentum;
   console.log(
@@ -475,12 +505,22 @@ async function runBuild(values: Record<string, string | boolean | undefined>): P
   }
   const definitionId =
     typeof values.definition === 'string' ? values.definition : ACTIVE_DEFINITION_ID;
+  const outcomes: Array<{ day: string; outcome: BuildOutcome }> = [];
   for (const day of days) {
-    await build(day, force, definitionId);
+    outcomes.push({ day, outcome: await build(day, force, definitionId) });
   }
-  const newest = days.at(-1);
+  const pending = outcomes.filter((entry) => entry.outcome === 'pending');
+  if (pending.length > 0) {
+    console.log(
+      `pending: ${pending.map((entry) => entry.day).join(', ')} not published by a source yet, ` +
+        'so this run leaves the index where it was',
+    );
+  }
+  // Discovery ranks a published day's pageviews, so a pending day has nothing
+  // to rank and the newest day that actually published is the one to measure.
+  const newest = outcomes.filter((entry) => entry.outcome === 'published').at(-1);
   if (newest !== undefined) {
-    await discover(newest);
+    await discover(newest.day);
   }
 }
 
