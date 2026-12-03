@@ -4,67 +4,132 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Index | PULSE</title>
-    <meta name="description" content="The signed PULSE attention index: today's score, the entities behind it, and the public sources anyone can re-check." />
+    <meta name="description" content="The signed PULSE attention index: the epoch score, its momentum, and the entities behind it." />
     <meta name="theme-color" content="#070707" />
     <link rel="icon" href="./app/favicon.svg" type="image/svg+xml" />
     <style>
       :root {
         color-scheme: dark;
-        --bg: #0b0c0e;
-        --panel: #131518;
-        --line: #23262b;
+        --bg: #08090b;
         --text: #e8eaed;
         --muted: #8b9099;
+        --faint: rgba(232, 234, 237, 0.45);
         --accent: #6ee79a;
+        --hair: rgba(255, 255, 255, 0.07);
+        --glass: linear-gradient(158deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.012) 58%, rgba(255, 255, 255, 0.035));
+        --glass-edge: rgba(255, 255, 255, 0.09);
+        --glass-inset: inset 0 1px 0 rgba(255, 255, 255, 0.10), inset 0 -1px 0 rgba(0, 0, 0, 0.30);
+        --glass-shadow: 0 18px 46px rgba(0, 0, 0, 0.45);
       }
       * { box-sizing: border-box; }
       body {
         margin: 0;
-        padding: 40px 24px 64px;
+        padding: 40px 24px 72px;
         background: var(--bg);
         color: var(--text);
         font: 15px/1.55 ui-sans-serif, -apple-system, "Segoe UI", Roboto, sans-serif;
         font-variant-numeric: tabular-nums;
+        -webkit-font-smoothing: antialiased;
+      }
+      /* The glow is what the glass cards refract, so it sits behind them. */
+      body::before {
+        content: '';
+        position: fixed;
+        inset: -15vmax;
+        z-index: -1;
+        pointer-events: none;
+        background:
+          radial-gradient(38vmax 38vmax at 16% -8%, rgba(110, 231, 154, 0.13), transparent 62%),
+          radial-gradient(46vmax 46vmax at 92% 6%, rgba(110, 231, 154, 0.06), transparent 66%),
+          radial-gradient(40vmax 40vmax at 50% 108%, rgba(110, 231, 154, 0.05), transparent 62%);
       }
       main { max-width: 880px; margin: 0 auto; }
       header { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
       h1 { font-size: 15px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; margin: 0; }
       .epoch { color: var(--muted); font-size: 13px; }
-      .hero { margin: 36px 0 28px; display: flex; align-items: flex-end; gap: 20px; flex-wrap: wrap; }
-      .score { font-size: 76px; line-height: 1; font-weight: 600; letter-spacing: -0.03em; }
-      .score small { font-size: 20px; color: var(--muted); font-weight: 400; }
-      .coverage { color: var(--muted); font-size: 13px; padding-bottom: 10px; }
+
+      .glass {
+        background: var(--glass);
+        border: 1px solid var(--glass-edge);
+        border-radius: 18px;
+        box-shadow: var(--glass-shadow), var(--glass-inset);
+        backdrop-filter: blur(22px) saturate(1.25);
+        -webkit-backdrop-filter: blur(22px) saturate(1.25);
+      }
+
+      .hero {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 24px;
+        flex-wrap: wrap;
+        margin: 22px 0 8px;
+        padding: 26px 28px;
+      }
+      .score { font-size: 84px; line-height: 0.9; font-weight: 600; letter-spacing: -0.04em; }
+      .hero-side { text-align: right; padding-bottom: 8px; }
+      .momentum { font-size: 14px; }
+      .momentum strong { color: var(--accent); font-weight: 500; }
+      .scored { color: var(--muted); font-size: 12.5px; margin-top: 6px; }
+
+      .source { margin: 34px 0 0; }
+      .source-head {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 16px;
+        padding-bottom: 10px;
+        border-bottom: 1px solid var(--hair);
+      }
+      .source-head h2 { font-size: 13.5px; font-weight: 500; margin: 0; letter-spacing: 0; text-transform: none; color: var(--text); }
+      .source-index { color: var(--muted); font-size: 13px; }
       table { width: 100%; border-collapse: collapse; }
       th {
-        text-align: right; font-weight: 500; font-size: 12px; letter-spacing: 0.06em;
-        text-transform: uppercase; color: var(--muted);
-        padding: 0 0 10px; border-bottom: 1px solid var(--line);
+        text-align: right;
+        font-weight: 500;
+        font-size: 11px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--faint);
+        padding: 10px 0 6px;
       }
       th:first-child, td:first-child { text-align: left; }
-      td { padding: 13px 0; border-bottom: 1px solid var(--line); text-align: right; }
+      td { padding: 11px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.045); text-align: right; font-size: 14px; }
       td.name { font-weight: 500; }
-      .bar { width: 132px; height: 6px; background: var(--panel); border-radius: 99px; overflow: hidden; }
-      .bar span { display: block; height: 100%; background: var(--accent); border-radius: 99px; }
-      .cell-score { display: flex; align-items: center; justify-content: flex-end; gap: 10px; }
-      .reason { color: var(--muted); font-size: 13px; }
-      .post-text { margin-bottom: 4px; line-height: 1.45; }
-      h2 {
-        font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase;
-        color: var(--muted); font-weight: 500; margin: 44px 0 14px;
+      /* A glass track with a lit level inside it, not a solid pill. */
+      .level { display: inline-flex; align-items: center; justify-content: flex-end; gap: 10px; }
+      .track {
+        position: relative;
+        width: 140px;
+        height: 9px;
+        border-radius: 4px;
+        overflow: hidden;
+        background: rgba(255, 255, 255, 0.05);
+        box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.55), inset 0 -1px 0 rgba(255, 255, 255, 0.05);
       }
-      p { margin: 0 0 12px; }
-      code {
-        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-        font-size: 13px; color: var(--accent); word-break: break-all;
+      .track i {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        width: var(--w);
+        border-radius: 4px;
+        background: linear-gradient(90deg, rgba(110, 231, 154, 0.28), rgba(110, 231, 154, 0.82));
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 0 14px rgba(110, 231, 154, 0.30);
       }
-      .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 18px; }
-      dl { margin: 0; display: grid; grid-template-columns: 150px 1fr; gap: 8px 16px; font-size: 13px; }
-      dt { color: var(--muted); }
-      dd { margin: 0; }
-      ul { margin: 0; padding-left: 18px; font-size: 13px; color: var(--muted); }
-      ul a { color: var(--accent); text-decoration: none; }
-      ul a:hover { text-decoration: underline; }
-      footer { margin-top: 40px; color: var(--muted); font-size: 13px; }
+      .reason { color: var(--faint); font-size: 13px; }
+
+      .social-head { display: flex; align-items: baseline; gap: 10px; margin: 46px 0 12px; }
+      h2 { font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); font-weight: 500; margin: 0; }
+      .social-note { color: var(--faint); font-size: 12px; }
+      .panel { padding: 18px 20px; }
+      ul.posts { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+      .post-text { line-height: 1.45; }
+      .post-meta { color: var(--faint); font-size: 12px; margin-top: 4px; }
+      .post-meta a { color: var(--muted); text-decoration: none; }
+      .post-meta a:hover { color: var(--text); }
+
+      footer { margin-top: 44px; color: var(--muted); font-size: 13px; }
       .empty { padding: 40px 0; color: var(--muted); }
     </style>
     <link rel="stylesheet" href="./app/fonts.css" />
@@ -90,50 +155,23 @@
         <div class="epoch"><span id="epoch">loading</span></div>
       </div>
 
-      <div class="hero">
+      <section class="hero glass">
         <div class="score" id="index-score">--</div>
-        <div class="coverage" id="coverage"></div>
-      </div>
+        <div class="hero-side">
+          <div class="momentum" id="momentum"></div>
+          <div class="scored" id="scored"></div>
+        </div>
+      </section>
 
       <div id="content"></div>
 
-      <h2>How the number is made</h2>
-      <div class="panel">
-        <p>
-          Independent attention sources are scored separately. Each entity is
-          measured against its own trailing baseline in each source, never against
-          the other entities. Wikipedia uses the median daily pageview count over the
-          30 days before the epoch day. Hacker News uses the smoothed mean daily story
-          count over the same window, because those counts are small and often zero.
-        </p>
-        <p>
-          <code>score = clamp(50 + 12.5 * log2(value / baseline), 0, 100)</code>
-        </p>
-        <p>
-          Attention exactly at baseline scores 50. Every doubling adds 12.5 points,
-          so the scale runs from a sixteenth of baseline at 0 to sixteen times
-          baseline at 100. Each source publishes the mean of its entity scores, and
-          the headline index is the mean of the source indices that scored.
-        </p>
+      <div class="social-head">
+        <h2>From social</h2>
+        <span class="social-note">not part of the score</span>
       </div>
-
-      <h2>Provenance</h2>
-      <div class="panel">
-        <dl id="provenance"></dl>
-      </div>
-
-      <h2>Raw sources</h2>
-      <ul id="sources"></ul>
-
-      <h2>Social talk &middot; display only</h2>
-      <div class="panel" id="social"></div>
+      <div class="panel glass" id="social"></div>
 
       <footer class="site-footer">
-        <p>
-          Every input on this page is a public API response from Wikimedia or Hacker
-          News. The URLs above return the same numbers to anyone, so the score can be
-          recomputed without access to this server.
-        </p>
         <div class="site-footer-links">
           <a href="./app/">Back to PULSE</a>
           <a href="./app/signup.html">Get access</a>
@@ -162,24 +200,19 @@
         }
       }
 
-      function renderUnscored(entity) {
-        return `<span class="reason">${entity.reason}</span>`;
-      }
-
       function renderRow(entity) {
         const label = labels.get(entity.entityId)?.label ?? entity.entityId;
-        const isScored = entity.status === 'scored';
-        const scoreCell = isScored
-          ? `<div class="cell-score">
-               <div class="bar"><span style="width:${entity.score}%"></span></div>
-               <span>${entity.score.toFixed(2)}</span>
+        const scored = entity.status === 'scored';
+        const scoreCell = scored
+          ? `<div class="level">
+               <div class="track"><i style="--w:${entity.score.toFixed(1)}%"></i></div>
+               <span>${entity.score.toFixed(1)}</span>
              </div>`
-          : renderUnscored(entity);
+          : `<span class="reason">${escHtml(entity.reason)}</span>`;
         return `<tr>
-          <td class="name">${label}</td>
-          <td>${isScored ? format.format(entity.value) : "--"}</td>
-          <td>${isScored ? format.format(entity.baseline) : "--"}</td>
-          <td>${isScored ? entity.level.toFixed(2) + "x" : "--"}</td>
+          <td class="name">${escHtml(label)}</td>
+          <td>${scored ? format.format(entity.value) : '--'}</td>
+          <td>${scored ? entity.level.toFixed(2) + 'x' : '--'}</td>
           <td>${scoreCell}</td>
         </tr>`;
       }
@@ -187,56 +220,19 @@
       function renderSeries(series) {
         const unit = series.unit.charAt(0).toUpperCase() + series.unit.slice(1);
         const rows = series.entities.map(renderRow).join('');
-        return `<h2>${series.label} &middot; index ${series.index.score === null ? '--' : series.index.score.toFixed(2)}</h2>
-        <table>
-          <thead><tr>
-            <th>Entity</th><th>${unit}</th><th>Baseline</th><th>Level</th><th>Score</th>
-          </tr></thead>
-          <tbody>${rows}</tbody>
-        </table>`;
-      }
-
-      function renderProvenance(snapshot, attestation) {
-        const coverage = snapshot.coverage;
-        const momentum = snapshot.momentum;
-        const rows = [
-          ['Epoch day', snapshot.epochDay],
-          ['Generated', snapshot.generatedAt],
-          ['Definition', snapshot.definitionId ?? 'unversioned'],
-          ['Formulas', snapshot.series.map((series) => series.scoring.name).join(', ')],
-          [
-            'Coverage',
-            coverage
-              ? `${coverage.seriesScored}/${coverage.seriesExpected} series across ` +
-                `${coverage.signalsScored}/${coverage.signalsTotal} signals, coverage ${coverage.coverageRatio}, ` +
-                `weight scored ${coverage.weightScored}`
-              : '--',
-          ],
-          ['Oldest source', coverage?.oldestSourceAt ?? '--'],
-          [
-            'Momentum',
-            momentum
-              ? `${momentum.score.toFixed(2)} (${momentum.delta >= 0 ? '+' : ''}${momentum.delta.toFixed(2)} over ` +
-                `${momentum.windowDays}d against ${momentum.referenceDay})`
-              : '--',
-          ],
-          ['Signer', `<code>${attestation.publicKey}</code>`],
-          ['Payload SHA-256', `<code>${attestation.payloadSha256}</code>`],
-          ['Snapshot', `<a href="/api/index/snapshot/${snapshot.epochDay}" style="color:var(--accent)">JSON</a>`],
-        ];
-        return rows.map(([key, value]) => `<dt>${key}</dt><dd>${value}</dd>`).join('');
-      }
-
-      function renderSources(snapshot) {
-        return snapshot.sources
-          .map((source) => {
-            const label = labels.get(source.entityId)?.label ?? source.entityId;
-            const links = source.urls
-              .map((url) => `<a href="${url}">${url}</a>`)
-              .join('<br />');
-            return `<li>${label} (${source.signal}):<br />${links}</li>`;
-          })
-          .join('');
+        const index = series.index.score === null ? '--' : series.index.score.toFixed(2);
+        return `<section class="source">
+          <div class="source-head">
+            <h2>${escHtml(series.label)}</h2>
+            <span class="source-index">index ${index}</span>
+          </div>
+          <table>
+            <thead><tr>
+              <th>Entity</th><th>${unit}</th><th>Level</th><th>Score</th>
+            </tr></thead>
+            <tbody>${rows}</tbody>
+          </table>
+        </section>`;
       }
 
       async function loadSocial() {
@@ -245,24 +241,24 @@
         // A missing panel answers with the site's own HTML and a 200, so the
         // content type is what separates "not published" from a real panel.
         if (!response.ok || (response.headers.get('content-type') ?? '').includes('html')) {
-          target.innerHTML =
-            '<div class="empty">Social panel is not configured. It never affects the score.</div>';
+          target.innerHTML = '<div class="empty">No posts read for this epoch.</div>';
           return;
         }
         const panel = await response.json();
         const items = panel.posts
-          .slice(0, 20)
+          .slice(0, 8)
           .map((post) => {
-            const views =
-              post.views === null ? '' : ` &middot; ${format.format(post.views)} views`;
-            const when = post.createdAt.slice(0, 16).replace('T', ' ');
-            const text = post.text.length > 160 ? `${post.text.slice(0, 159)}\u2026` : post.text;
-            return `<li><div class="post-text">${escHtml(text)}</div><a href="${escHtml(post.url)}">@${escHtml(post.author)}</a> ${when} UTC &middot; ${format.format(post.likes)} likes${views}</li>`;
+            const text = post.text.length > 150 ? `${post.text.slice(0, 149)}\u2026` : post.text;
+            return `<li>
+              <div class="post-text">${escHtml(text)}</div>
+              <div class="post-meta">
+                <a href="${escHtml(post.url)}">@${escHtml(post.author)}</a>
+                &middot; ${format.format(post.likes)} likes
+              </div>
+            </li>`;
           })
           .join('');
-        target.innerHTML =
-          `<p class="reason">Display only, settlement weight ${panel.settlementWeight}. ` +
-          `These posts are not an input to the index.</p><ul>${items}</ul>`;
+        target.innerHTML = `<ul class="posts">${items}</ul>`;
       }
 
       /** Names the epoch by its age: the date alone reads as current either way. */
@@ -271,7 +267,19 @@
         if (Number.isNaN(then)) return `epoch ${epochDay} UTC`;
         const days = Math.max(0, Math.floor((Date.now() - then) / 86400000));
         const when = days === 0 ? 'today' : days === 1 ? 'yesterday' : `${days} days ago`;
-        return `epoch ${epochDay} UTC \u00b7 as of ${when}${days >= 3 ? ' \u2014 stale' : ''}`;
+        return `epoch ${epochDay} UTC \u00b7 as of ${when}`;
+      }
+
+      function renderMomentum(snapshot) {
+        const momentum = snapshot.momentum;
+        document.getElementById('momentum').innerHTML =
+          momentum === null
+            ? 'momentum not available yet'
+            : `momentum <strong>${momentum.score.toFixed(2)}</strong>` +
+              ` \u00b7 ${momentum.delta >= 0 ? '+' : ''}${momentum.delta.toFixed(2)}` +
+              ` over ${momentum.windowDays}d`;
+        document.getElementById('scored').textContent =
+          `${snapshot.index.scoredEntities} of ${snapshot.index.totalEntities} series scored`;
       }
 
       async function main() {
@@ -283,31 +291,21 @@
         if (!response.ok) {
           document.getElementById('epoch').textContent = 'no snapshot';
           document.getElementById('content').innerHTML =
-            '<div class="empty">No snapshot has been published yet. Run the build command.</div>';
+            '<div class="empty">No snapshot has been published yet.</div>';
           return;
         }
         const signed = await response.json();
         const snapshot = signed.snapshot;
         document.getElementById('epoch').textContent = epochLabel(snapshot.epochDay);
-        document.getElementById('index-score').innerHTML =
+        document.getElementById('index-score').textContent =
           snapshot.index.score === null ? '--' : snapshot.index.score.toFixed(2);
-        const momentum = snapshot.momentum;
-        const momentumText = momentum
-          ? `momentum ${momentum.score.toFixed(2)} (${momentum.delta >= 0 ? '+' : ''}${momentum.delta.toFixed(2)} over ${momentum.windowDays}d)`
-          : 'momentum not yet available';
-        document.getElementById('coverage').textContent =
-          `${snapshot.index.scoredEntities} of ${snapshot.index.totalEntities} entity series scored` +
-          `, coverage ${snapshot.coverage?.coverageRatio ?? '--'}` +
-          `, weight scored ${snapshot.coverage?.weightScored ?? '--'}, ${momentumText}`;
+        renderMomentum(snapshot);
         document.getElementById('content').innerHTML = snapshot.series.map(renderSeries).join('');
-        document.getElementById('provenance').innerHTML =
-          renderProvenance(snapshot, signed.attestation);
-        document.getElementById('sources').innerHTML = renderSources(snapshot);
       }
 
       main().catch((error) => {
         document.getElementById('content').innerHTML =
-          `<div class="empty">Could not load the index: ${error.message}</div>`;
+          `<div class="empty">Could not load the index: ${escHtml(error.message)}</div>`;
       });
     </script>
   </body>
