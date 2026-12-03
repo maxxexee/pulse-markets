@@ -169,11 +169,11 @@
     .input::placeholder { color: var(--faint); }
     .input:hover { border-color: #2E2E2A; }
 
-    /* The green focus ring matches the primary button, so the two states read
-       as one surface rather than a form bolted onto the page. */
+    /* The ring is the page's own neutral :focus-visible outline, the one every
+       other control uses. It was green back when the primary button was. */
     .input:focus {
-      outline: none; border-color: var(--live); background: #141414;
-      box-shadow: 0 0 0 3px rgba(110, 231, 154, 0.16);
+      outline: 2px solid var(--text); outline-offset: 2px;
+      border-color: #3A3A36; background: #141414; box-shadow: none;
     }
 
     .input[aria-invalid='true'] { border-color: var(--error); }
