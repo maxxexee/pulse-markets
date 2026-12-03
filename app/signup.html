@@ -110,31 +110,21 @@
 
     .options { display: flex; flex-direction: column; gap: 10px; }
 
-    /* The same green treatment the app gives its action buttons: a tinted
-       fill, a green edge and room for the icon. */
+    /* The app's secondary button fill: a near clear surface, a quiet edge and
+       the icon carrying the colour. */
     .option {
       display: flex; align-items: center; justify-content: center; gap: 10px;
       width: 100%; height: 46px;
-      border: 1px solid rgba(110, 231, 154, 0.22); border-radius: 9px;
-      background: rgba(110, 231, 154, 0.07); color: var(--text);
+      border: 1px solid #2b2b2b; border-radius: 9px;
+      background: rgba(255, 255, 255, 0.015); color: #c4c4c4;
       font-family: inherit; font-size: 14px; font-weight: 500; cursor: pointer;
-      transition: background-color 0.15s ease, border-color 0.15s ease;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
     }
 
     .option:hover {
-      background: rgba(110, 231, 154, 0.13);
-      border-color: rgba(110, 231, 154, 0.4);
-    }
-
-    .option-google {
-      background: rgba(110, 231, 154, 0.07);
-      border-color: rgba(110, 231, 154, 0.22);
+      background: rgba(255, 255, 255, 0.04);
+      border-color: #414141;
       color: var(--text);
-    }
-
-    .option-google:hover {
-      background: rgba(110, 231, 154, 0.13);
-      border-color: rgba(110, 231, 154, 0.4);
     }
     .option:disabled { opacity: 0.55; cursor: not-allowed; }
     .option-icon { width: 17px; height: 17px; flex-shrink: 0; }
@@ -215,17 +205,20 @@
       width: 4px; height: 4px; border-radius: 50%; background: currentColor;
     }
 
+    /* The dashboard's primary button fill, used for CREATE PULSE: a light
+       surface with dark text and the inset highlight that lifts it. */
     .cta {
-      width: 100%; height: 42px; margin-top: 22px;
-      border: 1px solid var(--live); border-radius: 9px;
-      background: var(--live); color: #07130C;
+      width: 100%; height: 40px; margin-top: 22px;
+      border: 1px solid transparent; border-radius: 9px;
+      background: #e9e9e9; color: #080808;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 1px 2px rgba(0, 0, 0, 0.5);
       font-family: inherit; font-size: 11px; font-weight: 600;
       letter-spacing: 0.09em; text-transform: uppercase; cursor: pointer;
-      transition: background 0.2s ease, border-color 0.2s ease;
+      transition: background 0.2s ease;
     }
 
-    .cta:hover { background: #86EFAB; border-color: #86EFAB; }
-    .cta:disabled { opacity: 0.55; cursor: not-allowed; }
+    .cta:hover { background: #ffffff; }
+    .cta:disabled { opacity: 0.34; cursor: not-allowed; }
 
     .mode-switch {
       display: block; width: 100%; margin-top: 14px;
