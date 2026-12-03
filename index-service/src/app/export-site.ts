@@ -79,6 +79,13 @@ async function appFiles(
 /** Assets a file host caches by URL, rather than revalidating every time. */
 const VERSIONED_EXTENSIONS = ['.js', '.css'];
 
+/**
+ * Pages also published under their own directory, so /markets and /orderbook
+ * resolve. The host answers a path it has no file for with the hero and a 200,
+ * so a missing copy is invisible rather than a 404.
+ */
+const DIRECTORY_PAGES = ['markets.html', 'orderbook.html', 'verify.html'];
+
 function digestOf(body: string | Uint8Array): string {
   const hash = createHash('sha256');
   hash.update(typeof body === 'string' ? Buffer.from(body, 'utf8') : body);
@@ -180,11 +187,12 @@ async function pageFiles(publicDir: string): Promise<Map<string, string>> {
 export async function exportStatic(options: ExportOptions): Promise<number> {
   const files = new Map<string, string | Uint8Array>(await pageFiles(options.publicDir));
   // The index page is published from its own directory so /index/ resolves on
-  // the host. The verification page gets the same, because its nav link is
-  // /verify/ and the host serves no path it has no file for.
-  const verifyPage = files.get('verify.html');
-  if (typeof verifyPage === 'string') {
-    files.set('verify/index.html', verifyPage);
+  // the host; every other page needs the same copy to do the same.
+  for (const name of DIRECTORY_PAGES) {
+    const page = files.get(name);
+    if (typeof page === 'string') {
+      files.set(`${name.replace(/\.html$/, '')}/index.html`, page);
+    }
   }
   files.set('index.html', await rootPage(options.appDir));
   for (const [target, body] of await appFiles(options.appDir)) {
