@@ -1,6 +1,11 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
-import { WikipediaError, pageviewsUrl, parsePageviews } from '../src/adapters/wikipedia-pageviews.ts';
+import {
+  WikipediaError,
+  pageviewsUrl,
+  parsePageviews,
+  projectDayPublished,
+} from '../src/adapters/wikipedia-pageviews.ts';
 
 const RESPONSE = {
   items: [
@@ -25,6 +30,39 @@ describe('pageviewsUrl', () => {
 
   it('rejects an invalid day range', () => {
     assert.throws(() => pageviewsUrl('Nvidia', '16-10-2026', '2026-11-15'), /invalid day/);
+  });
+});
+
+describe('projectDayPublished', () => {
+  /** A fetch that answers every request with one status and no body. */
+  const answering = (status: number) => (async () => new Response('', { status })) as unknown as typeof fetch;
+
+  it('is true when the project has the day', async () => {
+    assert.equal(await projectDayPublished('2026-12-01', { fetchImpl: answering(200) }), true);
+  });
+
+  it('is false when the project has not loaded the day', async () => {
+    assert.equal(await projectDayPublished('2026-12-02', { fetchImpl: answering(404) }), false);
+  });
+
+  it('asks the top list for the day, since a per-article 404 cannot say why', async () => {
+    const urls: string[] = [];
+    const fetchImpl = (async (url: string) => {
+      urls.push(url);
+      return new Response('', { status: 200 });
+    }) as unknown as typeof fetch;
+    await projectDayPublished('2026-12-02', { fetchImpl });
+    assert.deepEqual(urls, [
+      'https://wikimedia.org/api/rest_v1/metrics/pageviews/top/en.wikipedia/' +
+        'all-access/2026/12/02',
+    ]);
+  });
+
+  it('reports a rejected request instead of calling the day missing', async () => {
+    await assert.rejects(
+      projectDayPublished('2026-12-02', { fetchImpl: answering(400) }),
+      (error: unknown) => error instanceof WikipediaError && error.kind === 'request-failed',
+    );
   });
 });
 

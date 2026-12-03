@@ -1,6 +1,6 @@
 import { fetchMentions } from '../adapters/hacker-news.ts';
 import { fetchTitles } from '../adapters/wikimedia-titles.ts';
-import { fetchPageviews } from '../adapters/wikipedia-pageviews.ts';
+import { fetchPageviews, projectDayPublished } from '../adapters/wikipedia-pageviews.ts';
 import { fetchGlobalPageviews } from '../adapters/wikipedia-global.ts';
 import type { DailyObservation } from '@pulse/index-core/observation.ts';
 import {
@@ -47,6 +47,14 @@ export interface SignalDefinition {
     context?: SeriesContext,
   ): Promise<SeriesFetch>;
   /**
+   * Whether the source has published a completed day at all.
+   *
+   * Wikimedia finishes a day some hours after midnight UTC, so a run that
+   * starts earlier would otherwise read the day as missing and fail the build.
+   * A signal that cannot answer this is fetched and judged by the build itself.
+   */
+  isDayPublished?(day: string): Promise<boolean>;
+  /**
    * Resolves the per-edition article titles a signal reads, during calibration.
    *
    * Only signals that read more than one wiki need this. The result is frozen
@@ -76,6 +84,9 @@ export const SIGNALS: readonly SignalDefinition[] = [
     scoring: PULSE_SCORING_V1,
     fetchSeries: (entity, startDay, endDay) =>
       fetchPageviews(entity.wikipediaArticle, startDay, endDay),
+    // English settles the day for the editions the global signal reads: they
+    // are built from one daily publication run.
+    isDayPublished: (day) => projectDayPublished(day),
   },
   {
     id: 'wikipedia-pageviews-global',

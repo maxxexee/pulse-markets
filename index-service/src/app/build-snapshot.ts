@@ -1,5 +1,9 @@
 import type { EntityDefinition } from '../config/entities.ts';
-import { SIGNALS, type SeriesFetch, type SignalDefinition } from '../config/signals.ts';
+import {
+  SIGNALS,
+  type SeriesFetch,
+  type SignalDefinition,
+} from '../config/signals.ts';
 import { mapWithConcurrency } from '@pulse/index-core/concurrency.ts';
 import { summarizeCoverage } from '@pulse/index-core/coverage.ts';
 import { addDays } from '@pulse/index-core/dates.ts';
@@ -42,6 +46,43 @@ export interface BuildSnapshotInput {
    * without a reference snapshot publishes null momentum rather than a guess.
    */
   readonly history?: readonly IndexSnapshot[];
+}
+
+/**
+ * A source has not published the target day yet.
+ *
+ * Wikimedia finishes a day's pageviews some hours after midnight UTC, so a run
+ * that starts earlier asks for a day that does not exist yet. That is not a
+ * broken source: it is a day the next run publishes, and it must not fail a
+ * deployment that has a signed epoch to keep serving.
+ */
+export class SourceDayPending extends Error {
+  readonly epochDay: string;
+  readonly sources: readonly string[];
+
+  constructor(epochDay: string, sources: readonly string[]) {
+    super(`${epochDay} is not published yet by ${sources.join(', ')}`);
+    this.name = 'SourceDayPending';
+    this.epochDay = epochDay;
+    this.sources = sources;
+  }
+}
+
+/** Sources that say they have not published the day, in published order. */
+async function pendingSources(
+  day: string,
+  signals: readonly SignalDefinition[],
+): Promise<readonly string[]> {
+  const pending: string[] = [];
+  for (const signal of signals) {
+    if (signal.isDayPublished === undefined) {
+      continue;
+    }
+    if (!(await signal.isDayPublished(day))) {
+      pending.push(signal.id);
+    }
+  }
+  return pending;
 }
 
 /** Runtime signal definitions keyed by the ids the published definition names. */
@@ -188,6 +229,12 @@ function momentumFor(
  */
 export async function buildSnapshot(input: BuildSnapshotInput): Promise<IndexSnapshot> {
   const signals = input.signals ?? SIGNALS;
+  // Asked before anything is fetched, so a day that is still open is reported as
+  // pending instead of as a basket of missing pages.
+  const pending = await pendingSources(input.targetDay, signals);
+  if (pending.length > 0) {
+    throw new SourceDayPending(input.targetDay, pending);
+  }
   const fetched = await fetchAll(input, signals);
 
   const built = [];

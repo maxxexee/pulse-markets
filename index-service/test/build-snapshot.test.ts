@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
-import { buildSnapshot } from '../src/app/build-snapshot.ts';
+import { buildSnapshot, SourceDayPending } from '../src/app/build-snapshot.ts';
 import type { EntityDefinition } from '../src/config/entities.ts';
 import {
   DEFINITION_SCHEMA,
@@ -145,6 +145,47 @@ describe('buildSnapshot', () => {
     assert.equal(record.firstDay, TARGET);
     assert.equal(record.lastDay, TARGET);
     assert.equal(record.observations, 1);
+  });
+
+  it('reports a day the source has not published instead of spending its pages', async () => {
+    const { pageviews, signals } = twoSignals(100);
+    const gated = signals.map((signal) =>
+      signal.id === 'wikipedia-pageviews'
+        ? { ...signal, isDayPublished: async () => false }
+        : signal,
+    );
+    await assert.rejects(
+      buildSnapshot({
+        entities: ENTITIES,
+        definition: DEFINITION,
+        targetDay: TARGET,
+        signals: gated,
+        now: NOW,
+      }),
+      (error: unknown) =>
+        error instanceof SourceDayPending &&
+        error.epochDay === TARGET &&
+        error.sources.join() === 'wikipedia-pageviews',
+    );
+    assert.equal(pageviews.calls.length, 0);
+  });
+
+  it('fetches the day once every source has published it', async () => {
+    const { pageviews, signals } = twoSignals(100);
+    const gated = signals.map((signal) =>
+      signal.id === 'wikipedia-pageviews'
+        ? { ...signal, isDayPublished: async () => true }
+        : signal,
+    );
+    const snapshot = await buildSnapshot({
+      entities: ENTITIES,
+      definition: DEFINITION,
+      targetDay: TARGET,
+      signals: gated,
+      now: NOW,
+    });
+    assert.equal(snapshot.epochDay, TARGET);
+    assert.equal(pageviews.calls.length, 2);
   });
 
   it('keeps an unscored entity in the snapshot instead of dropping it', async () => {
