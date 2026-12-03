@@ -7,7 +7,7 @@ import { basketPayload, historyPayload, marketsPayload } from './payloads.ts';
 import { trendsPayload } from './trends.ts';
 import { rejectionsPayload } from './discovery.ts';
 import { ARTIFACT_TYPES, publishedArtifacts } from './published-artifacts.ts';
-import { ROOT_REDIRECT } from './root-page.ts';
+import { rootPage } from './root-page.ts';
 import { isValidDay } from '@pulse/index-core/dates.ts';
 import { isHealthy } from '@pulse/index-core/health.ts';
 
@@ -124,9 +124,9 @@ async function route(
   options: ServerOptions,
   basket: string,
 ): Promise<RouteResult> {
-  // The root lands on the hero at /app/, which is where the export sends it.
+  // The root serves the hero with the same references the export publishes.
   if (pathname === '/' || pathname === '/index.html') {
-    return { status: 200, body: ROOT_REDIRECT, contentType: 'text/html; charset=utf-8' };
+    return { status: 200, body: await rootPage(options.appDir), contentType: 'text/html; charset=utf-8' };
   }
   if (pathname === '/api/index/latest') {
     return readPublished(join(options.snapshotsDir, 'latest.json'));

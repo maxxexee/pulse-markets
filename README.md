@@ -40,8 +40,8 @@ packages/
                  the index service and the resolver
 index-service/   index computation, signed epoch snapshots, public pages
 wallet-service/  custodial devnet wallet: one keypair per signed-in account
-app/             landing page and markets front end, served at /app/; the root
-                 redirects to it
+app/             landing page and markets front end, served at the root and at
+                 /app/
 resolver/        market factory and settlement
 markets/         published market specs, one JSON file each
 docs/            index definition, snapshot format, resolution rules, operations
