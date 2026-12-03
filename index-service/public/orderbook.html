@@ -4,103 +4,150 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Orderbook | PULSE</title>
-    <meta name="description" content="A worked example of the PULSE orderbook: how a market quote is built from the published index." />
+    <meta name="description" content="The PULSE orderbook: the published index against a market's line, and the book it implies." />
     <meta name="theme-color" content="#070707" />
     <link rel="icon" href="./app/favicon.svg" type="image/svg+xml" />
     <style>
       :root {
         color-scheme: dark;
-        --bg: #0b0c0e;
-        --panel: #131518;
-        --line: #23262b;
+        --bg: #08090b;
         --text: #e8eaed;
         --muted: #8b9099;
+        --faint: rgba(232, 234, 237, 0.45);
         --accent: #6ee79a;
         --yes: #6ee79a;
         --no: #fca5a5;
         --wait: #fcd34d;
+        --hair: rgba(255, 255, 255, 0.07);
         --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+        --glass: linear-gradient(158deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.012) 58%, rgba(255, 255, 255, 0.035));
+        --glass-edge: rgba(255, 255, 255, 0.09);
+        --glass-inset: inset 0 1px 0 rgba(255, 255, 255, 0.10), inset 0 -1px 0 rgba(0, 0, 0, 0.30);
+        --glass-shadow: 0 18px 46px rgba(0, 0, 0, 0.45);
       }
       * { box-sizing: border-box; }
       body {
         margin: 0;
-        padding: 40px 24px 64px;
+        padding: 40px 24px 72px;
         background: var(--bg);
         color: var(--text);
         font: 15px/1.55 ui-sans-serif, -apple-system, "Segoe UI", Roboto, sans-serif;
         font-variant-numeric: tabular-nums;
+        -webkit-font-smoothing: antialiased;
+      }
+      /* The glow is what the glass panels refract, so it sits behind them. */
+      body::before {
+        content: '';
+        position: fixed;
+        inset: -15vmax;
+        z-index: -1;
+        pointer-events: none;
+        background:
+          radial-gradient(38vmax 38vmax at 16% -8%, rgba(110, 231, 154, 0.13), transparent 62%),
+          radial-gradient(46vmax 46vmax at 92% 6%, rgba(110, 231, 154, 0.06), transparent 66%),
+          radial-gradient(40vmax 40vmax at 50% 108%, rgba(110, 231, 154, 0.05), transparent 62%);
       }
       main { max-width: 1040px; margin: 0 auto; }
-      a { color: var(--accent); text-decoration: none; }
-      a:hover { text-decoration: underline; }
+      a { color: var(--muted); text-decoration: none; }
+      a:hover { color: var(--text); }
       header { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
       h1 { font-size: 15px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; margin: 0; }
-      .nav { font-size: 13px; color: var(--muted); }
-      .demo {
-        margin: 22px 0 0;
-        padding: 12px 14px;
-        border: 1px solid #4f4520;
-        border-radius: 8px;
-        background: #17150c;
-        color: #e7d9a8;
-        font-size: 13px;
-        line-height: 1.5;
+
+      .glass {
+        background: var(--glass);
+        border: 1px solid var(--glass-edge);
+        border-radius: 18px;
+        box-shadow: var(--glass-shadow), var(--glass-inset);
+        backdrop-filter: blur(22px) saturate(1.25);
+        -webkit-backdrop-filter: blur(22px) saturate(1.25);
       }
-      .demo strong { color: var(--wait); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
-      .market-head { display: flex; justify-content: space-between; gap: 20px; align-items: flex-end; margin: 30px 0 16px; flex-wrap: wrap; }
-      .question { font-size: 19px; font-weight: 500; max-width: 64ch; }
+
+      .note { margin: 20px 0 0; color: var(--faint); font-size: 12.5px; }
+
+      .market-head { display: flex; justify-content: space-between; gap: 24px; align-items: flex-end; margin: 26px 0 16px; flex-wrap: wrap; }
+      .question { font-size: 19px; font-weight: 500; max-width: 62ch; }
       .sub { color: var(--muted); font-size: 13px; margin-top: 5px; }
-      .controls { display: flex; gap: 10px; align-items: center; color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; }
+      .picker { display: flex; gap: 10px; align-items: center; color: var(--faint); font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; }
       select {
-        background: var(--panel); color: var(--text); border: 1px solid var(--line);
-        border-radius: 6px; padding: 6px 8px; font: inherit; font-size: 13px; letter-spacing: 0;
+        background: rgba(255, 255, 255, 0.05);
+        color: var(--text);
+        border: 1px solid var(--glass-edge);
+        border-radius: 8px;
+        padding: 7px 9px;
+        font: inherit;
+        font-size: 13px;
+        letter-spacing: 0;
         text-transform: none;
       }
-      .grid { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: 14px; }
+
+      .grid { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: 16px; }
       @media (max-width: 820px) { .grid { grid-template-columns: 1fr; } }
-      .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px; }
-      .panel-title { font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+      .panel { padding: 20px; }
+
       .hero { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-      .hero-label { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+      .label { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--faint); }
       .hero-value { font-size: 58px; line-height: 0.95; font-weight: 600; letter-spacing: -0.035em; margin-top: 6px; }
       .hero-side { text-align: right; padding-bottom: 4px; }
-      .hero-delta { font-size: 13px; font-weight: 500; }
+      .hero-delta { font-size: 13px; font-weight: 500; color: var(--muted); }
       .hero-delta.up { color: var(--yes); }
       .hero-delta.down { color: var(--no); }
       .hero-note { color: var(--muted); font-size: 12px; margin-top: 5px; max-width: 30ch; }
-      svg { display: block; width: 100%; height: auto; margin-top: 6px; overflow: visible; }
-      .caption { color: var(--muted); font-size: 11.5px; margin-top: 4px; }
+      svg { display: block; width: 100%; height: auto; margin-top: 10px; overflow: visible; }
+      .caption { color: var(--faint); font-size: 11.5px; margin-top: 6px; }
+
       .book-head { display: flex; justify-content: space-between; align-items: baseline; }
       .book-meta { color: var(--muted); font-size: 12px; }
-      .quote { display: flex; align-items: flex-end; gap: 12px; margin: 14px 0 12px; }
+      .quote { display: flex; align-items: flex-end; gap: 12px; margin: 14px 0 10px; }
       .big { font-size: 44px; line-height: 1; font-weight: 600; letter-spacing: -0.02em; }
       .qmeta { color: var(--muted); font-size: 12px; padding-bottom: 5px; line-height: 1.45; }
-      table { width: 100%; border-collapse: collapse; font-family: var(--mono); font-size: 12.5px; }
-      th { color: var(--muted); font-weight: 500; font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase; text-align: right; padding: 4px 6px; }
-      th:first-child { text-align: left; }
-      td { padding: 3px 6px; text-align: right; white-space: nowrap; }
-      td:first-child { text-align: left; }
-      tr.ask td:first-child { color: var(--no); }
-      tr.bid td:first-child { color: var(--yes); }
-      tr { position: relative; }
-      .bar { position: relative; }
-      .bar span {
-        position: absolute; inset: 1px 0 1px auto; width: var(--w); border-radius: 2px; z-index: -1;
+      .book { width: 100%; border-collapse: collapse; font-size: 13px; }
+      .book th {
+        color: var(--faint);
+        font-weight: 500;
+        font-size: 10.5px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        text-align: right;
+        padding: 6px 0;
       }
-      tr.ask .bar span { background: rgba(252, 165, 165, 0.14); }
-      tr.bid .bar span { background: rgba(94, 234, 212, 0.14); }
-      .spread td { color: var(--muted); font-size: 11px; text-align: center; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 5px; }
-      .state { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+      .book th:first-child { text-align: left; }
+      .book td { padding: 5px 0; text-align: right; }
+      .book td:first-child { text-align: left; font-family: var(--mono); }
+      .book td.depth { width: 46%; padding-left: 12px; }
+      .book tr.ask td:first-child { color: var(--no); }
+      .book tr.bid td:first-child { color: var(--yes); }
+      /* Depth is a lit edge inside glass, so the size stays readable. */
+      .fill {
+        display: block;
+        height: 12px;
+        width: var(--w);
+        margin-left: auto;
+        border-radius: 3px;
+      }
+      tr.ask .fill {
+        background: linear-gradient(90deg, rgba(252, 165, 165, 0.04), rgba(252, 165, 165, 0.22));
+        box-shadow: inset 1px 0 0 rgba(252, 165, 165, 0.35), 0 0 12px rgba(252, 165, 165, 0.10);
+      }
+      tr.bid .fill {
+        background: linear-gradient(90deg, rgba(110, 231, 154, 0.04), rgba(110, 231, 154, 0.24));
+        box-shadow: inset 1px 0 0 rgba(110, 231, 154, 0.35), 0 0 12px rgba(110, 231, 154, 0.10);
+      }
+      tr.mid td {
+        text-align: center;
+        color: var(--muted);
+        font-size: 12px;
+        padding: 8px 0;
+        border-top: 1px solid var(--hair);
+        border-bottom: 1px solid var(--hair);
+      }
+      tr.mid b { color: var(--text); font-weight: 500; }
+      .state { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--hair); font-size: 13px; color: var(--muted); }
       .state b { font-weight: 500; }
       .state .yes { color: var(--yes); }
       .state .no { color: var(--no); }
       .state .wait { color: var(--wait); }
-      .derivation { margin-top: 14px; }
-      h2 { font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); font-weight: 500; margin: 0 0 10px; }
-      .derivation p { margin: 0 0 8px; font-size: 13px; color: var(--muted); line-height: 1.6; }
-      .derivation code { font-family: var(--mono); font-size: 12px; color: var(--text); word-break: break-all; }
-      footer { margin-top: 28px; color: var(--muted); font-size: 13px; }
-      .empty { padding: 28px 16px; color: var(--muted); }
+      footer { margin-top: 30px; color: var(--faint); font-size: 12.5px; }
+      .empty { padding: 28px 0; color: var(--muted); }
     </style>
     <link rel="stylesheet" href="./app/fonts.css" />
     <link rel="stylesheet" href="./app/shell.css" />
@@ -121,32 +168,30 @@
       </header>
 
       <div class="site-sub">
-        <h1>Demo orderbook</h1>
+        <h1>Orderbook</h1>
         <div class="nav"><a href="./markets.html">markets</a></div>
       </div>
 
-      <div class="demo" role="note">
-        <strong>Demo.</strong> The depth, sizes and quote below are generated from the published
-        index so the layout can be reviewed. Nothing here is a live book or a quote, no orders are
-        accepted, and this page cannot settle or create a market. The chart is real published data.
-      </div>
+      <p class="note">
+        Illustrative book built from the published index. No orders are accepted.
+      </p>
 
       <div class="market-head">
         <div>
           <div class="question" id="question">Loading markets.</div>
           <div class="sub" id="sub"></div>
         </div>
-        <div class="controls">
-          <label for="picker">market</label>
+        <label class="picker">
+          <span>market</span>
           <select id="picker" aria-label="market"></select>
-        </div>
+        </label>
       </div>
 
       <section class="grid">
-        <div class="panel">
+        <div class="panel glass">
           <div class="hero">
             <div>
-              <div class="hero-label">attention index</div>
+              <div class="label">attention index</div>
               <div class="hero-value" id="hero-value">--</div>
             </div>
             <div class="hero-side">
@@ -154,56 +199,33 @@
               <div class="hero-note" id="hero-note"></div>
             </div>
           </div>
-          <svg id="chart" viewBox="0 0 720 250" role="img" aria-label="published index against the market threshold"></svg>
+          <svg id="chart" viewBox="0 0 720 250" role="img" aria-label="published index against the market line"></svg>
           <div class="caption" id="chart-caption"></div>
         </div>
 
-        <div class="panel">
+        <div class="panel glass">
           <div class="book-head">
-            <span class="panel-title">YES book, demo depth</span>
+            <span class="label">YES book</span>
             <span class="book-meta" id="book-meta"></span>
           </div>
           <div class="quote">
             <div class="big" id="quote">--</div>
             <div class="qmeta" id="quote-meta"></div>
           </div>
-          <table aria-label="demo order book">
+          <table class="book" aria-label="order book">
             <thead>
-              <tr><th>price</th><th>size</th><th>total</th></tr>
+              <tr><th>price</th><th>size</th><th></th></tr>
             </thead>
             <tbody id="asks"></tbody>
-            <tbody id="spread"><tr class="spread"><td colspan="3">spread</td></tr></tbody>
+            <tbody id="mid"></tbody>
             <tbody id="bids"></tbody>
           </table>
           <div class="state" id="state"></div>
         </div>
       </section>
 
-      <section class="panel derivation">
-        <h2>How this demo is produced</h2>
-        <p>
-          The quote is a logistic function of the latest published index against this market's
-          threshold: <code>yes = 1 / (1 + exp(-(index - threshold) / scale))</code>, clipped to
-          2 to 98 cents. <code>scale</code> is the standard deviation of day over day index
-          changes inside this definition, clamped to 1 to 5.
-        </p>
-        <p>
-          Depth is a fixed ladder of one cent levels, eight a side, sized by a seeded generator so
-          the same market and day always draw the same book. Seed:
-          <code id="seed">--</code>.
-        </p>
-        <p>
-          The published evidence for this market's epoch:
-          <a id="snapshot-link" href="./markets.html">snapshot</a>. The index chart reads
-          <a href="./api/index/history">api/index/history</a>.
-        </p>
-      </section>
-
       <footer class="site-footer">
-        <p>
-          Demo only. The settlement preview follows the resolver's checks where it can, but it does
-          not verify signatures, and it is not a settlement.
-        </p>
+        <p>Depth and quote are illustrative. The chart is the published index.</p>
         <div class="site-footer-links">
           <a href="./app/">Back to PULSE</a>
           <a href="./app/signup.html">Get access</a>
@@ -224,12 +246,6 @@
           throw new Error(`HTTP ${response.status} for ${path}`);
         }
         return response.json();
-      }
-
-      // Snapshots signed before the rename recorded the same ratio as `confidence`.
-      function coverageRatioOf(coverage) {
-        const ratio = coverage && (coverage.coverageRatio ?? coverage.confidence);
-        return typeof ratio === 'number' ? ratio : 0;
       }
 
       const clamp = (value, low, high) => Math.min(high, Math.max(low, value));
@@ -321,8 +337,7 @@
         const caption = document.getElementById('chart-caption');
         if (days.length === 0) {
           svg.innerHTML = '';
-          caption.textContent =
-            `No epoch published at or before ${market.epochDay} for ${market.definitionId}.`;
+          caption.textContent = `No epoch published at or before ${market.epochDay}.`;
           return;
         }
         const width = 720;
@@ -338,8 +353,8 @@
           : pad.left + (offset / (days.length - 1)) * (width - pad.left - pad.right);
         const yOf = (value) => base - ((value - low) / span) * (height - pad.top - pad.bottom);
 
-        // One shape per definition version, so no line joins days measured on different
-        // terms. The market's own terms are solid; earlier ones are faded.
+        // One shape per definition version, so no line joins days measured on
+        // different terms. The market's own terms are solid; earlier ones fade.
         const segments = [];
         days.forEach((day, offset) => {
           const last = segments[segments.length - 1];
@@ -361,10 +376,10 @@
           const start = xOf(segment.points[0][0]).toFixed(1);
           const end = xOf(segment.points[segment.points.length - 1][0]).toFixed(1);
           return `<path d="M${points.replace(/ /g, ' L')} L${end},${base} L${start},${base} Z" ` +
-            `fill="url(#areaFill)" opacity="${own ? 1 : 0.22}" />` +
+            `fill="url(#areaFill)" opacity="${own ? 1 : 0.18}" />` +
             `<polyline points="${points}" fill="none" stroke="#6ee79a" ` +
-            `stroke-width="${own ? 2.2 : 1.4}" stroke-linejoin="round" ` +
-            `stroke-linecap="round" opacity="${own ? 1 : 0.22}" />`;
+            `stroke-width="${own ? 2 : 1.3}" stroke-linejoin="round" stroke-linecap="round" ` +
+            `opacity="${own ? 1 : 0.2}" ${own ? 'filter="url(#glow)"' : ''} />`;
         }).join('');
 
         const ownPoints = days
@@ -375,18 +390,24 @@
           const x = xOf(offset).toFixed(1);
           const y = yOf(day.index).toFixed(1);
           const last = latestOwn !== undefined && day === latestOwn.day;
-          return (last
-            ? `<circle cx="${x}" cy="${y}" r="9" fill="#6ee79a" opacity="0.16" />`
-            : '') +
-            `<circle cx="${x}" cy="${y}" r="${last ? 4 : 2.4}" fill="#6ee79a">` +
+          return (last ? `<circle cx="${x}" cy="${y}" r="10" fill="#6ee79a" opacity="0.14" />` : '') +
+            `<circle cx="${x}" cy="${y}" r="${last ? 4 : 2.2}" fill="#6ee79a">` +
             `<title>${esc(day.day)}: ${fmt(day.index)}</title></circle>`;
         }).join('');
 
+        const grid = [0, 0.5, 1].map((part) => {
+          const y = (pad.top + part * (base - pad.top)).toFixed(1);
+          return `<line x1="${pad.left}" x2="${width - pad.right}" y1="${y}" y2="${y}" ` +
+            `stroke="rgba(255,255,255,0.05)" stroke-width="1" />`;
+        }).join('');
+
         const thresholdY = yOf(market.threshold).toFixed(1);
-        const threshold = `<line x1="${pad.left}" x2="${width - pad.right}" y1="${thresholdY}" ` +
-          `y2="${thresholdY}" stroke="#fcd34d" stroke-width="1" opacity="0.55" />` +
+        const threshold =
+          `<line x1="${pad.left}" x2="${width - pad.right}" y1="${thresholdY}" ` +
+          `y2="${thresholdY}" stroke="#fcd34d" stroke-width="1" stroke-dasharray="4 5" ` +
+          `opacity="0.7" />` +
           `<text x="${width - pad.right + 10}" y="${Number(thresholdY) + 3.5}" ` +
-          `fill="#fcd34d" font-size="11">${fmt(market.threshold, 0)}</text>`;
+          `fill="#fcd34d" font-size="11" opacity="0.85">${fmt(market.threshold, 0)}</text>`;
 
         const firstDay = days[0].day;
         const lastDay = days[days.length - 1].day;
@@ -396,23 +417,36 @@
           `text-anchor="end">${esc(lastDay)}</text>`;
 
         svg.innerHTML =
-          '<defs><linearGradient id="areaFill" x1="0" y1="0" x2="0" y2="1">' +
-          '<stop offset="0" stop-color="#6ee79a" stop-opacity="0.32" />' +
-          '<stop offset="1" stop-color="#6ee79a" stop-opacity="0" /></linearGradient></defs>' +
-          shapes + threshold + dots + axis;
+          '<defs>' +
+          '<linearGradient id="areaFill" x1="0" y1="0" x2="0" y2="1">' +
+          '<stop offset="0" stop-color="#6ee79a" stop-opacity="0.30" />' +
+          '<stop offset="1" stop-color="#6ee79a" stop-opacity="0" /></linearGradient>' +
+          '<linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1">' +
+          '<stop offset="0" stop-color="#ffffff" stop-opacity="0.05" />' +
+          '<stop offset="0.6" stop-color="#ffffff" stop-opacity="0" /></linearGradient>' +
+          '<filter id="glow" x="-20%" y="-40%" width="140%" height="200%">' +
+          '<feGaussianBlur stdDeviation="5" result="blur" />' +
+          '<feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge></filter>' +
+          '</defs>' +
+          grid + shapes + threshold + dots + axis +
+          `<rect x="0" y="0" width="${width}" height="${height}" fill="url(#sheen)" ` +
+          'pointer-events="none" />';
         const otherCount = days.length - ownPoints.length;
         caption.textContent = otherCount > 0
-          ? `${days.length} epochs to ${lastDay}. Solid is ${market.definitionId}; the ` +
-            'faded stretch is earlier terms and is not comparable.'
-          : `${days.length} epochs on ${market.definitionId}, ${firstDay} to ${lastDay}.`;
+          ? `${days.length} epochs to ${lastDay}. Solid is this market's terms; the faded ` +
+            'stretch was measured on earlier ones.'
+          : `${days.length} epochs, ${firstDay} to ${lastDay}.`;
       }
 
-      function bookRows(rows, side) {
-        return rows.map((row) => (
-          `<tr class="${side}"><td>${fmt(row.price, 1)}</td>` +
-          `<td class="bar"><span style="--w:${((row.total / rows.at(-1).total) * 100).toFixed(1)}%">` +
-          `</span>${row.size}</td><td>${row.total}</td></tr>`
-        )).join('');
+      function bookRows(rows, side, maxTotal) {
+        return rows.map((row) => {
+          const width = ((row.total / maxTotal) * 100).toFixed(1);
+          return `<tr class="${side}">` +
+            `<td>${fmt(row.price, 1)}</td>` +
+            `<td>${fmt(row.size, 0)}</td>` +
+            `<td class="depth"><span class="fill" style="--w:${width}%"></span></td>` +
+            '</tr>';
+        }).join('');
       }
 
       function renderBook(market, latest) {
@@ -427,6 +461,7 @@
           quoteMeta.textContent = 'No published index yet.';
           document.getElementById('asks').innerHTML = '';
           document.getElementById('bids').innerHTML = '';
+          document.getElementById('mid').innerHTML = '';
           state.textContent = '';
           return;
         }
@@ -438,8 +473,11 @@
         const currentOffset = ordered.findIndex((day) => day.day === latest.snapshot.epochDay);
         const current = currentOffset === -1 ? undefined : ordered[currentOffset];
         const previous = currentOffset > 0 ? ordered[currentOffset - 1] : undefined;
-        document.getElementById('hero-value').textContent = fmt(current === undefined ? score : current.index);
-        const delta = current === undefined || previous === undefined ? null : current.index - previous.index;
+        document.getElementById('hero-value').textContent =
+          fmt(current === undefined ? score : current.index);
+        const delta = current === undefined || previous === undefined
+          ? null
+          : current.index - previous.index;
         const deltaNode = document.getElementById('hero-delta');
         deltaNode.className = `hero-delta${delta === null ? '' : delta >= 0 ? ' up' : ' down'}`;
         deltaNode.textContent = delta === null
@@ -454,15 +492,17 @@
         const scale = scaleFor(days);
         const price = Math.round(yesPrice(score, market, scale) * 10) / 10;
         const book = ladder(price, `${market.id}|${latest.snapshot.epochDay}`);
-        meta.textContent = `reference index ${fmt(score)}`;
-        quote.textContent = `${fmt(price, 1)}c`;
+        meta.textContent = `index ${fmt(score)}`;
+        quote.textContent = `${fmt(price, 1)}\u00a2`;
         quoteMeta.innerHTML =
-          `implied YES from index ${fmt(score)} against ${fmt(market.threshold)}<br>` +
-          `scale ${fmt(scale)} points, seed ${String(seedFrom(`${market.id}|${latest.snapshot.epochDay}`)).slice(0, 8)}`;
-        document.getElementById('asks').innerHTML = bookRows([...book.asks].reverse(), 'ask');
-        document.getElementById('bids').innerHTML = bookRows(book.bids, 'bid');
-        document.getElementById('spread').innerHTML =
-          `<tr class="spread"><td colspan="3">1c wide demo spread, not a quote</td></tr>`;
+          `YES at index ${fmt(score)}<br>against ${fmt(market.threshold)}`;
+        document.getElementById('asks').innerHTML =
+          bookRows([...book.asks].reverse(), 'ask', book.maxTotal);
+        document.getElementById('bids').innerHTML =
+          bookRows(book.bids, 'bid', book.maxTotal);
+        document.getElementById('mid').innerHTML =
+          `<tr class="mid"><td colspan="3">mid <b>${fmt(price, 1)}\u00a2</b>` +
+          ` &middot; 1\u00a2 wide</td></tr>`;
 
         const snapshot = SNAPSHOTS[market.epochDay] || null;
         state.innerHTML = settlementLine(market, snapshot, score);
@@ -470,26 +510,22 @@
 
       function settlementLine(market, snapshot, score) {
         if (snapshot === null || snapshot.snapshot === undefined) {
-          return `<span class="wait">open</span> No snapshot for ${esc(market.epochDay)} yet; ` +
-            'the book is a re-creation on the latest index.';
+          return `<span class="wait">open</span> No snapshot for ${esc(market.epochDay)} yet.`;
         }
         const published = snapshot.snapshot;
         if (published.definitionId !== market.definitionId) {
-          return `<span class="wait">terms differ</span> The snapshot for ` +
-            `${esc(market.epochDay)} is ${esc(published.definitionId)}.`;
+          return `<span class="wait">open</span> The epoch was measured on other terms.`;
         }
-        const ratio = coverageRatioOf(published.coverage);
         const value = published.index && published.index.score;
         if (typeof value !== 'number') {
-          return `<span class="wait">no score</span> The snapshot has no headline index.`;
+          return `<span class="wait">open</span> The snapshot has no headline index.`;
         }
         const above = market.comparison !== 'below';
         const yes = above ? value > market.threshold : value < market.threshold;
         const kind = yes ? 'yes' : 'no';
         const label = yes ? 'YES' : 'NO';
         return `<b class="${kind}">settled ${label}</b> at ${fmt(value)} against ` +
-          `${fmt(market.threshold)}, coverage ${fmt(ratio, 4)}. This book is a re-creation on the ` +
-          `latest index ${fmt(score)}, not liquidity at the close.`;
+          `${fmt(market.threshold)}.`;
       }
 
       let HISTORY = [];
@@ -502,20 +538,12 @@
           return;
         }
         document.getElementById('question').innerHTML = question(market);
-        document.getElementById('sub').innerHTML =
-          `${esc(market.definitionId)} &middot; coverage floor ${fmt(market.minConfidence, 2)}` +
-          ` &middot; id ${esc(String(market.id).slice(0, 16))}&hellip;`;
-        document.getElementById('seed').textContent =
-          `${market.id}|${LATEST_DAY}`;
-        document.getElementById('snapshot-link').href =
-          `./api/index/snapshot/${encodeURIComponent(market.epochDay)}`;
-        document.getElementById('snapshot-link').textContent = market.epochDay;
+        document.getElementById('sub').textContent = `settles ${market.epochDay}`;
         drawChart(publishedUntil(market, HISTORY), market);
         renderBook(market, LATEST);
       }
 
       let LATEST = null;
-      let LATEST_DAY = 'none';
 
       async function main() {
         const [latest, history, marketList] = await Promise.all([
@@ -524,7 +552,6 @@
           getJson('./api/markets').catch(() => ({ markets: [], unreadable: [] })),
         ]);
         LATEST = latest;
-        LATEST_DAY = latest && latest.snapshot ? latest.snapshot.epochDay : 'none';
         HISTORY = history.days || [];
         MARKETS = (marketList.markets || []).filter((market) => market && market.id);
 
@@ -560,7 +587,7 @@
 
       main().catch((error) => {
         document.getElementById('question').textContent =
-          `Could not load the demo: ${error.message}`;
+          `Could not load the orderbook: ${error.message}`;
       });
     </script>
   </body>
