@@ -23,7 +23,12 @@ export interface WalletConfig {
 
 const DEFAULT_RPC_URL = 'https://api.devnet.solana.com';
 const DEFAULT_PROGRAM_ID = 'GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y';
-const DEFAULT_ALLOWED_ORIGIN = 'https://pulse-markets.brimble.app';
+// The site answers on the custom domain; the built-in host stays listed so a
+// browser still on the old address can sign up until its DNS catches up.
+const DEFAULT_ALLOWED_ORIGINS = [
+  'https://pulsemarkets.tech',
+  'https://pulse-markets.brimble.app',
+];
 const DEFAULT_DEMO_LAMPORTS = 50_000_000n;
 const DEFAULT_DEMO_TOKENS = 50_000_000n;
 const DEFAULT_MAX_STAKE = 1_000_000_000n;
@@ -82,7 +87,7 @@ export function configFromEnv(env: NodeJS.ProcessEnv): WalletConfig {
     maxStakeBaseUnits: bigintFrom(env, 'PULSE_MAX_STAKE', DEFAULT_MAX_STAKE),
     allowedOrigins:
       origins === undefined || origins === ''
-        ? [DEFAULT_ALLOWED_ORIGIN]
+        ? DEFAULT_ALLOWED_ORIGINS
         : origins.split(',').map((origin) => origin.trim()).filter((origin) => origin !== ''),
   };
 }

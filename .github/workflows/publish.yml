@@ -36,6 +36,9 @@ permissions:
 env:
   PROJECT: pulse-markets
   SITE_DIR: index-service/.site
+  # The post-deploy check reads the built-in host: it serves the same directory
+  # the deploy uploads and never lags a DNS move. The site's address is
+  # https://pulsemarkets.tech.
   SITE_URL: https://pulse-markets.brimble.app
   BRIMBLE_NO_UPDATE_NOTIFIER: '1'
   # Public: the export bakes it into the auth bundle the sign-up page loads.
