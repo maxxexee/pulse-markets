@@ -23,12 +23,21 @@ export function basketPayload(basket: readonly EntityDefinition[]): string {
   });
 }
 
+/** What a market file has to carry to be shown as a card. */
+function isMarketSpec(value: unknown): boolean {
+  if (typeof value !== 'object' || value === null) return false;
+  const spec = value as Record<string, unknown>;
+  return typeof spec['id'] === 'string' && typeof spec['epochDay'] === 'string';
+}
+
 /**
  * Published market specs, read from a directory of JSON files.
  *
  * The index service does not validate these: terms are the resolver's business,
  * and settlement is where a bad spec is refused. An unreadable file is named in
- * the payload rather than dropped, so a missing card is explainable.
+ * the payload rather than dropped, so a missing card is explainable. The
+ * directory also holds the vault registry, which is not a market spec, and a
+ * card written from it would be a row of blanks.
  */
 export async function marketsPayload(marketsDir: string): Promise<string> {
   let names: string[];
@@ -40,10 +49,15 @@ export async function marketsPayload(marketsDir: string): Promise<string> {
   const markets: unknown[] = [];
   const unreadable: string[] = [];
   for (const name of names) {
+    let parsed: unknown;
     try {
-      markets.push(JSON.parse(await readFile(join(marketsDir, name), 'utf8')));
+      parsed = JSON.parse(await readFile(join(marketsDir, name), 'utf8'));
     } catch {
       unreadable.push(name);
+      continue;
+    }
+    if (isMarketSpec(parsed)) {
+      markets.push(parsed);
     }
   }
   return JSON.stringify({ markets, unreadable });
@@ -66,7 +80,10 @@ export async function historyPayload(snapshotsDir: string): Promise<string> {
   for (const day of published) {
     try {
       const raw = await readFile(join(snapshotsDir, `${day}.json`), 'utf8');
-      const parsed = JSON.parse(raw) as { snapshot?: IndexSnapshot };
+      const parsed = JSON.parse(raw) as {
+        snapshot?: IndexSnapshot;
+        attestation?: { readonly payloadSha256?: string; readonly publicKey?: string };
+      };
       const snapshot = parsed.snapshot;
       if (snapshot === undefined) {
         continue;
@@ -74,6 +91,11 @@ export async function historyPayload(snapshotsDir: string): Promise<string> {
       days.push({
         day,
         index: snapshot.index.score,
+        // The fingerprint a reader can check the day against. Null for an
+        // older file published before attestations, rather than absent, so a
+        // reader can tell "not signed" from "did not load".
+        signer: parsed.attestation?.publicKey ?? null,
+        payloadSha256: parsed.attestation?.payloadSha256 ?? null,
         // Absent on epochs signed before definitions were embedded, which is
         // how a reader tells that the level either side of this day is not
         // comparable.

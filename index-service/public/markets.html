@@ -81,6 +81,7 @@
           <a href="/index/">Index</a>
           <a href="/markets.html">Markets</a>
           <a href="/orderbook.html">Orderbook</a>
+          <a href="/verify/">Verify</a>
           <a class="site-cta" href="/app/signup.html">Get access</a>
         </nav>
       </header>
@@ -199,30 +200,43 @@
           breakNote;
       }
 
+      // A trend market settles on the signed discovery epoch, never on the
+      // index, so which published file decides it depends on its kind.
+      const isTrend = (market) => market.kind === 'trend-momentum';
+
       function question(market) {
         const side = market.comparison === 'below' ? 'below' : 'above';
+        if (isTrend(market)) {
+          return `Will ${esc(market.topic)} pageview momentum close ${side} ${fmt(market.threshold, 1)}% at the epoch ending ${esc(market.epochDay)}?`;
+        }
         return `Will the PULSE attention index close ${side} ${fmt(market.threshold)} at the epoch ending ${esc(market.epochDay)}?`;
       }
 
       /**
        * Mirrors the resolver's order without reimplementing settlement: the
        * signature is not verified here, so a preview is a convenience for a
-       * market whose snapshot exists, never a settlement.
+       * market whose file exists, never a settlement.
        */
-      function preview(market, snapshot) {
-        if (snapshot === null || snapshot.snapshot === undefined) {
-          return { label: 'awaiting snapshot', kind: 'wait', note: `No snapshot published for ${esc(market.epochDay)} yet.` };
-        }
-        const published = snapshot.snapshot;
+      function staleFile(market, signed, published) {
         if (published.epochDay !== market.epochDay) {
-          return { label: 'wrong epoch', kind: 'wait', note: `Latest snapshot is ${esc(published.epochDay)}.` };
+          return { label: 'wrong epoch', kind: 'wait', note: `Latest file is ${esc(published.epochDay)}.` };
         }
         if (published.definitionId !== market.definitionId) {
-          return { label: 'wrong definition', kind: 'wait', note: `Snapshot is ${esc(published.definitionId)}.` };
+          return { label: 'wrong definition', kind: 'wait', note: `File is ${esc(published.definitionId)}.` };
         }
-        if (snapshot.attestation && snapshot.attestation.publicKey !== market.signer) {
-          return { label: 'wrong signer', kind: 'wait', note: 'Snapshot was signed by a different key.' };
+        if (signed.attestation && signed.attestation.publicKey !== market.signer) {
+          return { label: 'wrong signer', kind: 'wait', note: 'The file was signed by a different key.' };
         }
+        return null;
+      }
+
+      function previewIndex(market, signed) {
+        if (signed === null || signed.snapshot === undefined) {
+          return { label: 'awaiting snapshot', kind: 'wait', note: `No snapshot published for ${esc(market.epochDay)} yet.` };
+        }
+        const published = signed.snapshot;
+        const stale = staleFile(market, signed, published);
+        if (stale !== null) return stale;
         const score = published.index && published.index.score;
         if (typeof score !== 'number') {
           return { label: 'no score', kind: 'wait', note: 'The snapshot has no headline index score.' };
@@ -248,6 +262,60 @@
         };
       }
 
+      /**
+       * Trend terms in the resolver's order: a topic the epoch did not publish
+       * resolves NO before any momentum is read, then the view floor, then the
+       * baseline window, and only then the momentum comparison.
+       */
+      function previewTrend(market, signed) {
+        if (signed === null || signed.trends === undefined) {
+          return { label: 'awaiting epoch', kind: 'wait', note: `No signed discovery epoch for ${esc(market.epochDay)} yet.` };
+        }
+        const epoch = signed.trends;
+        const stale = staleFile(market, signed, epoch);
+        if (stale !== null) return stale;
+        if (epoch.definitionSha256 !== market.definitionSha256) {
+          return { label: 'wrong terms', kind: 'wait', note: 'The epoch was measured under different discovery terms.' };
+        }
+        const entries = Array.isArray(epoch.entries) ? epoch.entries : [];
+        const entry = entries.find((item) => item.article === market.article);
+        if (entry === undefined) {
+          return {
+            label: 'resolves no',
+            kind: 'no',
+            note: `${esc(market.topic)} was not on the board for ${esc(market.epochDay)}, which resolves NO.`,
+          };
+        }
+        if (entry.views < market.minViews) {
+          return {
+            label: 'resolves no',
+            kind: 'no',
+            note: `${fmt(entry.views, 0)} views is under the ${fmt(market.minViews, 0)} view floor.`,
+          };
+        }
+        if (entry.baselineDays < market.minBaselineDays) {
+          return {
+            label: 'resolves no',
+            kind: 'no',
+            note: `${esc(String(entry.baselineDays))} baseline days is under the ${esc(String(market.minBaselineDays))} the market needs.`,
+          };
+        }
+        const above = market.comparison !== 'below';
+        const yes = above ? entry.momentum > market.threshold : entry.momentum < market.threshold;
+        const tie = entry.momentum === market.threshold;
+        return {
+          label: yes ? 'would resolve yes' : 'would resolve no',
+          kind: yes ? 'yes' : 'no',
+          note:
+            `Momentum ${fmt(entry.momentum, 1)}% against ${fmt(market.threshold, 1)}%` +
+            (tie ? ', exactly on the threshold, and a tie resolves NO.' : '.') +
+            ` ${fmt(entry.views, 0)} views, ${esc(String(entry.baselineDays))} baseline days.`,
+        };
+      }
+
+      const preview = (market, evidence) =>
+        isTrend(market) ? previewTrend(market, evidence) : previewIndex(market, evidence);
+
       // Snapshots signed before the field was renamed recorded the same ratio
       // as `confidence`, and those files cannot be rewritten.
       function coverageRatioOf(coverage) {
@@ -255,7 +323,34 @@
         return typeof ratio === 'number' ? ratio : 0;
       }
 
-      function renderMarkets(markets, unreadable, snapshots) {
+      // Terms a card shows: an index market is written against the index
+      // score, a trend market against one topic's momentum, so the two cannot
+      // share a row set without showing a term the market does not have.
+      function termsOf(market) {
+        const id =
+          `<div><span>market id</span><code title="${esc(market.id)}">` +
+          `${esc(String(market.id).slice(0, 16))}&hellip;</code></div>`;
+        if (isTrend(market)) {
+          return (
+            `<div><span>epoch</span>${esc(market.epochDay)}</div>` +
+            `<div><span>topic</span>${esc(market.topic)}</div>` +
+            `<div><span>momentum</span>${fmt(market.threshold, 1)}% ${esc(market.comparison)}</div>` +
+            `<div><span>view floor</span>${fmt(market.minViews, 0)}</div>` +
+            `<div><span>baseline days</span>${esc(String(market.minBaselineDays))}</div>` +
+            `<div><span>definition</span>${esc(market.definitionId)}</div>` +
+            id
+          );
+        }
+        return (
+          `<div><span>epoch</span>${esc(market.epochDay)}</div>` +
+          `<div><span>threshold</span>${fmt(market.threshold)} ${esc(market.comparison)}</div>` +
+          `<div><span>coverage floor</span>${fmt(market.minConfidence, 2)}</div>` +
+          `<div><span>definition</span>${esc(market.definitionId)}</div>` +
+          id
+        );
+      }
+
+      function renderMarkets(markets, unreadable, evidence) {
         const root = document.getElementById('markets');
         if (!Array.isArray(markets) || markets.length === 0) {
           root.innerHTML =
@@ -264,19 +359,12 @@
           return;
         }
         const cards = markets.map((market) => {
-          const snapshot = snapshots[market.epochDay] ?? null;
-          const state = preview(market, snapshot);
+          const state = preview(market, evidence[evidenceKey(market)] ?? null);
           return (
             `<article class="market">` +
             `<div class="market-top"><div class="question">${question(market)}</div>` +
             `<div class="badge ${state.kind}">${esc(state.label)}</div></div>` +
-            `<div class="terms">` +
-            `<div><span>epoch</span>${esc(market.epochDay)}</div>` +
-            `<div><span>threshold</span>${fmt(market.threshold)} ${esc(market.comparison)}</div>` +
-            `<div><span>coverage floor</span>${fmt(market.minConfidence, 2)}</div>` +
-            `<div><span>definition</span>${esc(market.definitionId)}</div>` +
-            `<div><span>market id</span><code title="${esc(market.id)}">${esc(String(market.id).slice(0, 16))}&hellip;</code></div>` +
-            `</div>` +
+            `<div class="terms">${termsOf(market)}</div>` +
             `<div class="note">${state.note}</div>` +
             `</article>`
           );
@@ -287,12 +375,28 @@
         root.innerHTML = cards.join('') + warning;
       }
 
-      async function loadSnapshot(day) {
-        try {
-          return await getJson(`/api/index/snapshot/${encodeURIComponent(day)}`);
-        } catch {
-          return null;
-        }
+      // One read per kind and day: an index market is decided by the index
+      // snapshot, and a trend market by the signed discovery epoch.
+      const evidenceKey = (market) =>
+        `${isTrend(market) ? 'trend' : 'index'}:${market.epochDay}`;
+
+      async function loadEvidence(markets) {
+        const keys = [...new Set(markets.map(evidenceKey))];
+        const loaded = await Promise.all(
+          keys.map(async (key) => {
+            const [kind, day] = key.split(':');
+            const path =
+              kind === 'trend'
+                ? `/api/trend-epoch/${encodeURIComponent(day)}`
+                : `/api/index/snapshot/${encodeURIComponent(day)}`;
+            try {
+              return [key, await getJson(path)];
+            } catch {
+              return [key, null];
+            }
+          }),
+        );
+        return Object.fromEntries(loaded);
       }
 
       async function main() {
@@ -318,12 +422,7 @@
           (momentum === null ? ' · momentum n/a' : ` · momentum ${fmt(momentum.score)}`);
 
         const markets = marketList.markets || [];
-        const uniqueDays = [...new Set(markets.map((market) => market.epochDay))];
-        const loaded = await Promise.all(
-          uniqueDays.map(async (day) => [day, await loadSnapshot(day)]),
-        );
-        const snapshots = Object.fromEntries(loaded.filter(([, value]) => value !== null));
-        renderMarkets(markets, marketList.unreadable || [], snapshots);
+        renderMarkets(markets, marketList.unreadable || [], await loadEvidence(markets));
       }
 
       main().catch((error) => {

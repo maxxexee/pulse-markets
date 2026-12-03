@@ -52,6 +52,7 @@ interface MarketSpec {
   readonly id?: string;
   readonly epochDay?: string;
   readonly definitionId?: string;
+  readonly kind?: string;
   readonly [key: string]: unknown;
 }
 
@@ -167,6 +168,11 @@ async function markets(marketsDir: string, history: readonly HistoryDay[]): Prom
     // The directory also holds the vault registry, which is not a market spec.
     // A spec is what carries an id and the epoch it resolves against.
     if (spec === null || spec.id === undefined || spec.epochDay === undefined) continue;
+    // Every card on the rail is settled against the index snapshot, and a
+    // trend market settles on the signed discovery epoch instead. With no
+    // reading here it would render as an index market with its momentum
+    // threshold, so it stays on the markets page, which reads that epoch.
+    if (spec.kind === 'trend-momentum') continue;
     const sameDay = history.find((row) => row.day === spec.epochDay);
     joined.push({
       spec,
