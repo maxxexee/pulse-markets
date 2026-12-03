@@ -1,0 +1,28 @@
+import { SOCIAL_KEY_ENV } from '../adapters/twitter.ts';
+
+export const USAGE = `pulse index-service
+
+  build [--day YYYY-MM-DD] [--catch-up N] [--force] [--definition ID]
+                             compute, sign and publish an epoch snapshot
+  calibrate [--id ID] [--base-day YYYY-MM-DD] [--days N]
+                             derive anchors and weights from base-period data and
+                             write the published definition to definitions/
+  discover [--day YYYY-MM-DD]
+                             regenerate the trending topics beside the index
+  export --out DIR          write the site and its JSON as plain files
+  health [--max-age-days N]  report whether the latest snapshot is current
+  social                     fetch the display-only social panel, if configured
+  serve [--port N] [--max-age-days N]
+                             serve the public index and the latest snapshot
+  verify [--day YYYY-MM-DD]  recompute a published epoch from its sources and
+                             compare it with the signed snapshot
+  verify-trends [--day YYYY-MM-DD]
+                             check a signed trend epoch's signature and terms
+  verify-chain              check that every published trend epoch commits to
+                             its predecessor, and list the chain
+
+Days are UTC. build defaults to the previous UTC day. A day that is already
+published is left alone unless --force is given, so a rerun never replaces a
+signed epoch. --catch-up N publishes every day in the trailing N-day window that
+has no snapshot yet, which is what a scheduled run uses after a skipped day.
+social reads its key from ${SOCIAL_KEY_ENV} and never affects the index. `;

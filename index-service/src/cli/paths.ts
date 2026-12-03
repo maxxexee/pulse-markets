@@ -1,0 +1,11 @@
+import { join, resolve } from 'node:path';
+
+/** The index service directory, two levels above `src/cli`. */
+export const SERVICE_ROOT = resolve(import.meta.dirname, '..', '..');
+export const REPO_ROOT = resolve(SERVICE_ROOT, '..');
+export const SNAPSHOTS_DIR = join(SERVICE_ROOT, 'snapshots');
+export const DEFINITIONS_DIR = join(SERVICE_ROOT, 'definitions');
+export const KEY_PATH = join(SERVICE_ROOT, '.keys', 'index-signer.pem');
+export const PUBLIC_DIR = join(SERVICE_ROOT, 'public');
+export const MARKETS_DIR = join(REPO_ROOT, 'markets');
+export const APP_DIR = join(REPO_ROOT, 'app');
