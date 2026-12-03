@@ -69,7 +69,10 @@ not settle a market that pins the new ones.
 
 ## Publishing the site
 
-Live at <https://pulsemarkets.tech/> and <https://pulsemarkets.tech/markets.html>.
+Live at <https://pulsemarkets.tech/>, which redirects to the hero page at
+<https://pulsemarkets.tech/app/>, and at
+<https://pulsemarkets.tech/index/> and
+<https://pulsemarkets.tech/markets.html>.
 
 The custom domain points at the Brimble project, so it serves the same directory
 the deploy uploads. The built-in <https://pulse-markets.brimble.app/> answers
@@ -78,8 +81,8 @@ lags a DNS move.
 
 `node src/cli.ts export --out DIR` writes the pages and every JSON route as
 plain files, and the publish workflow deploys that directory with the Brimble
-CLI. The pages ask for `./api/...`, so the same build works served from this
-machine and from Brimble.
+CLI. The index pages ask for `/api/...` and `/app/...`, so the same build works
+served from this machine, from Brimble, and from any depth under the root.
 
 The deploy follows a successful build, so the site follows the index. Asset URLs
 are version-stamped with their content digest because Brimble caches them. The

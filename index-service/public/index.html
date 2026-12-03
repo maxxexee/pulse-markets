@@ -6,7 +6,7 @@
     <title>Index | PULSE</title>
     <meta name="description" content="The signed PULSE attention index: the epoch score, its momentum, and the entities behind it." />
     <meta name="theme-color" content="#070707" />
-    <link rel="icon" href="./app/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/app/favicon.svg" type="image/svg+xml" />
     <style>
       :root {
         color-scheme: dark;
@@ -132,21 +132,21 @@
       footer { margin-top: 44px; color: var(--muted); font-size: 13px; }
       .empty { padding: 40px 0; color: var(--muted); }
     </style>
-    <link rel="stylesheet" href="./app/fonts.css" />
-    <link rel="stylesheet" href="./app/shell.css" />
+    <link rel="stylesheet" href="/app/fonts.css" />
+    <link rel="stylesheet" href="/app/shell.css" />
   </head>
   <body>
     <main>
       <header class="site-header">
-        <a class="site-logo" href="./app/" aria-label="PULSE home">
-          <img src="./app/images/logo.png" alt="PULSE" width="68" height="36" />
+        <a class="site-logo" href="/app/" aria-label="PULSE home">
+          <img src="/app/images/logo.png" alt="PULSE" width="68" height="36" />
         </a>
         <nav class="site-nav" aria-label="Primary">
-          <a href="./app/">Home</a>
-          <a href="./index.html">Index</a>
-          <a href="./markets.html">Markets</a>
-          <a href="./orderbook.html">Orderbook</a>
-          <a class="site-cta" href="./app/signup.html">Get access</a>
+          <a href="/app/">Home</a>
+          <a href="/index/">Index</a>
+          <a href="/markets.html">Markets</a>
+          <a href="/orderbook.html">Orderbook</a>
+          <a class="site-cta" href="/app/signup.html">Get access</a>
         </nav>
       </header>
 
@@ -173,8 +173,8 @@
 
       <footer class="site-footer">
         <div class="site-footer-links">
-          <a href="./app/">Back to PULSE</a>
-          <a href="./app/signup.html">Get access</a>
+          <a href="/app/">Back to PULSE</a>
+          <a href="/app/signup.html">Get access</a>
         </div>
       </footer>
     </main>
@@ -192,7 +192,7 @@
       }
 
       async function loadBasket() {
-        const response = await fetch('./api/basket', { cache: 'no-store' });
+        const response = await fetch('/api/basket', { cache: 'no-store' });
         if (!response.ok) return;
         const body = await response.json();
         for (const entity of body.entities) {
@@ -237,7 +237,7 @@
 
       async function loadSocial() {
         const target = document.getElementById('social');
-        const response = await fetch('./api/social/latest', { cache: 'no-store' });
+        const response = await fetch('/api/social/latest', { cache: 'no-store' });
         // A missing panel answers with the site's own HTML and a 200, so the
         // content type is what separates "not published" from a real panel.
         if (!response.ok || (response.headers.get('content-type') ?? '').includes('html')) {
@@ -287,7 +287,7 @@
         loadSocial().catch(() => {
           document.getElementById('social').textContent = 'Social panel unavailable.';
         });
-        const response = await fetch('./api/index/latest', { cache: 'no-store' });
+        const response = await fetch('/api/index/latest', { cache: 'no-store' });
         if (!response.ok) {
           document.getElementById('epoch').textContent = 'no snapshot';
           document.getElementById('content').innerHTML =

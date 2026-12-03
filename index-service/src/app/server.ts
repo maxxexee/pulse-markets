@@ -7,6 +7,7 @@ import { basketPayload, historyPayload, marketsPayload } from './payloads.ts';
 import { trendsPayload } from './trends.ts';
 import { rejectionsPayload } from './discovery.ts';
 import { ARTIFACT_TYPES, publishedArtifacts } from './published-artifacts.ts';
+import { ROOT_REDIRECT } from './root-page.ts';
 import { isValidDay } from '@pulse/index-core/dates.ts';
 import { isHealthy } from '@pulse/index-core/health.ts';
 
@@ -65,8 +66,8 @@ async function readAppFile(name: string, appDir: string): Promise<RouteResult> {
 
 /** URL path to the page file it renders. */
 const PAGES: Readonly<Record<string, string>> = {
-  '/': 'index.html',
-  '/index.html': 'index.html',
+  '/index': 'index.html',
+  '/index/': 'index.html',
   '/markets': 'markets.html',
   '/markets.html': 'markets.html',
   '/orderbook': 'orderbook.html',
@@ -123,6 +124,10 @@ async function route(
   options: ServerOptions,
   basket: string,
 ): Promise<RouteResult> {
+  // The root lands on the hero at /app/, which is where the export sends it.
+  if (pathname === '/' || pathname === '/index.html') {
+    return { status: 200, body: ROOT_REDIRECT, contentType: 'text/html; charset=utf-8' };
+  }
   if (pathname === '/api/index/latest') {
     return readPublished(join(options.snapshotsDir, 'latest.json'));
   }
