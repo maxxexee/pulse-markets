@@ -56,18 +56,18 @@ Reading the index from another program uses the same package:
 ```ts
 import { readLatest, readHistory } from '@pulse/index-core';
 
-const { snapshot, verified } = await readLatest({ baseUrl: 'https://pulse-markets.brimble.app' });
+const { snapshot, verified } = await readLatest({ baseUrl: 'https://pulsemarkets.tech' });
 if (verified) console.log(snapshot.epochDay, snapshot.index.score);
 
 // every reading carries the signature check made locally; the host is not trusted
-for (const day of await readHistory({ baseUrl: 'https://pulse-markets.brimble.app' })) {
+for (const day of await readHistory({ baseUrl: 'https://pulsemarkets.tech' })) {
   console.log(day.day, day.index);
 }
 ```
 
-Live: [app](https://pulse-markets.brimble.app/app/) ·
-[index](https://pulse-markets.brimble.app/) ·
-[markets](https://pulse-markets.brimble.app/markets.html)
+Live: [index](https://pulsemarkets.tech/) ·
+[markets](https://pulsemarkets.tech/markets.html) ·
+[app](https://pulsemarkets.tech/app/)
 
 ## Status
 
