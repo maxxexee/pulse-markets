@@ -174,6 +174,30 @@ test('a backfilled day exposes the link the later day skipped', async () => {
   assert.match(chain.problems.join('; '), /2026-11-21: commits to/);
 });
 
+test('a published day is not signed a second time', async () => {
+  const snapshotsDir = await tempSnapshots();
+  const key = signer();
+  const first = await publishTrendEpoch({
+    record: record('2026-11-19', 'A'),
+    snapshotsDir,
+    signer: key,
+    now: new Date('2026-11-20T00:00:00Z'),
+  });
+  // Signing again would swap the payload hash the next epoch commits to.
+  await assert.rejects(
+    publishTrendEpoch({
+      record: record('2026-11-19', 'B'),
+      snapshotsDir,
+      signer: key,
+      now: new Date('2026-11-21T00:00:00Z'),
+    }),
+    /already has a signed trend epoch/,
+  );
+  const kept = await readSignedTrendEpoch(join(trendsDir(snapshotsDir), '2026-11-19.json'));
+  assert.equal(kept?.attestation.payloadSha256, first.attestation.payloadSha256);
+  assert.equal((await verifyTrendChain(snapshotsDir)).ok, true);
+});
+
 test('the coverage inventory lists only days that were actually signed', async () => {
   const snapshotsDir = await tempSnapshots();
   const key = signer();
