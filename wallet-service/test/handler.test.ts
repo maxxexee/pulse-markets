@@ -87,6 +87,7 @@ class FakeChain implements Chain {
   readonly calls: string[] = [];
   current: VaultRead | null = vault();
   wager: { side: string; amount: bigint } | null = null;
+  collateral = 50;
 
   async fund(): Promise<{ sol: boolean; tokens: boolean }> {
     this.calls.push('fund');
@@ -94,7 +95,7 @@ class FakeChain implements Chain {
   }
 
   async balances(): Promise<{ sol: number; collateral: number }> {
-    return { sol: 0.02, collateral: 50 };
+    return { sol: 0.02, collateral: this.collateral };
   }
 
   async readVault(): Promise<VaultRead | null> {
@@ -183,6 +184,18 @@ test('a stake on a pulse with another mint is refused before signing', async () 
   assert.equal(chain.wager, null);
 });
 
+test('a stake the wallet cannot cover names the balance instead of the program', async () => {
+  const { handler, chain } = harness();
+  chain.collateral = 3;
+  const response = await handler.fetch(
+    request('/wallet/stake', { method: 'POST', body: { vault: vault().vault, side: 'yes', amount: 5 } }),
+  );
+  assert.equal(response.status, 409);
+  const body = (await response.json()) as { error: string };
+  assert.match(body.error, /holds 3\.00 test dollars and this stake is 5\.00/);
+  assert.equal(chain.wager, null);
+});
+
 test('a stake after the window closes is refused', async () => {
   const { handler, chain } = harness();
   const closed = vault({ commitEndTs: 1 });
@@ -209,6 +222,18 @@ test('a launch by a wallet that did not open the pulse is refused', async () => 
     request('/wallet/launch', { method: 'POST', body: { vault: vault().vault } }),
   );
   assert.equal(response.status, 403);
+  assert.deepEqual(chain.calls, []);
+});
+
+test('a launch below the stake minimum is refused with the shortfall', async () => {
+  const { handler, chain } = harness();
+  chain.current = vault({ commitEndTs: 1, yesTotal: '5000000', minTotal: '20000000' });
+  const response = await handler.fetch(
+    request('/wallet/launch', { method: 'POST', body: { vault: vault().vault } }),
+  );
+  assert.equal(response.status, 409);
+  const body = (await response.json()) as { error: string };
+  assert.match(body.error, /cannot open trading: 5\.00 is staked and a pulse needs 20\.00/);
   assert.deepEqual(chain.calls, []);
 });
 

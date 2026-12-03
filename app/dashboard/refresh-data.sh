@@ -69,6 +69,13 @@ def wiki(path):
 
 latest = load(tmp / 'latest.json')
 snap = latest['snapshot']
+# The create form refuses an index constituent by its article title, which the
+# snapshot does not carry. Read the one basket definition instead of listing the
+# titles here, where they would drift from the index they describe.
+entities = pathlib.Path('../../index-service/src/config/entities.ts')
+basket = re.findall(r"wikipediaArticle:\s*'([^']+)'", entities.read_text()) if entities.exists() else []
+if not basket:
+    sys.exit('no index basket in ../../index-service/src/config/entities.ts')
 history = []
 for f in sorted((tmp / 'days').glob('*.json')):
     s = load(f)['snapshot']
@@ -182,6 +189,7 @@ body = (
     f'window.PULSE_TREND_DAYS = {json.dumps(trend_days, separators=(",", ":"))};\n'
     f'window.PULSE_TREND_IMGS = {json.dumps(trend_images, separators=(",", ":"))};\n'
     f'window.PULSE_IMGS = {json.dumps(constituent_images, separators=(",", ":"))};\n'
+    f'window.PULSE_BASKET = {json.dumps(basket, separators=(",", ":"))};\n'
 )
 pathlib.Path('pulse-data.js').write_text(header + body)
 

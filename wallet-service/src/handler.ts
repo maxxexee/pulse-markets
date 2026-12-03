@@ -140,6 +140,26 @@ function nowSeconds(): number {
   return Math.floor(Date.now() / 1000);
 }
 
+/** Collateral base units as a plain amount for a sentence. */
+function collateralAmount(base: bigint, decimals: number): string {
+  return (Number(base) / 10 ** decimals).toFixed(2);
+}
+
+/** The stake the wallet cannot cover, named without a program log. */
+function shortOfBalance(held: number, needed: number): string {
+  return (
+    `your devnet wallet holds ${held.toFixed(2)} test dollars and this stake is ` +
+    `${needed.toFixed(2)}; open the wallet to top it up, then try again`
+  );
+}
+
+/** The launch the vault cannot pay for, with the shortfall named. */
+function shortOfMinimum(total: bigint, minimum: bigint, decimals: number): string {
+  const staked = collateralAmount(total, decimals);
+  const needs = collateralAmount(minimum, decimals);
+  return `this pulse cannot open trading: ${staked} is staked and a pulse needs ${needs}`;
+}
+
 /**
  * The wallet service's HTTP surface.
  *
@@ -206,6 +226,10 @@ export function createHandler(deps: HandlerDeps): { fetch(request: Request): Pro
     }
     if (vault.settled || vault.voided) throw new RequestError(409, 'this pulse is closed');
     if (nowSeconds() >= vault.commitEndTs) throw new RequestError(409, 'staking has closed');
+    const balances = await chain.balances(new PublicKey(wallet.address));
+    if (balances.collateral + 1e-9 < wager.whole) {
+      throw new RequestError(409, shortOfBalance(balances.collateral, wager.whole));
+    }
 
     const signature = await chain.stake(keypair(wallet), vaultAddress, side, wager.base);
     return json(200, { signature }, cors);
@@ -249,6 +273,14 @@ export function createHandler(deps: HandlerDeps): { fetch(request: Request): Pro
     if (vault.launched) throw new RequestError(409, 'trading is already open for this pulse');
     if (nowSeconds() < vault.commitEndTs) {
       throw new RequestError(409, 'the stake window is still open; trading opens when it closes');
+    }
+    const total = BigInt(vault.yesTotal) + BigInt(vault.noTotal);
+    const minimum = BigInt(vault.minTotal);
+    if (total < minimum) {
+      throw new RequestError(
+        409,
+        shortOfMinimum(total, minimum, config.collateralDecimals),
+      );
     }
 
     const launched = await chain.launch(keypair(wallet), vaultAddress);
