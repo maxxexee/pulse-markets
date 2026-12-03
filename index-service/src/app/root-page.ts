@@ -16,12 +16,12 @@ function rebase(ref: string): string {
 }
 
 /**
- * Rewrites the page's relative references, in attributes and in its inline
- * styles, to the paths they name from the root.
+ * Rewrites the page's relative references, in attributes, in its form target
+ * and in its inline styles, to the paths they name from the root.
  */
 function rebaseReferences(page: string): string {
   return page
-    .replace(/\b(src|href)=(["'])([^"']+)\2/g, (whole, name: string, quote: string, ref: string) => {
+    .replace(/\b(src|href|action)=(["'])([^"']+)\2/g, (whole, name: string, quote: string, ref: string) => {
       const next = rebase(ref);
       return next === ref ? whole : `${name}=${quote}${next}${quote}`;
     })
