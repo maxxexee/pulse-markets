@@ -52,6 +52,10 @@ export function trendEpochFor(record: DiscoveryRecord, now: Date): TrendEpoch {
  *
  * The self-check is the same one the index build uses: a signature that cannot
  * verify is a bug, and publishing it would hand markets unusable evidence.
+ *
+ * A day is signed once. Signing it again changes its payload hash, and every
+ * later epoch commits to that hash, so the chain would break permanently with
+ * no way to heal it short of rewriting the whole tail.
  */
 export async function publishTrendEpoch(args: {
   readonly record: DiscoveryRecord;
@@ -59,15 +63,21 @@ export async function publishTrendEpoch(args: {
   readonly signer: Signer;
   readonly now: Date;
 }): Promise<SignedTrendEpoch> {
+  const dir = trendsDir(args.snapshotsDir);
+  if ((await chainedDays(dir)).includes(args.record.day)) {
+    throw new Error(
+      `${args.record.day} already has a signed trend epoch; signing it again would ` +
+        'replace the link later epochs commit to, so this day is left alone',
+    );
+  }
   const epoch: TrendEpoch = {
     ...trendEpochFor(args.record, args.now),
-    prevDigest: await previousDigest(trendsDir(args.snapshotsDir), args.record.day),
+    prevDigest: await previousDigest(dir, args.record.day),
   };
   const signed = signTrendEpoch(epoch, args.signer);
   if (!verifySignedTrendEpoch(signed)) {
     throw new Error('trend signature self-check failed, refusing to publish');
   }
-  const dir = trendsDir(args.snapshotsDir);
   await mkdir(dir, { recursive: true });
   const body = JSON.stringify(signed, null, 2);
   await writeFile(join(dir, `${epoch.epochDay}.json`), body);

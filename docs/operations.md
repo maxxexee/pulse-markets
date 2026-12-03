@@ -164,6 +164,11 @@ before it, and the day after a gap in signing will not close that gap silently:
 node src/cli.ts verify-chain
 ```
 
+A day is signed once. Discovery run again for a day that already has a signed
+epoch leaves it alone and logs that the day is already signed, because signing it
+again would change the payload hash the next epoch commits to and break the chain
+for every epoch after it.
+
 The export writes the chain to `api/trend-epoch/chain`, the topic inventory to
 `api/trend-coverage`, the thresholds and their digest to `api/methodology`, the
 dated rule changes to `api/methodology-changelog`, and each day's dropped topics
