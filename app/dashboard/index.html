@@ -240,7 +240,7 @@ a{color:inherit;text-decoration:none}
     </nav>
     <section class="scr on" id="dash">
       <div class="wrap"><div class="grid">
-        <div class="c g12"><div class="lbl">Your vault balance</div><div class="big bb" data-bal="big"></div>
+        <div class="c g12"><div class="lbl">Your vault balance</div><div class="big bb" data-staked="big"></div>
           <div class="balrow"><span class="chip mu" data-plc></span><span class="mu mono" data-plc-date></span></div>
           <canvas class="cv" id="pc" role="img" aria-label="PULSE attention index across published epochs"></canvas>
           <div class="axis mu"><span>First day</span><span>Latest</span></div></div>
@@ -585,14 +585,14 @@ function renderDetail(k){const m=MK[k],sc=m.level>=2?'up':m.level<1.1?'dn':'mu',
   <div class="timer"><div class="lbl">Closes in</div><div class="bb" data-end="${m.end}">${clock(m.end)}</div></div></div></div>`;
  const cv=$('#detail #dc');cv._p=eh.length>1?eh.map(x=>x.value):[m.value];ro.observe(cv);requestAnimationFrame(()=>chart(cv,cv._p))}
 
-// ── global paint: every balance figure derives from one function
+// ── global paint: the staked total and the wallet figures are different
+// quantities, so each has its own hook. Opening a sheet repaints the portfolio,
+// and must not overwrite the wallet balance the service just returned.
 function paint(){const v=stakedNow(),[w,c]=usd(v).split('.');
- $$('[data-bal]').forEach(e=>e.innerHTML=e.dataset.bal?`${w}<small>.${c}</small>`:usd(v));
+ $$('[data-staked]').forEach(e=>e.innerHTML=e.dataset.staked?`${w}<small>.${c}</small>`:usd(v));
  const readOn=VDOC&&VDOC.checkedAt?VDOC.checkedAt.slice(0,10):'';
  $$('[data-plc]').forEach(e=>{e.textContent=VS.length?`${VS.length} vault${VS.length===1?'':'s'}`:'no vaults';e.title=readOn?'read '+readOn:''});
  $$('[data-plc-date]').forEach(e=>e.textContent=readOn?'updated '+readOn:'not read yet');
- $$('[data-cash]').forEach(e=>e.textContent='—');
- $$('[data-sol]').forEach(e=>e.textContent='—');
  drawIndex()}
 
 // ── router + nav
@@ -663,7 +663,7 @@ function rememberVault(v){const all=newVaults().filter(x=>x.vault!==v.vault);all
  try{sessionStorage.setItem('pulse_vaults',JSON.stringify(all.slice(0,20)))}catch(e){}};
 const vaultFor=view=>newVaults().find(v=>v.topic.toLowerCase()===view.n.toLowerCase())||
  VS.find(v=>v.topic.toLowerCase()===view.n.toLowerCase())||null;
-const CR={a:$('#cr-a'),d:$('#cr-d'),th:$('#cr-th'),go:$('#cr-go'),v:$('#cr-v'),out:$('#cr-out')};
+const CR={a:$('#cr-a'),d:$('#cr-d'),th:$('#cr-th'),go:$('#cr-go'),v:$('#cr-v'),out:$('#cr-out'),sub:$('#cr-sub')};
 const crBasket=window.PULSE_BASKET||[];
 // Every article any signed board has measured, so a pulse is only offered on a
 // page that can settle.
@@ -772,7 +772,8 @@ const T={side:'ride',k:'',mode:'none',vault:null,view:null},ta=$('#tx-a');
 function tx(side,k){Object.assign(T,{side,k});const r=side==='ride',view=G.find(x=>'g--'+x.k===k),vault=view?vaultFor(view):null;
  T.view=view||null;T.vault=vault?vault.vault:null;T.mode=vault?'stake':(view&&view.a?'open':'none');
  $('#tx-t').textContent=r?'RIDE':'FADE';$('#tx-t').className='bb '+(r?'up':'dn');$('#tx-m').textContent=MK[k].t;
- const ok=$('#tx-ok');ok.textContent=T.mode==='none'?'NOT A PULSE':(T.mode==='open'?'OPEN AND STAKE':'STAKE');ok.className='btn f '+(r?'ride':'fade');
+ const ok=$('#tx-ok'),constituent=MK[k]&&MK[k].weight>0;
+ ok.textContent=T.mode==='none'?(constituent?'INDEX CONSTITUENT':'NOT A PULSE'):(T.mode==='open'?'OPEN AND STAKE':'STAKE');ok.className='btn f '+(r?'ride':'fade');
  $('#tx-f').hidden=false;$('#tx-s').hidden=true;ta.value='';tAmt();openM('tx')}
 function tAmt(){ta.value=ta.value.replace(/[^\d.]/g,'');const a=parseFloat(ta.value)||0;
  ta.style.width=Math.max(1,ta.value.length)+'ch';$('#tx-d').className=a?T.side:'';
@@ -785,6 +786,12 @@ $('#quick').onclick=e=>{const b=e.target.closest('button');if(!b)return;ta.value
 // reporting that nothing happened: an open pulse sends the reader to its row,
 // and a topic without one opens the create form for that exact article and day.
 let launchTimer=null;
+// A pulse below its minimum cannot open trading, and once the stake window has
+// closed no further stake can lift it. Both are said plainly here, because the
+// program's refusal only reports that it refused.
+const vaultTotal=v=>units(BigInt(v.yesTotal)+BigInt(v.noTotal),vdec(v));
+const belowMinimum=v=>vaultTotal(v)<units(v.minTotal,vdec(v));
+const launchShortfall=v=>`Only ${usd(vaultTotal(v))} is staked, and a pulse needs ${usd(units(v.minTotal,vdec(v)))} to open trading. This pulse cannot launch, and no more stakes can be added.`;
 // The commit window has to close before the market opens, so the button keeps
 // counting instead of pretending the launch would land.
 // The launch button's state and wording, kept out of the DOM so the countdown
@@ -794,6 +801,9 @@ function launchState(v,nowSecs){const left=Math.max(0,v.commitEndTs-nowSecs);
   note:left>0?`Your stake is in. Trading opens when you launch, and the stake window stays open for ${mmss(left)} more so the other side can be taken.`:'The stake window has closed. Launch to open trading at the odds the stakes imply.'}}
 async function armLaunch(vault){
  const btn=$('#tx-launch'),wait=$('#tx-wait');clearInterval(launchTimer);btn.hidden=true;btn.disabled=true;btn.onclick=null;wait.hidden=true;wait.textContent='';
+ const cannotLaunch=v=>{clearInterval(launchTimer);btn.hidden=true;btn.disabled=true;wait.hidden=false;
+  wait.textContent=launchShortfall(v);
+  $('#tx-ss').textContent='Your stake is in. This pulse cannot open trading because it did not reach its minimum.'};
  try{const v=await TX.readVault(vault);
   // A launched pulse already trades, so only an unlaunched one has a launch step.
   if(!v||v.launched)return;
@@ -802,10 +812,18 @@ async function armLaunch(vault){
   // be refused and read as their stake having gone wrong.
   if(WALLET===null||v.authority!==WALLET){wait.hidden=false;
    wait.textContent='Your stake is in. Trading opens when the account that opened this pulse launches it.';return}
+  if(nowSec()>=v.commitEndTs&&belowMinimum(v)){cannotLaunch(v);return}
   btn.hidden=false;
-  const tick=()=>{const st=launchState(v,nowSec());
+  const tick=async()=>{const st=launchState(v,nowSec());
    btn.disabled=st.disabled;btn.textContent=st.label;wait.hidden=false;wait.textContent=st.note;
-   if(st.left<=0)clearInterval(launchTimer)};
+   if(st.left>0)return;
+   clearInterval(launchTimer);
+   // The countdown is a browser clock. The total at the close is the chain's.
+   const fresh=await TX.readVault(vault).catch(()=>null);
+   if(fresh&&fresh.launched){btn.hidden=true;wait.textContent='Trading is open for this pulse.';return}
+   if(fresh&&belowMinimum(fresh)){cannotLaunch(fresh);return}
+   btn.disabled=false;btn.textContent='LAUNCH NOW';
+   wait.textContent=launchState(fresh||v,nowSec()).note};
   tick();launchTimer=setInterval(tick,1000);
   btn.onclick=async()=>{btn.disabled=true;btn.textContent='CHECKING...';
    try{
@@ -815,10 +833,15 @@ async function armLaunch(vault){
     if(!now||now.launched){btn.hidden=true;wait.textContent='Trading is open for this pulse.';return}
     const st=launchState(now,nowSec());
     if(st.disabled){btn.disabled=true;btn.textContent=st.label;wait.textContent=st.note;return}
+    if(belowMinimum(now)){cannotLaunch(now);return}
     btn.textContent='LAUNCHING...';wait.textContent='Opening trading at the odds the stakes imply.';waitNote();
     const r=await PW().launch(vault);btn.textContent='LAUNCHED';
     $('#tx-sa dl').insertAdjacentHTML('beforeend',`<div><dt class="mu">Launch</dt><dd><a href="https://solscan.io/tx/${r.signature}?cluster=devnet" target="_blank" rel="noopener">${short(r.signature)}</a></dd></div>`);
     wait.textContent='Trading is open. The opening price is the stakes, not a setting.';
+    // The position row is this page's own view of the vault, so it takes the
+    // new state now instead of showing STAKING until the next reload.
+    const opened=await TX.readVault(vault).catch(()=>null);
+    if(opened){localState.set(vault,opened);renderPositions()}
     toast('Trading is open at the stake-implied odds')}
    catch(e){toast(e.message||'The launch did not land');armLaunch(vault)}
    finally{stopWait()}};
@@ -838,6 +861,7 @@ $('#tx-ok').onclick=async()=>{
  const k=T.k,n=MK[k].n,amount=parseFloat(ta.value)||0,side=T.side==='ride'?'yes':'no';
  if(T.mode==='none'){
   if(k.startsWith('t--')){toast(`${n} settles from the signed snapshot, so no vault stakes it.`);return}
+  if(MK[k]&&MK[k].weight>0){toast(`${n} is an index constituent; trade it with the index threshold markets.`);return}
   if(T.view){toast(`${n} is an index constituent, so a pulse on it is refused.`);return}
   toast('No vault is attached to this row.');return}
  if(!TX){toast('The chain reads are missing from this copy.');return}
