@@ -243,9 +243,13 @@ export function createHandler(deps: HandlerDeps): { fetch(request: Request): Pro
     const wallet = await provision(userId);
     const vault = await chain.readVault(vaultAddress);
     if (vault === null) throw new RequestError(404, 'pulse not found');
-    if (vault.authority !== wallet.address) throw new RequestError(403, 'this wallet did not open the pulse');
-    if (vault.launched) throw new RequestError(409, 'pulse already launched');
-    if (nowSeconds() < vault.commitEndTs) throw new RequestError(409, 'the stake window is still open');
+    if (vault.authority !== wallet.address) {
+      throw new RequestError(403, 'only the account that opened this pulse can open trading');
+    }
+    if (vault.launched) throw new RequestError(409, 'trading is already open for this pulse');
+    if (nowSeconds() < vault.commitEndTs) {
+      throw new RequestError(409, 'the stake window is still open; trading opens when it closes');
+    }
 
     const launched = await chain.launch(keypair(wallet), vaultAddress);
     return json(

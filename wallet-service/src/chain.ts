@@ -7,7 +7,7 @@ import {
   SystemProgram,
   Transaction,
   TransactionInstruction,
-  sendAndConfirmTransaction,
+  type SignatureStatus,
 } from '@solana/web3.js';
 import {
   createAssociatedTokenAccountInstruction,
@@ -74,23 +74,35 @@ export interface Chain {
   launch(wallet: Keypair, vault: PublicKey): Promise<LaunchedPulse>;
 }
 
-/** Reads a program's own error line out of a failed send, if it wrote one. */
-async function failureDetail(
-  connection: Connection,
-  error: unknown,
-  action: string,
-): Promise<string> {
+/**
+ * What the page says when a send does not land. The service keeps the raw
+ * logs in its own log, because a Solana confirmation error is unreadable to
+ * the person who clicked.
+ */
+const DROPPED = 'devnet dropped this before it landed; nothing changed, so try again';
+const UNCHECKED =
+  'devnet did not confirm this in time and the result could not be checked; look at your activity before trying again';
+const REFUSED = 'the pulse program refused this; nothing changed';
+const REJECTED = 'this was rejected before it was sent; nothing changed';
+const UNREACHABLE = 'devnet could not be reached; nothing changed, so try again';
+
+/** Turns a refused send into one sentence, keeping the logs for the operator. */
+async function sendFailure(connection: Connection, error: unknown): Promise<string> {
   if (error instanceof SendTransactionError) {
     try {
       const logs = await error.getLogs(connection);
-      const program = logs?.find((line) => line.includes('Error Message') || line.includes('Error Code'));
-      if (program !== undefined) return `${action} failed: ${program.trim()}`;
+      const program = logs?.find((line) => line.includes('Error Message'));
+      if (program !== undefined) {
+        console.error('transaction refused by the program', program.trim());
+        return REFUSED;
+      }
     } catch {
-      // The simulation logs are diagnostics; the send error below still stands.
+      // The simulation logs are diagnostics; the sentence below still stands.
     }
+    return REJECTED;
   }
-  const detail = error instanceof Error ? error.message : String(error);
-  return `${action} failed: ${detail}`;
+  console.error('sending failed', error instanceof Error ? error.message : error);
+  return UNREACHABLE;
 }
 
 /**
@@ -104,10 +116,10 @@ export class SolanaChain implements Chain {
   private readonly config: WalletConfig;
   private readonly sponsor: Keypair;
 
-  constructor(config: WalletConfig, sponsor: Keypair) {
+  constructor(config: WalletConfig, sponsor: Keypair, connection?: Connection) {
     this.config = config;
     this.sponsor = sponsor;
-    this.connection = new Connection(config.rpcUrl, 'confirmed');
+    this.connection = connection ?? new Connection(config.rpcUrl, 'confirmed');
   }
 
   async balances(address: PublicKey): Promise<{ sol: number; collateral: number }> {
@@ -219,7 +231,15 @@ export class SolanaChain implements Chain {
     };
   }
 
-  /** One signed transaction, built here, costing the wallet its own fee. */
+  /**
+   * One signed transaction, built here, costing the wallet its own fee.
+   *
+   * The blockhash is the deadline as well as the replay guard: once it
+   * expires the transaction can never land, so the wait ends there instead of
+   * retrying against a dead hash. An expiry is not a verdict, though, because
+   * the send can have landed while the confirmation was still waiting; the
+   * signature status is what decides.
+   */
   private async send(wallet: Keypair, instructions: TransactionInstruction[]): Promise<string> {
     const transaction = new Transaction();
     // 1.4M is the budget the SDK sets for these instructions; the 200k default
@@ -227,16 +247,45 @@ export class SolanaChain implements Chain {
     transaction.add(ComputeBudgetProgram.setComputeUnitLimit({ units: 1_400_000 }));
     transaction.add(...instructions);
     transaction.feePayer = wallet.publicKey;
+    const { blockhash, lastValidBlockHeight } =
+      await this.connection.getLatestBlockhash('confirmed');
+    transaction.recentBlockhash = blockhash;
+    transaction.sign(wallet);
+
+    let signature: string;
     try {
-      return await sendAndConfirmTransaction(this.connection, transaction, [wallet], {
-        commitment: 'confirmed',
+      signature = await this.connection.sendRawTransaction(transaction.serialize(), {
         maxRetries: 3,
       });
     } catch (error) {
-      throw new ChainActionError(
-        'chain-send',
-        await failureDetail(this.connection, error, 'transaction'),
+      throw new ChainActionError('chain-send', await sendFailure(this.connection, error));
+    }
+
+    try {
+      const confirmation = await this.connection.confirmTransaction(
+        { signature, blockhash, lastValidBlockHeight },
+        'confirmed',
       );
+      if (confirmation.value.err === null) return signature;
+    } catch {
+      // The wait ending is not the outcome; the status below is.
+    }
+    const status = await this.signatureStatus(signature);
+    if (status === undefined) throw new ChainActionError('chain-send', UNCHECKED);
+    if (status === null) throw new ChainActionError('chain-send', DROPPED);
+    if (status.err !== null) throw new ChainActionError('chain-send', REFUSED);
+    return signature;
+  }
+
+  /** The chain's own verdict, or undefined when the read itself failed. */
+  private async signatureStatus(signature: string): Promise<SignatureStatus | null | undefined> {
+    try {
+      const response = await this.connection.getSignatureStatus(signature, {
+        searchTransactionHistory: true,
+      });
+      return response.value;
+    } catch {
+      return undefined;
     }
   }
 

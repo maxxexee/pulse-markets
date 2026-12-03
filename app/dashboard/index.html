@@ -273,8 +273,8 @@ a{color:inherit;text-decoration:none}
   <div class="sh-h"><div class="bb" id="wl-t">WALLET</div><button class="x" data-close aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div>
   <div class="wbal"><div><div class="lbl">Total balance</div><div class="bb" data-bal></div></div><div class="sol" data-sol></div></div>
   <div class="tabs" id="wtabs" role="tablist"><button role="tab" aria-selected="true" data-t="0">Add funds</button><button role="tab" aria-selected="false" data-t="1">Withdraw</button><button role="tab" aria-selected="false" data-t="2">Activity</button></div>
-  <div class="pad pane on" id="wp0"><div class="lbl" style="margin-bottom:8px">Wallet</div><div class="addr" id="w-addr">Connecting your Pulse wallet...</div>
-    <button class="btn p f" id="w-connect">COPY ADDRESS</button><p class="mu" style="text-align:center;margin-top:12px">Devnet only. Test tokens, not real funds. Withdrawals are not enabled.</p></div>
+  <div class="pad pane on" id="wp0"><div class="lbl" style="margin-bottom:8px">Wallet</div><div class="addr" id="w-addr">Setting up your devnet wallet. This usually takes a few seconds.</div>
+    <button class="btn p f" id="w-connect" disabled>COPY ADDRESS</button><p class="mu" style="text-align:center;margin-top:12px">There is no wallet to connect: every signed-in account gets one on devnet. Test tokens, not real funds. Withdrawals are not enabled.</p></div>
   <div class="pad pane" id="wp1"><div class="fld"><label class="lbl" for="w-d">Destination address</label><input class="in" id="w-d" placeholder="Solana wallet address" autocomplete="off" spellcheck="false"></div>
     <div class="fld"><label class="lbl" for="w-a">Amount (SOL)</label><input class="in" id="w-a" inputmode="decimal" placeholder="0.00" autocomplete="off"></div>
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px"><span class="mu">Available <b data-sol="n"></b></span><button class="cc" id="w-max">MAX</button></div>
@@ -287,8 +287,9 @@ a{color:inherit;text-decoration:none}
 
 <!-- Trade -->
 <div class="ov" id="tx" role="dialog" aria-modal="true" aria-labelledby="tx-t"><div class="sh">
+  <div class="sh-h"><div><div class="bb" id="tx-t"></div><div class="mu" id="tx-m"></div></div><button class="x" data-close aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div>
+  <p class="mu" id="tx-status" role="status" aria-live="polite" style="padding:10px 24px 0" hidden></p>
   <div id="tx-f">
-    <div class="sh-h"><div><div class="bb" id="tx-t"></div><div class="mu" id="tx-m"></div></div><button class="x" data-close aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div>
     <div class="amt"><div class="mu">Amount in USD</div><label><span id="tx-d">$</span><input id="tx-a" inputmode="decimal" placeholder="0" autocomplete="off" aria-label="Amount in USD"></label><div class="mu">Wallet <b data-cash></b></div></div>
     <div class="quick" id="quick"><button data-q="10">$10</button><button data-q="25">$25</button><button data-q="50">$50</button><button data-q="100">$100</button><button data-q="max">MAX</button></div>
     <dl class="sum"><div><dt class="mu">Position</dt><dd id="tx-p">—</dd></div><div><dt class="mu">Payout</dt><dd id="tx-e">your share of the pot</dd></div></dl>
@@ -590,7 +591,7 @@ function paint(){const v=stakedNow(),[w,c]=usd(v).split('.');
  const readOn=VDOC&&VDOC.checkedAt?VDOC.checkedAt.slice(0,10):'';
  $$('[data-plc]').forEach(e=>{e.textContent=VS.length?`${VS.length} vault${VS.length===1?'':'s'}`:'no vaults';e.title=readOn?'read '+readOn:''});
  $$('[data-plc-date]').forEach(e=>e.textContent=readOn?'updated '+readOn:'not read yet');
- $$('[data-cash]').forEach(e=>e.textContent='not connected');
+ $$('[data-cash]').forEach(e=>e.textContent='—');
  $$('[data-sol]').forEach(e=>e.textContent='—');
  drawIndex()}
 
@@ -642,6 +643,13 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-open],[dat
  if(t.dataset.open==='wl'&&t.dataset.tab)wTab(+t.dataset.tab)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeM(topM())});
 let tt;const toast=m=>{const e=$('#toast');e.textContent=m;e.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('show'),3200)};
+// The wait is reported, not simulated: the page names what it is waiting for
+// and how long, because a silent four-minute spinner reads as a broken button.
+let txTimer=null;
+function waitNote(){const el=$('#tx-status');let s=0;clearInterval(txTimer);el.hidden=false;
+ const tick=()=>{el.textContent=s<10?'Sending to devnet. This usually takes a few seconds.':`Waiting for devnet to confirm (${s}s). The result appears here when it lands.`;s+=1};
+ tick();txTimer=setInterval(tick,1000)}
+function stopWait(){clearInterval(txTimer);const el=$('#tx-status');if(el){el.hidden=true;el.textContent=''}}
 
 // ── create a pulse: the core rules, bundled as PulseRules, decide what is allowed
 const RULES=window.PulseRules||null;
@@ -731,10 +739,13 @@ $('#w-go').onclick=()=>{toast('Withdrawals are not enabled yet.')};
 // ── wallet: the wallet service signs for the signed-in account
 async function syncWallet(){
  WALLET=null;
+ const copy=$('#w-connect'),addr=$('#w-addr');
+ copy.disabled=true;copy.textContent='COPY ADDRESS';
+ addr.textContent='Setting up your devnet wallet. This usually takes a few seconds.';
  try{const w=await PW().wallet();
   WALLET=w.address;
-  $('#w-addr').textContent=WALLET;
-  $('#w-connect').textContent='COPY ADDRESS';
+  addr.textContent=WALLET;
+  copy.disabled=false;copy.textContent='COPY ADDRESS';
   $('#ini').textContent=WALLET.slice(0,1).toUpperCase();
   $$('[data-bal]').forEach(e=>e.textContent=usd(w.collateral));
   $$('[data-sol]').forEach(e=>e.textContent=w.sol.toFixed(3)+' SOL');
@@ -742,8 +753,9 @@ async function syncWallet(){
   // The wallet address is what identifies this account's vaults.
   renderPositions();
  }catch(e){
-  $('#w-addr').textContent='Wallet unavailable';
+  addr.textContent='Your devnet wallet did not load.';
   $$('[data-bal]').forEach(e=>e.textContent='—');$$('[data-sol]').forEach(e=>e.textContent='—');$$('[data-cash]').forEach(e=>e.textContent='—');
+  copy.disabled=false;copy.textContent='TRY AGAIN';
   toast(e.message||'The wallet service is unavailable')}}
 $('#w-connect').onclick=async()=>{
  if(!WALLET){await syncWallet();return}
@@ -779,28 +791,44 @@ let launchTimer=null;
 // reads the same wherever it is shown.
 function launchState(v,nowSecs){const left=Math.max(0,v.commitEndTs-nowSecs);
  return{left,disabled:left>0,label:left>0?`LAUNCH IN ${mmss(left)}`:'LAUNCH NOW',
-  note:left>0?`Staking stays open for ${mmss(left)} more so the other side can be taken before trading starts. Only this account can launch the pulse.`:'The stake window has closed. Launch to open trading at the odds the stakes imply.'}}
+  note:left>0?`Your stake is in. Trading opens when you launch, and the stake window stays open for ${mmss(left)} more so the other side can be taken.`:'The stake window has closed. Launch to open trading at the odds the stakes imply.'}}
 async function armLaunch(vault){
  const btn=$('#tx-launch'),wait=$('#tx-wait');clearInterval(launchTimer);btn.hidden=true;btn.disabled=true;btn.onclick=null;wait.hidden=true;wait.textContent='';
  try{const v=await TX.readVault(vault);
   // A launched pulse already trades, so only an unlaunched one has a launch step.
-  if(!v||v.launched)return;btn.hidden=false;
+  if(!v||v.launched)return;
+  // Only the account that opened the pulse can open trading. A staker on the
+  // other side is told who does, instead of being offered a click that would
+  // be refused and read as their stake having gone wrong.
+  if(WALLET===null||v.authority!==WALLET){wait.hidden=false;
+   wait.textContent='Your stake is in. Trading opens when the account that opened this pulse launches it.';return}
+  btn.hidden=false;
   const tick=()=>{const st=launchState(v,nowSec());
    btn.disabled=st.disabled;btn.textContent=st.label;wait.hidden=false;wait.textContent=st.note;
    if(st.left<=0)clearInterval(launchTimer)};
   tick();launchTimer=setInterval(tick,1000);
-  btn.onclick=async()=>{btn.disabled=true;btn.textContent='LAUNCHING...';
-   try{const r=await PW().launch(vault);btn.textContent='LAUNCHED';
+  btn.onclick=async()=>{btn.disabled=true;btn.textContent='CHECKING...';
+   try{
+    // The countdown runs on the browser clock, so the chain is read again
+    // rather than sending a launch the service is about to refuse.
+    const now=await TX.readVault(vault);
+    if(!now||now.launched){btn.hidden=true;wait.textContent='Trading is open for this pulse.';return}
+    const st=launchState(now,nowSec());
+    if(st.disabled){btn.disabled=true;btn.textContent=st.label;wait.textContent=st.note;return}
+    btn.textContent='LAUNCHING...';wait.textContent='Opening trading at the odds the stakes imply.';waitNote();
+    const r=await PW().launch(vault);btn.textContent='LAUNCHED';
     $('#tx-sa dl').insertAdjacentHTML('beforeend',`<div><dt class="mu">Launch</dt><dd><a href="https://solscan.io/tx/${r.signature}?cluster=devnet" target="_blank" rel="noopener">${short(r.signature)}</a></dd></div>`);
-    toast('Pulse launched at the stake-implied odds')}
-   catch(e){btn.textContent='LAUNCH';btn.disabled=false;toast(e.message||'Launch failed')}};
+    wait.textContent='Trading is open. The opening price is the stakes, not a setting.';
+    toast('Trading is open at the stake-implied odds')}
+   catch(e){toast(e.message||'The launch did not land');armLaunch(vault)}
+   finally{stopWait()}};
  }catch(e){btn.hidden=true}}
 function txDone(vault,signatures,side,amount,opened){
  $('#tx-f').hidden=true;$('#tx-s').hidden=false;
  $('#tx-st').textContent=opened?'PULSE OPENED':'POSITION OPEN';
  $('#tx-ss').textContent=opened
-  ?`${usd(amount)} on ${side==='yes'?'YES':'NO'}. A new pulse keeps its stake window open for ${Math.round(STAKE_WINDOW_SECS/60)} minutes so the other side can be taken before trading starts.`
-  :`${usd(amount)} on ${side==='yes'?'YES':'NO'}, staked on devnet. Everyone's stakes form the pot; the published snapshot decides which side wins.`;
+  ?`${usd(amount)} on ${side==='yes'?'YES':'NO'}. You opened this pulse. Trading opens when you launch it, after the ${Math.round(STAKE_WINDOW_SECS/60)}-minute stake window.`
+  :`${usd(amount)} on ${side==='yes'?'YES':'NO'}. Your stake is in; the pot is every stake and the signed snapshot decides which side wins.`;
  // One address per row: a vault and a tx run together read as one string.
  $('#tx-sa').innerHTML='<dl class="sum" style="padding:0;border:0;text-align:left">'+
   `<div><dt class="mu">Vault</dt><dd><a href="${TX.explorerAccount(vault)}" target="_blank" rel="noopener">${short(vault)}</a></dd></div>`+
@@ -816,6 +844,7 @@ $('#tx-ok').onclick=async()=>{
  if(!WALLET){toast('Sign in to use your Pulse wallet.');return}
  if(!(amount>0)){toast('Enter an amount to stake.');return}
  const ok=$('#tx-ok'),label=ok.textContent;ok.disabled=true;ok.textContent='SENDING...';
+ waitNote();
  try{
   let vault=T.vault;const signatures=[];
   if(T.mode==='open'){
@@ -832,8 +861,8 @@ $('#tx-ok').onclick=async()=>{
   if(T.view)rememberVault({vault,topic:T.view.n,epochDay:T.view.day,threshold:100,comparison:'above',side,amount});
   renderPositions();loadLocalStates();
   txDone(vault,signatures,side,amount,T.mode==='open');
- }catch(e){toast(e.message||'The transaction failed')}
- finally{ok.textContent=label;ok.disabled=false}};
+ }catch(e){toast(e.message||'The transaction did not land; nothing changed')}
+ finally{stopWait();ok.textContent=label;ok.disabled=false}};
 
 // No simulation loop: a position only changes when the chain does, and the
 // chain is read once per publish, so a ticking number here would be invented.
