@@ -1,0 +1,126 @@
+{
+  "trends": {
+    "schema": "pulse-trends/1",
+    "epochDay": "2026-12-02",
+    "generatedAt": "2026-12-03T09:03:04.435Z",
+    "method": "wikipedia-top-v1",
+    "definitionId": "discovery-v1",
+    "definitionSha256": "e250e2deca5505f8d4bdc2ca36a8cc567111e767c26c25283eb50f2579651fe0",
+    "settings": {
+      "candidateLimit": 24,
+      "baselineWindowDays": 7,
+      "minBaselineDays": 3,
+      "minBaselineViews": 1000,
+      "minViews": 20000,
+      "minMomentum": 100,
+      "maxResults": 6,
+      "excludedTopicPrefixes": [
+        "List_of_",
+        "Lists_of_",
+        "Deaths_in_",
+        "Timeline_of_",
+        "Index_of_"
+      ]
+    },
+    "entries": [
+      {
+        "article": "Warren_Buffett",
+        "topic": "Warren Buffett",
+        "views": 1903088,
+        "baseline": 52973,
+        "baselineDays": 7,
+        "momentum": 3492.6,
+        "sources": [
+          {
+            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Warren_Buffett/daily/20261125/20261202",
+            "retrievedAt": "2026-12-03T09:02:58.502Z",
+            "payloadSha256": "84f17e6000f03fc9d99f17bd0cd6ab8bbfaafdef7438704d1a048f800edf2a3b"
+          }
+        ]
+      },
+      {
+        "article": "Charlie_Munger",
+        "topic": "Charlie Munger",
+        "views": 91378,
+        "baseline": 2677,
+        "baselineDays": 7,
+        "momentum": 3313.8,
+        "sources": [
+          {
+            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Charlie_Munger/daily/20261125/20261202",
+            "retrievedAt": "2026-12-03T09:02:58.502Z",
+            "payloadSha256": "e0733fdd607f5d2cddae0becdd1d87240c8e84d682e1ba8071f0c759361f1c07"
+          }
+        ]
+      },
+      {
+        "article": "Berkshire_Hathaway",
+        "topic": "Berkshire Hathaway",
+        "views": 184857,
+        "baseline": 5802,
+        "baselineDays": 7,
+        "momentum": 3085.9,
+        "sources": [
+          {
+            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Berkshire_Hathaway/daily/20261125/20261202",
+            "retrievedAt": "2026-12-03T09:02:58.502Z",
+            "payloadSha256": "5e9e0801e081f0ece72f9d4fba1e0187dc15158c2e299ffaae765a1dee562f4e"
+          }
+        ]
+      },
+      {
+        "article": "Patricia_Haines",
+        "topic": "Patricia Haines",
+        "views": 228938,
+        "baseline": 31539,
+        "baselineDays": 7,
+        "momentum": 625.9,
+        "sources": [
+          {
+            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Patricia_Haines/daily/20261125/20261202",
+            "retrievedAt": "2026-12-03T09:02:58.502Z",
+            "payloadSha256": "2f408ae07892715fe69f0545d0eb72ab862a3bf776e77b00b4f3093f6359bb5a"
+          }
+        ]
+      },
+      {
+        "article": "John_Wayne",
+        "topic": "John Wayne",
+        "views": 83731,
+        "baseline": 13195,
+        "baselineDays": 7,
+        "momentum": 534.6,
+        "sources": [
+          {
+            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/John_Wayne/daily/20261125/20261202",
+            "retrievedAt": "2026-12-03T09:02:58.502Z",
+            "payloadSha256": "9a4d8bafff1e606d42f43152605022bca5e7fafa0653635d36822a99422e2346"
+          }
+        ]
+      },
+      {
+        "article": "The_Great_Escaper",
+        "topic": "The Great Escaper",
+        "views": 72264,
+        "baseline": 12561,
+        "baselineDays": 7,
+        "momentum": 475.3,
+        "sources": [
+          {
+            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/The_Great_Escaper/daily/20261125/20261202",
+            "retrievedAt": "2026-12-03T09:02:58.502Z",
+            "payloadSha256": "e16bec38c7b58ed66661c2b9b8f3a6bc6242d1d33539ab29bdce1abf836d3e72"
+          }
+        ]
+      }
+    ],
+    "prevDigest": "b4fbcb688966e82765c63aeda7ed2a8210d7dd77bc1075e3925055c9f74633b8"
+  },
+  "attestation": {
+    "alg": "ed25519",
+    "publicKey": "BDFyypNLd5eGdxSjtCUGasgjZm1MFU6WBAbpt1c6ncmc",
+    "signature": "KbWBTjRaLES5OuS7cq3QkxpL8TE27e6IqU6KNrNFNp2iMS2lW5xGGv6aZtLoGAsv4x08AZY0Ok/ZwKMwE4wTCA==",
+    "payloadSha256": "ab0fddb2529b62a973dd217b66baa702e09a110b92ab344151740a4827d440c5",
+    "canonicalization": "json-sorted-keys-v1"
+  }
+}

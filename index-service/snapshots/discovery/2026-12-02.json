@@ -1,0 +1,426 @@
+{
+  "day": "2026-12-02",
+  "generatedAt": "2026-12-03T09:02:58.502Z",
+  "method": "wikipedia-top-v1",
+  "settings": {
+    "candidateLimit": 24,
+    "baselineWindowDays": 7,
+    "minBaselineDays": 3,
+    "minBaselineViews": 1000,
+    "minViews": 20000,
+    "minMomentum": 100,
+    "maxResults": 6,
+    "excludedTopicPrefixes": [
+      "List_of_",
+      "Lists_of_",
+      "Deaths_in_",
+      "Timeline_of_",
+      "Index_of_"
+    ]
+  },
+  "contextModel": "google/gemini-2.5-flash-lite",
+  "entries": [
+    {
+      "article": "Warren_Buffett",
+      "topic": "Warren Buffett",
+      "views": 1903088,
+      "baseline": 52973,
+      "baselineDays": 7,
+      "momentum": 3492.6,
+      "history": [
+        {
+          "day": "2026-11-25",
+          "value": 4662
+        },
+        {
+          "day": "2026-11-26",
+          "value": 5500
+        },
+        {
+          "day": "2026-11-27",
+          "value": 5424
+        },
+        {
+          "day": "2026-11-28",
+          "value": 4769
+        },
+        {
+          "day": "2026-11-29",
+          "value": 5986
+        },
+        {
+          "day": "2026-11-30",
+          "value": 5046
+        },
+        {
+          "day": "2026-12-01",
+          "value": 339423
+        },
+        {
+          "day": "2026-12-02",
+          "value": 1903088
+        }
+      ],
+      "alsoRanked": [
+        "Peter Buffett",
+        "Susan Alice Buffett",
+        "Howard Warren Buffett",
+        "Howard Graham Buffett",
+        "Howard Buffett",
+        "Susan Buffett"
+      ],
+      "link": "https://en.wikipedia.org/wiki/Warren_Buffett",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Warren_Buffett_at_the_2015_SelectUSA_Investment_Summit_%28cropped%29.jpg/330px-Warren_Buffett_at_the_2015_SelectUSA_Investment_Summit_%28cropped%29.jpg",
+      "sources": [
+        {
+          "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Warren_Buffett/daily/20261125/20261202",
+          "retrievedAt": "2026-12-03T09:02:58.502Z",
+          "payloadSha256": "84f17e6000f03fc9d99f17bd0cd6ab8bbfaafdef7438704d1a048f800edf2a3b"
+        }
+      ],
+      "context": {
+        "text": "Warren Buffett was an American investor and philanthropist known as \"the greatest investor of all time\" and the former CEO of Berkshire Hathaway.",
+        "model": "google/gemini-2.5-flash-lite",
+        "promptVersion": "trend-context-v1",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Warren_Buffett"
+      }
+    },
+    {
+      "article": "Charlie_Munger",
+      "topic": "Charlie Munger",
+      "views": 91378,
+      "baseline": 2677,
+      "baselineDays": 7,
+      "momentum": 3313.8,
+      "history": [
+        {
+          "day": "2026-11-25",
+          "value": 1038
+        },
+        {
+          "day": "2026-11-26",
+          "value": 821
+        },
+        {
+          "day": "2026-11-27",
+          "value": 1151
+        },
+        {
+          "day": "2026-11-28",
+          "value": 1306
+        },
+        {
+          "day": "2026-11-29",
+          "value": 1449
+        },
+        {
+          "day": "2026-11-30",
+          "value": 1591
+        },
+        {
+          "day": "2026-12-01",
+          "value": 11381
+        },
+        {
+          "day": "2026-12-02",
+          "value": 91378
+        }
+      ],
+      "link": "https://en.wikipedia.org/wiki/Charlie_Munger",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Charlie_Munger_%28cropped%29.jpg/330px-Charlie_Munger_%28cropped%29.jpg",
+      "sources": [
+        {
+          "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Charlie_Munger/daily/20261125/20261202",
+          "retrievedAt": "2026-12-03T09:02:58.502Z",
+          "payloadSha256": "e0733fdd607f5d2cddae0becdd1d87240c8e84d682e1ba8071f0c759361f1c07"
+        }
+      ],
+      "context": {
+        "text": "Charlie Munger was the vice chair of Berkshire Hathaway, known as Warren Buffett's closest partner and the architect of the company's business philosophy.",
+        "model": "google/gemini-2.5-flash-lite",
+        "promptVersion": "trend-context-v1",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Charlie_Munger"
+      }
+    },
+    {
+      "article": "Berkshire_Hathaway",
+      "topic": "Berkshire Hathaway",
+      "views": 184857,
+      "baseline": 5802,
+      "baselineDays": 7,
+      "momentum": 3085.9,
+      "history": [
+        {
+          "day": "2026-11-25",
+          "value": 2227
+        },
+        {
+          "day": "2026-11-26",
+          "value": 2194
+        },
+        {
+          "day": "2026-11-27",
+          "value": 2062
+        },
+        {
+          "day": "2026-11-28",
+          "value": 2036
+        },
+        {
+          "day": "2026-11-29",
+          "value": 2048
+        },
+        {
+          "day": "2026-11-30",
+          "value": 2326
+        },
+        {
+          "day": "2026-12-01",
+          "value": 27724
+        },
+        {
+          "day": "2026-12-02",
+          "value": 184857
+        }
+      ],
+      "link": "https://en.wikipedia.org/wiki/Berkshire_Hathaway",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/OmahaKiewitPlaza.jpg/330px-OmahaKiewitPlaza.jpg",
+      "sources": [
+        {
+          "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Berkshire_Hathaway/daily/20261125/20261202",
+          "retrievedAt": "2026-12-03T09:02:58.502Z",
+          "payloadSha256": "5e9e0801e081f0ece72f9d4fba1e0187dc15158c2e299ffaae765a1dee562f4e"
+        }
+      ],
+      "context": {
+        "text": "Berkshire Hathaway is a multinational conglomerate holding company known for its transition from textile manufacturing to a diversified business empire under Warren Buffett.",
+        "model": "google/gemini-2.5-flash-lite",
+        "promptVersion": "trend-context-v1",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Berkshire_Hathaway"
+      }
+    },
+    {
+      "article": "Patricia_Haines",
+      "topic": "Patricia Haines",
+      "views": 228938,
+      "baseline": 31539,
+      "baselineDays": 7,
+      "momentum": 625.9,
+      "history": [
+        {
+          "day": "2026-11-25",
+          "value": 386
+        },
+        {
+          "day": "2026-11-26",
+          "value": 489
+        },
+        {
+          "day": "2026-11-27",
+          "value": 530
+        },
+        {
+          "day": "2026-11-28",
+          "value": 754
+        },
+        {
+          "day": "2026-11-29",
+          "value": 637
+        },
+        {
+          "day": "2026-11-30",
+          "value": 481
+        },
+        {
+          "day": "2026-12-01",
+          "value": 217496
+        },
+        {
+          "day": "2026-12-02",
+          "value": 228938
+        }
+      ],
+      "link": "https://en.wikipedia.org/wiki/Patricia_Haines",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/en/4/47/Actress_Patricia_Haines.jpg",
+      "sources": [
+        {
+          "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Patricia_Haines/daily/20261125/20261202",
+          "retrievedAt": "2026-12-03T09:02:58.502Z",
+          "payloadSha256": "2f408ae07892715fe69f0545d0eb72ab862a3bf776e77b00b4f3093f6359bb5a"
+        }
+      ],
+      "context": {
+        "text": "Patricia Haines was an English actress known for her television work and her marriage to Michael Caine.",
+        "model": "google/gemini-2.5-flash-lite",
+        "promptVersion": "trend-context-v1",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Patricia_Haines"
+      }
+    },
+    {
+      "article": "John_Wayne",
+      "topic": "John Wayne",
+      "views": 83731,
+      "baseline": 13195,
+      "baselineDays": 7,
+      "momentum": 534.6,
+      "history": [
+        {
+          "day": "2026-11-25",
+          "value": 4029
+        },
+        {
+          "day": "2026-11-26",
+          "value": 4142
+        },
+        {
+          "day": "2026-11-27",
+          "value": 5472
+        },
+        {
+          "day": "2026-11-28",
+          "value": 6283
+        },
+        {
+          "day": "2026-11-29",
+          "value": 10003
+        },
+        {
+          "day": "2026-11-30",
+          "value": 21513
+        },
+        {
+          "day": "2026-12-01",
+          "value": 40921
+        },
+        {
+          "day": "2026-12-02",
+          "value": 83731
+        }
+      ],
+      "link": "https://en.wikipedia.org/wiki/John_Wayne",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/John_Wayne_-_still_portrait.jpg/330px-John_Wayne_-_still_portrait.jpg",
+      "sources": [
+        {
+          "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/John_Wayne/daily/20261125/20261202",
+          "retrievedAt": "2026-12-03T09:02:58.502Z",
+          "payloadSha256": "9a4d8bafff1e606d42f43152605022bca5e7fafa0653635d36822a99422e2346"
+        }
+      ],
+      "context": {
+        "text": "John Wayne was an American actor known for his starring roles in Western and war films during Hollywood's Golden Age.",
+        "model": "google/gemini-2.5-flash-lite",
+        "promptVersion": "trend-context-v1",
+        "sourceUrl": "https://en.wikipedia.org/wiki/John_Wayne"
+      }
+    },
+    {
+      "article": "The_Great_Escaper",
+      "topic": "The Great Escaper",
+      "views": 72264,
+      "baseline": 12561,
+      "baselineDays": 7,
+      "momentum": 475.3,
+      "history": [
+        {
+          "day": "2026-11-25",
+          "value": 292
+        },
+        {
+          "day": "2026-11-26",
+          "value": 353
+        },
+        {
+          "day": "2026-11-27",
+          "value": 582
+        },
+        {
+          "day": "2026-11-28",
+          "value": 574
+        },
+        {
+          "day": "2026-11-29",
+          "value": 631
+        },
+        {
+          "day": "2026-11-30",
+          "value": 549
+        },
+        {
+          "day": "2026-12-01",
+          "value": 84948
+        },
+        {
+          "day": "2026-12-02",
+          "value": 72264
+        }
+      ],
+      "link": "https://en.wikipedia.org/wiki/The_Great_Escaper",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/en/1/11/The_Great_Escaper_poster.jpg",
+      "sources": [
+        {
+          "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/The_Great_Escaper/daily/20261125/20261202",
+          "retrievedAt": "2026-12-03T09:02:58.502Z",
+          "payloadSha256": "e16bec38c7b58ed66661c2b9b8f3a6bc6242d1d33539ab29bdce1abf836d3e72"
+        }
+      ],
+      "leadSummary": "The Great Escaper is a 2023 British biographical comedy-drama film directed by Oliver Parker, written by William Ivory, and starring both Michael Caine and Glenda Jackson in their final film roles. It is based on the true story of 90-year-old British World War II Royal Navy veteran Bernard Jordan who \"broke out\" of his nursing home to attend the 70th anniversary D-Day commemorations in France in…",
+      "leadSource": "https://en.wikipedia.org/wiki/The_Great_Escaper"
+    }
+  ],
+  "rejected": [
+    {
+      "article": ".xxx",
+      "topic": ".xxx",
+      "reason": "momentum-below-floor",
+      "views": 254564,
+      "baseline": 192594,
+      "baselineDays": 7,
+      "momentum": 32.2
+    },
+    {
+      "article": "Chi_McBride",
+      "topic": "Chi McBride",
+      "reason": "baseline-below-floor",
+      "views": 100372,
+      "baseline": 804,
+      "baselineDays": 7,
+      "momentum": 12384.1
+    },
+    {
+      "article": "Haloti_Ngata",
+      "topic": "Haloti Ngata",
+      "reason": "momentum-below-floor",
+      "views": 83190,
+      "baseline": 65150,
+      "baselineDays": 7,
+      "momentum": 27.7
+    },
+    {
+      "article": "ChatGPT",
+      "topic": "ChatGPT",
+      "reason": "momentum-below-floor",
+      "views": 78031,
+      "baseline": 44942,
+      "baselineDays": 7,
+      "momentum": 73.6
+    },
+    {
+      "article": "Elizabeth_Holmes",
+      "topic": "Elizabeth Holmes",
+      "reason": "momentum-below-floor",
+      "views": 76647,
+      "baseline": 116872,
+      "baselineDays": 7,
+      "momentum": -34.4
+    },
+    {
+      "article": "You_Can_See_Everything",
+      "topic": "You Can See Everything",
+      "reason": "momentum-below-floor",
+      "views": 73087,
+      "baseline": 100031,
+      "baselineDays": 7,
+      "momentum": -26.9
+    }
+  ]
+}
