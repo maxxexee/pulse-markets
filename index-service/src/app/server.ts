@@ -69,6 +69,8 @@ const PAGES: Readonly<Record<string, string>> = {
   '/index.html': 'index.html',
   '/markets': 'markets.html',
   '/markets.html': 'markets.html',
+  '/orderbook': 'orderbook.html',
+  '/orderbook.html': 'orderbook.html',
 };
 
 const JSON_TYPE = 'application/json; charset=utf-8';
