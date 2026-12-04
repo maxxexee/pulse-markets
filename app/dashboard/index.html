@@ -1232,7 +1232,7 @@ $('#tx-ok').onclick=async()=>{
  if(T.mode==='market'){
   const ok=$('#tx-ok'),label=ok.textContent;ok.disabled=true;ok.textContent='SENDING...';
   waitNote();
-  try{const r=await PW().swap(T.market,side==='ride'?'usdcToYes':'usdcToNo',amount);void syncWallet();txDoneMarket(r.signature,side,amount,false)}
+  try{const r=await PW().swap(T.market,side==='ride'?'usdcToYes':'usdcToNo',amount);HOLD.delete(T.vault);HERR.delete(T.vault);void loadHoldings();void syncWallet();txDoneMarket(r.signature,side,amount,false)}
   catch(e){toast(e.message||'The trade did not land; nothing changed')}
   finally{stopWait();ok.textContent=label;ok.disabled=false}
   return;
