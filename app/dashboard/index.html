@@ -1132,7 +1132,9 @@ async function detectMarket(vault){
  try{const v=await TX.readVault(vault);
   // The sheet may have been reopened on another pulse while this read was in flight.
   if(T.vault!==vault)return;
-  if(!v||!v.launched||!v.market){stakeLabel();return}
+  // A pulse with no market yet is not something to buy: money put in here
+  // would be locked in the pot with no exit, so the button stays shut.
+  if(!v||!v.launched||!v.market){T.mode='stake';const ok=$('#tx-ok');ok.disabled=true;ok.textContent='TRADING OPENS SOON';$('#tx-m').textContent='No market yet · trading opens when this pulse launches';return}
   T.mode='market';T.market=v.market;
   const r=T.side==='ride',ok=$('#tx-ok');
   ok.textContent=r?'BUY YES':'BUY NO';ok.className='btn f '+(r?'ride':'fade');
@@ -1176,8 +1178,7 @@ function renderPos(){
   action=`<div class="lbl" style="margin-bottom:8px">Close position</div>
   ${staked?`<p class="mu" style="margin-bottom:12px">You staked ${usd(p.amount)} into the pot, so there are no YES or NO tokens to sell${winPayout!==null?`; this pays ${usd(winPayout)} if ${p.side?p.side.toUpperCase():'your side'} wins and $0.00 if it loses`:''}.</p>`:''}
   <p class="mu" style="margin-bottom:12px">A sale returns the whole balance to your wallet at the market price.</p>
-  <div class="pair"><button class="btn ride f" data-sell="yes" ${y>0?'':'disabled'}>SELL ${y>0?y.toFixed(2)+' ':''}YES</button>
-  <button class="btn fade f" data-sell="no" ${n>0?'':'disabled'}>SELL ${n>0?n.toFixed(2)+' ':''}NO</button></div>`+
+  ${y>0||n>0?`<div class="pair">${y>0?`<button class="btn ride f" data-sell="yes">SELL ${y.toFixed(2)} YES</button>`:''}${n>0?`<button class="btn fade f" data-sell="no">SELL ${n.toFixed(2)} NO</button>`:''}</div>`:''}`+
   (herr||pending?`<p class="mu" style="margin-top:10px;color:var(--dn)">${herr?'Your YES and NO balance could not be read: '+esc(herr)+'. Selling stays off until it can be.':'Reading your YES and NO balance.'}</p><button class="btn glass f" id="pos-retry" style="margin-top:8px" ${pending?'disabled':''}>RETRY BALANCE</button>`:'')}
  else if(s&&s.settled){const win=s.winningSide===1?'yes':s.winningSide===2?'no':null,r=pnlOf(p),paid=claimedSet().has(p.vault);
   if(paid) action=`<div class="lbl" style="margin-bottom:8px">Settled</div><p class="mu">This pulse settled ${win||'without a side'}. Your payout was claimed and is in your wallet.</p>`
@@ -1231,6 +1232,7 @@ $('#tx-ok').onclick=async()=>{
  if(!TX){toast('The chain reads are missing from this copy.');return}
  if(!WALLET){toast('Sign in to use your Pulse wallet.');return}
  if(!(amount>0)){toast('Enter an amount to stake.');return}
+ if(T.mode==='stake'){toast('This pulse has no market yet, so there is nothing to buy. Nothing was charged.');return}
  if(T.mode==='market'){
   const ok=$('#tx-ok'),label=ok.textContent;ok.disabled=true;ok.textContent='SENDING...';
   waitNote();
