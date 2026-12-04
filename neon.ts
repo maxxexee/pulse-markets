@@ -23,6 +23,7 @@ export default defineConfig({
         PULSE_DEMO_LAMPORTS: "50000000",
         PULSE_DEMO_TOKENS: "50000000",
         PULSE_MAX_STAKE: "1000000000",
+        PULSE_AGENT_STAKE: "5000000",
       },
     },
   },

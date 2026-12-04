@@ -5,7 +5,7 @@ import { betVaultPda, marketPda, type VaultRead } from '@pulse/pm-amm-tx';
 import type { Chain, PulseInput } from '../src/chain.ts';
 import type { WalletConfig } from '../src/config.ts';
 import { createHandler, type HandlerDeps, type WalletAccounts } from '../src/handler.ts';
-import type { StoredWallet } from '../src/store.ts';
+import type { StakeRecord, StakeView, StoredWallet } from '../src/store.ts';
 
 const ORIGIN = 'https://app.test';
 const PROGRAM_ID = new PublicKey('GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y');
@@ -21,6 +21,7 @@ const CONFIG: WalletConfig = {
   demoLamports: 20_000_000n,
   demoTokenBaseUnits: 50_000_000n,
   maxStakeBaseUnits: 1_000_000_000n,
+  agentStakeBaseUnits: 5_000_000n,
   allowedOrigins: [ORIGIN],
 };
 
@@ -52,6 +53,7 @@ function vault(overrides: Partial<VaultRead> = {}): VaultRead {
 
 class FakeStore implements WalletAccounts {
   readonly wallets = new Map<string, StoredWallet>();
+  readonly trades: StakeView[] = [];
   claimed = false;
 
   async get(accountId: string): Promise<StoredWallet | null> {
@@ -61,13 +63,35 @@ class FakeStore implements WalletAccounts {
   async provision(accountId: string): Promise<StoredWallet> {
     const existing = this.wallets.get(accountId);
     if (existing !== undefined) return existing;
+    const key = accountId === 'user-1' ? USER : Keypair.generate();
     const wallet: StoredWallet = {
-      address: USER.publicKey.toBase58(),
-      secretKey: USER.secretKey,
+      address: key.publicKey.toBase58(),
+      secretKey: key.secretKey,
       fundedAt: null,
     };
     this.wallets.set(accountId, wallet);
     return wallet;
+  }
+
+  async recordStake(record: StakeRecord): Promise<void> {
+    this.trades.unshift({
+      vault: record.vault,
+      address: record.address,
+      role: record.role,
+      side: record.side,
+      amount: Number(record.amountBase) / 10 ** record.decimals,
+      signature: record.signature,
+      note: record.note,
+      at: new Date().toISOString(),
+    });
+  }
+
+  async publicStakes(vault: string, limit: number): Promise<readonly StakeView[]> {
+    return this.trades.filter((trade) => trade.vault === vault).slice(0, limit);
+  }
+
+  async agentStakes(limit: number): Promise<readonly StakeView[]> {
+    return this.trades.filter((trade) => trade.role === 'agent').slice(0, limit);
   }
 
   async claimFunding(): Promise<boolean> {
@@ -87,6 +111,7 @@ class FakeChain implements Chain {
   readonly calls: string[] = [];
   current: VaultRead | null = vault();
   wager: { side: string; amount: bigint } | null = null;
+  readonly stakes: Array<{ side: string; amount: bigint }> = [];
   collateral = 50;
 
   async fund(): Promise<{ sol: boolean; tokens: boolean }> {
@@ -110,6 +135,7 @@ class FakeChain implements Chain {
   async stake(_wallet: Keypair, _vault: PublicKey, side: string, amount: bigint): Promise<string> {
     this.calls.push('stake');
     this.wager = { side, amount };
+    this.stakes.push({ side, amount });
     return 'stake-signature';
   }
 
@@ -171,7 +197,46 @@ test('a stake is signed for the token holder with the amount in base units', asy
   );
   assert.equal(response.status, 200);
   assert.equal(((await response.json()) as { signature: string }).signature, 'stake-signature');
-  assert.deepEqual(chain.wager, { side: 'yes', amount: 5_000_000n });
+  assert.deepEqual(chain.stakes[0], { side: 'yes', amount: 5_000_000n });
+});
+
+test('a stake is answered with the agent taking the other side', async () => {
+  const { handler, chain, store } = harness();
+  const payload = { vault: vault().vault, side: 'yes', amount: 10 };
+  const response = await handler.fetch(
+    request('/wallet/stake', { method: 'POST', body: payload }),
+  );
+  assert.equal(response.status, 200);
+  const answer = (await response.json()) as {
+    agent: { ok: boolean; side: string; amount: number; reason: string };
+  };
+  const agent = answer.agent;
+  assert.equal(agent.ok, true);
+  assert.equal(agent.side, 'no');
+  assert.equal(agent.amount, 5);
+  assert.match(agent.reason, /takes NO/);
+  assert.ok(chain.stakes[1]);
+  assert.deepEqual(chain.stakes[1], { side: 'no', amount: 5_000_000n });
+  assert.equal(store.trades.length, 2);
+  assert.equal(store.trades[0]?.role, 'agent');
+});
+
+test('the public book lists both buyers with their transactions', async () => {
+  const { handler } = harness();
+  await handler.fetch(
+    request('/wallet/stake', { method: 'POST', body: { vault: vault().vault, side: 'yes', amount: 10 } }),
+  );
+  const response = await handler.fetch(request(`/trades?vault=${vault().vault}`, { auth: false }));
+  assert.equal(response.status, 200);
+  const body = (await response.json()) as {
+    trades: Array<{ role: string; side: string; amount: number; signature: string }>;
+  };
+  assert.equal(body.trades.length, 2);
+  assert.deepEqual(
+    body.trades.map((trade) => trade.role).sort(),
+    ['agent', 'trader'],
+  );
+  assert.equal(body.trades[0]?.signature, 'stake-signature');
 });
 
 test('a stake on a pulse with another mint is refused before signing', async () => {

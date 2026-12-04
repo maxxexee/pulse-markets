@@ -35,10 +35,29 @@ async function call(path, body) {
   return payload;
 }
 
+/**
+ * Reads an open book, which needs no token: the buyers and their transactions
+ * are public on chain, and the agent page is a public participant.
+ */
+async function read(path) {
+  if (BASE === '') throw new Error('The wallet service is not configured on this deploy.');
+  const response = await fetch(BASE + path, { cache: 'no-store' });
+  let payload = {};
+  try {
+    payload = await response.json();
+  } catch (error) {
+    payload = {};
+  }
+  if (!response.ok) throw new Error(payload.error || 'The wallet service refused the request.');
+  return payload;
+}
+
 window.PulseWallet = {
   wallet: () => call('/wallet'),
   stake: (vault, side, amount) => call('/wallet/stake', { vault, side, amount }),
   create: (input) => call('/wallet/pulse', input),
   launch: (vault) => call('/wallet/launch', { vault }),
+  trades: (vault) => read('/trades?vault=' + encodeURIComponent(vault)),
+  agent: () => read('/agent'),
 };
 window.dispatchEvent(new Event('pulse-wallet-ready'));

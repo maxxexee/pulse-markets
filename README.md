@@ -104,6 +104,16 @@ or a key. The instruction encoders live in `packages/pm-amm-tx`, and
 `resolver/test/pulse-tx.test.ts` builds the same three through the SDK and
 compares the bytes, the account list and the PDA derivations.
 
+A second account, FADE, is the demo counterparty. It has its own devnet wallet
+and takes the other side of every stake a signed-in account places. The
+counter-trade is a separate signed transaction, and the reason printed beside it
+is computed from the pool the user's stake just created. Filled trades are
+written to `pulse_stakes`, so `GET /trades?vault=` can show a pulse's buyers and
+their transaction signatures, and `GET /agent` returns the agent wallet and its
+last ten counter-trades for the Agent page. The wallet service creates its
+tables on boot when they are missing, so a fresh database needs no manual
+migration.
+
 What the page does not do: resolve or settle (that reads the signed epoch, so it
 stays in the resolver CLI), withdrawals, and any mainnet path. Devnet only.
 [`docs/plan.md`](docs/plan.md) holds the current state, the gaps, and the next

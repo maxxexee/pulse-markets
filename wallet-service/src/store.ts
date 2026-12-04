@@ -21,6 +21,78 @@ const COLUMNS = 'address, secret_ciphertext, secret_iv, secret_tag, funded_at';
 /** A crashed provision must not block retries forever. */
 const FUNDING_CLAIM_MINUTES = 2;
 
+/** One filled trade, as the public pulse book shows it. */
+export interface StakeRecord {
+  readonly vault: string;
+  readonly address: string;
+  readonly role: 'trader' | 'agent';
+  readonly side: 'yes' | 'no';
+  readonly amountBase: bigint;
+  readonly decimals: number;
+  readonly signature: string;
+  readonly note: string;
+}
+
+export interface StakeView {
+  readonly vault: string;
+  readonly address: string;
+  readonly role: 'trader' | 'agent';
+  readonly side: 'yes' | 'no';
+  readonly amount: number;
+  readonly signature: string;
+  readonly note: string;
+  readonly at: string;
+}
+
+interface StakeRow {
+  readonly vault: string;
+  readonly address: string;
+  readonly role: 'trader' | 'agent';
+  readonly side: 'yes' | 'no';
+  readonly amount_base: string;
+  readonly decimals: number;
+  readonly signature: string;
+  readonly note: string;
+  readonly created_at: Date;
+}
+
+/**
+ * Creates the tables the service signs against.
+ *
+ * A fresh database has to work before the first request, and a deploy that
+ * forgets to run schema.sql must not take the stake route down. The statements
+ * are idempotent. Keep them in step with schema.sql.
+ */
+export async function ensureSchema(pool: Pool): Promise<void> {
+  await pool.query(`
+    CREATE TABLE IF NOT EXISTS pulse_wallets (
+      user_id text PRIMARY KEY,
+      address text NOT NULL UNIQUE,
+      secret_ciphertext bytea NOT NULL,
+      secret_iv bytea NOT NULL,
+      secret_tag bytea NOT NULL,
+      created_at timestamptz NOT NULL DEFAULT now(),
+      funding_started_at timestamptz,
+      funded_at timestamptz
+    )`);
+  await pool.query(`
+    CREATE TABLE IF NOT EXISTS pulse_stakes (
+      id bigserial PRIMARY KEY,
+      vault text NOT NULL,
+      address text NOT NULL,
+      role text NOT NULL CHECK (role IN ('trader', 'agent')),
+      side text NOT NULL CHECK (side IN ('yes', 'no')),
+      amount_base bigint NOT NULL,
+      decimals smallint NOT NULL,
+      signature text NOT NULL UNIQUE,
+      note text NOT NULL DEFAULT '',
+      created_at timestamptz NOT NULL DEFAULT now()
+    )`);
+  await pool.query(
+    'CREATE INDEX IF NOT EXISTS pulse_stakes_by_vault ON pulse_stakes (vault, created_at DESC)',
+  );
+}
+
 export class WalletStoreError extends Error {
   constructor(message: string) {
     super(message);
@@ -99,6 +171,58 @@ export class WalletStore {
     return (result.rowCount ?? 0) === 1;
   }
 
+  /**
+   * Appends a filled trade to the public book.
+   *
+   * The chain already holds the money; this row is the only place the buyer and
+   * the transaction signature survive, because a vault stores totals only. A
+   * retried signature is ignored rather than failing an otherwise valid stake.
+   */
+  async recordStake(record: StakeRecord): Promise<void> {
+    await this.pool.query(
+      `INSERT INTO pulse_stakes
+         (vault, address, role, side, amount_base, decimals, signature, note)
+       VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
+       ON CONFLICT (signature) DO NOTHING`,
+      [
+        record.vault,
+        record.address,
+        record.role,
+        record.side,
+        record.amountBase.toString(),
+        record.decimals,
+        record.signature,
+        record.note,
+      ],
+    );
+  }
+
+  /** The public book for one vault, newest first. */
+  async publicStakes(vault: string, limit: number): Promise<readonly StakeView[]> {
+    const result = await this.pool.query<StakeRow>(
+      `SELECT vault, address, role, side, amount_base, decimals, signature, note, created_at
+         FROM pulse_stakes
+        WHERE vault = $1
+        ORDER BY created_at DESC, id DESC
+        LIMIT $2`,
+      [vault, limit],
+    );
+    return result.rows.map((row) => this.toStake(row));
+  }
+
+  /** The agent's most recent counter-trades, across every pulse. */
+  async agentStakes(limit: number): Promise<readonly StakeView[]> {
+    const result = await this.pool.query<StakeRow>(
+      `SELECT vault, address, role, side, amount_base, decimals, signature, note, created_at
+         FROM pulse_stakes
+        WHERE role = 'agent'
+        ORDER BY created_at DESC, id DESC
+        LIMIT $1`,
+      [limit],
+    );
+    return result.rows.map((row) => this.toStake(row));
+  }
+
   /** Records the claim's outcome and releases it for a later retry on failure. */
   async finishFunding(accountId: string, funded: boolean): Promise<void> {
     await this.pool.query(
@@ -108,6 +232,19 @@ export class WalletStore {
         WHERE user_id = $1`,
       [accountId, funded],
     );
+  }
+
+  private toStake(row: StakeRow): StakeView {
+    return {
+      vault: row.vault,
+      address: row.address,
+      role: row.role,
+      side: row.side,
+      amount: Number(row.amount_base) / 10 ** row.decimals,
+      signature: row.signature,
+      note: row.note,
+      at: row.created_at.toISOString(),
+    };
   }
 
   private toWallet(accountId: string, row: WalletRow): StoredWallet {

@@ -18,6 +18,8 @@ export interface WalletConfig {
   readonly demoTokenBaseUnits: bigint;
   /** Largest single stake accepted, in collateral base units. */
   readonly maxStakeBaseUnits: bigint;
+  /** What the contrarian agent risks on each counter-trade, in base units. */
+  readonly agentStakeBaseUnits: bigint;
   readonly allowedOrigins: readonly string[];
 }
 
@@ -32,6 +34,7 @@ const DEFAULT_ALLOWED_ORIGINS = [
 const DEFAULT_DEMO_LAMPORTS = 50_000_000n;
 const DEFAULT_DEMO_TOKENS = 50_000_000n;
 const DEFAULT_MAX_STAKE = 1_000_000_000n;
+const DEFAULT_AGENT_STAKE = 5_000_000n;
 
 export class ConfigError extends Error {
   constructor(message: string) {
@@ -85,6 +88,7 @@ export function configFromEnv(env: NodeJS.ProcessEnv): WalletConfig {
     demoLamports: bigintFrom(env, 'PULSE_DEMO_LAMPORTS', DEFAULT_DEMO_LAMPORTS),
     demoTokenBaseUnits: bigintFrom(env, 'PULSE_DEMO_TOKENS', DEFAULT_DEMO_TOKENS),
     maxStakeBaseUnits: bigintFrom(env, 'PULSE_MAX_STAKE', DEFAULT_MAX_STAKE),
+    agentStakeBaseUnits: bigintFrom(env, 'PULSE_AGENT_STAKE', DEFAULT_AGENT_STAKE),
     allowedOrigins:
       origins === undefined || origins === ''
         ? DEFAULT_ALLOWED_ORIGINS
