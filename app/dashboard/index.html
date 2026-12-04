@@ -295,7 +295,7 @@ a{color:inherit;text-decoration:none}
     <dl class="sum"><div><dt class="mu">Position</dt><dd id="tx-p">—</dd></div><div><dt class="mu">Payout</dt><dd id="tx-e">your share of the pot</dd></div></dl>
     <div class="pad"><button class="btn f" id="tx-ok" disabled></button></div>
   </div>
-  <div class="ok" id="tx-s" hidden><div class="ok-i"><svg class="i" style="width:30px;height:30px"><use href="#i-ok"/></svg></div><div class="bb" id="tx-st" style="font-size:32px">POSITION OPEN</div><div class="mu" id="tx-ss"></div><div class="mono" id="tx-sa" style="width:100%"></div><p class="mu" id="tx-wait" style="max-width:34ch" hidden></p><button class="btn p f" id="tx-launch" style="margin-top:12px" hidden>LAUNCH</button><button class="btn o f" data-close style="margin-top:8px">DONE</button></div>
+  <div class="ok" id="tx-s" hidden><div class="ok-i"><svg class="i" style="width:30px;height:30px"><use href="#i-ok"/></svg></div><div class="bb" id="tx-st" style="font-size:32px">POSITION OPEN</div><div class="mu" id="tx-ss"></div><div class="mono" id="tx-sa" style="width:100%"></div><p class="mu" id="tx-wait" style="max-width:34ch" hidden></p><button class="btn p f" id="tx-launch" style="margin-top:12px" hidden>TRY AGAIN</button><button class="btn o f" data-close style="margin-top:8px">DONE</button></div>
 </div></div>
 
 <!-- Create pulse -->
@@ -710,7 +710,7 @@ CR.go.onclick=async()=>{const r=crCheck();if(!r||!r.ok)return;
   return}
  const go=CR.go,label=go.textContent;go.disabled=true;go.textContent='SENDING...';
  try{
-  const opened=await PW().create({name,commitSecs:STAKE_WINDOW_SECS,marketSecs:86400,minTotal:20,lpBps:5000});
+  const opened=await PW().create({name,commitSecs:CREATE_WINDOW_SECS,marketSecs:86400,minTotal:20,lpBps:5000});
   const entry=crReport(r,opened.vault,opened.signature);
   rememberVault({vault:opened.vault,topic,epochDay:day,threshold:Number(threshold)||0,comparison:crCmp});
   renderPositions();loadLocalStates();
@@ -766,8 +766,13 @@ if(window.PulseWallet)syncWallet();
 
 // ── trade
 // A new pulse holds its stake window open briefly so the other side can take
-// it; the program enforces the timer, so the page only reports it.
-const STAKE_WINDOW_SECS=300;
+// it. The program enforces the timer and requires it to close before trading
+// opens, so the window is the program's one-minute minimum and the sheet opens
+// trading itself when it closes: no countdown to babysit, no second button.
+const STAKE_WINDOW_SECS=60;
+// The create form opens a vault nobody has staked, so it keeps the hour its own
+// printed `vault-open` command uses rather than the trade sheet's minute.
+const CREATE_WINDOW_SECS=3600;
 const T={side:'ride',k:'',mode:'none',vault:null,view:null},ta=$('#tx-a');
 function tx(side,k){Object.assign(T,{side,k});const r=side==='ride',view=G.find(x=>'g--'+x.k===k),vault=view?vaultFor(view):null;
  T.view=view||null;T.vault=vault?vault.vault:null;T.mode=vault?'stake':(view&&view.a?'open':'none');
@@ -785,72 +790,94 @@ $('#quick').onclick=e=>{const b=e.target.closest('button');if(!b)return;ta.value
 // RIDE and FADE cannot move money here, so they lead somewhere instead of
 // reporting that nothing happened: an open pulse sends the reader to its row,
 // and a topic without one opens the create form for that exact article and day.
-let launchTimer=null;
+let launchTimer=null,launchAttempts=0;
+const LAUNCH_ATTEMPTS=3;
+const LAUNCH_RETRY_MS=6000;
 // A pulse below its minimum cannot open trading, and once the stake window has
 // closed no further stake can lift it. Both are said plainly here, because the
 // program's refusal only reports that it refused.
 const vaultTotal=v=>units(BigInt(v.yesTotal)+BigInt(v.noTotal),vdec(v));
 const belowMinimum=v=>vaultTotal(v)<units(v.minTotal,vdec(v));
 const launchShortfall=v=>`Only ${usd(vaultTotal(v))} is staked, and a pulse needs ${usd(units(v.minTotal,vdec(v)))} to open trading. This pulse cannot launch, and no more stakes can be added.`;
-// The commit window has to close before the market opens, so the button keeps
-// counting instead of pretending the launch would land.
-// The launch button's state and wording, kept out of the DOM so the countdown
-// reads the same wherever it is shown.
-function launchState(v,nowSecs){const left=Math.max(0,v.commitEndTs-nowSecs);
- return{left,disabled:left>0,label:left>0?`LAUNCH IN ${mmss(left)}`:'LAUNCH NOW',
-  note:left>0?`Your stake is in. Trading opens when you launch, and the stake window stays open for ${mmss(left)} more so the other side can be taken.`:'The stake window has closed. Launch to open trading at the odds the stakes imply.'}}
+const stakeWindowLeft=v=>Math.max(0,v.commitEndTs-nowSec());
+
+function cannotOpen(v){
+ const btn=$('#tx-launch'),wait=$('#tx-wait');
+ clearInterval(launchTimer);btn.hidden=true;btn.disabled=true;btn.onclick=null;
+ wait.hidden=false;wait.textContent=launchShortfall(v);
+ $('#tx-ss').textContent='Your stake is in. This pulse cannot open trading because it did not reach its minimum.'}
+
+// The reason a launch did not land stays on screen with a way to try again.
+// A toast clears in three seconds, which reads as nothing having happened.
+function launchFailed(message,vault){
+ const btn=$('#tx-launch'),wait=$('#tx-wait');
+ wait.hidden=false;wait.textContent=`Trading did not open: ${message.replace(/\.$/,'')}.`;
+ btn.hidden=false;btn.disabled=false;btn.textContent='TRY AGAIN';
+ btn.onclick=()=>{launchAttempts=0;void openTrading(vault)}}
+
+function tradingOpen(){
+ const btn=$('#tx-launch'),wait=$('#tx-wait');
+ btn.hidden=true;btn.disabled=true;btn.onclick=null;
+ wait.hidden=false;wait.textContent='Trading is open. The opening price is the stakes, not a setting.';
+ $('#tx-st').textContent='TRADING OPEN'}
+
+async function openTrading(vault){
+ const btn=$('#tx-launch'),wait=$('#tx-wait');
+ btn.hidden=true;btn.disabled=true;btn.onclick=null;
+ wait.hidden=false;wait.textContent='Opening trading at the odds the stakes imply.';
+ waitNote();
+ try{
+  // The countdown runs on the browser clock; the chain decides whether the
+  // window has really closed, so the vault is read again before the launch.
+  const now=await TX.readVault(vault);
+  if(!now)throw new Error('the pulse could not be read back from devnet');
+  if(now.launched){tradingOpen();return}
+  if(belowMinimum(now)){cannotOpen(now);return}
+  const r=await PW().launch(vault);
+  $('#tx-sa dl')?.insertAdjacentHTML('beforeend',`<div><dt class="mu">Launch</dt><dd><a href="https://solscan.io/tx/${r.signature}?cluster=devnet" target="_blank" rel="noopener">${short(r.signature)}</a></dd></div>`);
+  // The position row is this page's own view of the vault, so it takes the new
+  // state now instead of showing STAKING until the next reload.
+  const opened=await TX.readVault(vault).catch(()=>null);
+  if(opened){localState.set(vault,opened);renderPositions()}
+  tradingOpen();toast('Trading is open at the stake-implied odds')
+ }catch(e){
+  const message=e.message||'the launch did not land';
+  // The wallet service reads the clock on its own side, so a browser clock a
+  // few seconds ahead can ask it to launch before the window has closed on
+  // chain. That refusal is a wait, not a failure.
+  if(/stake window/i.test(message)&&launchAttempts<LAUNCH_ATTEMPTS){
+   launchAttempts+=1;
+   wait.textContent='Devnet has not closed the stake window yet. Trying again shortly.';
+   setTimeout(()=>void openTrading(vault),LAUNCH_RETRY_MS);
+   return}
+  launchFailed(message,vault)
+ }finally{stopWait()}}
+
 async function armLaunch(vault){
- const btn=$('#tx-launch'),wait=$('#tx-wait');clearInterval(launchTimer);btn.hidden=true;btn.disabled=true;btn.onclick=null;wait.hidden=true;wait.textContent='';
- const cannotLaunch=v=>{clearInterval(launchTimer);btn.hidden=true;btn.disabled=true;wait.hidden=false;
-  wait.textContent=launchShortfall(v);
-  $('#tx-ss').textContent='Your stake is in. This pulse cannot open trading because it did not reach its minimum.'};
+ const btn=$('#tx-launch'),wait=$('#tx-wait');
+ clearInterval(launchTimer);launchAttempts=0;
+ btn.hidden=true;btn.disabled=true;btn.onclick=null;wait.hidden=true;wait.textContent='';
  try{const v=await TX.readVault(vault);
-  // A launched pulse already trades, so only an unlaunched one has a launch step.
+  // A launched pulse already trades, so only an unlaunched one has a wait.
   if(!v||v.launched)return;
   // Only the account that opened the pulse can open trading. A staker on the
-  // other side is told who does, instead of being offered a click that would
-  // be refused and read as their stake having gone wrong.
+  // other side is told who does, instead of being offered a wait that ends in
+  // someone else's click.
   if(WALLET===null||v.authority!==WALLET){wait.hidden=false;
    wait.textContent='Your stake is in. Trading opens when the account that opened this pulse launches it.';return}
-  if(nowSec()>=v.commitEndTs&&belowMinimum(v)){cannotLaunch(v);return}
-  btn.hidden=false;
-  const tick=async()=>{const st=launchState(v,nowSec());
-   btn.disabled=st.disabled;btn.textContent=st.label;wait.hidden=false;wait.textContent=st.note;
-   if(st.left>0)return;
-   clearInterval(launchTimer);
-   // The countdown is a browser clock. The total at the close is the chain's.
-   const fresh=await TX.readVault(vault).catch(()=>null);
-   if(fresh&&fresh.launched){btn.hidden=true;wait.textContent='Trading is open for this pulse.';return}
-   if(fresh&&belowMinimum(fresh)){cannotLaunch(fresh);return}
-   btn.disabled=false;btn.textContent='LAUNCH NOW';
-   wait.textContent=launchState(fresh||v,nowSec()).note};
-  tick();launchTimer=setInterval(tick,1000);
-  btn.onclick=async()=>{btn.disabled=true;btn.textContent='CHECKING...';
-   try{
-    // The countdown runs on the browser clock, so the chain is read again
-    // rather than sending a launch the service is about to refuse.
-    const now=await TX.readVault(vault);
-    if(!now||now.launched){btn.hidden=true;wait.textContent='Trading is open for this pulse.';return}
-    const st=launchState(now,nowSec());
-    if(st.disabled){btn.disabled=true;btn.textContent=st.label;wait.textContent=st.note;return}
-    if(belowMinimum(now)){cannotLaunch(now);return}
-    btn.textContent='LAUNCHING...';wait.textContent='Opening trading at the odds the stakes imply.';waitNote();
-    const r=await PW().launch(vault);btn.textContent='LAUNCHED';
-    $('#tx-sa dl').insertAdjacentHTML('beforeend',`<div><dt class="mu">Launch</dt><dd><a href="https://solscan.io/tx/${r.signature}?cluster=devnet" target="_blank" rel="noopener">${short(r.signature)}</a></dd></div>`);
-    wait.textContent='Trading is open. The opening price is the stakes, not a setting.';
-    // The position row is this page's own view of the vault, so it takes the
-    // new state now instead of showing STAKING until the next reload.
-    const opened=await TX.readVault(vault).catch(()=>null);
-    if(opened){localState.set(vault,opened);renderPositions()}
-    toast('Trading is open at the stake-implied odds')}
-   catch(e){toast(e.message||'The launch did not land');armLaunch(vault)}
-   finally{stopWait()}};
- }catch(e){btn.hidden=true}}
+  if(nowSec()>=v.commitEndTs&&belowMinimum(v)){cannotOpen(v);return}
+  wait.hidden=false;
+  const tick=()=>{const left=stakeWindowLeft(v);
+   if(left>0){wait.textContent=`Your stake is in. Trading opens by itself in ${mmss(left)}.`;return false}
+   clearInterval(launchTimer);void openTrading(vault);return true};
+  if(tick())return;
+  launchTimer=setInterval(tick,1000);
+ }catch(e){wait.hidden=false;wait.textContent='The pulse could not be read back from devnet. Reopen your positions to try again.'}}
 function txDone(vault,signatures,side,amount,opened){
  $('#tx-f').hidden=true;$('#tx-s').hidden=false;
  $('#tx-st').textContent=opened?'PULSE OPENED':'POSITION OPEN';
  $('#tx-ss').textContent=opened
-  ?`${usd(amount)} on ${side==='yes'?'YES':'NO'}. You opened this pulse. Trading opens when you launch it, after the ${Math.round(STAKE_WINDOW_SECS/60)}-minute stake window.`
+  ?`${usd(amount)} on ${side==='yes'?'YES':'NO'}. You opened this pulse. Trading opens by itself when the ${Math.round(STAKE_WINDOW_SECS/60)}-minute stake window closes.`
   :`${usd(amount)} on ${side==='yes'?'YES':'NO'}. Your stake is in; the pot is every stake and the signed snapshot decides which side wins.`;
  // One address per row: a vault and a tx run together read as one string.
  $('#tx-sa').innerHTML='<dl class="sum" style="padding:0;border:0;text-align:left">'+
@@ -874,7 +901,10 @@ $('#tx-ok').onclick=async()=>{
   if(T.mode==='open'){
    const view=T.view,topic=view.n,day=view.day;
    if(!day){toast('This topic has no board day to settle on.');return}
-   const opened=await PW().create({name:`PULSE ${topic} above 100 on ${day}`,commitSecs:STAKE_WINDOW_SECS,marketSecs:86400,minTotal:20,lpBps:5000});
+   // The floor is never more than the stake just placed, so the pulse this
+   // sheet opens can always reach it and open trading.
+   const floor=Math.max(1,Math.min(20,Math.floor(amount)));
+   const opened=await PW().create({name:`PULSE ${topic} above 100 on ${day}`,commitSecs:STAKE_WINDOW_SECS,marketSecs:86400,minTotal:floor,lpBps:5000});
    vault=opened.vault;signatures.push(opened.signature);
    rememberVault({vault,topic,epochDay:day,threshold:100,comparison:'above'});
    renderPositions();
