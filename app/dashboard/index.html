@@ -752,6 +752,9 @@ async function syncWallet(){
   $$('[data-cash]').forEach(e=>e.textContent=usd(w.collateral));
   // The wallet address is what identifies this account's vaults.
   renderPositions();
+  // A pulse whose stake window has closed since this page was last open still
+  // needs opening, and that cannot wait for the tab that placed the stake.
+  void openPending();
  }catch(e){
   addr.textContent='Your devnet wallet did not load.';
   $$('[data-bal]').forEach(e=>e.textContent='—');$$('[data-sol]').forEach(e=>e.textContent='—');$$('[data-cash]').forEach(e=>e.textContent='—');
@@ -852,6 +855,30 @@ async function openTrading(vault){
    return}
   launchFailed(message,vault)
  }finally{stopWait()}}
+
+// Trading only opens for the account that opened a pulse, and the countdown
+// that used to do it lived in the page that placed the stake. A reload, a
+// closed tab or a flat battery left the vault unlaunched and unlaunchable, so
+// every load opens the account's own pulses whose window has closed.
+async function openPending(){
+ if(WALLET===null||!TX)return;
+ const mine=[...newVaults().map(v=>v.vault),
+  ...VS.filter(v=>v.state&&v.state.authority===WALLET).map(v=>v.vault)];
+ for(const vault of [...new Set(mine)]){
+  try{
+   const v=await TX.readVault(vault);
+   if(!v||v.launched||v.authority!==WALLET)continue;
+   if(nowSec()<v.commitEndTs||belowMinimum(v))continue;
+   await PW().launch(vault);
+   const fresh=await TX.readVault(vault).catch(()=>null);
+   if(fresh)localState.set(vault,fresh);
+   renderPositions();
+   toast('Trading is open for one of your pulses')
+  }catch(e){
+   // One pulse the chain refuses must not stop the rest.
+   console.error('could not open trading for',vault,e instanceof Error?e.message:e)}
+ }
+}
 
 async function armLaunch(vault){
  const btn=$('#tx-launch'),wait=$('#tx-wait');
