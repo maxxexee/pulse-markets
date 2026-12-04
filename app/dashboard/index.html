@@ -249,7 +249,7 @@ a{color:inherit;text-decoration:none}
           <div class="balrow"><span class="chip mu" data-plc></span><span class="mu mono" data-plc-date></span></div>
           <canvas class="cv" id="pc" role="img" aria-label="PULSE attention index across published epochs"></canvas>
           <div class="axis mu"><span>First day</span><span>Latest</span></div></div>
-        <div class="c g8 eq"><div class="ch"><h2 class="lbl">Open positions</h2><span style="display:flex;align-items:center;gap:10px"><span class="cnt" id="pcount"></span><button class="btn glass sm" data-open="cr">Create pulse</button></span></div><div id="plist" class="list"></div></div>
+        <div class="c g8 eq"><div class="ch"><h2 class="lbl">Open positions</h2><span style="display:flex;align-items:center;gap:10px"><span class="cnt" id="pcount"></span><button class="btn glass sm" data-open="cr">Create pulse</button></span></div><p class="mu" style="padding:0 20px 12px">Your stake picks a side. The other side can join for one minute, then everyone's stakes set the price and the day's signed snapshot decides who wins.</p><div id="plist" class="list"></div></div>
         <div class="c g4 eq"><div class="ch"><h2 class="lbl">Trending now</h2><a class="mu" href="#/trending">View all</a></div><div id="mini" class="list"></div></div>
       </div></div>
     </section>
@@ -391,7 +391,7 @@ const ro=new ResizeObserver(es=>es.forEach(e=>e.target.id==='pc'?drawIndex():e.t
 ro.observe($('#pc'));
 
 // ── renders
-const PHASE={unread:'UNREAD',staking:'STAKING','below-minimum':'NO MARKET','ready-to-launch':'LAUNCH PENDING',trading:'TRADING','awaiting-resolution':'RESOLVING',settled:'SETTLED',voided:'VOIDED'};
+const PHASE={unread:'UNREAD',staking:'STAKING','below-minimum':'NO MARKET','ready-to-launch':'NOT OPEN YET',trading:'OPEN','awaiting-resolution':'AWAITING RESULT',settled:'SETTLED',voided:'VOIDED'};
 const livePhase=p=>p==='staking'||p==='ready-to-launch'||p==='trading'||p==='settled';
 const vRow=v=>{const s=v.state,r=v.readout;
  if(!s||!r)return `<div class="row"><div class="ri"><div class="rn bb">${esc(v.topic)}</div><div class="mu">${esc(v.error||'not read from chain')}</div></div><span class="pill fade">UNREAD</span></div>`;
@@ -430,10 +430,15 @@ function positions(){const by=new Map(VS.filter(v=>WALLET&&v.state&&v.state.auth
 const posRow=p=>{const ph=phaseOfDoc(p),s=p.state;
  const meta=[p.side?p.side.toUpperCase():'',p.amount?usd(p.amount)+' staked':'',s?'pot '+amt(s.stakeTotal,vdec(s)):p.epochDay].filter(Boolean).join(' · ');
  const line=!s?(p.error||'Reading this vault from devnet…'):
-  ph==='staking'?`Staking closes in <span data-end="${s.commitEndTs*1000}">${clock(s.commitEndTs*1000)}</span> · ${s.commitCount} stake${s.commitCount===1?'':'s'}`:
-  ph==='trading'?`Opened ${(s.priceBps/100).toFixed(2)} · market ends in <span data-end="${s.marketEndTs*1000}">${clock(s.marketEndTs*1000)}</span>`:
+  ph==='staking'?`Open for <span data-end="${s.commitEndTs*1000}">${clock(s.commitEndTs*1000)}</span> more · ${s.commitCount} stake${s.commitCount===1?'':'s'}`:
+  // A closed pulse under its minimum can never open, and saying it is waiting
+  // for a launch it will never get is what leaves the reader asking why.
+  ph==='below-minimum'?`Only ${usd(vaultTotal(s))} was staked, and a pulse needs ${usd(units(s.minTotal,vdec(s)))} to open. It cannot open. The stakes come back when the pulse is voided.`:
+  ph==='ready-to-launch'?(s.authority===WALLET?'Staked and closed. Opening the market now.':'Staked and closed. The account that opened this pulse opens the market.'):
+  ph==='trading'?`Open at ${(s.priceBps/100).toFixed(2)} · <span data-end="${s.marketEndTs*1000}">${clock(s.marketEndTs*1000)}</span> left`:
   ph==='settled'?`Settled ${s.winningSide===1?'yes':s.winningSide===2?'no':'no side'} · ${amt(s.payoutPool,vdec(s))} paid`:
-  ph==='voided'?'Voided · every stake refundable':'Staking closed over the minimum. Waiting for launch.';
+  ph==='voided'?'Voided · every stake refundable':
+  'Waiting for the signed snapshot.';
  return `<a class="row" href="https://solscan.io/account/${esc(p.vault)}?cluster=devnet" target="_blank" rel="noopener"><div class="ri"><div class="rn bb">${esc(p.topic)}</div><div class="mu">${meta}</div><div class="mu">${line}</div></div><span class="pill ${ph==='unread'?'mu':livePhase(ph)?'ride':'fade'}">${esc(PHASE[ph]||ph)}</span></a>`};
 const histRow=p=>{const r=pnlOf(p),s=p.state,ph=phaseOfDoc(p);
  const label=r?(r.won?'WON':'LOST'):ph==='settled'?'SETTLED':ph==='voided'?'VOIDED':ph==='staking'?'STAKING':'OPEN';
@@ -868,15 +873,20 @@ async function openTrading(vault){
 // that used to do it lived in the page that placed the stake. A reload, a
 // closed tab or a flat battery left the vault unlaunched and unlaunchable, so
 // every load opens the account's own pulses whose window has closed.
+let openCheckTimer=null;
 async function openPending(){
  if(WALLET===null||!TX)return;
  const mine=[...newVaults().map(v=>v.vault),
   ...VS.filter(v=>v.state&&v.state.authority===WALLET).map(v=>v.vault)];
+ // A window still running when the page loads has to open when it closes, not
+ // when the reader happens to load the page again.
+ let soonest=Infinity;
  for(const vault of [...new Set(mine)]){
   try{
    const v=await TX.readVault(vault);
    if(!v||v.launched||v.authority!==WALLET)continue;
-   if(nowSec()<v.commitEndTs||belowMinimum(v))continue;
+   if(nowSec()<v.commitEndTs){soonest=Math.min(soonest,v.commitEndTs);continue}
+   if(belowMinimum(v))continue;
    await PW().launch(vault);
    const fresh=await TX.readVault(vault).catch(()=>null);
    if(fresh)localState.set(vault,fresh);
@@ -886,6 +896,9 @@ async function openPending(){
    // One pulse the chain refuses must not stop the rest.
    console.error('could not open trading for',vault,e instanceof Error?e.message:e)}
  }
+ clearTimeout(openCheckTimer);
+ if(soonest!==Infinity)
+  openCheckTimer=setTimeout(()=>void openPending(),Math.max(2000,Math.min(60000,(soonest-nowSec()+2)*1000)))
 }
 
 async function armLaunch(vault){
