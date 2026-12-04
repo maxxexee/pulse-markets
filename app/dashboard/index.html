@@ -931,13 +931,17 @@ const STAKE_WINDOW_SECS=60;
 // printed `vault-open` command uses rather than the trade sheet's minute.
 const CREATE_WINDOW_SECS=3600;
 const T={side:'ride',k:'',mode:'none',vault:null,view:null,market:null},ta=$('#tx-a');
+// The label follows the mode, and the mode is only settled after the market
+// read. A vault that already trades is a token buy, not a stake, so the button
+// waits for that answer instead of sending money down the wrong instruction.
+function stakeLabel(){const ok=$('#tx-ok'),constituent=MK[T.k]&&MK[T.k].weight>0;
+ ok.textContent=T.mode==='none'?(constituent?'INDEX CONSTITUENT':'NOT A PULSE'):(T.mode==='open'?'CREATE AND BUY':'BUY');
+ ok.className='btn f '+(T.side==='ride'?'ride':'fade');tAmt()}
 function tx(side,k){Object.assign(T,{side,k,market:null});const r=side==='ride',view=G.find(x=>'g--'+x.k===k),vault=view?vaultFor(view):null;
  T.view=view||null;T.vault=vault?vault.vault:null;T.mode=vault?'stake':(view&&view.a?'open':'none');
  $('#tx-t').textContent=r?'RIDE':'FADE';$('#tx-t').className='bb '+(r?'up':'dn');$('#tx-m').textContent=MK[k].t;
- const ok=$('#tx-ok'),constituent=MK[k]&&MK[k].weight>0;
- ok.textContent=T.mode==='none'?(constituent?'INDEX CONSTITUENT':'NOT A PULSE'):(T.mode==='open'?'CREATE AND BUY':'BUY');ok.className='btn f '+(r?'ride':'fade');
- $('#tx-f').hidden=false;$('#tx-s').hidden=true;$('#tx-agent').hidden=true;ta.value='';tAmt();void loadBook(T.vault);openM('tx');
- if(T.vault)void detectMarket(T.vault)}
+ $('#tx-f').hidden=false;$('#tx-s').hidden=true;$('#tx-agent').hidden=true;ta.value='';stakeLabel();void loadBook(T.vault);openM('tx');
+ if(T.vault){const ok=$('#tx-ok');ok.disabled=true;ok.textContent='CHECKING MARKET…';void detectMarket(T.vault)}}
 function tAmt(){ta.value=ta.value.replace(/[^\d.]/g,'');const a=parseFloat(ta.value)||0;
  ta.style.width=Math.max(1,ta.value.length)+'ch';$('#tx-d').className=a?T.side:'';
  // The server refuses a buy the wallet cannot cover, so the sheet refuses it
@@ -1101,13 +1105,13 @@ async function detectMarket(vault){
  try{const v=await TX.readVault(vault);
   // The sheet may have been reopened on another pulse while this read was in flight.
   if(T.vault!==vault)return;
-  if(!v||!v.launched||!v.market)return;
+  if(!v||!v.launched||!v.market){stakeLabel();return}
   T.mode='market';T.market=v.market;
   const r=T.side==='ride',ok=$('#tx-ok');
   ok.textContent=r?'BUY YES':'BUY NO';ok.className='btn f '+(r?'ride':'fade');
   $('#tx-m').textContent='Live market · buy here, sell from positions';
   tAmt()
- }catch(e){}}
+ }catch(e){stakeLabel()}}
 function txDoneMarket(signature,side,amount,sold){
  $('#tx-f').hidden=true;$('#tx-s').hidden=false;
  $('#tx-st').textContent=sold?'SOLD':'BOUGHT';
