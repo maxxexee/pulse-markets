@@ -20,7 +20,10 @@ export default defineConfig({
         PULSE_COLLATERAL_MINT: "FLPyUfeBk3fviNUYm1GvZXqEZrPap1DMbKpVaZThiznc",
         PULSE_COLLATERAL_DECIMALS: "6",
         PULSE_RESOLVER: "HtKksj7hpYiHRcUt2ET21JD8V47B16ztYcs84HUv6dLP",
-        PULSE_DEMO_LAMPORTS: "50000000",
+        // 0.01 SOL covers fees for thousands of demo transactions and stays
+        // inside what the sponsor holds; a wallet that asks for more is a
+        // funding transfer the sponsor cannot pay for.
+        PULSE_DEMO_LAMPORTS: "10000000",
         PULSE_DEMO_TOKENS: "50000000",
         PULSE_MAX_STAKE: "1000000000",
         PULSE_AGENT_STAKE: "5000000",
