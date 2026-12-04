@@ -222,6 +222,27 @@ left out.
 Devnet only. Nothing here handles real funds. The devnet run above used a test
 mint created for it, not the published devnet USDC mint.
 
+## Settling a pulse
+
+A bet vault stops trading at its market end time. It is then settled in two
+authorized steps, and every holder collects on their own position.
+
+```sh
+cd resolver
+node src/cli.ts vault-resolve --vault <vault> --side yes
+node src/cli.ts vault-settle  --vault <vault>
+```
+
+The resolver key in `resolver/.env.local` is the only signer for both; the
+wallet service never holds it. `vault-resolve` also takes `--spec <market.json>
+--trends <epoch.json>` and reads the outcome from the signed snapshot, so the
+chain outcome cannot drift from the published record.
+
+A holder then collects from the site: a settled position on the winning side
+shows CLAIM in its sheet, the wallet service signs `claimBet` for that account
+(`POST /wallet/claim`), and the payout lands in the same wallet the balance card
+and its chart read, so both move when the claim confirms.
+
 ## Accounts
 
 Sign-up on the app pages is Neon's Managed Better Auth, hosted on the
