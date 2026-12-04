@@ -485,22 +485,25 @@ function positions(){const by=new Map(VS.filter(v=>WALLET&&v.state&&v.state.auth
   return{...p,state,readout:null,error:state?null:'no account answered at this address'}})}
 // ── holdings: what can actually be sold. A vault knows the stake, not the
 // tokens, so a position asks the wallet service before it offers a sell.
-const HOLD=new Map(),holdPending=new Set();
+// A failed read is not a zero balance. HOLD holds answers, HERR holds failures,
+// so a wallet service that is down cannot quietly disable every sell.
+const HOLD=new Map(),HERR=new Map(),holdPending=new Set();
 const heldLine=h=>h?[Number(h.yes)>0?`${Number(h.yes).toFixed(2)} YES`:'',Number(h.no)>0?`${Number(h.no).toFixed(2)} NO`:''].filter(Boolean).join(' · '):'';
 const liveMarket=s=>s&&s.launched&&s.market&&nowSec()<s.marketEndTs?s.market:null;
 async function loadHoldings(){
  if(WALLET===null||!window.PulseWallet||!window.PulseWallet.tokens)return;
- const todo=positions().filter(p=>liveMarket(p.state)).filter(p=>!HOLD.has(p.vault)&&!holdPending.has(p.vault));
+ const todo=positions().filter(p=>liveMarket(p.state)).filter(p=>!HOLD.has(p.vault)&&!holdPending.has(p.vault)&&!HERR.has(p.vault));
  if(!todo.length)return;
  todo.forEach(p=>holdPending.add(p.vault));
  let seen=false;
- await Promise.all(todo.map(async p=>{try{HOLD.set(p.vault,await PW().tokens(liveMarket(p.state)))}
-  catch(e){HOLD.set(p.vault,{yes:0,no:0})}
+ await Promise.all(todo.map(async p=>{try{HOLD.set(p.vault,await PW().tokens(liveMarket(p.state)));HERR.delete(p.vault)}
+  catch(e){HERR.set(p.vault,e.message||'the balance read failed')}
   finally{holdPending.delete(p.vault);seen=true}}));
  if(seen)renderPositions()}
 async function refreshHold(vault,market){
  if(!vault||!market||!window.PulseWallet||WALLET===null)return;
- try{HOLD.set(vault,await PW().tokens(market));renderPositions()}catch(e){}}
+ try{HOLD.set(vault,await PW().tokens(market));HERR.delete(vault);renderPositions()}
+ catch(e){HERR.set(vault,e.message||'the balance read failed');renderPositions()}}
 // The published attention series for the topic a position rides, so its card
 // carries the same line the pulse page draws. Nothing here is a price history:
 // the line is Wikipedia views, and the label says so.
@@ -529,7 +532,8 @@ function posLine(p,ph,s){
 const posRow=p=>{const ph=phaseOfDoc(p),s=p.state,h=HOLD.get(p.vault),held=heldLine(h),g=tEntry(p.topic),series=tSeries(p.topic),pic=g&&g.img&&!g.noimg?g.img:null;SERIES.set(p.vault,series);
  const meta=[p.side?p.side.toUpperCase():'',p.amount?usd(p.amount)+' in':'',s?'pot '+amt(s.stakeTotal,vdec(s)):p.epochDay].filter(Boolean).join(' · ');
  const end=ph==='trading'?s.marketEndTs:ph==='staking'?s.commitEndTs:null;
- const value=held||(p.amount?usd(p.amount):'no stake');
+ const herr=HERR.get(p.vault),pending=holdPending.has(p.vault);
+ const value=held||(pending?'reading':herr?'unread':p.amount?usd(p.amount):'no tokens');
  return `<button class="prow" data-pos="${esc(p.vault)}" aria-label="${esc(p.topic)}, ${esc(PHASE[ph]||ph)}">
   <div class="ph prow-th ${pic?'':'n'}" style="--img:${pic?'url('+pic+')':'none'}"><b style="font-size:15px">${esc(initialsOf(p.topic))}</b></div>
   <div class="prow-inf"><div class="prow-nm">${esc(p.topic)}</div><div class="prow-tg">${esc(meta)}</div></div>
@@ -1122,8 +1126,8 @@ let POSV='';
 function openPos(vault){if(!vault)return;POSV=vault;openM('pos');renderPos()}
 function renderPos(){
  const p=positions().find(x=>x.vault===POSV);if(!p)return;
- const ph=phaseOfDoc(p),s=p.state,h=HOLD.get(POSV)||null,held=heldLine(h),market=liveMarket(s),
-  series=SERIES.get(POSV)||tSeries(p.topic);
+ const ph=phaseOfDoc(p),s=p.state,h=HOLD.get(POSV)||null,held=heldLine(h),herr=HERR.get(POSV)||null,
+  pending=holdPending.has(POSV),market=liveMarket(s),series=SERIES.get(POSV)||tSeries(p.topic);
  $('#pos-t').textContent=p.topic;
  $('#pos-m').textContent=[p.side?p.side.toUpperCase():'Position',p.epochDay,(PHASE[ph]||ph).toLowerCase()].filter(Boolean).join(' · ');
  const rows=`<dl style="margin:16px 0">
@@ -1138,20 +1142,24 @@ function renderPos(){
   action=`<div class="lbl" style="margin-bottom:8px">Close position</div>
   <p class="mu" style="margin-bottom:12px">A sale returns the whole balance to your wallet at the market price.</p>
   <div class="pair"><button class="btn ride f" data-sell="yes" ${y>0?'':'disabled'}>SELL ${y>0?y.toFixed(2)+' ':''}YES</button>
-  <button class="btn fade f" data-sell="no" ${n>0?'':'disabled'}>SELL ${n>0?n.toFixed(2)+' ':''}NO</button></div>`}
+  <button class="btn fade f" data-sell="no" ${n>0?'':'disabled'}>SELL ${n>0?n.toFixed(2)+' ':''}NO</button></div>`+
+  (herr||pending?`<p class="mu" style="margin-top:10px;color:var(--dn)">${herr?'Your YES and NO balance could not be read: '+esc(herr)+'. Selling stays off until it can be.':'Reading your YES and NO balance.'}</p><button class="btn glass f" id="pos-retry" style="margin-top:8px" ${pending?'disabled':''}>RETRY BALANCE</button>`:'')}
  else if(s&&s.settled) action=`<div class="lbl" style="margin-bottom:8px">Settled</div><p class="mu">This pulse settled ${s.winningSide===1?'yes':s.winningSide===2?'no':'without a side'}. Nothing is left to sell.</p>`
  else if(s&&s.launched) action=`<div class="lbl" style="margin-bottom:8px">Market ended</div><p class="mu">Trading closed at the end time. The position settles from the signed snapshot.</p>`
  else if(s) action=`<div class="lbl" style="margin-bottom:8px">Before trading opens</div><p class="mu">A stake is a ticket in the pot, and the pot is split by the signed snapshot. The program has no sell instruction for a stake, so this one is held until it settles.</p>`
  else action=`<p class="mu">This vault has not answered a read from devnet, so there is nothing to close yet.</p>`;
  $('#pos-body').innerHTML=`
- <div class="pv"><div class="pv-big">${held||(market?(h?'No tokens':'Reading'):p.amount?usd(p.amount):'No position')}</div>${p.side?`<span class="pv-side ${esc(p.side)}">${esc(p.side.toUpperCase())}</span>`:''}</div>
- <div class="mu" style="margin-top:6px">${held?'Your token balance, which is what a sale returns to the wallet.':market?'You hold no YES or NO on this market. Buy from the pulse to open a position.':p.amount?'Your stake in this pulse.':'No position has been read from devnet yet.'}</div>
+ <div class="pv"><div class="pv-big">${held||(herr?'Tokens unread':pending?'Reading':market?(h?'No tokens':'No tokens'):p.amount?usd(p.amount):'No position')}</div>${p.side?`<span class="pv-side ${esc(p.side)}">${esc(p.side.toUpperCase())}</span>`:''}</div>
+ <div class="mu" style="margin-top:6px">${held?'Your token balance, which is what a sale returns to the wallet.':herr?'The wallet service did not answer, so what you hold is unknown rather than empty.':market?'You hold no YES or NO on this market. Buy from the pulse to open a position.':p.amount?'Your stake in this pulse.':'No position has been read from devnet yet.'}</div>
  ${s?`<p class="mu" style="margin-top:8px">${posLine(p,ph,s)}</p>`:''}
  ${series?`<div class="pos-chart"><div class="split mu"><span class="lbl">Attention</span><span>Wikipedia views · ${series.length} days</span></div><canvas class="cv sm" id="pos-chart" role="img" aria-label="Wikipedia views for ${esc(p.topic)} over ${series.length} days"></canvas></div>`:''}
  ${rows}${action}
  <p class="mu" id="pos-note" role="status" aria-live="polite" hidden style="margin-top:12px"></p>`;
  const cv=$('#pos-chart');if(cv&&series){cv._p=series;requestAnimationFrame(()=>chart(cv,series))}
  $$('#pos-body [data-sell]').forEach(b=>b.onclick=()=>void sellPos(b.dataset.sell));
+ const retry=$('#pos-retry');
+ if(retry)retry.onclick=async()=>{if(!market)return;retry.disabled=true;retry.textContent='RETRYING...';
+  await refreshHold(POSV,market);renderPos()};
 }
 async function sellPos(side){
  const p=positions().find(x=>x.vault===POSV),market=p&&liveMarket(p.state),h=HOLD.get(POSV)||{};
