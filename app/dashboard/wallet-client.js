@@ -59,5 +59,13 @@ window.PulseWallet = {
   launch: (vault) => call('/wallet/launch', { vault }),
   trades: (vault) => read('/trades?vault=' + encodeURIComponent(vault)),
   agent: () => read('/agent'),
+  market: (address) => read('/market?market=' + encodeURIComponent(address)),
+  swap: (market, direction, amount, minOutput) =>
+    call('/wallet/swap', {
+      market,
+      direction,
+      amount,
+      ...(minOutput === undefined ? {} : { minOutput }),
+    }),
 };
 window.dispatchEvent(new Event('pulse-wallet-ready'));

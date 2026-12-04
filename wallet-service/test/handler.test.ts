@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { Keypair, PublicKey } from '@solana/web3.js';
-import { betVaultPda, marketPda, type VaultRead } from '@pulse/pm-amm-tx';
+import { betVaultPda, marketPda, type MarketRead, type SwapDirection, type VaultRead } from '@pulse/pm-amm-tx';
 import type { Chain, PulseInput } from '../src/chain.ts';
 import type { WalletConfig } from '../src/config.ts';
 import { createHandler, type HandlerDeps, type WalletAccounts } from '../src/handler.ts';
@@ -47,6 +47,26 @@ function vault(overrides: Partial<VaultRead> = {}): VaultRead {
     paidOut: '0',
     refunding: false,
     voided: false,
+    ...overrides,
+  };
+}
+
+function market(overrides: Partial<MarketRead> = {}): MarketRead {
+  return {
+    market: betVaultPda(42n, PROGRAM_ID).toBase58(),
+    authority: betVaultPda(42n, PROGRAM_ID).toBase58(),
+    marketId: '42',
+    collateralMint: MINT.toBase58(),
+    yesMint: PublicKey.default.toBase58(),
+    noMint: PublicKey.default.toBase58(),
+    vault: PublicKey.default.toBase58(),
+    endTs: Math.floor(Date.now() / 1000) + 600,
+    lZero: '0',
+    reserveYes: '0',
+    reserveNo: '0',
+    resolved: false,
+    winningSide: 0,
+    name: 'PULSE LIVE',
     ...overrides,
   };
 }
@@ -110,8 +130,10 @@ class FakeStore implements WalletAccounts {
 class FakeChain implements Chain {
   readonly calls: string[] = [];
   current: VaultRead | null = vault();
+  listed: MarketRead | null = null;
   wager: { side: string; amount: bigint } | null = null;
   readonly stakes: Array<{ side: string; amount: bigint }> = [];
+  readonly swaps: Array<{ direction: SwapDirection; amount: bigint; minOutput: bigint }> = [];
   collateral = 50;
 
   async fund(): Promise<{ sol: boolean; tokens: boolean }> {
@@ -142,6 +164,22 @@ class FakeChain implements Chain {
   async launch(): Promise<{ market: PublicKey; signature: string }> {
     this.calls.push('launch');
     return { market: marketPda(42n, PROGRAM_ID), signature: 'launch-signature' };
+  }
+
+  async readMarket(): Promise<MarketRead | null> {
+    return this.listed;
+  }
+
+  async swap(
+    _wallet: Keypair,
+    _market: PublicKey,
+    direction: SwapDirection,
+    amount: bigint,
+    minOutput: bigint,
+  ): Promise<string> {
+    this.calls.push('swap');
+    this.swaps.push({ direction, amount, minOutput });
+    return 'swap-signature';
   }
 }
 
@@ -340,4 +378,43 @@ test('the preflight names the site origin', async () => {
   const response = await handler.fetch(request('/wallet', { method: 'OPTIONS' }));
   assert.equal(response.status, 204);
   assert.equal(response.headers.get('access-control-allow-origin'), ORIGIN);
+});
+
+test('a live market is readable without a token', async () => {
+  const { handler, chain } = harness();
+  chain.listed = market();
+  const response = await handler.fetch(
+    request(`/market?market=${market().market}`, { auth: false }),
+  );
+  assert.equal(response.status, 200);
+  const body = (await response.json()) as { name: string };
+  assert.equal(body.name, 'PULSE LIVE');
+});
+
+test('a buy is signed for the token holder with the amount in base units', async () => {
+  const { handler, chain } = harness();
+  chain.listed = market();
+  const response = await handler.fetch(
+    request('/wallet/swap', {
+      method: 'POST',
+      body: { market: market().market, direction: 'usdcToYes', amount: 5 },
+    }),
+  );
+  assert.equal(response.status, 200);
+  assert.deepEqual(chain.swaps, [
+    { direction: 'usdcToYes', amount: 5_000_000n, minOutput: 0n },
+  ]);
+});
+
+test('a market that has ended is refused before signing', async () => {
+  const { handler, chain } = harness();
+  chain.listed = market({ endTs: 1 });
+  const response = await handler.fetch(
+    request('/wallet/swap', {
+      method: 'POST',
+      body: { market: market().market, direction: 'usdcToYes', amount: 5 },
+    }),
+  );
+  assert.equal(response.status, 409);
+  assert.equal(chain.calls.includes('swap'), false);
 });

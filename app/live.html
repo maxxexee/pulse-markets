@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#070707">
+<title>Pulse Live</title>
+<style>
+:root{--bg:#070707;--s1:#0f0f0f;--s2:#171717;--ln:#222;--tx:#f4f4f4;--mu:#8d8d8d;--up:#46a17a;--dn:#bd6e71;--sol:#9945ff;--ease:cubic-bezier(.2,.8,.2,1)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{background:var(--bg);color:var(--tx)}
+body{font:14px/1.55 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
+a{color:var(--sol);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:720px;margin:0 auto;padding:28px 20px 80px}
+.top{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;border-bottom:1px solid var(--ln)}
+.brand{font:600 13px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.16em;text-transform:uppercase}
+.tag{font:600 10px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--up);border:1px solid rgba(70,161,122,.4);border-radius:999px;padding:5px 9px}
+.card{background:var(--s1);border:1px solid var(--ln);border-radius:14px;padding:22px;margin-top:18px}
+h1{font-size:22px;line-height:1.25;font-weight:600;letter-spacing:-.01em}
+.meta{color:var(--mu);font-size:12px;margin-top:8px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.lbl{font:600 10px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--mu);margin-bottom:10px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+button{appearance:none;border:1px solid var(--ln);background:var(--s2);color:var(--tx);border-radius:10px;padding:13px 14px;font:600 13px/1 inherit;cursor:pointer;transition:transform .12s var(--ease),border-color .12s,background .12s}
+button:hover:not(:disabled){border-color:#3a3a3a;background:#1d1d1d}
+button:active:not(:disabled){transform:scale(.985)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.yes{border-color:rgba(70,161,122,.45);color:#bfe6d5}
+button.no{border-color:rgba(189,110,113,.45);color:#f0cdce}
+button.ghost{background:transparent}
+input{width:100%;background:var(--s2);border:1px solid var(--ln);border-radius:10px;padding:12px 13px;color:var(--tx);font:inherit;outline:none}
+input:focus{border-color:#3a3a3a}
+.row{display:flex;gap:10px;align-items:center}
+.row input{flex:1}
+.status{margin-top:14px;font-size:12.5px;color:var(--mu);word-break:break-word;min-height:18px}
+.status.ok{color:#bfe6d5}
+.status.bad{color:#f0a7aa}
+.hr{height:1px;background:var(--ln);margin:18px 0}
+.foot{margin-top:26px;color:var(--mu);font-size:11.5px;line-height:1.7}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<header class="top">
+  <span class="brand">Pulse</span>
+  <span class="tag">Live · Devnet</span>
+</header>
+
+<main class="wrap">
+  <section class="card">
+    <div class="lbl">Market</div>
+    <h1 id="name">Loading…</h1>
+    <p class="meta" id="meta"></p>
+    <div class="hr"></div>
+    <p class="meta" style="margin:0">Buy or sell at the live AMM price. Every trade is a signed devnet transaction from your own wallet.</p>
+  </section>
+
+  <section class="card" id="auth-card">
+    <div class="lbl">Sign in to trade</div>
+    <form id="signin-form" autocomplete="on">
+      <div class="row">
+        <input id="email" type="email" placeholder="email" autocomplete="email" required>
+        <input id="password" type="password" placeholder="password" autocomplete="current-password" required>
+      </div>
+      <div class="grid">
+        <button type="submit">Sign in</button>
+        <button type="button" class="ghost" id="google">Google</button>
+      </div>
+      <p class="status" id="auth-status"></p>
+    </form>
+  </section>
+
+  <section class="card hidden" id="trade-card">
+    <div class="lbl">Your wallet</div>
+    <p class="meta" id="wallet-line"></p>
+    <div class="hr"></div>
+    <div class="lbl">Amount, test dollars</div>
+    <div class="row">
+      <input id="amount" type="number" min="0.01" step="0.01" value="1" inputmode="decimal">
+    </div>
+    <div class="grid">
+      <button class="yes" data-act="buy-yes">Buy YES</button>
+      <button class="no" data-act="buy-no">Buy NO</button>
+      <button class="ghost" data-act="sell-yes">Sell YES</button>
+      <button class="ghost" data-act="sell-no">Sell NO</button>
+    </div>
+    <p class="status" id="trade-status"></p>
+  </section>
+
+  <p class="foot">
+    Test collateral only. Prices come from the pm-AMM market; settlement comes from the signed
+    daily attention epoch, not from this page. The market closes at the time above.
+  </p>
+</main>
+
+<script src="live-config.js"></script>
+<script type="module">
+import { getToken, signInWithEmail, signInWithGoogle } from './auth-client.bundle.js';
+import './dashboard/wallet-client.js';
+
+const MARKET = (window.PULSE_LIVE_MARKET || new URLSearchParams(location.search).get('market') || '').trim();
+const SOLSCAN = 'https://solscan.io';
+const $ = (id) => document.getElementById(id);
+
+const ACTIONS = {
+  'buy-yes': 'usdcToYes',
+  'buy-no': 'usdcToNo',
+  'sell-yes': 'yesToUsdc',
+  'sell-no': 'noToUsdc',
+};
+
+function say(id, text, kind) {
+  const el = $(id);
+  el.textContent = text;
+  el.className = 'status' + (kind === undefined ? '' : ' ' + kind);
+}
+
+function short(address) {
+  return address.slice(0, 4) + '…' + address.slice(-4);
+}
+
+function dateText(seconds) {
+  return new Date(seconds * 1000).toUTCString().replace('GMT', 'UTC');
+}
+
+async function loadMarket() {
+  if (MARKET === '') {
+    $('name').textContent = 'No market configured';
+    $('meta').textContent = 'Set window.PULSE_LIVE_MARKET in live-config.js.';
+    return;
+  }
+  try {
+    const market = await window.PulseWallet.market(MARKET);
+    $('name').textContent = market.name || 'Pulse market';
+    $('meta').innerHTML =
+      (market.resolved ? 'Resolved' : 'Trading open until ' + dateText(market.endTs)) +
+      ' · <a href="' + SOLSCAN + '/account/' + MARKET + '?cluster=devnet" target="_blank" rel="noreferrer">market ' +
+      short(MARKET) + '</a>';
+  } catch (error) {
+    $('meta').textContent = error instanceof Error ? error.message : 'Could not read the market.';
+  }
+}
+
+async function loadWallet() {
+  const auth = await getToken();
+  if (!auth.ok || !auth.token) {
+    $('auth-card').classList.remove('hidden');
+    $('trade-card').classList.add('hidden');
+    return;
+  }
+  $('auth-card').classList.add('hidden');
+  $('trade-card').classList.remove('hidden');
+  try {
+    const wallet = await window.PulseWallet.wallet();
+    $('wallet-line').innerHTML =
+      short(wallet.address) +
+      ' · ' + wallet.collateral.toFixed(2) + ' test dollars · ' + wallet.sol.toFixed(3) + ' SOL' +
+      ' · <a href="' + SOLSCAN + '/account/' + wallet.address + '?cluster=devnet" target="_blank" rel="noreferrer">solscan</a>';
+  } catch (error) {
+    $('wallet-line').textContent = error instanceof Error ? error.message : 'Could not read the wallet.';
+  }
+}
+
+async function trade(act) {
+  const direction = ACTIONS[act];
+  const amount = Number($('amount').value);
+  if (!Number.isFinite(amount) || amount <= 0) {
+    say('trade-status', 'Enter an amount greater than zero.', 'bad');
+    return;
+  }
+  const buttons = document.querySelectorAll('[data-act]');
+  buttons.forEach((button) => { button.disabled = true; });
+  say('trade-status', 'Signing and sending…');
+  try {
+    const result = await window.PulseWallet.swap(MARKET, direction, amount);
+    say(
+      'trade-status',
+      'Filled. ' + result.amount + ' ' + (direction.startsWith('usdc') ? 'spent' : 'sold') +
+        ' · ' + result.signature.slice(0, 20) + '…',
+      'ok',
+    );
+    const link = document.createElement('a');
+    link.href = SOLSCAN + '/tx/' + result.signature + '?cluster=devnet';
+    link.target = '_blank';
+    link.rel = 'noreferrer';
+    link.textContent = ' view transaction';
+    $('trade-status').appendChild(link);
+    await loadWallet();
+  } catch (error) {
+    say('trade-status', error instanceof Error ? error.message : 'Trade failed.', 'bad');
+  } finally {
+    buttons.forEach((button) => { button.disabled = false; });
+  }
+}
+
+document.querySelectorAll('[data-act]').forEach((button) => {
+  button.addEventListener('click', () => trade(button.dataset.act));
+});
+
+$('signin-form').addEventListener('submit', async (event) => {
+  event.preventDefault();
+  say('auth-status', 'Signing in…');
+  const result = await signInWithEmail({ email: $('email').value, password: $('password').value });
+  if (!result.ok) {
+    say('auth-status', result.message || 'Could not sign in.', 'bad');
+    return;
+  }
+  say('auth-status', 'Signed in.', 'ok');
+  await loadWallet();
+});
+
+$('google').addEventListener('click', () => signInWithGoogle());
+
+loadMarket();
+loadWallet();
+setInterval(loadWallet, 12000);
+</script>
+</body>
+</html>

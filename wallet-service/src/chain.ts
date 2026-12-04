@@ -19,11 +19,16 @@ import {
   betVaultPda,
   createBetVaultIx,
   decodeBetVault,
+  decodeMarket,
   launchBetVaultIx,
   marketPda,
+  PROTOCOL_DAO,
   randomId,
+  swapIx,
   userCollateralAta,
+  type MarketRead,
   type Side,
+  type SwapDirection,
   type VaultRead,
 } from '@pulse/pm-amm-tx';
 import type { WalletConfig } from './config.ts';
@@ -72,6 +77,14 @@ export interface Chain {
   create(wallet: Keypair, input: PulseInput): Promise<OpenedPulse>;
   stake(wallet: Keypair, vault: PublicKey, side: Side, amountBaseUnits: bigint): Promise<string>;
   launch(wallet: Keypair, vault: PublicKey): Promise<LaunchedPulse>;
+  readMarket(address: PublicKey): Promise<MarketRead | null>;
+  swap(
+    wallet: Keypair,
+    market: PublicKey,
+    direction: SwapDirection,
+    amountBaseUnits: bigint,
+    minOutputBaseUnits: bigint,
+  ): Promise<string>;
 }
 
 /**
@@ -229,6 +242,65 @@ export class SolanaChain implements Chain {
       market: marketPda(marketId, this.config.programId),
       signature: await this.send(wallet, [instruction]),
     };
+  }
+
+  async readMarket(address: PublicKey): Promise<MarketRead | null> {
+    const account = await this.connection.getAccountInfo(address);
+    return account === null ? null : decodeMarket(address.toBase58(), account.data);
+  }
+
+  /**
+   * Buys or sells YES or NO on a live market, from the wallet's own tokens.
+   *
+   * The swap instruction names all three of the wallet's token accounts, so the
+   * missing ones are created first and the wallet pays their rent. The market
+   * creator's fee account is created the same way, which is what the SDK does.
+   */
+  async swap(
+    wallet: Keypair,
+    market: PublicKey,
+    direction: SwapDirection,
+    amountBaseUnits: bigint,
+    minOutputBaseUnits: bigint,
+  ): Promise<string> {
+    const read = await this.readMarket(market);
+    if (read === null) throw new ChainActionError('chain-input', 'market not found');
+    const mint = new PublicKey(read.collateralMint);
+    const yesMint = new PublicKey(read.yesMint);
+    const noMint = new PublicKey(read.noMint);
+    const creator = new PublicKey(read.authority);
+    const accounts = [
+      { mint, owner: wallet.publicKey },
+      { mint: yesMint, owner: wallet.publicKey },
+      { mint: noMint, owner: wallet.publicKey },
+      { mint, owner: creator },
+      { mint, owner: new PublicKey(PROTOCOL_DAO) },
+    ];
+    const instructions: TransactionInstruction[] = [];
+    for (const entry of accounts) {
+      const ata = userCollateralAta(entry.mint, entry.owner);
+      if ((await this.connection.getAccountInfo(ata)) !== null) continue;
+      instructions.push(
+        createAssociatedTokenAccountInstruction(
+          wallet.publicKey,
+          ata,
+          entry.owner,
+          entry.mint,
+        ),
+      );
+    }
+    instructions.push(
+      swapIx(wallet.publicKey, {
+        market,
+        direction,
+        amountIn: amountBaseUnits,
+        minOutput: minOutputBaseUnits,
+        collateralMint: mint,
+        creatorAuthority: creator,
+        programId: this.config.programId,
+      }),
+    );
+    return this.send(wallet, instructions);
   }
 
   /**
