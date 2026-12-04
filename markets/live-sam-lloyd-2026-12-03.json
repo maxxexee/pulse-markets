@@ -1,0 +1,15 @@
+{
+  "kind": "trend-momentum",
+  "definitionId": "discovery-v1",
+  "definitionSha256": "e250e2deca5505f8d4bdc2ca36a8cc567111e767c26c25283eb50f2579651fe0",
+  "signer": "BDFyypNLd5eGdxSjtCUGasgjZm1MFU6WBAbpt1c6ncmc",
+  "article": "Sam_Lloyd",
+  "topic": "Sam Lloyd",
+  "threshold": 100,
+  "comparison": "above",
+  "epochDay": "2026-12-03",
+  "minViews": 20000,
+  "minBaselineDays": 3,
+  "createdAt": "2026-12-04T20:00:00.000Z",
+  "id": "6d3c2429804fbf8e8476187d387c922cd78d0934636630632a1c9e7c804202e8"
+}

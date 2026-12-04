@@ -318,6 +318,139 @@ function view(data: Uint8Array): DataView {
   return new DataView(data.buffer, data.byteOffset, data.byteLength);
 }
 
+export type SwapDirection =
+  | 'usdcToYes'
+  | 'usdcToNo'
+  | 'yesToUsdc'
+  | 'noToUsdc'
+  | 'yesToNo'
+  | 'noToYes';
+
+/** The protocol's fee account; 50 percent of every swap fee lands here. */
+export const PROTOCOL_DAO = '4qXyczAr5DuBVaHUwmZT5Xt6hgQ6RwqBYcFGtrv8QEph';
+
+/** The on-chain enum order, fixed by the program. */
+const SWAP_DIRECTION_INDEX: Record<SwapDirection, number> = {
+  usdcToYes: 0,
+  usdcToNo: 1,
+  yesToUsdc: 2,
+  noToUsdc: 3,
+  yesToNo: 4,
+  noToYes: 5,
+};
+
+const SWAP_DISCRIMINATOR = [248, 198, 158, 145, 225, 117, 135, 200];
+
+export interface SwapInput {
+  readonly market: PublicKey;
+  readonly direction: SwapDirection;
+  /** Amount in, in base units of the input token. */
+  readonly amountIn: bigint;
+  /** Floor on the output, in base units. Zero accepts any fill. */
+  readonly minOutput: bigint;
+  readonly collateralMint: PublicKey;
+  /** The market's authority, which receives half of the swap fee. */
+  readonly creatorAuthority: PublicKey;
+  readonly programId?: PublicKey;
+  readonly dao?: PublicKey;
+}
+
+/**
+ * Buys or sells YES or NO against a live market.
+ *
+ * The user's token accounts are the plain associated accounts, and the creator
+ * account is omitted when the swapper is the creator: the program rejects the
+ * duplicate otherwise. Only the fee account is fixed.
+ */
+export function swapIx(signer: PublicKey, input: SwapInput): TransactionInstruction {
+  if (input.amountIn <= 0n) throw new Error('swap amount must be greater than zero');
+  if (input.minOutput < 0n) throw new Error('minimum output cannot be negative');
+  const programId = input.programId ?? new PublicKey(PROGRAM_ID);
+  const dao = input.dao ?? new PublicKey(PROTOCOL_DAO);
+  const yesMint = yesMintPda(input.market, programId);
+  const noMint = noMintPda(input.market, programId);
+  const data = concat([
+    new Uint8Array(SWAP_DISCRIMINATOR),
+    new Uint8Array([SWAP_DIRECTION_INDEX[input.direction]]),
+    u64(input.amountIn),
+    u64(input.minOutput),
+  ]);
+  const keys = [
+    { pubkey: signer, isSigner: true, isWritable: true },
+    { pubkey: input.market, isSigner: false, isWritable: true },
+    { pubkey: input.collateralMint, isSigner: false, isWritable: false },
+    { pubkey: yesMint, isSigner: false, isWritable: true },
+    { pubkey: noMint, isSigner: false, isWritable: true },
+    { pubkey: marketVaultPda(input.market, programId), isSigner: false, isWritable: true },
+    { pubkey: userCollateralAta(input.collateralMint, signer), isSigner: false, isWritable: true },
+    { pubkey: userCollateralAta(yesMint, signer), isSigner: false, isWritable: true },
+    { pubkey: userCollateralAta(noMint, signer), isSigner: false, isWritable: true },
+    { pubkey: userCollateralAta(input.collateralMint, dao), isSigner: false, isWritable: true },
+  ];
+  if (!input.creatorAuthority.equals(signer)) {
+    keys.push({
+      pubkey: userCollateralAta(input.collateralMint, input.creatorAuthority),
+      isSigner: false,
+      isWritable: true,
+    });
+  }
+  keys.push({ pubkey: TOKEN_PROGRAM_ID, isSigner: false, isWritable: false });
+  return new TransactionInstruction({ programId, keys, data: data as unknown as Buffer });
+}
+
+/** One live market, as the page and the service need it. */
+export interface MarketRead {
+  readonly market: string;
+  readonly authority: string;
+  readonly marketId: string;
+  readonly collateralMint: string;
+  readonly yesMint: string;
+  readonly noMint: string;
+  readonly vault: string;
+  readonly endTs: number;
+  readonly lZero: string;
+  readonly reserveYes: string;
+  readonly reserveNo: string;
+  readonly resolved: boolean;
+  readonly winningSide: number;
+  readonly name: string;
+}
+
+const MARKET_DISCRIMINATOR = [219, 190, 213, 55, 0, 227, 198, 154];
+
+function u128(dv: DataView, offset: number): bigint {
+  const low = dv.getBigUint64(offset, true);
+  const high = dv.getBigUint64(offset + 8, true);
+  return (high << 64n) | low;
+}
+
+export function decodeMarket(address: string, data: Uint8Array): MarketRead | null {
+  if (data.length < 316) return null;
+  for (let i = 0; i < 8; i += 1) {
+    if (data[i] !== MARKET_DISCRIMINATOR[i]) return null;
+  }
+  const dv = view(data);
+  const key = (offset: number): string => new PublicKey(data.slice(offset, offset + 32)).toBase58();
+  const nameEnd = data.indexOf(0, 315);
+  const nameBytes = data.slice(315, nameEnd === -1 || nameEnd > 379 ? 379 : nameEnd);
+  return {
+    market: address,
+    authority: key(8),
+    marketId: dv.getBigUint64(40, true).toString(),
+    collateralMint: key(48),
+    yesMint: key(80),
+    noMint: key(112),
+    vault: key(144),
+    endTs: Number(dv.getBigInt64(184, true)),
+    lZero: u128(dv, 192).toString(),
+    reserveYes: u128(dv, 208).toString(),
+    reserveNo: u128(dv, 224).toString(),
+    resolved: data[312] === 1,
+    winningSide: data[313] ?? 0,
+    name: new TextDecoder().decode(nameBytes),
+  };
+}
+
 export function decodeBetVault(address: string, data: Uint8Array): VaultRead | null {
   if (data.length < 552) return null;
   for (let i = 0; i < 8; i += 1) {
