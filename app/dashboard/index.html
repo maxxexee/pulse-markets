@@ -213,18 +213,22 @@ a{color:inherit;text-decoration:none}
 .ok{display:grid;justify-items:center;gap:8px;padding:40px 24px 28px;text-align:center}
 .ok-i{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;margin-bottom:8px;background:rgba(255,255,255,.07);border:1px solid #2c2c2c;animation:pop .5s var(--ease)}
 @keyframes pop{from{transform:scale(.6);opacity:0}}
-/* positions: a position is a card with its own chart, so the list reads as a
-   portfolio and a click has somewhere to go that is not an explorer. */
-.pc{display:block;width:100%;text-align:left;padding:14px 12px 10px;margin:0 -12px 4px;border-radius:14px;border:1px solid transparent;transition:background .15s,border-color .15s,transform .12s var(--ease)}
-.pc:hover{background:var(--s2);border-color:#242424}
-.pc:active{transform:scale(.995)}
-.pc-h{display:flex;align-items:center;gap:12px}
-.pc .th{width:38px;height:38px;border-radius:9px}
-.pc-l{margin-top:7px;line-height:1.5}
-.pc-c{height:84px;margin-top:8px}
-.pc-hold{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:9px;padding:7px 10px;border-radius:9px;background:rgba(255,255,255,.03);border:1px solid #1f1f1f}
-.pc-hold .lbl{letter-spacing:.06em}
-.pc-hold .mono{font-size:12px}
+/* active positions: the row the marketing dashboard uses. Thumb, name and
+   tags, side pill, a visible attention line, then what is held and the clock.
+   A click opens the sheet where the position is closed. */
+.pos-hdr{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:4px 0 10px}
+.prow{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:11px 10px;border-bottom:1px solid var(--ln);border-radius:10px;transition:background .15s,transform .12s var(--ease)}
+.prow:last-child{border-bottom:0}
+.prow:hover{background:var(--s2)}
+.prow:active{transform:scale(.995)}
+.prow-th{width:44px;height:44px;border-radius:8px;flex-shrink:0}
+.prow-inf{flex:1;min-width:0}
+.prow-nm{font:18px/1.05 'Bebas Neue';letter-spacing:.05em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prow-tg{margin-top:3px;font:10px/1.4 'DM Mono';color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prow-sp{width:64px;height:26px;flex-shrink:0;fill:none;stroke-width:1.4;stroke-linejoin:round;stroke-linecap:round}
+.prow-rt{display:flex;flex-direction:column;align-items:flex-end;gap:3px;flex-shrink:0;text-align:right}
+.prow-v{font:12px/1.2 'DM Mono';white-space:nowrap}
+.prow-t{font:10px/1.2 'DM Mono';color:var(--mu);white-space:nowrap}
 /* position sheet */
 .pv{display:flex;align-items:center;gap:10px}
 .pv-big{font:44px/1 'Bebas Neue';letter-spacing:.02em}
@@ -245,8 +249,8 @@ a{color:inherit;text-decoration:none}
 .toast{position:fixed;left:50%;bottom:24px;z-index:300;transform:translate(-50%,16px);opacity:0;pointer-events:none;background:var(--s2);border:1px solid #333;border-radius:10px;padding:10px 18px;font-size:13px;white-space:nowrap;transition:opacity .25s,transform .35s var(--ease)}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 @media(min-width:768px){.ov{align-items:center}.sh{border-bottom:1px solid var(--ln);border-radius:20px;transform:translateY(16px) scale(.97);opacity:0;transition:transform .4s var(--ease),opacity .25s}.ov.open .sh{transform:none;opacity:1}}
-@media(min-width:960px){.g8{grid-column:span 8}.g4{grid-column:span 4}.dbody{grid-template-columns:1fr 340px;align-items:start}.rail{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));overflow:visible;margin:0;padding:0}.fc{flex:none}}
-@media(max-width:767px){.tb,.search{display:none}.bn{display:grid}.top{grid-template-columns:1fr auto;padding-inline:16px;gap:10px}.logo img{height:38px}.tnav{padding-inline:4px}.wrap{padding:16px}.big{font-size:56px}.sp{display:none}.toast{bottom:calc(76px + env(safe-area-inset-bottom))}.hero,.dh{padding:20px 16px}}
+@media(min-width:960px){.g8{grid-column:span 8}.g4{grid-column:span 4}.dbody{grid-template-columns:1fr 340px;align-items:start}.rail{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));overflow:visible;margin:0;padding:0}.fc{flex:none}.prow-sp{width:132px;height:34px}}
+@media(max-width:767px){.tb,.search{display:none}.bn{display:grid}.top{grid-template-columns:1fr auto;padding-inline:16px;gap:10px}.logo img{height:38px}.tnav{padding-inline:4px}.wrap{padding:16px}.big{font-size:56px}.sp{display:none}.prow{gap:9px;padding:10px 2px}.prow-sp{width:46px;height:24px}.prow-nm{font-size:17px}.toast{bottom:calc(76px + env(safe-area-inset-bottom))}.hero,.dh{padding:20px 16px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 </head>
@@ -285,7 +289,10 @@ a{color:inherit;text-decoration:none}
           <div class="balrow"><span class="chip mu" data-plc></span><span class="mu mono" data-plc-date></span></div>
           <canvas class="cv" id="pc" role="img" aria-label="PULSE attention index across published epochs"></canvas>
           <div class="axis mu"><span>First day</span><span>Latest</span></div></div>
-        <div class="c g8 eq"><div class="ch"><h2 class="lbl">Open positions</h2><span style="display:flex;align-items:center;gap:10px"><span class="cnt" id="pcount"></span><button class="btn glass sm" data-open="cr">Create pulse</button></span></div><p class="mu" style="padding:0 20px 12px">Your stake picks a side. The other side can join for one minute, then everyone's stakes set the price and the day's signed snapshot decides who wins.</p><div id="plist" class="list"></div></div>
+        <div class="g8">
+          <div class="pos-hdr"><h2 class="lbl">Active positions</h2><span style="display:flex;align-items:center;gap:10px"><span class="cnt" id="pcount"></span><button class="btn glass sm" data-open="cr">Create pulse</button></span></div>
+          <p class="mu" style="margin-bottom:2px">Your stake picks a side. The other side can join for one minute, then everyone's stakes set the price and the day's signed snapshot decides who wins.</p>
+          <div id="plist"></div></div>
         <div class="c g4 eq"><div class="ch"><h2 class="lbl">Trending now</h2><a class="mu" href="#/trending">View all</a></div><div id="mini" class="list"></div></div>
       </div></div>
     </section>
@@ -497,28 +504,36 @@ async function refreshHold(vault,market){
 const SERIES=new Map();
 const tEntry=n=>GSEARCH.find(x=>x.n.toLowerCase()===String(n).toLowerCase())||null;
 const tSeries=n=>{const g=tEntry(n);if(!g)return null;const p=lineFor(g);return p&&p.length>1?p:null};
-// A position is a card, not a link to an explorer: the chart sits in the card
-// and a click opens the sheet where the position can be closed.
+// The phase in the row is short enough to sit beside the name; the full sentence
+// it stands for is in the sheet, where the position is closed.
+const SHORT={unread:'UNREAD',staking:'LIVE','below-minimum':'NO MARKET','ready-to-launch':'QUEUED',trading:'OPEN','awaiting-resolution':'CLOSED',settled:'SETTLED',voided:'VOIDED'};
+const initialsOf=n=>n.split(/\s+/).map(w=>w[0]||'').join('').slice(0,2).toUpperCase();
+const sparkPts=h=>{const mx=Math.max(...h),mn=Math.min(...h);
+ return h.map((v,i)=>(i/(h.length-1)*100).toFixed(1)+','+(24-(v-mn)/(mx-mn||1)*20).toFixed(1)).join(' ')};
+function posLine(p,ph,s){
+ if(!s)return p.error||'Reading this vault from devnet…';
+ if(ph==='staking')return `Open for <span data-end="${s.commitEndTs*1000}">${clock(s.commitEndTs*1000)}</span> more · ${s.commitCount} stake${s.commitCount===1?'':'s'}`;
+ // A closed pulse under its minimum can never open, and saying it is waiting
+ // for a launch it will never get is what leaves the reader asking why.
+ if(ph==='below-minimum')return `Only ${usd(vaultTotal(s))} was staked, and a pulse needs ${usd(units(s.minTotal,vdec(s)))} to open. It cannot open. The stakes come back when the pulse is voided.`;
+ if(ph==='ready-to-launch')return s.authority===WALLET?'Staked and closed. Opening the market now.':'Staked and closed. The account that opened this pulse opens the market.';
+ if(ph==='trading')return `Open at ${(s.priceBps/100).toFixed(2)} · <span data-end="${s.marketEndTs*1000}">${clock(s.marketEndTs*1000)}</span> left`;
+ if(ph==='settled')return `Settled ${s.winningSide===1?'yes':s.winningSide===2?'no':'no side'} · ${amt(s.payoutPool,vdec(s))} paid`;
+ if(ph==='voided')return 'Voided · every stake refundable';
+ return 'Waiting for the signed snapshot.'}
+// A position is a row, not a link to an explorer: the attention line stays in
+// the row and a click opens the sheet where the position can be sold.
 const posRow=p=>{const ph=phaseOfDoc(p),s=p.state,h=HOLD.get(p.vault),held=heldLine(h),g=tEntry(p.topic),series=tSeries(p.topic),pic=g&&g.img&&!g.noimg?g.img:null;SERIES.set(p.vault,series);
  const meta=[p.side?p.side.toUpperCase():'',p.amount?usd(p.amount)+' in':'',s?'pot '+amt(s.stakeTotal,vdec(s)):p.epochDay].filter(Boolean).join(' · ');
- const line=!s?(p.error||'Reading this vault from devnet…'):
-  ph==='staking'?`Open for <span data-end="${s.commitEndTs*1000}">${clock(s.commitEndTs*1000)}</span> more · ${s.commitCount} stake${s.commitCount===1?'':'s'}`:
-  // A closed pulse under its minimum can never open, and saying it is waiting
-  // for a launch it will never get is what leaves the reader asking why.
-  ph==='below-minimum'?`Only ${usd(vaultTotal(s))} was staked, and a pulse needs ${usd(units(s.minTotal,vdec(s)))} to open. It cannot open. The stakes come back when the pulse is voided.`:
-  ph==='ready-to-launch'?(s.authority===WALLET?'Staked and closed. Opening the market now.':'Staked and closed. The account that opened this pulse opens the market.'):
-  ph==='trading'?`Open at ${(s.priceBps/100).toFixed(2)} · <span data-end="${s.marketEndTs*1000}">${clock(s.marketEndTs*1000)}</span> left`:
-  ph==='settled'?`Settled ${s.winningSide===1?'yes':s.winningSide===2?'no':'no side'} · ${amt(s.payoutPool,vdec(s))} paid`:
-  ph==='voided'?'Voided · every stake refundable':
-  'Waiting for the signed snapshot.';
- return `<button class="pc" data-pos="${esc(p.vault)}"><div class="pc-h"><div class="ph th ${pic?'':'n'}" style="--img:${pic?'url('+pic+')':'none'}"><b style="font-size:14px">${esc(p.topic.split(/\s+/).map(w=>w[0]||'').join('').slice(0,2).toUpperCase())}</b></div>
-  <div class="ri"><div class="rn bb">${esc(p.topic)}</div><div class="mu">${meta}</div></div>
-  <span class="pill ${ph==='unread'?'mu':livePhase(ph)?'ride':'fade'}">${esc(PHASE[ph]||ph)}</span></div>
- <div class="mu pc-l">${line}</div>
- ${held?`<div class="pc-hold"><span class="lbl">You hold</span><span class="mono">${esc(held)}</span></div>`:''}
- ${series?`<div class="split mu" style="margin-top:10px"><span class="lbl">Attention</span><span>Wikipedia views · ${series.length} days</span></div><canvas class="cv pc-c" data-pos-chart="${esc(p.vault)}" role="img" aria-label="Wikipedia views for ${esc(p.topic)} over ${series.length} days"></canvas>`:''}</button>`};
-function drawPosCharts(){$$('#plist canvas[data-pos-chart]').forEach(cv=>{const p=SERIES.get(cv.dataset.posChart);
- if(!p||p.length<2)return;cv._p=p;chart(cv,p)})}
+ const end=ph==='trading'?s.marketEndTs:ph==='staking'?s.commitEndTs:null;
+ const value=held||(p.amount?usd(p.amount):'no stake');
+ return `<button class="prow" data-pos="${esc(p.vault)}" aria-label="${esc(p.topic)}, ${esc(PHASE[ph]||ph)}">
+  <div class="ph prow-th ${pic?'':'n'}" style="--img:${pic?'url('+pic+')':'none'}"><b style="font-size:15px">${esc(initialsOf(p.topic))}</b></div>
+  <div class="prow-inf"><div class="prow-nm">${esc(p.topic)}</div><div class="prow-tg">${esc(meta)}</div></div>
+  <span class="pill ${ph==='unread'?'mu':livePhase(ph)?'ride':'fade'}">${esc(SHORT[ph]||ph)}</span>
+  ${series?`<svg class="prow-sp" viewBox="0 0 100 26" preserveAspectRatio="none" role="img" aria-label="Wikipedia views for ${esc(p.topic)} over ${series.length} days"><polyline points="${sparkPts(series)}" vector-effect="non-scaling-stroke" stroke="${series[series.length-1]>=series[0]?'var(--up)':'var(--dn)'}"/></svg>`:''}
+  <div class="prow-rt"><div class="prow-v">${esc(value)}</div><div class="prow-t">${end?clock(end*1000):(SHORT[ph]||ph).toLowerCase()}</div></div>
+ </button>`};
 const histRow=p=>{const r=pnlOf(p),s=p.state,ph=phaseOfDoc(p);
  const label=r?(r.won?'WON':'LOST'):ph==='settled'?'SETTLED':ph==='voided'?'VOIDED':ph==='staking'?'STAKING':'OPEN';
  return `<a class="row" href="https://solscan.io/account/${esc(p.vault)}?cluster=devnet" target="_blank" rel="noopener"><div class="ri"><div class="rn bb">${esc(p.topic)}</div><div class="mu">${[p.side?p.side.toUpperCase():'',p.amount?usd(p.amount):'',esc(p.epochDay)].filter(Boolean).join(' · ')}</div></div><div class="rp"><div class="mono ${r?(r.pnl>=0?'up':'dn'):'mu'}">${r?signedMoney(r.pnl):label}</div><div class="mono mu">${r?label:(s?'':'UNREAD')}</div></div></a>`};
@@ -531,7 +546,7 @@ function renderActivity(rows){const el=$('#act-list');if(!el)return;
 function renderPositions(){const all=positions(),closed=all.filter(p=>['settled','voided'].includes(phaseOfDoc(p))),open=all.filter(p=>!closed.includes(p));
  $('#plist').innerHTML=open.length?open.map(posRow).join(''):'<div class="empty">No open positions. Ride or fade a pulse to open one.</div>';
  $('#pcount').textContent=open.length?open.length+' open':'none open';
- drawPosCharts();void loadHoldings();
+ void loadHoldings();
  renderActivity([...closed,...open]);
  const vl=$('#vlist');if(!vl)return;
  vl.innerHTML=VS.length?VS.map(vRow).join(''):'<div class="empty">No vault state published yet. Run the resolver vault-state command to write one.</div>';
@@ -755,7 +770,6 @@ function route(){const[a,b]=location.hash.slice(2).split('/');let s='dash',i=0;
  if(s!=='detail'&&s!=='market'&&s!=='trend')parent=i;
  $$('.scr').forEach(e=>e.classList.toggle('on',e.id===s));$('#'+s).scrollTop=0;
  if(s==='feed')drawSparks();
- if(s==='dash')drawPosCharts();
  [$('#nav'),$('#bnav')].forEach(n=>{n.style.setProperty('--i',i);$$('a',n).forEach(l=>l.classList.toggle('on',+l.dataset.i===i))});
 }
 addEventListener('hashchange',route);
@@ -1114,6 +1128,7 @@ function renderPos(){
  $('#pos-body').innerHTML=`
  <div class="pv"><div class="pv-big">${held||(market?(h?'No tokens':'Reading'):p.amount?usd(p.amount):'No position')}</div>${p.side?`<span class="pv-side ${esc(p.side)}">${esc(p.side.toUpperCase())}</span>`:''}</div>
  <div class="mu" style="margin-top:6px">${held?'Your token balance, which is what a sale returns to the wallet.':market?'You hold no YES or NO on this market. Buy from the pulse to open a position.':p.amount?'Your stake in this pulse.':'No position has been read from devnet yet.'}</div>
+ ${s?`<p class="mu" style="margin-top:8px">${posLine(p,ph,s)}</p>`:''}
  ${series?`<div class="pos-chart"><div class="split mu"><span class="lbl">Attention</span><span>Wikipedia views · ${series.length} days</span></div><canvas class="cv sm" id="pos-chart" role="img" aria-label="Wikipedia views for ${esc(p.topic)} over ${series.length} days"></canvas></div>`:''}
  ${rows}${action}
  <p class="mu" id="pos-note" role="status" aria-live="polite" hidden style="margin-top:12px"></p>`;
