@@ -1,8 +1,8 @@
 {
   "trends": {
     "schema": "pulse-trends/1",
-    "epochDay": "2026-12-02",
-    "generatedAt": "2026-12-03T09:03:04.435Z",
+    "epochDay": "2026-12-03",
+    "generatedAt": "2026-12-04T14:55:20.360Z",
     "method": "wikipedia-top-v1",
     "definitionId": "discovery-v1",
     "definitionSha256": "e250e2deca5505f8d4bdc2ca36a8cc567111e767c26c25283eb50f2579651fe0",
@@ -24,103 +24,103 @@
     },
     "entries": [
       {
-        "article": "Warren_Buffett",
-        "topic": "Warren Buffett",
-        "views": 1903088,
-        "baseline": 52973,
+        "article": "Sam_Lloyd",
+        "topic": "Sam Lloyd",
+        "views": 62601,
+        "baseline": 2068,
         "baselineDays": 7,
-        "momentum": 3492.6,
+        "momentum": 2926.9,
         "sources": [
           {
-            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Warren_Buffett/daily/20261125/20261202",
-            "retrievedAt": "2026-12-03T09:02:58.502Z",
-            "payloadSha256": "84f17e6000f03fc9d99f17bd0cd6ab8bbfaafdef7438704d1a048f800edf2a3b"
+            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Sam_Lloyd/daily/20261126/20261203",
+            "retrievedAt": "2026-12-04T14:55:13.600Z",
+            "payloadSha256": "b785a7356fec278e54ad189e89e8cb9ec225233ca56e674a5bfa054b5e3ad5c9"
           }
         ]
       },
       {
-        "article": "Charlie_Munger",
-        "topic": "Charlie Munger",
-        "views": 91378,
-        "baseline": 2677,
+        "article": "Chi_McBride",
+        "topic": "Chi McBride",
+        "views": 351483,
+        "baseline": 15031,
         "baselineDays": 7,
-        "momentum": 3313.8,
+        "momentum": 2238.3,
         "sources": [
           {
-            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Charlie_Munger/daily/20261125/20261202",
-            "retrievedAt": "2026-12-03T09:02:58.502Z",
-            "payloadSha256": "e0733fdd607f5d2cddae0becdd1d87240c8e84d682e1ba8071f0c759361f1c07"
+            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Chi_McBride/daily/20261126/20261203",
+            "retrievedAt": "2026-12-04T14:55:13.600Z",
+            "payloadSha256": "34640ab6f27cc53d0b38258b7f90bf18af8405a35e2d329abfb49bc162a99154"
           }
         ]
       },
       {
-        "article": "Berkshire_Hathaway",
-        "topic": "Berkshire Hathaway",
-        "views": 184857,
-        "baseline": 5802,
+        "article": "Ricky_Hatton",
+        "topic": "Ricky Hatton",
+        "views": 68842,
+        "baseline": 3101,
         "baselineDays": 7,
-        "momentum": 3085.9,
+        "momentum": 2119.8,
         "sources": [
           {
-            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Berkshire_Hathaway/daily/20261125/20261202",
-            "retrievedAt": "2026-12-03T09:02:58.502Z",
-            "payloadSha256": "5e9e0801e081f0ece72f9d4fba1e0187dc15158c2e299ffaae765a1dee562f4e"
+            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Ricky_Hatton/daily/20261126/20261203",
+            "retrievedAt": "2026-12-04T14:55:13.600Z",
+            "payloadSha256": "f0e607c28ef539caea20dbac6283f5ed506650b0e3bf048152e9184541d52a79"
           }
         ]
       },
       {
-        "article": "Patricia_Haines",
-        "topic": "Patricia Haines",
-        "views": 228938,
-        "baseline": 31539,
+        "article": "John_Kennedy_(Louisiana_politician)",
+        "topic": "John Kennedy (Louisiana politician)",
+        "views": 60075,
+        "baseline": 3942,
         "baselineDays": 7,
-        "momentum": 625.9,
+        "momentum": 1423.8,
         "sources": [
           {
-            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Patricia_Haines/daily/20261125/20261202",
-            "retrievedAt": "2026-12-03T09:02:58.502Z",
-            "payloadSha256": "2f408ae07892715fe69f0545d0eb72ab862a3bf776e77b00b4f3093f6359bb5a"
+            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/John_Kennedy_(Louisiana_politician)/daily/20261126/20261203",
+            "retrievedAt": "2026-12-04T14:55:13.600Z",
+            "payloadSha256": "c135c0beacec5d70326d603bfaca27308bf971932d035f65a2152ba863d1f808"
           }
         ]
       },
       {
-        "article": "John_Wayne",
-        "topic": "John Wayne",
-        "views": 83731,
-        "baseline": 13195,
+        "article": "David_Jason",
+        "topic": "David Jason",
+        "views": 82683,
+        "baseline": 7377,
         "baselineDays": 7,
-        "momentum": 534.6,
+        "momentum": 1020.8,
         "sources": [
           {
-            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/John_Wayne/daily/20261125/20261202",
-            "retrievedAt": "2026-12-03T09:02:58.502Z",
-            "payloadSha256": "9a4d8bafff1e606d42f43152605022bca5e7fafa0653635d36822a99422e2346"
+            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/David_Jason/daily/20261126/20261203",
+            "retrievedAt": "2026-12-04T14:55:13.600Z",
+            "payloadSha256": "64e224d593023a6ce5c2f5a569195cdbc91c9851f5fbf307a255f8480dd8b8bb"
           }
         ]
       },
       {
-        "article": "The_Great_Escaper",
-        "topic": "The Great Escaper",
-        "views": 72264,
-        "baseline": 12561,
+        "article": "Lisa_Bonet",
+        "topic": "Lisa Bonet",
+        "views": 62118,
+        "baseline": 5580,
         "baselineDays": 7,
-        "momentum": 475.3,
+        "momentum": 1013.2,
         "sources": [
           {
-            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/The_Great_Escaper/daily/20261125/20261202",
-            "retrievedAt": "2026-12-03T09:02:58.502Z",
-            "payloadSha256": "e16bec38c7b58ed66661c2b9b8f3a6bc6242d1d33539ab29bdce1abf836d3e72"
+            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Lisa_Bonet/daily/20261126/20261203",
+            "retrievedAt": "2026-12-04T14:55:13.600Z",
+            "payloadSha256": "69354fe251528d4b67245c6c8fbfe0c631d5e59b542a13cc1f3e5c3faad02ee8"
           }
         ]
       }
     ],
-    "prevDigest": "b4fbcb688966e82765c63aeda7ed2a8210d7dd77bc1075e3925055c9f74633b8"
+    "prevDigest": "ab0fddb2529b62a973dd217b66baa702e09a110b92ab344151740a4827d440c5"
   },
   "attestation": {
     "alg": "ed25519",
     "publicKey": "BDFyypNLd5eGdxSjtCUGasgjZm1MFU6WBAbpt1c6ncmc",
-    "signature": "KbWBTjRaLES5OuS7cq3QkxpL8TE27e6IqU6KNrNFNp2iMS2lW5xGGv6aZtLoGAsv4x08AZY0Ok/ZwKMwE4wTCA==",
-    "payloadSha256": "ab0fddb2529b62a973dd217b66baa702e09a110b92ab344151740a4827d440c5",
+    "signature": "r3v31GGcOZnOgzoA7PA1P+i5jJys4e0EQOS+oyuHW3DtD7e6XB+9yJaPNJb9FFxRI+xbZ8U1etiRvgyiVfUtAw==",
+    "payloadSha256": "1c56887115dc024ce73e56890ed50ab21ad187964a9f758d2d0ab2965828e8cd",
     "canonicalization": "json-sorted-keys-v1"
   }
 }

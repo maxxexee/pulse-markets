@@ -1,0 +1,485 @@
+{
+  "day": "2026-12-03",
+  "generatedAt": "2026-12-04T14:55:13.600Z",
+  "method": "wikipedia-top-v1",
+  "settings": {
+    "candidateLimit": 24,
+    "baselineWindowDays": 7,
+    "minBaselineDays": 3,
+    "minBaselineViews": 1000,
+    "minViews": 20000,
+    "minMomentum": 100,
+    "maxResults": 6,
+    "excludedTopicPrefixes": [
+      "List_of_",
+      "Lists_of_",
+      "Deaths_in_",
+      "Timeline_of_",
+      "Index_of_"
+    ]
+  },
+  "contextModel": "google/gemini-2.5-flash-lite",
+  "entries": [
+    {
+      "article": "Sam_Lloyd",
+      "topic": "Sam Lloyd",
+      "views": 62601,
+      "baseline": 2068,
+      "baselineDays": 7,
+      "momentum": 2926.9,
+      "history": [
+        {
+          "day": "2026-11-26",
+          "value": 816
+        },
+        {
+          "day": "2026-11-27",
+          "value": 740
+        },
+        {
+          "day": "2026-11-28",
+          "value": 794
+        },
+        {
+          "day": "2026-11-29",
+          "value": 776
+        },
+        {
+          "day": "2026-11-30",
+          "value": 3300
+        },
+        {
+          "day": "2026-12-01",
+          "value": 4282
+        },
+        {
+          "day": "2026-12-02",
+          "value": 3769
+        },
+        {
+          "day": "2026-12-03",
+          "value": 62601
+        }
+      ],
+      "link": "https://en.wikipedia.org/wiki/Sam_Lloyd",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Sam_Lloyd_at_WonderCon_2009.JPG/330px-Sam_Lloyd_at_WonderCon_2009.JPG",
+      "sources": [
+        {
+          "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Sam_Lloyd/daily/20261126/20261203",
+          "retrievedAt": "2026-12-04T14:55:13.600Z",
+          "payloadSha256": "b785a7356fec278e54ad189e89e8cb9ec225233ca56e674a5bfa054b5e3ad5c9"
+        }
+      ],
+      "context": {
+        "text": "Sam Lloyd was an actor and singer known for playing lawyer Ted Buckland on the television series *Scrubs*.",
+        "model": "google/gemini-2.5-flash-lite",
+        "promptVersion": "trend-context-v1",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Sam_Lloyd"
+      }
+    },
+    {
+      "article": "Chi_McBride",
+      "topic": "Chi McBride",
+      "views": 351483,
+      "baseline": 15031,
+      "baselineDays": 7,
+      "momentum": 2238.3,
+      "history": [
+        {
+          "day": "2026-11-26",
+          "value": 652
+        },
+        {
+          "day": "2026-11-27",
+          "value": 709
+        },
+        {
+          "day": "2026-11-28",
+          "value": 794
+        },
+        {
+          "day": "2026-11-29",
+          "value": 997
+        },
+        {
+          "day": "2026-11-30",
+          "value": 783
+        },
+        {
+          "day": "2026-12-01",
+          "value": 912
+        },
+        {
+          "day": "2026-12-02",
+          "value": 100372
+        },
+        {
+          "day": "2026-12-03",
+          "value": 351483
+        }
+      ],
+      "link": "https://en.wikipedia.org/wiki/Chi_McBride",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Chi_McBride_2.jpg/330px-Chi_McBride_2.jpg",
+      "sources": [
+        {
+          "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Chi_McBride/daily/20261126/20261203",
+          "retrievedAt": "2026-12-04T14:55:13.600Z",
+          "payloadSha256": "34640ab6f27cc53d0b38258b7f90bf18af8405a35e2d329abfb49bc162a99154"
+        }
+      ],
+      "context": {
+        "text": "Chi McBride is an American actor known for his roles in films and television.",
+        "model": "google/gemini-2.5-flash-lite",
+        "promptVersion": "trend-context-v1",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Chi_McBride"
+      }
+    },
+    {
+      "article": "Ricky_Hatton",
+      "topic": "Ricky Hatton",
+      "views": 68842,
+      "baseline": 3101,
+      "baselineDays": 7,
+      "momentum": 2119.8,
+      "history": [
+        {
+          "day": "2026-11-26",
+          "value": 1463
+        },
+        {
+          "day": "2026-11-27",
+          "value": 2957
+        },
+        {
+          "day": "2026-11-28",
+          "value": 2587
+        },
+        {
+          "day": "2026-11-29",
+          "value": 2272
+        },
+        {
+          "day": "2026-11-30",
+          "value": 5768
+        },
+        {
+          "day": "2026-12-01",
+          "value": 4357
+        },
+        {
+          "day": "2026-12-02",
+          "value": 2305
+        },
+        {
+          "day": "2026-12-03",
+          "value": 68842
+        }
+      ],
+      "link": "https://en.wikipedia.org/wiki/Ricky_Hatton",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Ricky_Hatton_2009.jpg/330px-Ricky_Hatton_2009.jpg",
+      "sources": [
+        {
+          "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Ricky_Hatton/daily/20261126/20261203",
+          "retrievedAt": "2026-12-04T14:55:13.600Z",
+          "payloadSha256": "f0e607c28ef539caea20dbac6283f5ed506650b0e3bf048152e9184541d52a79"
+        }
+      ],
+      "context": {
+        "text": "Ricky Hatton is a former British professional boxer known for holding multiple world championships.",
+        "model": "google/gemini-2.5-flash-lite",
+        "promptVersion": "trend-context-v1",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Ricky_Hatton"
+      }
+    },
+    {
+      "article": "John_Kennedy_(Louisiana_politician)",
+      "topic": "John Kennedy (Louisiana politician)",
+      "views": 60075,
+      "baseline": 3942,
+      "baselineDays": 7,
+      "momentum": 1423.8,
+      "history": [
+        {
+          "day": "2026-11-26",
+          "value": 4182
+        },
+        {
+          "day": "2026-11-27",
+          "value": 3955
+        },
+        {
+          "day": "2026-11-28",
+          "value": 4046
+        },
+        {
+          "day": "2026-11-29",
+          "value": 2949
+        },
+        {
+          "day": "2026-11-30",
+          "value": 2687
+        },
+        {
+          "day": "2026-12-01",
+          "value": 3783
+        },
+        {
+          "day": "2026-12-02",
+          "value": 5995
+        },
+        {
+          "day": "2026-12-03",
+          "value": 60075
+        }
+      ],
+      "link": "https://en.wikipedia.org/wiki/John_Kennedy_(Louisiana_politician)",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/John_N._Kennedy_official_portrait.jpg/330px-John_N._Kennedy_official_portrait.jpg",
+      "sources": [
+        {
+          "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/John_Kennedy_(Louisiana_politician)/daily/20261126/20261203",
+          "retrievedAt": "2026-12-04T14:55:13.600Z",
+          "payloadSha256": "c135c0beacec5d70326d603bfaca27308bf971932d035f65a2152ba863d1f808"
+        }
+      ],
+      "context": {
+        "text": "John Kennedy is a Republican politician and attorney who currently serves as a United States senator from Louisiana.",
+        "model": "google/gemini-2.5-flash-lite",
+        "promptVersion": "trend-context-v1",
+        "sourceUrl": "https://en.wikipedia.org/wiki/John_Kennedy_(Louisiana_politician)"
+      }
+    },
+    {
+      "article": "David_Jason",
+      "topic": "David Jason",
+      "views": 82683,
+      "baseline": 7377,
+      "baselineDays": 7,
+      "momentum": 1020.8,
+      "history": [
+        {
+          "day": "2026-11-26",
+          "value": 2036
+        },
+        {
+          "day": "2026-11-27",
+          "value": 2096
+        },
+        {
+          "day": "2026-11-28",
+          "value": 2447
+        },
+        {
+          "day": "2026-11-29",
+          "value": 3003
+        },
+        {
+          "day": "2026-11-30",
+          "value": 11557
+        },
+        {
+          "day": "2026-12-01",
+          "value": 15352
+        },
+        {
+          "day": "2026-12-02",
+          "value": 15147
+        },
+        {
+          "day": "2026-12-03",
+          "value": 82683
+        }
+      ],
+      "link": "https://en.wikipedia.org/wiki/David_Jason",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/10/David_Jason_millies_%28cropped%29.jpg",
+      "sources": [
+        {
+          "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/David_Jason/daily/20261126/20261203",
+          "retrievedAt": "2026-12-04T14:55:13.600Z",
+          "payloadSha256": "64e224d593023a6ce5c2f5a569195cdbc91c9851f5fbf307a255f8480dd8b8bb"
+        }
+      ],
+      "context": {
+        "text": "David Jason is a British actor known for his roles as Del Boy Trotter, DI Jack Frost, and Granville.",
+        "model": "google/gemini-2.5-flash-lite",
+        "promptVersion": "trend-context-v1",
+        "sourceUrl": "https://en.wikipedia.org/wiki/David_Jason"
+      }
+    },
+    {
+      "article": "Lisa_Bonet",
+      "topic": "Lisa Bonet",
+      "views": 62118,
+      "baseline": 5580,
+      "baselineDays": 7,
+      "momentum": 1013.2,
+      "history": [
+        {
+          "day": "2026-11-26",
+          "value": 4508
+        },
+        {
+          "day": "2026-11-27",
+          "value": 4392
+        },
+        {
+          "day": "2026-11-28",
+          "value": 5889
+        },
+        {
+          "day": "2026-11-29",
+          "value": 6576
+        },
+        {
+          "day": "2026-11-30",
+          "value": 5372
+        },
+        {
+          "day": "2026-12-01",
+          "value": 5019
+        },
+        {
+          "day": "2026-12-02",
+          "value": 7306
+        },
+        {
+          "day": "2026-12-03",
+          "value": 62118
+        }
+      ],
+      "link": "https://en.wikipedia.org/wiki/Lisa_Bonet",
+      "imageUrl": null,
+      "sources": [
+        {
+          "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Lisa_Bonet/daily/20261126/20261203",
+          "retrievedAt": "2026-12-04T14:55:13.600Z",
+          "payloadSha256": "69354fe251528d4b67245c6c8fbfe0c631d5e59b542a13cc1f3e5c3faad02ee8"
+        }
+      ],
+      "context": {
+        "text": "Lisa Bonet is an American actress known for her role as Denise Huxtable on *The Cosby Show*.",
+        "model": "google/gemini-2.5-flash-lite",
+        "promptVersion": "trend-context-v1",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Lisa_Bonet"
+      }
+    }
+  ],
+  "rejected": [
+    {
+      "article": "Warren_Buffett",
+      "topic": "Warren Buffett",
+      "reason": "momentum-below-floor",
+      "views": 468121,
+      "baseline": 324177,
+      "baselineDays": 7,
+      "momentum": 44.4
+    },
+    {
+      "article": "Michael_Caine",
+      "topic": "Michael Caine",
+      "reason": "momentum-below-floor",
+      "views": 392694,
+      "baseline": 532993,
+      "baselineDays": 7,
+      "momentum": -26.3
+    },
+    {
+      "article": "Prairie_madness",
+      "topic": "Prairie madness",
+      "reason": "baseline-below-floor",
+      "views": 352365,
+      "baseline": 167,
+      "baselineDays": 7,
+      "momentum": 211077.7
+    },
+    {
+      "article": "Shakira_Caine",
+      "topic": "Shakira Caine",
+      "reason": "momentum-below-floor",
+      "views": 170634,
+      "baseline": 113355,
+      "baselineDays": 7,
+      "momentum": 50.5
+    },
+    {
+      "article": ".xxx",
+      "topic": ".xxx",
+      "reason": "momentum-below-floor",
+      "views": 165671,
+      "baseline": 221766,
+      "baselineDays": 7,
+      "momentum": -25.3
+    },
+    {
+      "article": "Michael_Caine_filmography",
+      "topic": "Michael Caine filmography",
+      "reason": "momentum-below-floor",
+      "views": 77780,
+      "baseline": 115628,
+      "baselineDays": 7,
+      "momentum": -32.7
+    },
+    {
+      "article": "Susan_Buffett",
+      "topic": "Susan Buffett",
+      "reason": "momentum-below-floor",
+      "views": 74425,
+      "baseline": 39675,
+      "baselineDays": 7,
+      "momentum": 87.6
+    },
+    {
+      "article": "Ansel_Adams",
+      "topic": "Ansel Adams",
+      "reason": "momentum-below-floor",
+      "views": 69343,
+      "baseline": 90759,
+      "baselineDays": 7,
+      "momentum": -23.6
+    },
+    {
+      "article": "Elizabeth_Holmes",
+      "topic": "Elizabeth Holmes",
+      "reason": "momentum-below-floor",
+      "views": 66819,
+      "baseline": 111880,
+      "baselineDays": 7,
+      "momentum": -40.3
+    },
+    {
+      "article": "You_Can_See_Everything",
+      "topic": "You Can See Everything",
+      "reason": "momentum-below-floor",
+      "views": 62906,
+      "baseline": 95264,
+      "baselineDays": 7,
+      "momentum": -34
+    },
+    {
+      "article": "Grand_Theft_Auto_VI",
+      "topic": "Grand Theft Auto VI",
+      "reason": "momentum-below-floor",
+      "views": 61793,
+      "baseline": 95609,
+      "baselineDays": 7,
+      "momentum": -35.4
+    },
+    {
+      "article": "Patricia_Haines",
+      "topic": "Patricia Haines",
+      "reason": "momentum-below-floor",
+      "views": 60536,
+      "baseline": 64189,
+      "baselineDays": 7,
+      "momentum": -5.7
+    },
+    {
+      "article": "Mariella_Frostrup",
+      "topic": "Mariella Frostrup",
+      "reason": "momentum-below-floor",
+      "views": 54386,
+      "baseline": 33329,
+      "baselineDays": 7,
+      "momentum": 63.2
+    }
+  ]
+}
