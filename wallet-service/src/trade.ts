@@ -40,6 +40,21 @@ function buys(directionValue: SwapDirection): boolean {
   return directionValue.startsWith('usdcTo');
 }
 
+/** The account's YES and NO tokens for a market, so the page can offer a sell. */
+export async function tokens(
+  deps: HandlerDeps,
+  request: Request,
+  userId: string,
+  cors: Record<string, string>,
+): Promise<Response> {
+  const marketAddress = address(new URL(request.url).searchParams.get('market'), 'market');
+  const market = await deps.chain.readMarket(marketAddress);
+  if (market === null) throw new RequestError(404, 'market not found');
+  const wallet = await provision(deps, userId);
+  const balances = await deps.chain.tokenBalances(new PublicKey(wallet.address), marketAddress);
+  return json(200, { market: marketAddress.toBase58(), ...balances }, cors);
+}
+
 /** The live market as the page reads it: no token, no signing. */
 export async function marketView(
   deps: HandlerDeps,

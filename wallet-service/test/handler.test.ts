@@ -170,6 +170,10 @@ class FakeChain implements Chain {
     return this.listed;
   }
 
+  async tokenBalances(): Promise<{ yes: number; no: number }> {
+    return { yes: 1.5, no: 0 };
+  }
+
   async swap(
     _wallet: Keypair,
     _market: PublicKey,
@@ -404,6 +408,18 @@ test('a buy is signed for the token holder with the amount in base units', async
   assert.deepEqual(chain.swaps, [
     { direction: 'usdcToYes', amount: 5_000_000n, minOutput: 0n },
   ]);
+});
+
+test('the token balances are read for the signed-in wallet', async () => {
+  const { handler, chain } = harness();
+  chain.listed = market();
+  const response = await handler.fetch(
+    request(`/wallet/tokens?market=${market().market}`),
+  );
+  assert.equal(response.status, 200);
+  const body = (await response.json()) as { yes: number; no: number };
+  assert.equal(body.yes, 1.5);
+  assert.equal(body.no, 0);
 });
 
 test('a market that has ended is refused before signing', async () => {

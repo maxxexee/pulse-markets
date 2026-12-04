@@ -19,7 +19,7 @@ import {
   type HandlerDeps,
   type WalletAccounts,
 } from './routes.ts';
-import { marketView, swap } from './trade.ts';
+import { marketView, swap, tokens } from './trade.ts';
 
 export type { HandlerDeps, WalletAccounts };
 
@@ -58,6 +58,9 @@ async function route(
   }
   if (request.method === 'GET' && path === '/market') {
     return await marketView(deps, request, cors);
+  }
+  if (request.method === 'GET' && path === '/wallet/tokens') {
+    return await tokens(deps, request, await account(deps, request), cors);
   }
   if (request.method === 'POST' && path === '/wallet/swap') {
     return await swap(deps, request, await account(deps, request), cors);
