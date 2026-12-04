@@ -3,8 +3,8 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Orderbook | PULSE</title>
-    <meta name="description" content="The PULSE orderbook: the published index against a market's line, and the book it implies." />
+    <title>Market odds | PULSE</title>
+    <meta name="description" content="What one PULSE market's odds work out to, from the published index, and what a stake would pay." />
     <meta name="theme-color" content="#070707" />
     <link rel="icon" href="/app/favicon.svg" type="image/svg+xml" />
     <style>
@@ -100,47 +100,13 @@
       .quote { display: flex; align-items: flex-end; gap: 12px; margin: 14px 0 10px; }
       .big { font-size: 44px; line-height: 1; font-weight: 600; letter-spacing: -0.02em; }
       .qmeta { color: var(--muted); font-size: 12px; padding-bottom: 5px; line-height: 1.45; }
-      .book { width: 100%; border-collapse: collapse; font-size: 13px; }
-      .book th {
-        color: var(--faint);
-        font-weight: 500;
-        font-size: 10.5px;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-        text-align: right;
-        padding: 6px 0;
-      }
-      .book th:first-child { text-align: left; }
-      .book td { padding: 5px 0; text-align: right; }
-      .book td:first-child { text-align: left; font-family: var(--mono); }
-      .book td.depth { width: 46%; padding-left: 12px; }
-      .book tr.ask td:first-child { color: var(--no); }
-      .book tr.bid td:first-child { color: var(--yes); }
-      /* Depth is a lit edge inside glass, so the size stays readable. */
-      .fill {
-        display: block;
-        height: 12px;
-        width: var(--w);
-        margin-left: auto;
-        border-radius: 3px;
-      }
-      tr.ask .fill {
-        background: linear-gradient(90deg, rgba(252, 165, 165, 0.04), rgba(252, 165, 165, 0.22));
-        box-shadow: inset 1px 0 0 rgba(252, 165, 165, 0.35), 0 0 12px rgba(252, 165, 165, 0.10);
-      }
-      tr.bid .fill {
-        background: linear-gradient(90deg, rgba(110, 231, 154, 0.04), rgba(110, 231, 154, 0.24));
-        box-shadow: inset 1px 0 0 rgba(110, 231, 154, 0.35), 0 0 12px rgba(110, 231, 154, 0.10);
-      }
-      tr.mid td {
-        text-align: center;
-        color: var(--muted);
-        font-size: 12px;
-        padding: 8px 0;
-        border-top: 1px solid var(--hair);
-        border-bottom: 1px solid var(--hair);
-      }
-      tr.mid b { color: var(--text); font-weight: 500; }
+      /* What a stake pays, in the two outcomes, so the odds have a meaning. */
+      .payout { margin: 14px 0 0; padding: 12px 0 0; border-top: 1px solid var(--hair); display: grid; gap: 8px; }
+      .payout div { display: flex; justify-content: space-between; gap: 16px; font-size: 13px; }
+      .payout dt { color: var(--muted); }
+      .payout dd { margin: 0; font-family: var(--mono); }
+      .payout .up dd { color: var(--yes); }
+      .payout .down dd { color: var(--no); }
       .state { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--hair); font-size: 13px; color: var(--muted); }
       .state b { font-weight: 500; }
       .state .yes { color: var(--yes); }
@@ -162,19 +128,20 @@
           <a href="/">Home</a>
           <a href="/index/">Index</a>
           <a href="/markets.html">Markets</a>
-          <a href="/orderbook.html">Orderbook</a>
+          <a href="/orderbook.html">Odds</a>
           <a href="/verify/">Verify</a>
           <a class="site-cta" href="/app/signup.html">Get access</a>
         </nav>
       </header>
 
       <div class="site-sub">
-        <h1>Orderbook</h1>
+        <h1>Market odds</h1>
         <div class="nav"><a href="/markets.html">markets</a></div>
       </div>
 
       <p class="note">
-        Illustrative book built from the published index. No orders are accepted.
+        One market, priced from the PULSE index. The odds are what the index
+        implies, and nothing here places an order.
       </p>
 
       <div class="market-head">
@@ -192,7 +159,7 @@
         <div class="panel glass">
           <div class="hero">
             <div>
-              <div class="label">attention index</div>
+              <div class="label">PULSE index today</div>
               <div class="hero-value" id="hero-value">--</div>
             </div>
             <div class="hero-side">
@@ -200,33 +167,27 @@
               <div class="hero-note" id="hero-note"></div>
             </div>
           </div>
-          <svg id="chart" viewBox="0 0 720 250" role="img" aria-label="published index against the market line"></svg>
+          <svg id="chart" viewBox="0 0 720 250" role="img" aria-label="the PULSE index against this market's line"></svg>
           <div class="caption" id="chart-caption"></div>
         </div>
 
         <div class="panel glass">
           <div class="book-head">
-            <span class="label">YES book</span>
+            <span class="label" id="odds-label">Odds it happens</span>
             <span class="book-meta" id="book-meta"></span>
           </div>
           <div class="quote">
             <div class="big" id="quote">--</div>
             <div class="qmeta" id="quote-meta"></div>
           </div>
-          <table class="book" aria-label="order book">
-            <thead>
-              <tr><th>price</th><th>size</th><th></th></tr>
-            </thead>
-            <tbody id="asks"></tbody>
-            <tbody id="mid"></tbody>
-            <tbody id="bids"></tbody>
-          </table>
+          <dl class="payout" id="payout"></dl>
           <div class="state" id="state"></div>
         </div>
       </section>
 
       <footer class="site-footer">
-        <p>Depth and quote are illustrative. The chart is the published index.</p>
+        <p>The odds are worked out from the published index. PULSE does not run an
+          order book, so nothing on this page can be bought.</p>
         <div class="site-footer-links">
           <a href="/">Back to PULSE</a>
           <a href="/app/signup.html">Get access</a>
@@ -251,10 +212,23 @@
 
       const clamp = (value, low, high) => Math.min(high, Math.max(low, value));
 
+      const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+      /** A date the way it is written, not the way a file names it. */
+      function prettyDay(day) {
+        const parts = String(day).split('-');
+        const month = MONTHS[Number(parts[1]) - 1];
+        return month === undefined ? String(day) : `${Number(parts[2])} ${month}`;
+      }
+
+      /** 55 rather than 55.00; a decimal line keeps its decimals. */
+      const thresholdText = (market) =>
+        Number.isInteger(market.threshold) ? String(market.threshold) : fmt(market.threshold);
+
       function question(market) {
         const side = market.comparison === 'below' ? 'below' : 'above';
-        return `Will the PULSE attention index close ${side} ${fmt(market.threshold)} ` +
-          `at the epoch ending ${esc(market.epochDay)}?`;
+        return `Will the PULSE index finish ${side} ${thresholdText(market)} ` +
+          `on ${esc(prettyDay(market.epochDay))}?`;
       }
 
       /** Days this market's terms can be measured over. */
@@ -296,49 +270,14 @@
         return clamp(yes * 100, 2, 98);
       }
 
-      function seedFrom(text) {
-        let hash = 2166136261;
-        for (let index = 0; index < text.length; index += 1) {
-          hash ^= text.charCodeAt(index);
-          hash = Math.imul(hash, 16777619);
-        }
-        return hash >>> 0;
-      }
-
-      function mulberry32(seed) {
-        let state = seed;
-        return () => {
-          state = (state + 0x6d2b79f5) | 0;
-          let t = Math.imul(state ^ (state >>> 15), 1 | state);
-          t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-        };
-      }
-
-      function ladder(price, seedText) {
-        const random = mulberry32(seedFrom(seedText));
-        const asks = [];
-        const bids = [];
-        let askTotal = 0;
-        let bidTotal = 0;
-        for (let level = 1; level <= 8; level += 1) {
-          const growth = 1 + (level - 1) * 0.18;
-          const askSize = Math.round((70 + random() * 260) * growth);
-          const bidSize = Math.round((70 + random() * 260) * growth);
-          askTotal += askSize;
-          bidTotal += bidSize;
-          asks.push({ price: price + level, size: askSize, total: askTotal });
-          bids.push({ price: price - level, size: bidSize, total: bidTotal });
-        }
-        return { asks, bids, maxTotal: Math.max(askTotal, bidTotal) };
-      }
+      
 
       function drawChart(days, market) {
         const svg = document.getElementById('chart');
         const caption = document.getElementById('chart-caption');
         if (days.length === 0) {
           svg.innerHTML = '';
-          caption.textContent = `No epoch published at or before ${market.epochDay}.`;
+          caption.textContent = `No index published on or before ${prettyDay(market.epochDay)}.`;
           return;
         }
         const width = 720;
@@ -434,35 +373,38 @@
           'pointer-events="none" />';
         const otherCount = days.length - ownPoints.length;
         caption.textContent = otherCount > 0
-          ? `${days.length} epochs to ${lastDay}. Solid is this market's terms; the faded ` +
-            'stretch was measured on earlier ones.'
-          : `${days.length} epochs, ${firstDay} to ${lastDay}.`;
+          ? `${days.length} daily readings to ${prettyDay(lastDay)}. The solid line is this ` +
+            "market's terms; the faded part was measured under earlier ones."
+          : `${days.length} daily readings, ${prettyDay(firstDay)} to ${prettyDay(lastDay)}.`;
       }
 
-      function bookRows(rows, side, maxTotal) {
-        return rows.map((row) => {
-          const width = ((row.total / maxTotal) * 100).toFixed(1);
-          return `<tr class="${side}">` +
-            `<td>${fmt(row.price, 1)}</td>` +
-            `<td>${fmt(row.size, 0)}</td>` +
-            `<td class="depth"><span class="fill" style="--w:${width}%"></span></td>` +
-            '</tr>';
-        }).join('');
+      /** A stake and the two things that can happen to it at these odds. */
+      function payoutRows(percent) {
+        const stake = 10;
+        const back = stake / (percent / 100);
+        return '<div class="up"><dt>If it happens, $10 back</dt>' +
+          `<dd>$${fmt(back)}</dd></div>` +
+          '<div class="down"><dt>If it does not</dt><dd>-$10.00</dd></div>';
       }
 
-      function renderBook(market, latest) {
+      function renderOdds(market, latest) {
         const meta = document.getElementById('book-meta');
         const quote = document.getElementById('quote');
         const quoteMeta = document.getElementById('quote-meta');
+        const payout = document.getElementById('payout');
         const state = document.getElementById('state');
+        // Every published market so far has already settled, and a settled market
+        // still shows live-looking odds. The label says which one this is, so the
+        // number is never read as a price for something that already happened.
+        const settled = SNAPSHOTS[market.epochDay] !== undefined;
+        document.getElementById('odds-label').textContent =
+          settled ? 'Odds before it settled' : 'Odds it happens';
         const score = latest === null ? null : latest.snapshot && latest.snapshot.index.score;
         if (typeof score !== 'number') {
           meta.textContent = '';
           quote.textContent = '--';
-          quoteMeta.textContent = 'No published index yet.';
-          document.getElementById('asks').innerHTML = '';
-          document.getElementById('bids').innerHTML = '';
-          document.getElementById('mid').innerHTML = '';
+          quoteMeta.textContent = 'No index has been published yet.';
+          payout.innerHTML = '';
           state.textContent = '';
           return;
         }
@@ -483,50 +425,52 @@
         deltaNode.className = `hero-delta${delta === null ? '' : delta >= 0 ? ' up' : ' down'}`;
         deltaNode.textContent = delta === null
           ? ''
-          : `${delta >= 0 ? '+' : ''}${fmt(delta)} since ${previous.day}`;
+          : `${delta >= 0 ? '+' : ''}${fmt(delta)} since ${prettyDay(previous.day)}`;
         const gap = score - market.threshold;
         document.getElementById('hero-note').textContent =
-          `${fmt(Math.abs(gap))} points ${gap >= 0 ? 'above' : 'below'} this market's ` +
-          `${fmt(market.threshold, 0)} line`;
+          `${fmt(Math.abs(gap))} points ${gap >= 0 ? 'above' : 'below'} the ` +
+          `${thresholdText(market)} line it has to clear`;
 
         const days = daysFor(market, HISTORY);
         const scale = scaleFor(days);
-        const price = Math.round(yesPrice(score, market, scale) * 10) / 10;
-        const book = ladder(price, `${market.id}|${latest.snapshot.epochDay}`);
+        const percent = Math.round(clamp(yesPrice(score, market, scale), 2, 98));
         meta.textContent = `index ${fmt(score)}`;
-        quote.textContent = `${fmt(price, 1)}\u00a2`;
-        quoteMeta.innerHTML =
-          `YES at index ${fmt(score)}<br>against ${fmt(market.threshold)}`;
-        document.getElementById('asks').innerHTML =
-          bookRows([...book.asks].reverse(), 'ask', book.maxTotal);
-        document.getElementById('bids').innerHTML =
-          bookRows(book.bids, 'bid', book.maxTotal);
-        document.getElementById('mid').innerHTML =
-          `<tr class="mid"><td colspan="3">mid <b>${fmt(price, 1)}\u00a2</b>` +
-          ` &middot; 1\u00a2 wide</td></tr>`;
+        quote.textContent = `${percent}%`;
+        quoteMeta.innerHTML = settled
+          ? `Today's index is ${fmt(score)} against a ${thresholdText(market)} line. This ` +
+            'market has already settled, so treat the odds as a what-if.'
+          : `Worked out from an index of ${fmt(score)} against a ${thresholdText(market)} line.`;
+        payout.innerHTML = payoutRows(percent);
 
         const snapshot = SNAPSHOTS[market.epochDay] || null;
-        state.innerHTML = settlementLine(market, snapshot, score);
+        state.innerHTML = settlementLine(market, snapshot);
       }
 
-      function settlementLine(market, snapshot, score) {
+      function settlementLine(market, snapshot) {
+        const day = prettyDay(market.epochDay);
         if (snapshot === null || snapshot.snapshot === undefined) {
-          return `<span class="wait">open</span> No snapshot for ${esc(market.epochDay)} yet.`;
+          return `<span class="wait">Still open</span> It settles when the index for ${esc(day)} ` +
+            'is published.';
         }
         const published = snapshot.snapshot;
         if (published.definitionId !== market.definitionId) {
-          return `<span class="wait">open</span> The epoch was measured on other terms.`;
+          return `<span class="wait">Still open</span> ${esc(day)} was measured under ` +
+            'different rules, so this market cannot settle against it.';
         }
         const value = published.index && published.index.score;
         if (typeof value !== 'number') {
-          return `<span class="wait">open</span> The snapshot has no headline index.`;
+          return `<span class="wait">Still open</span> The index for ${esc(day)} has no ` +
+            'headline number.';
         }
         const above = market.comparison !== 'below';
         const yes = above ? value > market.threshold : value < market.threshold;
         const kind = yes ? 'yes' : 'no';
         const label = yes ? 'YES' : 'NO';
-        return `<b class="${kind}">settled ${label}</b> at ${fmt(value)} against ` +
-          `${fmt(market.threshold)}.`;
+        const where = value > market.threshold
+          ? 'above'
+          : value < market.threshold ? 'below' : 'exactly on';
+        return `<b class="${kind}">Settled ${label}</b> The index finished at ${fmt(value)}, ` +
+          `${where} the ${thresholdText(market)} line.`;
       }
 
       let HISTORY = [];
@@ -539,9 +483,10 @@
           return;
         }
         document.getElementById('question').innerHTML = question(market);
-        document.getElementById('sub').textContent = `settles ${market.epochDay}`;
+        document.getElementById('sub').textContent =
+          `Settles from the signed index for ${prettyDay(market.epochDay)}.`;
         drawChart(publishedUntil(market, HISTORY), market);
-        renderBook(market, LATEST);
+        renderOdds(market, LATEST);
       }
 
       let LATEST = null;
@@ -559,12 +504,12 @@
         const picker = document.getElementById('picker');
         if (MARKETS.length === 0) {
           document.getElementById('question').textContent =
-            'No market specs published, so there is no book to draw.';
+            'No markets are published yet.';
           return;
         }
         picker.innerHTML = MARKETS.map((market) =>
-          `<option value="${esc(market.id)}">${fmt(market.threshold)} ` +
-          `${esc(market.comparison)} ${esc(market.epochDay)}</option>`).join('');
+          `<option value="${esc(market.id)}">${esc(market.comparison)} ` +
+          `${esc(thresholdText(market))} on ${esc(prettyDay(market.epochDay))}</option>`).join('');
         const uniqueDays = [...new Set(MARKETS.map((market) => market.epochDay))];
         const loaded = await Promise.all(uniqueDays.map(async (day) => {
           try {
@@ -588,7 +533,7 @@
 
       main().catch((error) => {
         document.getElementById('question').textContent =
-          `Could not load the orderbook: ${error.message}`;
+          `Could not load this page: ${error.message}. Reload to try again.`;
       });
     </script>
   </body>
