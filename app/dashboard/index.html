@@ -213,6 +213,27 @@ a{color:inherit;text-decoration:none}
 .ok{display:grid;justify-items:center;gap:8px;padding:40px 24px 28px;text-align:center}
 .ok-i{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;margin-bottom:8px;background:rgba(255,255,255,.07);border:1px solid #2c2c2c;animation:pop .5s var(--ease)}
 @keyframes pop{from{transform:scale(.6);opacity:0}}
+/* positions: a position is a card with its own chart, so the list reads as a
+   portfolio and a click has somewhere to go that is not an explorer. */
+.pc{display:block;width:100%;text-align:left;padding:14px 12px 10px;margin:0 -12px 4px;border-radius:14px;border:1px solid transparent;transition:background .15s,border-color .15s,transform .12s var(--ease)}
+.pc:hover{background:var(--s2);border-color:#242424}
+.pc:active{transform:scale(.995)}
+.pc-h{display:flex;align-items:center;gap:12px}
+.pc .th{width:38px;height:38px;border-radius:9px}
+.pc-l{margin-top:7px;line-height:1.5}
+.pc-c{height:84px;margin-top:8px}
+.pc-hold{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:9px;padding:7px 10px;border-radius:9px;background:rgba(255,255,255,.03);border:1px solid #1f1f1f}
+.pc-hold .lbl{letter-spacing:.06em}
+.pc-hold .mono{font-size:12px}
+/* position sheet */
+.pv{display:flex;align-items:center;gap:10px}
+.pv-big{font:44px/1 'Bebas Neue';letter-spacing:.02em}
+.pv-side{font:500 11px 'DM Sans';letter-spacing:.09em;text-transform:uppercase;padding:3px 9px;border-radius:99px;background:var(--s2);color:var(--mu)}
+.pv-side.yes{background:var(--upd);color:var(--up)}.pv-side.no{background:var(--dnd);color:var(--dn)}
+.pos-row{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid var(--ln);font-size:13px}
+.pos-row:last-child{border:0}
+.pos-row dd{font-family:'DM Mono';color:#ccc;text-align:right;margin-left:auto;overflow-wrap:anywhere}
+.pos-chart{margin:16px 0 4px}
 /* bottom nav + toast */
 .bn{display:none;position:relative;grid-template-columns:repeat(5,1fr);flex-shrink:0;border-top:1px solid var(--ln);background:rgba(7,7,7,.96);backdrop-filter:blur(16px);padding-bottom:env(safe-area-inset-bottom)}
 .bn a,.bn button{height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:10px;font-weight:500;color:var(--mu);transition:color .2s,transform .15s}
@@ -316,7 +337,6 @@ a{color:inherit;text-decoration:none}
     <div class="amt"><div class="mu">Amount in USD</div><label><span id="tx-d">$</span><input id="tx-a" inputmode="decimal" placeholder="0" autocomplete="off" aria-label="Amount in USD"></label><div class="mu">Wallet <b data-cash></b></div></div>
     <div class="quick" id="quick"><button data-q="10">$10</button><button data-q="25">$25</button><button data-q="50">$50</button><button data-q="100">$100</button><button data-q="max">MAX</button></div>
     <dl class="sum" id="tx-sum" hidden><div><dt class="mu">You stake</dt><dd id="tx-p">—</dd></div><div><dt class="mu">If your side wins</dt><dd id="tx-e">—</dd></div></dl>
-    <div class="hold" id="tx-hold" hidden><div class="lbl">Your position</div><p class="mu" id="tx-hold-line"></p><div class="pair" style="margin-top:8px"><button class="btn o f" id="tx-sell-yes" hidden>SELL YES</button><button class="btn o f" id="tx-sell-no" hidden>SELL NO</button></div></div>
     <div class="pad"><button class="btn f" id="tx-ok" disabled></button></div>
   </div>
   <div class="book" id="tx-book" hidden></div>
@@ -339,6 +359,12 @@ a{color:inherit;text-decoration:none}
     <div class="pair" style="margin-top:10px"><button class="btn o f" id="cr-copy">COPY COMMAND</button><button class="btn glass f" data-close>CLOSE</button></div>
     <p class="mu" style="margin-top:12px">Your devnet wallet opens the vault. Without a wallet it checks the rules and prints the command instead.</p>
   </div>
+</div></div>
+
+<!-- Position -->
+<div class="ov" id="pos" role="dialog" aria-modal="true" aria-labelledby="pos-t"><div class="sh">
+  <div class="sh-h"><div><div class="bb" id="pos-t"></div><div class="mu" id="pos-m"></div></div><button class="x" data-close aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div>
+  <div class="pad" id="pos-body"></div>
 </div></div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -447,8 +473,34 @@ function positions(){const by=new Map(VS.filter(v=>WALLET&&v.state&&v.state.auth
  return [...by.values()].map(p=>{if(!localState.has(p.vault))return p;
   const state=localState.get(p.vault);
   return{...p,state,readout:null,error:state?null:'no account answered at this address'}})}
-const posRow=p=>{const ph=phaseOfDoc(p),s=p.state;
- const meta=[p.side?p.side.toUpperCase():'',p.amount?usd(p.amount)+' staked':'',s?'pot '+amt(s.stakeTotal,vdec(s)):p.epochDay].filter(Boolean).join(' · ');
+// ── holdings: what can actually be sold. A vault knows the stake, not the
+// tokens, so a position asks the wallet service before it offers a sell.
+const HOLD=new Map(),holdPending=new Set();
+const heldLine=h=>h?[Number(h.yes)>0?`${Number(h.yes).toFixed(2)} YES`:'',Number(h.no)>0?`${Number(h.no).toFixed(2)} NO`:''].filter(Boolean).join(' · '):'';
+const liveMarket=s=>s&&s.launched&&s.market&&nowSec()<s.marketEndTs?s.market:null;
+async function loadHoldings(){
+ if(WALLET===null||!window.PulseWallet||!window.PulseWallet.tokens)return;
+ const todo=positions().filter(p=>liveMarket(p.state)).filter(p=>!HOLD.has(p.vault)&&!holdPending.has(p.vault));
+ if(!todo.length)return;
+ todo.forEach(p=>holdPending.add(p.vault));
+ let seen=false;
+ await Promise.all(todo.map(async p=>{try{HOLD.set(p.vault,await PW().tokens(liveMarket(p.state)))}
+  catch(e){HOLD.set(p.vault,{yes:0,no:0})}
+  finally{holdPending.delete(p.vault);seen=true}}));
+ if(seen)renderPositions()}
+async function refreshHold(vault,market){
+ if(!vault||!market||!window.PulseWallet||WALLET===null)return;
+ try{HOLD.set(vault,await PW().tokens(market));renderPositions()}catch(e){}}
+// The published attention series for the topic a position rides, so its card
+// carries the same line the pulse page draws. Nothing here is a price history:
+// the line is Wikipedia views, and the label says so.
+const SERIES=new Map();
+const tEntry=n=>GSEARCH.find(x=>x.n.toLowerCase()===String(n).toLowerCase())||null;
+const tSeries=n=>{const g=tEntry(n);if(!g)return null;const p=lineFor(g);return p&&p.length>1?p:null};
+// A position is a card, not a link to an explorer: the chart sits in the card
+// and a click opens the sheet where the position can be closed.
+const posRow=p=>{const ph=phaseOfDoc(p),s=p.state,h=HOLD.get(p.vault),held=heldLine(h),g=tEntry(p.topic),series=tSeries(p.topic),pic=g&&g.img&&!g.noimg?g.img:null;SERIES.set(p.vault,series);
+ const meta=[p.side?p.side.toUpperCase():'',p.amount?usd(p.amount)+' in':'',s?'pot '+amt(s.stakeTotal,vdec(s)):p.epochDay].filter(Boolean).join(' · ');
  const line=!s?(p.error||'Reading this vault from devnet…'):
   ph==='staking'?`Open for <span data-end="${s.commitEndTs*1000}">${clock(s.commitEndTs*1000)}</span> more · ${s.commitCount} stake${s.commitCount===1?'':'s'}`:
   // A closed pulse under its minimum can never open, and saying it is waiting
@@ -459,7 +511,14 @@ const posRow=p=>{const ph=phaseOfDoc(p),s=p.state;
   ph==='settled'?`Settled ${s.winningSide===1?'yes':s.winningSide===2?'no':'no side'} · ${amt(s.payoutPool,vdec(s))} paid`:
   ph==='voided'?'Voided · every stake refundable':
   'Waiting for the signed snapshot.';
- return `<a class="row" href="https://solscan.io/account/${esc(p.vault)}?cluster=devnet" target="_blank" rel="noopener"><div class="ri"><div class="rn bb">${esc(p.topic)}</div><div class="mu">${meta}</div><div class="mu">${line}</div></div><span class="pill ${ph==='unread'?'mu':livePhase(ph)?'ride':'fade'}">${esc(PHASE[ph]||ph)}</span></a>`};
+ return `<button class="pc" data-pos="${esc(p.vault)}"><div class="pc-h"><div class="ph th ${pic?'':'n'}" style="--img:${pic?'url('+pic+')':'none'}"><b style="font-size:14px">${esc(p.topic.split(/\s+/).map(w=>w[0]||'').join('').slice(0,2).toUpperCase())}</b></div>
+  <div class="ri"><div class="rn bb">${esc(p.topic)}</div><div class="mu">${meta}</div></div>
+  <span class="pill ${ph==='unread'?'mu':livePhase(ph)?'ride':'fade'}">${esc(PHASE[ph]||ph)}</span></div>
+ <div class="mu pc-l">${line}</div>
+ ${held?`<div class="pc-hold"><span class="lbl">You hold</span><span class="mono">${esc(held)}</span></div>`:''}
+ ${series?`<div class="split mu" style="margin-top:10px"><span class="lbl">Attention</span><span>Wikipedia views · ${series.length} days</span></div><canvas class="cv pc-c" data-pos-chart="${esc(p.vault)}" role="img" aria-label="Wikipedia views for ${esc(p.topic)} over ${series.length} days"></canvas>`:''}</button>`};
+function drawPosCharts(){$$('#plist canvas[data-pos-chart]').forEach(cv=>{const p=SERIES.get(cv.dataset.posChart);
+ if(!p||p.length<2)return;cv._p=p;chart(cv,p)})}
 const histRow=p=>{const r=pnlOf(p),s=p.state,ph=phaseOfDoc(p);
  const label=r?(r.won?'WON':'LOST'):ph==='settled'?'SETTLED':ph==='voided'?'VOIDED':ph==='staking'?'STAKING':'OPEN';
  return `<a class="row" href="https://solscan.io/account/${esc(p.vault)}?cluster=devnet" target="_blank" rel="noopener"><div class="ri"><div class="rn bb">${esc(p.topic)}</div><div class="mu">${[p.side?p.side.toUpperCase():'',p.amount?usd(p.amount):'',esc(p.epochDay)].filter(Boolean).join(' · ')}</div></div><div class="rp"><div class="mono ${r?(r.pnl>=0?'up':'dn'):'mu'}">${r?signedMoney(r.pnl):label}</div><div class="mono mu">${r?label:(s?'':'UNREAD')}</div></div></a>`};
@@ -472,6 +531,7 @@ function renderActivity(rows){const el=$('#act-list');if(!el)return;
 function renderPositions(){const all=positions(),closed=all.filter(p=>['settled','voided'].includes(phaseOfDoc(p))),open=all.filter(p=>!closed.includes(p));
  $('#plist').innerHTML=open.length?open.map(posRow).join(''):'<div class="empty">No open positions. Ride or fade a pulse to open one.</div>';
  $('#pcount').textContent=open.length?open.length+' open':'none open';
+ drawPosCharts();void loadHoldings();
  renderActivity([...closed,...open]);
  const vl=$('#vlist');if(!vl)return;
  vl.innerHTML=VS.length?VS.map(vRow).join(''):'<div class="empty">No vault state published yet. Run the resolver vault-state command to write one.</div>';
@@ -695,6 +755,7 @@ function route(){const[a,b]=location.hash.slice(2).split('/');let s='dash',i=0;
  if(s!=='detail'&&s!=='market'&&s!=='trend')parent=i;
  $$('.scr').forEach(e=>e.classList.toggle('on',e.id===s));$('#'+s).scrollTop=0;
  if(s==='feed')drawSparks();
+ if(s==='dash')drawPosCharts();
  [$('#nav'),$('#bnav')].forEach(n=>{n.style.setProperty('--i',i);$$('a',n).forEach(l=>l.classList.toggle('on',+l.dataset.i===i))});
 }
 addEventListener('hashchange',route);
@@ -703,9 +764,10 @@ addEventListener('hashchange',route);
 let opener;const topM=()=>$$('.ov.open').pop();
 function openM(id){const o=$('#'+id);opener=document.activeElement;o.classList.add('open');setTimeout(()=>($('input:not([type=hidden])',o)||$('.x',o)).focus({preventScroll:true}),150);paint();if(id==='cr'){CR.sub.textContent='one article, one day';crShow()}}
 function closeM(o){if(!o)return;o.classList.remove('open');opener&&opener.focus&&opener.focus()}
-document.addEventListener('click',e=>{const t=e.target.closest('[data-open],[data-tx],[data-close]');
+document.addEventListener('click',e=>{const t=e.target.closest('[data-open],[data-tx],[data-close],[data-pos]');
  if(e.target.classList.contains('ov'))return closeM(e.target);if(!t)return;
- if(t.dataset.open)openM(t.dataset.open);else if(t.dataset.close!==undefined)closeM(t.closest('.ov'));else tx(t.dataset.tx,t.dataset.k);
+ if(t.dataset.pos!==undefined)openPos(t.dataset.pos);
+ else if(t.dataset.open)openM(t.dataset.open);else if(t.dataset.close!==undefined)closeM(t.closest('.ov'));else tx(t.dataset.tx,t.dataset.k);
  // Settings sends Add funds and Withdraw to the wallet sheet's own tabs.
  if(t.dataset.open==='wl'&&t.dataset.tab)wTab(+t.dataset.tab)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeM(topM())});
@@ -843,13 +905,13 @@ const STAKE_WINDOW_SECS=60;
 // The create form opens a vault nobody has staked, so it keeps the hour its own
 // printed `vault-open` command uses rather than the trade sheet's minute.
 const CREATE_WINDOW_SECS=3600;
-const T={side:'ride',k:'',mode:'none',vault:null,view:null,market:null,hold:null},ta=$('#tx-a');
-function tx(side,k){Object.assign(T,{side,k,market:null,hold:null});const r=side==='ride',view=G.find(x=>'g--'+x.k===k),vault=view?vaultFor(view):null;
+const T={side:'ride',k:'',mode:'none',vault:null,view:null,market:null},ta=$('#tx-a');
+function tx(side,k){Object.assign(T,{side,k,market:null});const r=side==='ride',view=G.find(x=>'g--'+x.k===k),vault=view?vaultFor(view):null;
  T.view=view||null;T.vault=vault?vault.vault:null;T.mode=vault?'stake':(view&&view.a?'open':'none');
  $('#tx-t').textContent=r?'RIDE':'FADE';$('#tx-t').className='bb '+(r?'up':'dn');$('#tx-m').textContent=MK[k].t;
  const ok=$('#tx-ok'),constituent=MK[k]&&MK[k].weight>0;
  ok.textContent=T.mode==='none'?(constituent?'INDEX CONSTITUENT':'NOT A PULSE'):(T.mode==='open'?'OPEN AND STAKE':'STAKE');ok.className='btn f '+(r?'ride':'fade');
- $('#tx-f').hidden=false;$('#tx-s').hidden=true;$('#tx-agent').hidden=true;$('#tx-hold').hidden=true;ta.value='';tAmt();void loadBook(T.vault);openM('tx');
+ $('#tx-f').hidden=false;$('#tx-s').hidden=true;$('#tx-agent').hidden=true;ta.value='';tAmt();void loadBook(T.vault);openM('tx');
  if(T.vault)void detectMarket(T.vault)}
 function tAmt(){ta.value=ta.value.replace(/[^\d.]/g,'');const a=parseFloat(ta.value)||0;
  ta.style.width=Math.max(1,ta.value.length)+'ch';$('#tx-d').className=a?T.side:'';
@@ -998,16 +1060,6 @@ function txDone(vault,signatures,side,amount,opened,agent){
 
 // A launched pulse already has its own market, so the sheet reads the vault
 // and trades that market instead of taking a vault stake that cannot be sold.
-function showHold(){
- const hold=$('#tx-hold'),line=$('#tx-hold-line'),yes=$('#tx-sell-yes'),no=$('#tx-sell-no');
- const y=T.hold&&T.hold.yes>0?T.hold.yes:0,n=T.hold&&T.hold.no>0?T.hold.no:0;
- hold.hidden=!(y>0||n>0);
- line.textContent=[y>0?`${y.toFixed(4)} YES`:null,n>0?`${n.toFixed(4)} NO`:null].filter(Boolean).join(' · ')+(y>0||n>0?' · sell at the market price':'');
- yes.hidden=!(y>0);no.hidden=!(n>0)}
-async function loadHold(market){
- if(!window.PulseWallet||WALLET===null){T.hold=null;showHold();return}
- try{const t=await PW().tokens(market);if(T.market!==market)return;T.hold={yes:Number(t.yes)||0,no:Number(t.no)||0};showHold()}
- catch(e){T.hold=null;showHold()}}
 async function detectMarket(vault){
  if(!TX)return;
  try{const v=await TX.readVault(vault);
@@ -1017,8 +1069,8 @@ async function detectMarket(vault){
   T.mode='market';T.market=v.market;
   const r=T.side==='ride',ok=$('#tx-ok');
   ok.textContent=r?'BUY YES':'BUY NO';ok.className='btn f '+(r?'ride':'fade');
-  $('#tx-m').textContent='Live market · buy or sell anytime';
-  tAmt();void loadHold(v.market)
+  $('#tx-m').textContent='Live market · buy here, sell from positions';
+  tAmt()
  }catch(e){}}
 function txDoneMarket(signature,side,amount,sold){
  $('#tx-f').hidden=true;$('#tx-s').hidden=false;
@@ -1030,18 +1082,56 @@ function txDoneMarket(signature,side,amount,sold){
   `<div><dt class="mu">Market</dt><dd><a href="${TX.explorerAccount(T.market)}" target="_blank" rel="noopener">${short(T.market)}</a></dd></div>`+
   `<div><dt class="mu">Tx</dt><dd><a href="https://solscan.io/tx/${signature}?cluster=devnet" target="_blank" rel="noopener">${short(signature)}</a></dd></div></dl>`;
  $('#tx-agent').hidden=true;$('#tx-wait').hidden=true;
- void loadHold(T.market)}
-async function sell(side){
- const market=T.market,amount=T.hold?T.hold[side]:0;
+ void refreshHold(T.vault,T.market)}
+
+// ── position sheet: buying happens on the pulse, and the position it leaves
+// behind is where it gets sold. Nothing else has to be opened to exit.
+let POSV='';
+function openPos(vault){if(!vault)return;POSV=vault;openM('pos');renderPos()}
+function renderPos(){
+ const p=positions().find(x=>x.vault===POSV);if(!p)return;
+ const ph=phaseOfDoc(p),s=p.state,h=HOLD.get(POSV)||null,held=heldLine(h),market=liveMarket(s),
+  series=SERIES.get(POSV)||tSeries(p.topic);
+ $('#pos-t').textContent=p.topic;
+ $('#pos-m').textContent=[p.side?p.side.toUpperCase():'Position',p.epochDay,(PHASE[ph]||ph).toLowerCase()].filter(Boolean).join(' · ');
+ const rows=`<dl style="margin:16px 0">
+  ${p.side?`<div class="pos-row"><dt class="mu">Your side</dt><dd>${p.side.toUpperCase()}</dd></div>`:''}
+  ${p.amount?`<div class="pos-row"><dt class="mu">Amount in</dt><dd>${usd(p.amount)}</dd></div>`:''}
+  ${s?`<div class="pos-row"><dt class="mu">Pot</dt><dd>${usd(vaultTotal(s))}</dd></div>`:''}
+  ${s&&s.launched&&!s.settled?`<div class="pos-row"><dt class="mu">Market closes</dt><dd><span data-end="${s.marketEndTs*1000}">${clock(s.marketEndTs*1000)}</span></dd></div>`:''}
+  <div class="pos-row"><dt class="mu">Vault</dt><dd><a href="https://solscan.io/account/${esc(p.vault)}?cluster=devnet" target="_blank" rel="noopener">${short(p.vault)}</a></dd></div>
+ </dl>`;
+ let action;
+ if(market){const y=h?Number(h.yes)||0:0,n=h?Number(h.no)||0:0;
+  action=`<div class="lbl" style="margin-bottom:8px">Close position</div>
+  <p class="mu" style="margin-bottom:12px">A sale returns the whole balance to your wallet at the market price.</p>
+  <div class="pair"><button class="btn ride f" data-sell="yes" ${y>0?'':'disabled'}>SELL ${y>0?y.toFixed(2)+' ':''}YES</button>
+  <button class="btn fade f" data-sell="no" ${n>0?'':'disabled'}>SELL ${n>0?n.toFixed(2)+' ':''}NO</button></div>`}
+ else if(s&&s.settled) action=`<div class="lbl" style="margin-bottom:8px">Settled</div><p class="mu">This pulse settled ${s.winningSide===1?'yes':s.winningSide===2?'no':'without a side'}. Nothing is left to sell.</p>`
+ else if(s&&s.launched) action=`<div class="lbl" style="margin-bottom:8px">Market ended</div><p class="mu">Trading closed at the end time. The position settles from the signed snapshot.</p>`
+ else if(s) action=`<div class="lbl" style="margin-bottom:8px">Before trading opens</div><p class="mu">A stake is a ticket in the pot, and the pot is split by the signed snapshot. The program has no sell instruction for a stake, so this one is held until it settles.</p>`
+ else action=`<p class="mu">This vault has not answered a read from devnet, so there is nothing to close yet.</p>`;
+ $('#pos-body').innerHTML=`
+ <div class="pv"><div class="pv-big">${held||(market?(h?'No tokens':'Reading'):p.amount?usd(p.amount):'No position')}</div>${p.side?`<span class="pv-side ${esc(p.side)}">${esc(p.side.toUpperCase())}</span>`:''}</div>
+ <div class="mu" style="margin-top:6px">${held?'Your token balance, which is what a sale returns to the wallet.':market?'You hold no YES or NO on this market. Buy from the pulse to open a position.':p.amount?'Your stake in this pulse.':'No position has been read from devnet yet.'}</div>
+ ${series?`<div class="pos-chart"><div class="split mu"><span class="lbl">Attention</span><span>Wikipedia views · ${series.length} days</span></div><canvas class="cv sm" id="pos-chart" role="img" aria-label="Wikipedia views for ${esc(p.topic)} over ${series.length} days"></canvas></div>`:''}
+ ${rows}${action}
+ <p class="mu" id="pos-note" role="status" aria-live="polite" hidden style="margin-top:12px"></p>`;
+ const cv=$('#pos-chart');if(cv&&series){cv._p=series;requestAnimationFrame(()=>chart(cv,series))}
+ $$('#pos-body [data-sell]').forEach(b=>b.onclick=()=>void sellPos(b.dataset.sell));
+}
+async function sellPos(side){
+ const p=positions().find(x=>x.vault===POSV),market=p&&liveMarket(p.state),h=HOLD.get(POSV)||{};
+ const amount=Number(h[side])||0,note=$('#pos-note');
  if(!market||!(amount>0))return;
- const yes=$('#tx-sell-yes'),no=$('#tx-sell-no'),ok=$('#tx-ok'),label=ok.textContent;
- yes.disabled=true;no.disabled=true;ok.disabled=true;ok.textContent='SENDING...';
- waitNote();
- try{const r=await PW().swap(market,side==='yes'?'yesToUsdc':'noToUsdc',amount);txDoneMarket(r.signature,side,amount,true)}
- catch(e){toast(e.message||'The sell did not land; nothing changed')}
- finally{stopWait();yes.disabled=false;no.disabled=false;ok.textContent=label;ok.disabled=false}}
-$('#tx-sell-yes').onclick=()=>void sell('yes');
-$('#tx-sell-no').onclick=()=>void sell('no');
+ $$('#pos-body [data-sell]').forEach(b=>{b.disabled=true});
+ if(note){note.hidden=false;note.textContent=`Selling ${amount.toFixed(2)} ${side.toUpperCase()} at the market price…`}
+ try{const r=await PW().swap(market,side==='yes'?'yesToUsdc':'noToUsdc',amount);
+  toast(`Sold ${amount.toFixed(2)} ${side.toUpperCase()}`);
+  await refreshHold(POSV,market);renderPos();
+  const n=$('#pos-note');if(n){n.hidden=false;n.innerHTML=`Sold ${amount.toFixed(2)} ${side.toUpperCase()}. <a href="https://solscan.io/tx/${esc(r.signature)}?cluster=devnet" target="_blank" rel="noopener">Transaction</a>`}
+ }catch(e){if(note){note.hidden=false;note.textContent=e.message||'The sell did not land; nothing changed'}
+  $$('#pos-body [data-sell]').forEach(b=>{b.disabled=false})}}
 
 $('#tx-ok').onclick=async()=>{
  const k=T.k,n=MK[k].n,amount=parseFloat(ta.value)||0,side=T.side==='ride'?'yes':'no';
