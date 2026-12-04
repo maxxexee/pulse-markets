@@ -115,6 +115,35 @@ export function agentDeps(deps: HandlerDeps): AgentDeps {
   };
 }
 
+/**
+ * Pays a settled vault position to the account that owns it.
+ *
+ * The page names the vault and the service signs for the account; it cannot
+ * choose the recipient, the amount or the side. A vault that has not settled is
+ * refused before a fee is spent, and the program is the judge of who won.
+ */
+export async function claim(
+  deps: HandlerDeps,
+  request: Request,
+  userId: string,
+  cors: Record<string, string>,
+): Promise<Response> {
+  const body = await readBody(request);
+  const vaultAddress = address(body.vault, 'vault');
+  const vault = await deps.chain.readVault(vaultAddress);
+  if (vault === null) throw new RequestError(404, 'vault not found');
+  if (!vault.settled) throw new RequestError(409, 'this pulse has not settled yet');
+  const wallet = await provision(deps, userId);
+  let signature: string;
+  try {
+    signature = await deps.chain.claim(keypair(wallet), vaultAddress);
+  } catch (error) {
+    const detail = error instanceof Error ? error.message : 'the claim did not land';
+    throw new RequestError(502, detail);
+  }
+  return json(200, { vault: vaultAddress.toBase58(), signature }, cors);
+}
+
 export async function walletView(
   deps: HandlerDeps,
   userId: string,

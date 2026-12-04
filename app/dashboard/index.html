@@ -496,6 +496,10 @@ function positions(){const by=new Map(VS.filter(v=>WALLET&&v.state&&v.state.auth
 // A failed read is not a zero balance. HOLD holds answers, HERR holds failures,
 // so a wallet service that is down cannot quietly disable every sell.
 const HOLD=new Map(),HERR=new Map(),holdPending=new Set();
+// A claimed position has been paid once and cannot be paid again, so the page
+// remembers the ones it claimed rather than offering the button a second time.
+const claimedSet=()=>{try{return new Set(JSON.parse(localStorage.getItem('pm.claimed')||'[]'))}catch(e){return new Set()}};
+const markClaimed=v=>{const s=claimedSet();s.add(v);try{localStorage.setItem('pm.claimed',JSON.stringify([...s]))}catch(e){}};
 const heldLine=h=>h?[Number(h.yes)>0?`${Number(h.yes).toFixed(2)} YES`:'',Number(h.no)>0?`${Number(h.no).toFixed(2)} NO`:''].filter(Boolean).join(' · '):'';
 const liveMarket=s=>s&&s.launched&&s.market&&nowSec()<s.marketEndTs?s.market:null;
 async function loadHoldings(){
@@ -1170,7 +1174,10 @@ function renderPos(){
   <div class="pair"><button class="btn ride f" data-sell="yes" ${y>0?'':'disabled'}>SELL ${y>0?y.toFixed(2)+' ':''}YES</button>
   <button class="btn fade f" data-sell="no" ${n>0?'':'disabled'}>SELL ${n>0?n.toFixed(2)+' ':''}NO</button></div>`+
   (herr||pending?`<p class="mu" style="margin-top:10px;color:var(--dn)">${herr?'Your YES and NO balance could not be read: '+esc(herr)+'. Selling stays off until it can be.':'Reading your YES and NO balance.'}</p><button class="btn glass f" id="pos-retry" style="margin-top:8px" ${pending?'disabled':''}>RETRY BALANCE</button>`:'')}
- else if(s&&s.settled) action=`<div class="lbl" style="margin-bottom:8px">Settled</div><p class="mu">This pulse settled ${s.winningSide===1?'yes':s.winningSide===2?'no':'without a side'}. Nothing is left to sell.</p>`
+ else if(s&&s.settled){const win=s.winningSide===1?'yes':s.winningSide===2?'no':null,r=pnlOf(p),paid=claimedSet().has(p.vault);
+  if(paid) action=`<div class="lbl" style="margin-bottom:8px">Settled</div><p class="mu">This pulse settled ${win||'without a side'}. Your payout was claimed and is in your wallet.</p>`
+  else if(win&&(p.side===win||!p.side)) action=`<div class="lbl" style="margin-bottom:8px">You won</div><p class="mu">This pulse settled ${win}. Claiming pays your share of the ${usd(vaultTotal(s))} pot into your wallet.</p><button class="btn p f" id="pos-claim">CLAIM ${r?usd(p.amount+r.pnl):'PAYOUT'}</button>`
+  else action=`<div class="lbl" style="margin-bottom:8px">Settled</div><p class="mu">This pulse settled ${win||'without a side'}. ${p.side&&win&&p.side!==win?'Your side lost, so there is nothing to claim.':'Nothing is left to sell.'}</p>`}
  else if(s&&s.launched) action=`<div class="lbl" style="margin-bottom:8px">Market ended</div><p class="mu">Trading closed at the end time. The position settles from the signed snapshot.</p>`
  else if(s) action=`<div class="lbl" style="margin-bottom:8px">Before trading opens</div><p class="mu">A stake is a ticket in the pot, and the pot is split by the signed snapshot. The program has no sell instruction for a stake, so this one is held until it settles.</p>`
  else action=`<p class="mu">This vault has not answered a read from devnet, so there is nothing to close yet.</p>`;
@@ -1183,6 +1190,11 @@ function renderPos(){
  <p class="mu" id="pos-note" role="status" aria-live="polite" hidden style="margin-top:12px"></p>`;
  const cv=$('#pos-chart');if(cv&&series){cv._p=series;requestAnimationFrame(()=>chart(cv,series))}
  $$('#pos-body [data-sell]').forEach(b=>b.onclick=()=>void sellPos(b.dataset.sell));
+ const claimBtn=$('#pos-claim');
+ if(claimBtn)claimBtn.onclick=async()=>{claimBtn.disabled=true;claimBtn.textContent='CLAIMING...';
+  try{await PW().claim(POSV);markClaimed(POSV);toast('Claimed into your wallet');void syncWallet();renderPos()}
+  catch(e){claimBtn.disabled=false;claimBtn.textContent='CLAIM';
+   const n=$('#pos-note');if(n){n.hidden=false;n.textContent=e.message||'The claim did not land; nothing changed'}}};
  const retry=$('#pos-retry');
  if(retry)retry.onclick=async()=>{if(!market)return;retry.disabled=true;retry.textContent='RETRYING...';
   await refreshHold(POSV,market);renderPos()};

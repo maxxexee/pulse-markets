@@ -10,6 +10,7 @@ import { address, corsHeaders, failure, json } from './http.ts';
 import {
   account,
   agentDeps,
+  claim,
   launch,
   openPulse,
   provision,
@@ -41,6 +42,9 @@ async function route(
   }
   if (request.method === 'POST' && path === '/wallet/stake') {
     return await stake(deps, request, await account(deps, request), cors);
+  }
+  if (request.method === 'POST' && path === '/wallet/claim') {
+    return await claim(deps, request, await account(deps, request), cors);
   }
   if (request.method === 'POST' && path === '/wallet/pulse') {
     return await openPulse(deps, request, await account(deps, request), cors);

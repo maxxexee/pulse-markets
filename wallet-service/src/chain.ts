@@ -14,6 +14,8 @@ import {
   createTransferInstruction,
   getAccount,
 } from '@solana/spl-token';
+import * as anchor from '@anchor-lang/core';
+import { PmAmmClient } from '@pm-amm/sdk';
 import {
   betCommitIx,
   betVaultPda,
@@ -86,6 +88,7 @@ export interface Chain {
     amountBaseUnits: bigint,
     minOutputBaseUnits: bigint,
   ): Promise<string>;
+  claim(wallet: Keypair, vault: PublicKey): Promise<string>;
 }
 
 /**
@@ -314,6 +317,26 @@ export class SolanaChain implements Chain {
       }),
     );
     return this.send(wallet, instructions);
+  }
+
+  /**
+   * Pays the wallet's own position in a settled vault.
+   *
+   * Settlement freezes the pot and each position is paid its share; only the
+   * position owner can claim, so this is signed with the account's key rather
+   * than the resolver's. The program is the judge of whether the position won.
+   */
+  async claim(wallet: Keypair, vault: PublicKey): Promise<string> {
+    const provider = new anchor.AnchorProvider(this.connection, new anchor.Wallet(wallet), {
+      commitment: 'confirmed',
+    });
+    const client = PmAmmClient.fromProvider(
+      provider,
+      this.config.programId,
+      this.config.collateralMint,
+    );
+    const signature = await client.send.claimBet(vault);
+    return String(signature);
   }
 
   /**

@@ -134,7 +134,13 @@ class FakeChain implements Chain {
   wager: { side: string; amount: bigint } | null = null;
   readonly stakes: Array<{ side: string; amount: bigint }> = [];
   readonly swaps: Array<{ direction: SwapDirection; amount: bigint; minOutput: bigint }> = [];
+  readonly claims: string[] = [];
   collateral = 50;
+
+  async claim(_wallet: Keypair, address: PublicKey): Promise<string> {
+    this.claims.push(address.toBase58());
+    return 'claim-signature';
+  }
 
   async fund(): Promise<{ sol: boolean; tokens: boolean }> {
     this.calls.push('fund');
@@ -230,6 +236,25 @@ test('the first visit provisions one wallet and funds it once', async () => {
   await handler.fetch(request('/wallet'));
   assert.deepEqual(chain.calls, ['fund']);
   assert.equal(store.wallets.size, 1);
+});
+
+test('a claim waits for the vault to settle', async () => {
+  const { handler, chain } = harness();
+  const response = await handler.fetch(
+    request('/wallet/claim', { method: 'POST', body: { vault: vault().vault } }),
+  );
+  assert.equal(response.status, 409);
+  assert.deepEqual(chain.claims, []);
+});
+
+test('a claim on a settled vault is signed for the position owner', async () => {
+  const { handler, chain } = harness();
+  chain.current = vault({ settled: true, winningSide: 1 });
+  const response = await handler.fetch(
+    request('/wallet/claim', { method: 'POST', body: { vault: vault().vault } }),
+  );
+  assert.equal(response.status, 200);
+  assert.deepEqual(chain.claims, [vault().vault]);
 });
 
 test('a stake is signed for the token holder with the amount in base units', async () => {
