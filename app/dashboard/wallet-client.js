@@ -60,6 +60,7 @@ window.PulseWallet = {
   trades: (vault) => read('/trades?vault=' + encodeURIComponent(vault)),
   agent: () => read('/agent'),
   market: (address) => read('/market?market=' + encodeURIComponent(address)),
+  tokens: (market) => call('/wallet/tokens?market=' + encodeURIComponent(market)),
   swap: (market, direction, amount, minOutput) =>
     call('/wallet/swap', {
       market,

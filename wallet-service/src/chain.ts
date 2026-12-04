@@ -78,6 +78,7 @@ export interface Chain {
   stake(wallet: Keypair, vault: PublicKey, side: Side, amountBaseUnits: bigint): Promise<string>;
   launch(wallet: Keypair, vault: PublicKey): Promise<LaunchedPulse>;
   readMarket(address: PublicKey): Promise<MarketRead | null>;
+  tokenBalances(owner: PublicKey, market: PublicKey): Promise<{ yes: number; no: number }>;
   swap(
     wallet: Keypair,
     market: PublicKey,
@@ -247,6 +248,18 @@ export class SolanaChain implements Chain {
   async readMarket(address: PublicKey): Promise<MarketRead | null> {
     const account = await this.connection.getAccountInfo(address);
     return account === null ? null : decodeMarket(address.toBase58(), account.data);
+  }
+
+  /** The wallet's YES and NO tokens for one market, if their accounts exist. */
+  async tokenBalances(owner: PublicKey, market: PublicKey): Promise<{ yes: number; no: number }> {
+    const read = await this.readMarket(market);
+    if (read === null) throw new ChainActionError('chain-input', 'market not found');
+    const scale = 10 ** this.config.collateralDecimals;
+    const [yes, no] = await Promise.all([
+      this.tokenBalance(userCollateralAta(new PublicKey(read.yesMint), owner)),
+      this.tokenBalance(userCollateralAta(new PublicKey(read.noMint), owner)),
+    ]);
+    return { yes: Number(yes) / scale, no: Number(no) / scale };
   }
 
   /**
