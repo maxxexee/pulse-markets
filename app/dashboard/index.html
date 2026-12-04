@@ -295,6 +295,7 @@ a{color:inherit;text-decoration:none}
           <div class="pos-hdr"><h2 class="lbl">Active positions</h2><span style="display:flex;align-items:center;gap:10px"><span class="cnt" id="pcount"></span><button class="btn glass sm" data-open="cr">Create pulse</button></span></div>
           <p class="mu" style="margin-bottom:2px">Your stake picks a side. The other side can join for one minute, then everyone's stakes set the price and the day's signed snapshot decides who wins.</p>
           <div id="plist"></div></div>
+        <div class="c g4"><div class="ch"><h2 class="lbl">Trending now</h2><a class="mu" href="#/trending">View all</a></div><div id="mini" class="list"></div></div>
       </div></div>
     </section>
     <section class="scr" id="markets">
@@ -865,7 +866,7 @@ CR.go.onclick=async()=>{const r=crCheck();if(!r||!r.ok)return;
  const topic=r.article.replaceAll('_',' ').replaceAll('"',''),day=crDay(),threshold=CR.th.value.trim();
  const name=`PULSE ${topic} ${crCmp} ${threshold || 0} on ${day}`;
  if(!WALLET){
-  CR.out.textContent=`node src/cli.ts vault-open --name "${name}" --commit-secs 3600 --market-secs 86400 --min-total 20 --lp-bps 5000`+
+  CR.out.textContent=`node src/cli.ts vault-open --name "${name}" --commit-secs 3600 --market-secs 3600 --min-total 20 --lp-bps 5000`+
    `\n\n${crCommands(r,'<address>')}`+
    `\n\nPulse id: ${r.articleId}`;
   CR.out.classList.add('on');
@@ -873,7 +874,7 @@ CR.go.onclick=async()=>{const r=crCheck();if(!r||!r.ok)return;
   return}
  const go=CR.go,label=go.textContent;go.disabled=true;go.textContent='SENDING...';
  try{
-  const opened=await PW().create({name,commitSecs:CREATE_WINDOW_SECS,marketSecs:86400,minTotal:20,lpBps:5000});
+  const opened=await PW().create({name,commitSecs:CREATE_WINDOW_SECS,marketSecs:MARKET_WINDOW_SECS,minTotal:20,lpBps:5000});
   const entry=crReport(r,opened.vault,opened.signature);
   rememberVault({vault:opened.vault,topic,epochDay:day,threshold:Number(threshold)||0,comparison:crCmp});
   renderPositions();loadLocalStates();
@@ -951,6 +952,8 @@ if(window.PulseWallet)syncWallet();
 // opens, so the window is the program's one-minute minimum and the sheet opens
 // trading itself when it closes: no countdown to babysit, no second button.
 const STAKE_WINDOW_SECS=60;
+// The wallet service refuses a market under an hour, so an hour is the floor.
+const MARKET_WINDOW_SECS=3600;
 // The create form opens a vault nobody has staked, so it keeps the hour its own
 // printed `vault-open` command uses rather than the trade sheet's minute.
 const CREATE_WINDOW_SECS=3600;
@@ -1247,7 +1250,7 @@ $('#tx-ok').onclick=async()=>{
    // The floor is never more than the stake just placed, so the pulse this
    // sheet opens can always reach it and open trading.
    const floor=Math.max(1,Math.min(20,Math.floor(amount)));
-   const opened=await PW().create({name:`PULSE ${topic} above 100 on ${day}`,commitSecs:STAKE_WINDOW_SECS,marketSecs:86400,minTotal:floor,lpBps:5000});
+   const opened=await PW().create({name:`PULSE ${topic} above 100 on ${day}`,commitSecs:STAKE_WINDOW_SECS,marketSecs:MARKET_WINDOW_SECS,minTotal:floor,lpBps:5000});
    vault=opened.vault;signatures.push(opened.signature);
    rememberVault({vault,topic,epochDay:day,threshold:100,comparison:'above'});
    renderPositions();
