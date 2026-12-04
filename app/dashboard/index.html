@@ -424,7 +424,6 @@ const amt=(n,d)=>units(n,d).toFixed(2);
 // decodeBetVault carries reserves but no decimals, so a live read falls back to
 // the demo collateral's six. A published state always names its own.
 const vdec=s=>typeof s.decimals==='number'?s.decimals:6;
-const val=()=>VS.reduce((a,v)=>a+(v.state?units(v.state.stakeTotal,v.state.decimals):0),0);
 
 const img=m=>m.i?`url(images/${m.i})`:'none';
 const ini=m=>m.n.split(' ').map(w=>w[0]).join('').slice(0,2);
@@ -461,7 +460,7 @@ const vRow=v=>{const s=v.state,r=v.readout;
  if(!s||!r)return `<div class="row"><div class="ri"><div class="rn bb">${esc(v.topic)}</div><div class="mu">${esc(v.error||'not read from chain')}</div></div><span class="pill fade">UNREAD</span></div>`;
  const odds=s.settled?`side ${s.winningSide===1?'YES':s.winningSide===2?'NO':'—'}`:s.launched?`opened ${(s.priceBps/100).toFixed(2)}`:'not launched';
  return `<a class="row" href="https://solscan.io/account/${esc(s.vault)}?cluster=devnet" target="_blank" rel="noopener"><div class="ri"><div class="rn bb">${esc(v.topic)}</div>
- <div class="mu">pot ${amt(s.stakeTotal,vdec(s))} · yes ${amt(s.yesTotal,vdec(s))} / no ${amt(s.noTotal,vdec(s))} · ${esc(v.epochDay)}</div>
+ <div class="mu">pot ${usd(vaultTotal(s))} · yes ${amt(s.yesTotal,vdec(s))} / no ${amt(s.noTotal,vdec(s))} · ${esc(v.epochDay)}</div>
  <div class="mu">${esc(r.reason)}</div></div><span class="pill ${livePhase(r.phase)?'ride':'fade'}">${esc(PHASE[r.phase]||r.phase)}</span>
  <div class="rp"><div class="mono">${odds}</div><div class="mono mu">${s.commitCount} stake${s.commitCount===1?'':'s'}</div></div></a>`};
 // ── positions: the published vault list, plus the vaults this browser opened
@@ -471,7 +470,7 @@ const phaseOfDoc=p=>{const s=p.state;if(!s)return'unread';
  if(s.voided)return'voided';if(s.settled)return'settled';
  if(s.launched)return nowSec()<s.marketEndTs?'trading':'awaiting-resolution';
  if(nowSec()<s.commitEndTs)return'staking';
- return units(s.stakeTotal,vdec(s))>=units(s.minTotal,vdec(s))?'ready-to-launch':'below-minimum'};
+ return vaultTotal(s)>=units(s.minTotal,vdec(s))?'ready-to-launch':'below-minimum'};
 // P&L needs both halves: the side and amount staked here, and the settled
 // reserves on chain. Without either it stays blank rather than estimated.
 const pnlOf=p=>{const s=p.state;if(!s||!s.settled||!p.side||!(p.amount>0))return null;
@@ -542,7 +541,7 @@ function posLine(p,ph,s){
 // A position is a row, not a link to an explorer: the attention line stays in
 // the row and a click opens the sheet where the position can be sold.
 const posRow=p=>{const ph=phaseOfDoc(p),s=p.state,h=HOLD.get(p.vault),held=heldLine(h),g=tEntry(p.topic),series=tSeries(p.topic),pic=g&&g.img&&!g.noimg?g.img:null;SERIES.set(p.vault,series);
- const meta=[p.side?p.side.toUpperCase():'',p.amount?usd(p.amount)+' in':'',s?'pot '+amt(s.stakeTotal,vdec(s)):p.epochDay].filter(Boolean).join(' · ');
+ const meta=[p.side?p.side.toUpperCase():'',p.amount?usd(p.amount)+' in':'',s?'pot '+usd(vaultTotal(s)):p.epochDay].filter(Boolean).join(' · ');
  const end=ph==='trading'?s.marketEndTs:ph==='staking'?s.commitEndTs:null;
  const herr=HERR.get(p.vault),pending=holdPending.has(p.vault);
  const price=s&&s.launched&&s.marketEndTs*1000>Date.now()?s.priceBps/10000:null;
