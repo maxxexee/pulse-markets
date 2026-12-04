@@ -207,7 +207,8 @@ a{color:inherit;text-decoration:none}
 .amt input::placeholder{color:#333}
 .quick{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;padding:16px 24px;border-bottom:1px solid var(--ln)}
 .quick button{height:36px;border-radius:8px;background:var(--s2);border:1px solid #2c2c2c;font:12px 'DM Mono';color:#bbb;transition:all .15s}
-.quick button:hover{border-color:#666;color:#fff}.quick button.on{border-color:currentColor}
+.quick button:hover:not(:disabled){border-color:#666;color:#fff}.quick button.on{border-color:currentColor}
+.quick button:disabled{opacity:.3;cursor:not-allowed}
 .sum{padding:16px 24px;display:grid;gap:10px;border-bottom:1px solid var(--ln)}
 .sum div{display:flex;justify-content:space-between;font-size:13px}.sum dd{font-family:'DM Mono';color:#ccc}
 .ok{display:grid;justify-items:center;gap:8px;padding:40px 24px 28px;text-align:center}
@@ -325,7 +326,7 @@ a{color:inherit;text-decoration:none}
   <div class="wbal"><div><div class="lbl">Total balance</div><div class="bb" data-bal></div></div><div class="sol" data-sol></div></div>
   <div class="tabs" id="wtabs" role="tablist"><button role="tab" aria-selected="true" data-t="0">Add funds</button><button role="tab" aria-selected="false" data-t="1">Withdraw</button><button role="tab" aria-selected="false" data-t="2">Activity</button></div>
   <div class="pad pane on" id="wp0"><div class="lbl" style="margin-bottom:8px">Wallet</div><div class="addr" id="w-addr">Setting up your devnet wallet. This usually takes a few seconds.</div>
-    <button class="btn p f" id="w-connect" disabled>COPY ADDRESS</button><p class="mu" style="text-align:center;margin-top:12px">There is no wallet to connect: every signed-in account gets one on devnet. Test tokens, not real funds. Withdrawals are not enabled.</p></div>
+    <button class="btn p f" id="w-connect" disabled>COPY ADDRESS</button><p class="mu" style="text-align:center;margin-top:12px">There is no wallet to connect: every signed-in account gets one on devnet. Test tokens, not real funds. SOL pays network fees; a trade spends test dollars. Withdrawals are not enabled.</p></div>
   <div class="pad pane" id="wp1"><div class="fld"><label class="lbl" for="w-d">Destination address</label><input class="in" id="w-d" placeholder="Solana wallet address" autocomplete="off" spellcheck="false"></div>
     <div class="fld"><label class="lbl" for="w-a">Amount (SOL)</label><input class="in" id="w-a" inputmode="decimal" placeholder="0.00" autocomplete="off"></div>
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px"><span class="mu">Available <b data-sol="n"></b></span><button class="cc" id="w-max">MAX</button></div>
@@ -343,7 +344,9 @@ a{color:inherit;text-decoration:none}
   <div id="tx-f">
     <div class="amt"><div class="mu">Amount in USD</div><label><span id="tx-d">$</span><input id="tx-a" inputmode="decimal" placeholder="0" autocomplete="off" aria-label="Amount in USD"></label><div class="mu">Wallet <b data-cash></b></div></div>
     <div class="quick" id="quick"><button data-q="10">$10</button><button data-q="25">$25</button><button data-q="50">$50</button><button data-q="100">$100</button><button data-q="max">MAX</button></div>
-    <dl class="sum" id="tx-sum" hidden><div><dt class="mu">You stake</dt><dd id="tx-p">—</dd></div><div><dt class="mu">If your side wins</dt><dd id="tx-e">—</dd></div></dl>
+    <p class="mu" id="tx-guard" role="status" aria-live="polite" style="padding:0 24px 12px;color:var(--dn)" hidden></p>
+    <p class="mu" id="tx-note" style="padding:0 24px 12px" hidden></p>
+    <dl class="sum" id="tx-sum" hidden><div><dt class="mu">You buy</dt><dd id="tx-p">—</dd></div><div><dt class="mu">If your side wins</dt><dd id="tx-e">—</dd></div></dl>
     <div class="pad"><button class="btn f" id="tx-ok" disabled></button></div>
   </div>
   <div class="book" id="tx-book" hidden></div>
@@ -798,6 +801,8 @@ function stopWait(){clearInterval(txTimer);const el=$('#tx-status');if(el){el.hi
 const RULES=window.PulseRules||null;
 const TX=window.PulseTx||null;
 let WALLET=null;
+// The test dollars this wallet can spend. SOL pays fees and buys nothing.
+let CASH=null;
 const short=a=>a?`${a.slice(0,4)}...${a.slice(-4)}`:'';
 // Vaults this browser opened. Without this a second RIDE would try to open the
 // same pulse again before the next vault-state publish reaches the page.
@@ -887,6 +892,7 @@ async function syncWallet(){
  addr.textContent='Setting up your devnet wallet. This usually takes a few seconds.';
  try{const w=await PW().wallet();
   WALLET=w.address;
+  CASH=w.collateral;
   addr.textContent=WALLET;
   copy.disabled=false;copy.textContent='COPY ADDRESS';
   $('#ini').textContent=WALLET.slice(0,1).toUpperCase();
@@ -899,6 +905,7 @@ async function syncWallet(){
   // needs opening, and that cannot wait for the tab that placed the stake.
   void openPending();
  }catch(e){
+  CASH=null;
   addr.textContent='Your devnet wallet did not load.';
   $$('[data-bal]').forEach(e=>e.textContent='—');$$('[data-sol]').forEach(e=>e.textContent='—');$$('[data-cash]').forEach(e=>e.textContent='—');
   copy.disabled=false;copy.textContent='TRY AGAIN';
@@ -924,19 +931,30 @@ function tx(side,k){Object.assign(T,{side,k,market:null});const r=side==='ride',
  T.view=view||null;T.vault=vault?vault.vault:null;T.mode=vault?'stake':(view&&view.a?'open':'none');
  $('#tx-t').textContent=r?'RIDE':'FADE';$('#tx-t').className='bb '+(r?'up':'dn');$('#tx-m').textContent=MK[k].t;
  const ok=$('#tx-ok'),constituent=MK[k]&&MK[k].weight>0;
- ok.textContent=T.mode==='none'?(constituent?'INDEX CONSTITUENT':'NOT A PULSE'):(T.mode==='open'?'OPEN AND STAKE':'STAKE');ok.className='btn f '+(r?'ride':'fade');
+ ok.textContent=T.mode==='none'?(constituent?'INDEX CONSTITUENT':'NOT A PULSE'):(T.mode==='open'?'CREATE AND BUY':'BUY');ok.className='btn f '+(r?'ride':'fade');
  $('#tx-f').hidden=false;$('#tx-s').hidden=true;$('#tx-agent').hidden=true;ta.value='';tAmt();void loadBook(T.vault);openM('tx');
  if(T.vault)void detectMarket(T.vault)}
 function tAmt(){ta.value=ta.value.replace(/[^\d.]/g,'');const a=parseFloat(ta.value)||0;
  ta.style.width=Math.max(1,ta.value.length)+'ch';$('#tx-d').className=a?T.side:'';
- $('#tx-ok').disabled=!(a>0);$('#tx-p').textContent=a?`${usd(a)} · ${T.side.toUpperCase()}`:'—';
- $('#tx-e').textContent=a?(T.mode==='market'?'sell anytime at the market price':'split of everything staked'):'—';
+ // The server refuses a buy the wallet cannot cover, so the sheet refuses it
+ // first and names the balance instead of sending a request that fails.
+ const short=CASH!==null&&a>CASH+1e-9;
+ $('#tx-ok').disabled=!(a>0)||short;
+ const g=$('#tx-guard');
+ if(g){g.hidden=!short;g.textContent=short?`This wallet holds ${usd(CASH)} in test dollars. Lower the amount, or add funds from the wallet.`:''}
+ const note=$('#tx-note');
+ if(note){const staking=T.mode!=='market'&&T.mode!=='none';
+  note.hidden=!staking;note.textContent=staking?'A pulse that has not opened trading yet takes a stake, and that stake is held until it settles. Trading opens when the stake window closes.':''}
+ $('#tx-p').textContent=a?`${usd(a)} · ${T.side.toUpperCase()}`:'—';
+ $('#tx-e').textContent=a?(T.mode==='market'?'sell anytime at the market price':'your share of the pot if your side wins'):'—';
  // No amount, no summary: two em dashes are noise on a form that has not been
  // filled in yet.
  $('#tx-sum').hidden=!(a>0);
- $$('#quick button').forEach(b=>b.classList.toggle('on',a>0&&+b.dataset.q===a))}
+ $$('#quick button').forEach(b=>{const q=b.dataset.q;b.disabled=q!=='max'&&CASH!==null&&+q>CASH+1e-9;
+  b.classList.toggle('on',a>0&&q!=='max'&&+q===a)})}
 ta.oninput=tAmt;
-$('#quick').onclick=e=>{const b=e.target.closest('button');if(!b)return;ta.value=b.dataset.q==='max'?'100':b.dataset.q;tAmt()};
+$('#quick').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;
+ ta.value=b.dataset.q==='max'?(CASH===null?'100':(Math.floor(CASH*100)/100).toFixed(2)):b.dataset.q;tAmt()};
 // RIDE and FADE cannot move money here, so they lead somewhere instead of
 // reporting that nothing happened: an open pulse sends the reader to its row,
 // and a topic without one opens the create form for that exact article and day.
@@ -1057,10 +1075,10 @@ async function armLaunch(vault){
  }catch(e){wait.hidden=false;wait.textContent='The pulse could not be read back from devnet. Reopen your positions to try again.'}}
 function txDone(vault,signatures,side,amount,opened,agent){
  $('#tx-f').hidden=true;$('#tx-s').hidden=false;
- $('#tx-st').textContent=opened?'PULSE OPENED':'POSITION OPEN';
+ $('#tx-st').textContent=opened?'PULSE OPENED':'BOUGHT';
  $('#tx-ss').textContent=opened
   ?`${usd(amount)} on ${side==='yes'?'YES':'NO'}. You opened this pulse. Trading opens by itself when the ${Math.round(STAKE_WINDOW_SECS/60)}-minute stake window closes.`
-  :`${usd(amount)} on ${side==='yes'?'YES':'NO'}. Your stake is in; the pot is every stake and the signed snapshot decides which side wins.`;
+  :`${usd(amount)} on ${side==='yes'?'YES':'NO'}. Your buy is in; the pot is every stake and the signed snapshot decides which side wins.`;
  // One address per row: a vault and a tx run together read as one string.
  $('#tx-sa').innerHTML='<dl class="sum" style="padding:0;border:0;text-align:left">'+
   `<div><dt class="mu">Vault</dt><dd><a href="${TX.explorerAccount(vault)}" target="_blank" rel="noopener">${short(vault)}</a></dd></div>`+
@@ -1088,7 +1106,7 @@ async function detectMarket(vault){
  }catch(e){}}
 function txDoneMarket(signature,side,amount,sold){
  $('#tx-f').hidden=true;$('#tx-s').hidden=false;
- $('#tx-st').textContent=sold?'POSITION CLOSED':'POSITION OPEN';
+ $('#tx-st').textContent=sold?'SOLD':'BOUGHT';
  $('#tx-ss').textContent=sold
   ?`Sold ${amount.toFixed(4)} ${side.toUpperCase()} at the market price. The proceeds are in your wallet.`
   :`${usd(amount)} bought ${side.toUpperCase()} at the market price. You can sell it whenever you want.`;
