@@ -16,6 +16,7 @@ const CONFIG: WalletConfig = {
   demoLamports: 20_000_000n,
   demoTokenBaseUnits: 50_000_000n,
   maxStakeBaseUnits: 1_000_000_000n,
+  agentStakeBaseUnits: 5_000_000n,
   allowedOrigins: ['https://app.test'],
 };
 const BLOCKHASH = 'EkSnNWid2cvwEVnVx9aBqawnmiCNiDgp3gUdkDPTKN1N';

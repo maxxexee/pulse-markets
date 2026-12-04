@@ -12,7 +12,7 @@ import { SolanaChain } from './chain.ts';
 import { configFromEnv, ConfigError } from './config.ts';
 import { parseKey, WalletKeyError } from './crypto.ts';
 import { createHandler } from './handler.ts';
-import { WalletStore } from './store.ts';
+import { ensureSchema, WalletStore } from './store.ts';
 
 function required(name: string): string {
   const value = process.env[name]?.trim();
@@ -45,6 +45,11 @@ function masterKey(): Buffer {
 const config = configFromEnv(process.env);
 const pool = new Pool({ connectionString: required('DATABASE_URL'), max: 5 });
 pool.on('error', (error) => console.error('wallet store connection error', error.message));
+// Signing is the core of the service; the public trade book is not. A database
+// that refuses DDL still serves stakes, with an empty book and a logged reason.
+await ensureSchema(pool).catch((error: unknown) =>
+  console.error('schema check failed; the public trade book may be empty', error),
+);
 const store = new WalletStore(pool, masterKey());
 const chain = new SolanaChain(config, sponsorFrom(required('PULSE_SPONSOR_KEY')));
 const verify = neonAuthVerifier({
