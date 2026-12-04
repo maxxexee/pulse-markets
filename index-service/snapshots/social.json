@@ -1,6 +1,6 @@
 {
   "schema": "pulse.social.panel/2",
-  "fetchedAt": "2026-12-04T22:34:59.616Z",
+  "fetchedAt": "2026-12-04T22:45:12.318Z",
   "query": "(\"Jensen Huang\" OR Nvidia OR OpenAI OR \"Sam Altman\" OR Anthropic OR \"Elon Musk\" OR Solana) lang:en",
   "settlementWeight": 0,
   "posts": [
@@ -323,21 +323,11 @@
       "query": "\"Jensen Huang\" lang:en",
       "posts": [
         {
-          "id": "at://did:plc:uayevtgtbwot25zhocjzb6lv/app.bsky.feed.post/3n3slt3flqk2z",
-          "author": "mrsbettybowers.bsky.social",
-          "text": "My favorite thing about the Jensen Huang hearing is that the Trump Administration had previously thought they had until January to start worrying about a hostile Congress. Oops!",
-          "createdAt": "2026-12-04T01:03:35.778Z",
-          "likes": 10420,
-          "views": null,
-          "url": "https://bsky.app/profile/mrsbettybowers.bsky.social/post/3n3slt3flqk2z",
-          "source": "bluesky"
-        },
-        {
           "id": "at://did:plc:iu4j537hox5huj4bwnwgub4z/app.bsky.feed.post/3n3rxfpjplu2y",
           "author": "acyn.bsky.social",
           "text": "Senator Van Hollen calls for Jensen Huang to resign",
           "createdAt": "2026-12-03T18:58:12.156Z",
-          "likes": 4716,
+          "likes": 4717,
           "views": null,
           "url": "https://bsky.app/profile/acyn.bsky.social/post/3n3rxfpjplu2y",
           "source": "bluesky"
@@ -347,7 +337,7 @@
           "author": "joncooper-us.bsky.social",
           "text": "Jensen Huang bombs in the Senate The Nvidia CEO delivered one of the most damaging Capitol Hill performances in years.",
           "createdAt": "2026-12-03T20:42:51.583Z",
-          "likes": 4350,
+          "likes": 4352,
           "views": null,
           "url": "https://bsky.app/profile/joncooper-us.bsky.social/post/3n3s5atwnks22",
           "source": "bluesky"
@@ -357,9 +347,19 @@
           "author": "meidastouch.com",
           "text": "🚨 NEWS: Sen. Cortez Masto tells us she suspects Jensen Huang was given assurances that Donald Trump would pardon him. “I honestly think that somebody told Jensen Huang he didn't need to worry because he was going to get pardoned, that this president would pardon him no matter what happened.",
           "createdAt": "2026-12-04T02:48:08.595Z",
-          "likes": 3748,
+          "likes": 3752,
           "views": null,
           "url": "https://bsky.app/profile/meidastouch.com/post/3n3srnzmrls2o",
+          "source": "bluesky"
+        },
+        {
+          "id": "at://did:plc:4llrhdclvdlmmynkwsmg5tdc/app.bsky.feed.post/3n3rnsnmbar2u",
+          "author": "atrupar.com",
+          "text": "Warner is visibly taken aback when Jensen Huang testifies that he was unaware Trump and his family are invested in his company",
+          "createdAt": "2026-12-03T16:06:29.042Z",
+          "likes": 3640,
+          "views": null,
+          "url": "https://bsky.app/profile/atrupar.com/post/3n3rnsnmbar2u",
           "source": "bluesky"
         },
         {
@@ -373,11 +373,21 @@
           "source": "bluesky"
         },
         {
+          "id": "at://did:plc:t6ubj2wlhc34awzcymh3qpur/app.bsky.feed.post/3n3tnlevlpk2n",
+          "author": "ronfilipkowski.bsky.social",
+          "text": "The Jensen Huang scandal cannot happen without multiple co-conspirator accomplices very high up in the Trump Admin. The true test for Republicans expressing outrage about Huang will be whether they will implicate Trump and his henchmen or insulate them while solely blaming Huang.",
+          "createdAt": "2026-12-04T11:07:44.522Z",
+          "likes": 3181,
+          "views": null,
+          "url": "https://bsky.app/profile/ronfilipkowski.bsky.social/post/3n3tnlevlpk2n",
+          "source": "bluesky"
+        },
+        {
           "id": "at://did:plc:t6ubj2wlhc34awzcymh3qpur/app.bsky.feed.post/3n3tse3cv6224",
           "author": "ronfilipkowski.bsky.social",
           "text": "Musk on the Jensen Huang hearing.",
           "createdAt": "2026-12-04T12:33:08.301Z",
-          "likes": 3054,
+          "likes": 3069,
           "views": null,
           "url": "https://bsky.app/profile/ronfilipkowski.bsky.social/post/3n3tse3cv6224",
           "source": "bluesky"
@@ -387,7 +397,7 @@
           "author": "ronfilipkowski.bsky.social",
           "text": "While Lutnick was actively obstructing investigations into Jensen Huang. The Commerce Department has become the Corruption Department. Impeach Lutnick.",
           "createdAt": "2026-12-04T11:19:39.625Z",
-          "likes": 2692,
+          "likes": 2710,
           "views": null,
           "url": "https://bsky.app/profile/ronfilipkowski.bsky.social/post/3n3toaousic2j",
           "source": "bluesky"
@@ -423,23 +433,13 @@
           "source": "bluesky"
         },
         {
-          "id": "at://did:plc:kjixfa7wudorsmbyyfios3kp/app.bsky.feed.post/3n3so4m3h7c2u",
-          "author": "iwriteok.bsky.social",
-          "text": "misread this post and decided to spend the rest of my life blaming Jensen Huang for Qanon",
-          "createdAt": "2026-12-04T01:44:42.746Z",
-          "likes": 1688,
+          "id": "at://did:plc:4llrhdclvdlmmynkwsmg5tdc/app.bsky.feed.post/3n3rmzfrd6e24",
+          "author": "atrupar.com",
+          "text": "wow -- Reed points out that by highlighting the fact he didn't receive a defense briefing about Alice Huang, Jensen Huang seems to be throwing Trump under the bus",
+          "createdAt": "2026-12-03T15:52:21.947Z",
+          "likes": 1724,
           "views": null,
-          "url": "https://bsky.app/profile/iwriteok.bsky.social/post/3n3so4m3h7c2u",
-          "source": "bluesky"
-        },
-        {
-          "id": "at://did:plc:s5b3x4exyludm73jcgvupe7q/app.bsky.feed.post/3n3rocfg7qk2a",
-          "author": "kylegriffin1.bsky.social",
-          "text": "Jensen Huang claims he didn't know Trump and Howard Lutnick were major investors in Nvidia.",
-          "createdAt": "2026-12-03T16:15:17.343Z",
-          "likes": 1266,
-          "views": null,
-          "url": "https://bsky.app/profile/kylegriffin1.bsky.social/post/3n3rocfg7qk2a",
+          "url": "https://bsky.app/profile/atrupar.com/post/3n3rmzfrd6e24",
           "source": "bluesky"
         },
         {
@@ -447,7 +447,7 @@
           "author": "atrupar.com",
           "text": "holy crap -- even Katie Britt is posterizing Jensen Huang",
           "createdAt": "2026-12-03T17:08:30.271Z",
-          "likes": 1212,
+          "likes": 1213,
           "views": null,
           "url": "https://bsky.app/profile/atrupar.com/post/3n3rrbkhepf27",
           "source": "bluesky"
@@ -457,9 +457,19 @@
           "author": "nothoodlum.bsky.social",
           "text": "Jimmy Kimmel put together a montage of Jensen Huang at the hearings.",
           "createdAt": "2026-12-04T20:48:10.741Z",
-          "likes": 1090,
+          "likes": 1140,
           "views": null,
           "url": "https://bsky.app/profile/nothoodlum.bsky.social/post/3n3unzbrfas2q",
+          "source": "bluesky"
+        },
+        {
+          "id": "at://did:plc:z6rujpf4u56jfie7aqic2nfg/app.bsky.feed.post/3n3pzh7xndc2g",
+          "author": "carlquintanilla.bsky.social",
+          "text": "COTTON: “.. In the end, it’s not really a matter for the Senate who Jensen Huang was sleeping with; it’s whether Jensen Huang and $NVDA were in bed with communist China.” nypost.com/2026/12/02/u...",
+          "createdAt": "2026-12-03T00:29:31.081Z",
+          "likes": 1104,
+          "views": null,
+          "url": "https://bsky.app/profile/carlquintanilla.bsky.social/post/3n3pzh7xndc2g",
           "source": "bluesky"
         },
         {
@@ -473,16 +483,6 @@
           "source": "bluesky"
         },
         {
-          "id": "at://did:plc:uayevtgtbwot25zhocjzb6lv/app.bsky.feed.post/3n3s27wk2g222",
-          "author": "mrsbettybowers.bsky.social",
-          "text": "For example, today's evisceration of Jensen Huang. That was certainly a bipartisan victory.",
-          "createdAt": "2026-12-03T19:48:39.536Z",
-          "likes": 931,
-          "views": null,
-          "url": "https://bsky.app/profile/mrsbettybowers.bsky.social/post/3n3s27wk2g222",
-          "source": "bluesky"
-        },
-        {
           "id": "at://did:plc:qzuw62ra5pgoy7ohoaj4gd7v/app.bsky.feed.post/3n3kttsz3uk27",
           "author": "darthbluesky.bsky.social",
           "text": "compliance chief: “sir I have to report a seriou…” jensen huang: “i know” security chief walks in: “sir i also mus…” jensen huang: “i know” national security vp running in breathlessly: jensen huang: “i know”",
@@ -493,13 +493,13 @@
           "source": "bluesky"
         },
         {
-          "id": "at://did:plc:s5b3x4exyludm73jcgvupe7q/app.bsky.feed.post/3n3rsrg4ul22h",
-          "author": "kylegriffin1.bsky.social",
-          "text": "Jensen Huang refuses to say Nvidia should stop selling chips to China.",
-          "createdAt": "2026-12-03T17:35:16.372Z",
-          "likes": 777,
+          "id": "at://did:plc:zbnwtqecwcyxoufqp7ddcztj/app.bsky.feed.post/3n3rlyrhiss22",
+          "author": "therealhoarse.bsky.social",
+          "text": "Elizabeth Warren is pinning Jensen Huang to the wall. He is so cooked.",
+          "createdAt": "2026-12-03T15:34:06.943Z",
+          "likes": 872,
           "views": null,
-          "url": "https://bsky.app/profile/kylegriffin1.bsky.social/post/3n3rsrg4ul22h",
+          "url": "https://bsky.app/profile/therealhoarse.bsky.social/post/3n3rlyrhiss22",
           "source": "bluesky"
         },
         {
@@ -517,7 +517,7 @@
           "author": "teamcanadaforever.bsky.social",
           "text": "Jensen Huang today:",
           "createdAt": "2026-12-04T00:06:21.077Z",
-          "likes": 402,
+          "likes": 403,
           "views": null,
           "url": "https://bsky.app/profile/teamcanadaforever.bsky.social/post/3n3simpsujk2k",
           "source": "bluesky"
@@ -543,19 +543,19 @@
           "source": "bluesky"
         },
         {
-          "id": "at://did:plc:ttxxnn4i6efjj5ntpynaby3o/app.bsky.feed.post/3n3q6h2hdmc2y",
-          "author": "parsnip.bsky.social",
-          "text": "\"jensen huang has hoes\"",
-          "createdAt": "2026-12-03T01:58:54.014Z",
-          "likes": 196,
+          "id": "at://did:plc:bdf5nzzryl4xlimkdm4crycg/app.bsky.feed.post/3n3ucitsv5c24",
+          "author": "bluewavesurfer.bsky.social",
+          "text": "Sen. Elizabeth Warren: Regarding Jensen Huang....",
+          "createdAt": "2026-12-04T17:22:08.081Z",
+          "likes": 213,
           "views": null,
-          "url": "https://bsky.app/profile/parsnip.bsky.social/post/3n3q6h2hdmc2y",
+          "url": "https://bsky.app/profile/bluewavesurfer.bsky.social/post/3n3ucitsv5c24",
           "source": "bluesky"
         }
       ],
       "totals": {
         "posts": 23,
-        "likes": 49481,
+        "likes": 45029,
         "views": 0
       }
     },
@@ -578,7 +578,7 @@
           "author": "iwillnotbesilenced.bsky.social",
           "text": "Impeach Commerce Secretary Howard Lutnick. He killed the investigations into NVIDIA after our most sensitive chips were found in China.",
           "createdAt": "2026-12-03T23:20:35.176Z",
-          "likes": 5510,
+          "likes": 5516,
           "views": null,
           "url": "https://bsky.app/profile/iwillnotbesilenced.bsky.social/post/3n3sg2v4kms2u",
           "source": "bluesky"
@@ -588,7 +588,7 @@
           "author": "joncooper-us.bsky.social",
           "text": "🚨Republicans are openly breaking with Trump over Nvidia and China. Axios reports his grip on the GOP is weakening even faster behind closed doors. If Nvidia chips sold to China are ultimately used to harm America, the resulting scandal could make Watergate look like a minor political indiscretion.",
           "createdAt": "2026-12-04T13:04:06.383Z",
-          "likes": 4401,
+          "likes": 4438,
           "views": null,
           "url": "https://bsky.app/profile/joncooper-us.bsky.social/post/3n3tu3hcxgs2e",
           "source": "bluesky"
@@ -598,7 +598,7 @@
           "author": "joncooper-us.bsky.social",
           "text": "Jensen Huang bombs in the Senate The Nvidia CEO delivered one of the most damaging Capitol Hill performances in years.",
           "createdAt": "2026-12-03T20:42:51.583Z",
-          "likes": 4350,
+          "likes": 4352,
           "views": null,
           "url": "https://bsky.app/profile/joncooper-us.bsky.social/post/3n3s5atwnks22",
           "source": "bluesky"
@@ -608,7 +608,7 @@
           "author": "charloh.online",
           "text": "sex, lies, nvidia tape",
           "createdAt": "2026-12-04T07:06:35.564Z",
-          "likes": 3801,
+          "likes": 3810,
           "views": null,
           "url": "https://bsky.app/profile/charloh.online/post/3n3ta467wyc27",
           "source": "bluesky"
@@ -628,7 +628,7 @@
           "author": "sundaedivine.lol",
           "text": "Jensen is the world’s leading expert on Nvidia until someone asks him anything about Nvidia.",
           "createdAt": "2026-12-03T18:29:20.594Z",
-          "likes": 3012,
+          "likes": 3013,
           "views": null,
           "url": "https://bsky.app/profile/sundaedivine.lol/post/3n3rvs42n5c2m",
           "source": "bluesky"
@@ -698,7 +698,7 @@
           "author": "acyn.bsky.social",
           "text": "Khanna: JD Vance’s vice presidency can be summed up in three words: Iran, Epstein, NVIDIA. Cheerleader for the Iran war, cover-up for the Epstein files, and now cover-up for NVIDIA.",
           "createdAt": "2026-12-03T19:22:41.033Z",
-          "likes": 1587,
+          "likes": 1592,
           "views": null,
           "url": "https://bsky.app/profile/acyn.bsky.social/post/3n3ryriebtq2a",
           "source": "bluesky"
@@ -734,13 +734,13 @@
           "source": "bluesky"
         },
         {
-          "id": "at://did:plc:6hit5rjdbmlnscmuk4bbtmuc/app.bsky.feed.post/3n3qbfkd7x22x",
-          "author": "rincewind.run",
-          "text": "the january nvidia hearings are going to be appointment television",
-          "createdAt": "2026-12-03T02:51:44.773Z",
-          "likes": 818,
+          "id": "at://did:plc:sdhfatr3phn744rjrjuiepal/app.bsky.feed.post/3n3sqrmdwxk2s",
+          "author": "billkittle.bsky.social",
+          "text": "‘Corrupt or dumb’: Lawmakers slam Nvidia testimonies www.dailykos.com/stories/2026...",
+          "createdAt": "2026-12-04T02:32:15.151Z",
+          "likes": 845,
           "views": null,
-          "url": "https://bsky.app/profile/rincewind.run/post/3n3qbfkd7x22x",
+          "url": "https://bsky.app/profile/billkittle.bsky.social/post/3n3sqrmdwxk2s",
           "source": "bluesky"
         },
         {
@@ -758,7 +758,7 @@
           "author": "weredawgz.blacksky.app",
           "text": "Living nvidia loca",
           "createdAt": "2026-12-04T04:47:51.189Z",
-          "likes": 394,
+          "likes": 396,
           "views": null,
           "url": "https://bsky.app/profile/weredawgz.blacksky.app/post/3n3sye3i5kc27",
           "source": "bluesky"
@@ -786,7 +786,7 @@
       ],
       "totals": {
         "posts": 22,
-        "likes": 52700,
+        "likes": 52789,
         "views": 0
       }
     },
@@ -859,9 +859,19 @@
           "author": "theophite.bsky.social",
           "text": "i am not sure why openai has such severe desperation stink",
           "createdAt": "2026-12-04T19:16:18.773Z",
-          "likes": 236,
+          "likes": 240,
           "views": null,
           "url": "https://bsky.app/profile/theophite.bsky.social/post/3n3uiuz5f322u",
+          "source": "bluesky"
+        },
+        {
+          "id": "at://did:plc:pnx2fjuannbdpy3337ggthpp/app.bsky.feed.post/3n3uiic4cdk2m",
+          "author": "peark.es",
+          "text": "*OPENAI TELLS STAFF TO TARGET REVENUE AS ‘NORTH STAR’ BEFORE IPO",
+          "createdAt": "2026-12-04T19:09:11.967Z",
+          "likes": 193,
+          "views": null,
+          "url": "https://bsky.app/profile/peark.es/post/3n3uiic4cdk2m",
           "source": "bluesky"
         },
         {
@@ -872,16 +882,6 @@
           "likes": 192,
           "views": null,
           "url": "https://bsky.app/profile/peark.es/post/3n3mvequ4wk24",
-          "source": "bluesky"
-        },
-        {
-          "id": "at://did:plc:pnx2fjuannbdpy3337ggthpp/app.bsky.feed.post/3n3uiic4cdk2m",
-          "author": "peark.es",
-          "text": "*OPENAI TELLS STAFF TO TARGET REVENUE AS ‘NORTH STAR’ BEFORE IPO",
-          "createdAt": "2026-12-04T19:09:11.967Z",
-          "likes": 191,
-          "views": null,
-          "url": "https://bsky.app/profile/peark.es/post/3n3uiic4cdk2m",
           "source": "bluesky"
         },
         {
@@ -925,6 +925,16 @@
           "source": "bluesky"
         },
         {
+          "id": "at://did:plc:6rdthm3ihpqfd7vn2q2ktjrz/app.bsky.feed.post/3n3und2zvb22l",
+          "author": "colin-fraser.net",
+          "text": "OpenAI accountants watching them turn down the prize",
+          "createdAt": "2026-12-04T20:35:45.481Z",
+          "likes": 65,
+          "views": null,
+          "url": "https://bsky.app/profile/colin-fraser.net/post/3n3und2zvb22l",
+          "source": "bluesky"
+        },
+        {
           "id": "at://did:plc:gpndejck7zlamdc3oky4hyqu/app.bsky.feed.post/3n3n4kkfeek24",
           "author": "studio89designs.bsky.social",
           "text": "His daughter works for OpenAI",
@@ -932,16 +942,6 @@
           "likes": 65,
           "views": null,
           "url": "https://bsky.app/profile/studio89designs.bsky.social/post/3n3n4kkfeek24",
-          "source": "bluesky"
-        },
-        {
-          "id": "at://did:plc:6rdthm3ihpqfd7vn2q2ktjrz/app.bsky.feed.post/3n3und2zvb22l",
-          "author": "colin-fraser.net",
-          "text": "OpenAI accountants watching them turn down the prize",
-          "createdAt": "2026-12-04T20:35:45.481Z",
-          "likes": 62,
-          "views": null,
-          "url": "https://bsky.app/profile/colin-fraser.net/post/3n3und2zvb22l",
           "source": "bluesky"
         },
         {
@@ -1017,7 +1017,7 @@
       ],
       "totals": {
         "posts": 22,
-        "likes": 5524,
+        "likes": 5533,
         "views": 0
       }
     },
@@ -1063,6 +1063,16 @@
           "likes": 247,
           "views": null,
           "url": "https://bsky.app/profile/brandonfriedman.bsky.social/post/3n3mqbyslw223",
+          "source": "bluesky"
+        },
+        {
+          "id": "at://did:plc:s55ha5ykvjo3irso6p6ksbth/app.bsky.feed.post/3n3suxgtkk22k",
+          "author": "cmonmaque.bsky.social",
+          "text": "And I think there is also a measure of pushback happening with the AI bubble coming into clearer view but like Sam Altman will not get that grilling in Congress. But again, fuck Jensen “granddaddy of the bullshit” Huang especially. Glad if somebody had to be the sin eater for AI, it was him.",
+          "createdAt": "2026-12-04T03:47:05.665Z",
+          "likes": 207,
+          "views": null,
+          "url": "https://bsky.app/profile/cmonmaque.bsky.social/post/3n3suxgtkk22k",
           "source": "bluesky"
         },
         {
@@ -1214,21 +1224,11 @@
           "views": null,
           "url": "https://bsky.app/profile/papermartin.bsky.social/post/3n3og2gcebs2g",
           "source": "bluesky"
-        },
-        {
-          "id": "at://did:plc:jtjtqqooopqmzykyctocb6bs/app.bsky.feed.post/3n3rs5miqn22s",
-          "author": "pagemasterjordan.bsky.social",
-          "text": "Sam Altman you're going to Super Hell",
-          "createdAt": "2026-12-03T17:24:11.964Z",
-          "likes": 3,
-          "views": null,
-          "url": "https://bsky.app/profile/pagemasterjordan.bsky.social/post/3n3rs5miqn22s",
-          "source": "bluesky"
         }
       ],
       "totals": {
         "posts": 20,
-        "likes": 1468,
+        "likes": 1672,
         "views": 0
       }
     },
@@ -1251,7 +1251,7 @@
           "author": "leahmcelrath.bsky.social",
           "text": "The Joy of Cooking has posted its settlement check from Anthropic for use of the book in training AI models: $1,101.78",
           "createdAt": "2026-12-04T17:24:50.544Z",
-          "likes": 4710,
+          "likes": 4787,
           "views": null,
           "url": "https://bsky.app/profile/leahmcelrath.bsky.social/post/3n3ucnorc3k2r",
           "source": "bluesky"
@@ -1291,7 +1291,7 @@
           "author": "scalzi.com",
           "text": "Got an Anthropic settlement check today, which represents less than 9% of what I actually ought to be seeing from the settlement, and roughly 0.000000003% of Anthropic's current market cap.",
           "createdAt": "2026-12-04T20:11:25.415Z",
-          "likes": 1183,
+          "likes": 1222,
           "views": null,
           "url": "https://bsky.app/profile/scalzi.com/post/3n3ulxkm3nk2x",
           "source": "bluesky"
@@ -1311,7 +1311,7 @@
           "author": "kbwagers.com",
           "text": "Things I will die mad about: Publishing happily taking 50% of the Anthropic pittance when they could have sued this company into oblivion at the beginning and chose not to.",
           "createdAt": "2026-12-04T14:53:44.906Z",
-          "likes": 704,
+          "likes": 709,
           "views": null,
           "url": "https://bsky.app/profile/kbwagers.com/post/3n3u27j3kck2j",
           "source": "bluesky"
@@ -1341,7 +1341,7 @@
           "author": "pikapies.bsky.social",
           "text": "“I can’t believe I got arrested for stealing $600k’s worth of a service.” (Yeah, I know Anthropic are all a bunch of thieves too but still. Lmao.)",
           "createdAt": "2026-12-03T22:01:34.650Z",
-          "likes": 386,
+          "likes": 387,
           "views": null,
           "url": "https://bsky.app/profile/pikapies.bsky.social/post/3n3sbnm7ans2o",
           "source": "bluesky"
@@ -1391,7 +1391,7 @@
           "author": "crimew.gay",
           "text": "im being told anthropic found the elliptic curves to be a lot more oval than previously thought",
           "createdAt": "2026-12-03T17:19:58.986Z",
-          "likes": 200,
+          "likes": 201,
           "views": null,
           "url": "https://bsky.app/profile/crimew.gay/post/3n3rrw3ahmeow",
           "source": "bluesky"
@@ -1447,6 +1447,16 @@
           "source": "bluesky"
         },
         {
+          "id": "at://did:plc:ptwfknk5mn2c7mwpvjrfnoay/app.bsky.feed.post/3n3uiwsfg322u",
+          "author": "theophite.bsky.social",
+          "text": "yeah i guess i just don't understand why they have so much less money than anthropic",
+          "createdAt": "2026-12-04T19:17:18.805Z",
+          "likes": 85,
+          "views": null,
+          "url": "https://bsky.app/profile/theophite.bsky.social/post/3n3uiwsfg322u",
+          "source": "bluesky"
+        },
+        {
           "id": "at://did:plc:mhsld56vxykdzyn5dwmjtzer/app.bsky.feed.post/3n3qlyixlys2b",
           "author": "geffner.bsky.social",
           "text": "Anthropic cracked the fluid dynamics of lava lamps.",
@@ -1454,16 +1464,6 @@
           "likes": 83,
           "views": null,
           "url": "https://bsky.app/profile/geffner.bsky.social/post/3n3qlyixlys2b",
-          "source": "bluesky"
-        },
-        {
-          "id": "at://did:plc:ptwfknk5mn2c7mwpvjrfnoay/app.bsky.feed.post/3n3uiwsfg322u",
-          "author": "theophite.bsky.social",
-          "text": "yeah i guess i just don't understand why they have so much less money than anthropic",
-          "createdAt": "2026-12-04T19:17:18.805Z",
-          "likes": 83,
-          "views": null,
-          "url": "https://bsky.app/profile/theophite.bsky.social/post/3n3uiwsfg322u",
           "source": "bluesky"
         },
         {
@@ -1489,7 +1489,7 @@
       ],
       "totals": {
         "posts": 25,
-        "likes": 35753,
+        "likes": 35878,
         "views": 0
       }
     },
@@ -1518,13 +1518,13 @@
           "source": "bluesky"
         },
         {
-          "id": "at://did:plc:qiknc4t5rq7yngvz7g4aezq7/app.bsky.feed.post/3n3lej34q7k22",
-          "author": "faineg.com",
-          "text": "This is a crucial point. Elon Musk has very recently committed one of the most nakedly and hideously murderous colonial actions in human history.",
-          "createdAt": "2026-12-01T04:04:05.583Z",
-          "likes": 3815,
+          "id": "at://did:plc:cnpe7qvcyjrhm6w7w7e4atur/app.bsky.feed.post/3n3fjtjwdb22n",
+          "author": "kevinmkruse.bsky.social",
+          "text": "No news story about Musk should miss the chance to describe him accurately. \"Elon Musk, the white supremacist responsible for the deaths of millions in Africa ...\" \"Elon Musk, the proponent of racist conspiracy theories embraced by mass shooters ...\" \"Elon Musk, the billionaire sociopath ...\"",
+          "createdAt": "2026-11-28T20:23:26.923Z",
+          "likes": 3813,
           "views": null,
-          "url": "https://bsky.app/profile/faineg.com/post/3n3lej34q7k22",
+          "url": "https://bsky.app/profile/kevinmkruse.bsky.social/post/3n3fjtjwdb22n",
           "source": "bluesky"
         },
         {
@@ -1552,7 +1552,7 @@
           "author": "realjakebroe.bsky.social",
           "text": "I finally took the time to watch the 4 hour documentary about Elon Musk by Alex Gibney. My final opinion is that Elon is a mass murderer and incapable of having empathy for other human beings. He has never had it and he never will have it.",
           "createdAt": "2026-12-04T04:39:01.428Z",
-          "likes": 1055,
+          "likes": 1058,
           "views": null,
           "url": "https://bsky.app/profile/realjakebroe.bsky.social/post/3n3sxucb5sc2b",
           "source": "bluesky"
@@ -1562,7 +1562,7 @@
           "author": "markjacob.bsky.social",
           "text": "Very sharp piece by Bill Grueskin about holding Elon Musk to account for dismantling USAID. It was a crime against humanity, and we can't forget about it.",
           "createdAt": "2026-12-04T12:49:01.308Z",
-          "likes": 997,
+          "likes": 1001,
           "views": null,
           "url": "https://bsky.app/profile/markjacob.bsky.social/post/3n3ttai6a5s2n",
           "source": "bluesky"
@@ -1638,6 +1638,26 @@
           "source": "bluesky"
         },
         {
+          "id": "at://did:plc:yglbj63fxkouvrova7jwvtfd/app.bsky.feed.post/3n3s4r6z76k2v",
+          "author": "thewatchfulcook.bsky.social",
+          "text": "That second dog (who is gorgeous) looks somewhat like Elon Musk when he thinks he looks cool in jeans and tee shirt.",
+          "createdAt": "2026-12-03T20:34:06.331Z",
+          "likes": 328,
+          "views": null,
+          "url": "https://bsky.app/profile/thewatchfulcook.bsky.social/post/3n3s4r6z76k2v",
+          "source": "bluesky"
+        },
+        {
+          "id": "at://did:plc:t4i3a4fawuzge3dsw2i2h2fw/app.bsky.feed.post/3n3jwu2yask2x",
+          "author": "markjacob.bsky.social",
+          "text": "Ebola and Elon Musk are allies.",
+          "createdAt": "2026-11-30T14:27:02.410Z",
+          "likes": 327,
+          "views": null,
+          "url": "https://bsky.app/profile/markjacob.bsky.social/post/3n3jwu2yask2x",
+          "source": "bluesky"
+        },
+        {
           "id": "at://did:plc:x4twekkcqqocum73hqn46aib/app.bsky.feed.post/3n3sqzkoog22i",
           "author": "manmademoon.bsky.social",
           "text": "Who do you think Elon Musk hired to play GTA VI for him?",
@@ -1678,26 +1698,6 @@
           "source": "bluesky"
         },
         {
-          "id": "at://did:plc:2jxiepcv6udfo64cqpgrrako/app.bsky.feed.post/3n3ohal4pdc2e",
-          "author": "lauridonahue.bsky.social",
-          "text": "Dr. Ho is the anti-Elon Musk...",
-          "createdAt": "2026-12-02T09:31:00.810Z",
-          "likes": 90,
-          "views": null,
-          "url": "https://bsky.app/profile/lauridonahue.bsky.social/post/3n3ohal4pdc2e",
-          "source": "bluesky"
-        },
-        {
-          "id": "at://did:plc:xtdyoovfwc55shottx2juxmz/app.bsky.feed.post/3n3rm7jhxzs2n",
-          "author": "handlemchandface.bsky.social",
-          "text": "Elon Musk should be watching thinking 'Its my turn soon.'",
-          "createdAt": "2026-12-03T15:37:53.451Z",
-          "likes": 79,
-          "views": null,
-          "url": "https://bsky.app/profile/handlemchandface.bsky.social/post/3n3rm7jhxzs2n",
-          "source": "bluesky"
-        },
-        {
           "id": "at://did:plc:nmpu3etsbzpawj4qenapjcl6/app.bsky.feed.post/3n3ppwzg6jk2z",
           "author": "largegoop.bsky.social",
           "text": "Elon Musk soon inshallah",
@@ -1710,7 +1710,7 @@
       ],
       "totals": {
         "posts": 21,
-        "likes": 20736,
+        "likes": 21227,
         "views": 0
       }
     },
@@ -1817,21 +1817,11 @@
           "views": null,
           "url": "https://bsky.app/profile/thebitcoinstrategy.bsky.social/post/3n3p6tv4ham2a",
           "source": "bluesky"
-        },
-        {
-          "id": "at://did:plc:hlod3gl5ewwglnr4yarddcrk/app.bsky.feed.post/3n3o7nivf7k2y",
-          "author": "btcwhalealerts.com",
-          "text": "🟢 7.74M USDC ($7.7M) ← Binance To 8DfHuY…m8hU. Could head to Kamino or MarginFi for yield — Solana lending TVL is rising. ◎ https://swisswhaleintelligence.com/sol/ #Solana #USDC #Crypto",
-          "createdAt": "2026-12-02T07:15:04.658085+00:00",
-          "likes": 1,
-          "views": null,
-          "url": "https://bsky.app/profile/btcwhalealerts.com/post/3n3o7nivf7k2y",
-          "source": "bluesky"
         }
       ],
       "totals": {
-        "posts": 11,
-        "likes": 12,
+        "posts": 10,
+        "likes": 11,
         "views": 0
       }
     },
@@ -2105,7 +2095,7 @@
           "author": "lostboy1977.bsky.social",
           "text": "RIP Chi McBride, an awesome actor who has immortalized himself on the Internet by uttering our exact reaction to his death:",
           "createdAt": "2026-12-02T22:37:03.923Z",
-          "likes": 3400,
+          "likes": 3401,
           "views": null,
           "url": "https://bsky.app/profile/lostboy1977.bsky.social/post/3n3pt65epts2k",
           "source": "bluesky"
@@ -2165,7 +2155,7 @@
           "author": "mangiotto.bsky.social",
           "text": "Chi McBride. Goddamnit.",
           "createdAt": "2026-12-02T22:31:59.625Z",
-          "likes": 254,
+          "likes": 255,
           "views": null,
           "url": "https://bsky.app/profile/mangiotto.bsky.social/post/3n3psv36jnc2e",
           "source": "bluesky"
@@ -2303,7 +2293,7 @@
       ],
       "totals": {
         "posts": 21,
-        "likes": 10646,
+        "likes": 10648,
         "views": 0
       }
     },
@@ -2557,7 +2547,7 @@
           "author": "qjurecic.bsky.social",
           "text": "Senator John Kennedy (R-Louisiana) is pointing out that the female subordinate has been punished while the male superior is rewarded. Woke 2 is HERE",
           "createdAt": "2026-12-03T16:22:55.342Z",
-          "likes": 5810,
+          "likes": 5811,
           "views": null,
           "url": "https://bsky.app/profile/qjurecic.bsky.social/post/3n3roq276gs25",
           "source": "bluesky"
@@ -2585,7 +2575,7 @@
       ],
       "totals": {
         "posts": 3,
-        "likes": 5999,
+        "likes": 6000,
         "views": 0
       }
     },
@@ -2598,7 +2588,7 @@
           "author": "sundaedivine.lol",
           "text": "David Jason is the Prince Andrew of Alan Dershowitzs.",
           "createdAt": "2026-12-04T03:21:24.960Z",
-          "likes": 321,
+          "likes": 323,
           "views": null,
           "url": "https://bsky.app/profile/sundaedivine.lol/post/3n3stjjizrc2n",
           "source": "bluesky"
@@ -2624,6 +2614,16 @@
           "source": "bluesky"
         },
         {
+          "id": "at://did:plc:qpmmdpo7zeuitwcplgcjw57q/app.bsky.feed.post/3n3uechywec2a",
+          "author": "claired81.bsky.social",
+          "text": "David Jason, who was on GB news complaining that you can't say anything anymore without offending people, is offended by what people are saying about him. Fucking snowflake",
+          "createdAt": "2026-12-04T17:54:21.852Z",
+          "likes": 96,
+          "views": null,
+          "url": "https://bsky.app/profile/claired81.bsky.social/post/3n3uechywec2a",
+          "source": "bluesky"
+        },
+        {
           "id": "at://did:plc:qsunzpguueo2cvplsjctu6fn/app.bsky.feed.post/3n3rub4bjz22o",
           "author": "alexwattsesq.bsky.social",
           "text": "I wonder how relaxed the set was if you weren't David Jason?",
@@ -2631,16 +2631,6 @@
           "likes": 94,
           "views": null,
           "url": "https://bsky.app/profile/alexwattsesq.bsky.social/post/3n3rub4bjz22o",
-          "source": "bluesky"
-        },
-        {
-          "id": "at://did:plc:qpmmdpo7zeuitwcplgcjw57q/app.bsky.feed.post/3n3uechywec2a",
-          "author": "claired81.bsky.social",
-          "text": "David Jason, who was on GB news complaining that you can't say anything anymore without offending people, is offended by what people are saying about him. Fucking snowflake",
-          "createdAt": "2026-12-04T17:54:21.852Z",
-          "likes": 93,
-          "views": null,
-          "url": "https://bsky.app/profile/claired81.bsky.social/post/3n3uechywec2a",
           "source": "bluesky"
         },
         {
@@ -2748,7 +2738,7 @@
           "author": "jackbern.bsky.social",
           "text": "oh my god they're going to have to rename the Streisand Effect after David Jason",
           "createdAt": "2026-12-03T17:15:01.479Z",
-          "likes": 25,
+          "likes": 26,
           "views": null,
           "url": "https://bsky.app/profile/jackbern.bsky.social/post/3n3rrn7jank2x",
           "source": "bluesky"
@@ -2796,7 +2786,7 @@
       ],
       "totals": {
         "posts": 20,
-        "likes": 1540,
+        "likes": 1546,
         "views": 0
       }
     },
