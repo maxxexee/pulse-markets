@@ -9,6 +9,11 @@
 <style>
 :root{--bg:#070707;--s1:#0f0f0f;--s2:#171717;--ln:#222;--tx:#f4f4f4;--mu:#8d8d8d;--up:#46a17a;--dn:#bd6e71;--upb:rgba(70,161,122,.3);--dnb:rgba(189,110,113,.3);--upd:rgba(70,161,122,.12);--dnd:rgba(189,110,113,.12);--sol:#9945ff;--ease:cubic-bezier(.2,.8,.2,1)}
 *{margin:0;padding:0;box-sizing:border-box}
+/* Panels below are toggled with the hidden attribute, and their classes set a
+   display (grid, inline-flex) that outranks the browser's own [hidden] rule.
+   Without this they render even while hidden: the success panel showed its
+   POSITION OPEN, TRY AGAIN and DONE under every stake form. */
+[hidden]{display:none!important}
 html,body{height:100%;background:var(--bg);color:var(--tx);font:14px/1.45 'DM Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 a{color:inherit;text-decoration:none}
@@ -292,7 +297,7 @@ a{color:inherit;text-decoration:none}
   <div id="tx-f">
     <div class="amt"><div class="mu">Amount in USD</div><label><span id="tx-d">$</span><input id="tx-a" inputmode="decimal" placeholder="0" autocomplete="off" aria-label="Amount in USD"></label><div class="mu">Wallet <b data-cash></b></div></div>
     <div class="quick" id="quick"><button data-q="10">$10</button><button data-q="25">$25</button><button data-q="50">$50</button><button data-q="100">$100</button><button data-q="max">MAX</button></div>
-    <dl class="sum"><div><dt class="mu">Position</dt><dd id="tx-p">—</dd></div><div><dt class="mu">Payout</dt><dd id="tx-e">your share of the pot</dd></div></dl>
+    <dl class="sum" id="tx-sum" hidden><div><dt class="mu">You stake</dt><dd id="tx-p">—</dd></div><div><dt class="mu">If your side wins</dt><dd id="tx-e">—</dd></div></dl>
     <div class="pad"><button class="btn f" id="tx-ok" disabled></button></div>
   </div>
   <div class="ok" id="tx-s" hidden><div class="ok-i"><svg class="i" style="width:30px;height:30px"><use href="#i-ok"/></svg></div><div class="bb" id="tx-st" style="font-size:32px">POSITION OPEN</div><div class="mu" id="tx-ss"></div><div class="mono" id="tx-sa" style="width:100%"></div><p class="mu" id="tx-wait" style="max-width:34ch" hidden></p><button class="btn p f" id="tx-launch" style="margin-top:12px" hidden>TRY AGAIN</button><button class="btn o f" data-close style="margin-top:8px">DONE</button></div>
@@ -786,7 +791,10 @@ function tx(side,k){Object.assign(T,{side,k});const r=side==='ride',view=G.find(
 function tAmt(){ta.value=ta.value.replace(/[^\d.]/g,'');const a=parseFloat(ta.value)||0;
  ta.style.width=Math.max(1,ta.value.length)+'ch';$('#tx-d').className=a?T.side:'';
  $('#tx-ok').disabled=!(a>0);$('#tx-p').textContent=a?`${usd(a)} · ${T.side.toUpperCase()}`:'—';
- $('#tx-e').textContent=a?'your share of the pot':'—';
+ $('#tx-e').textContent=a?'split of everything staked':'—';
+ // No amount, no summary: two em dashes are noise on a form that has not been
+ // filled in yet.
+ $('#tx-sum').hidden=!(a>0);
  $$('#quick button').forEach(b=>b.classList.toggle('on',a>0&&+b.dataset.q===a))}
 ta.oninput=tAmt;
 $('#quick').onclick=e=>{const b=e.target.closest('button');if(!b)return;ta.value=b.dataset.q==='max'?'100':b.dataset.q;tAmt()};
