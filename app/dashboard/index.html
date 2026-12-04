@@ -286,8 +286,9 @@ a{color:inherit;text-decoration:none}
     </nav>
     <section class="scr on" id="dash">
       <div class="wrap"><div class="grid">
-        <div class="c g12"><div class="lbl">Staked across pulses</div><div class="big bb" data-staked="big"></div>
-          <div class="balrow"><span class="chip mu" data-plc></span><span class="mu mono" data-plc-date></span></div>
+        <div class="c g12"><div class="lbl">Your balance</div><div class="big bb" data-wbal></div>
+          <div class="balrow"><span class="chip mu" data-wsol></span><span class="mu mono" data-wupd></span></div>
+          <div class="lbl" style="margin-top:20px">PULSE attention index</div>
           <canvas class="cv" id="pc" role="img" aria-label="PULSE attention index across published epochs"></canvas>
           <div class="axis mu"><span>First day</span><span>Latest</span></div></div>
         <div class="g8">
@@ -425,7 +426,6 @@ const amt=(n,d)=>units(n,d).toFixed(2);
 const vdec=s=>typeof s.decimals==='number'?s.decimals:6;
 const val=()=>VS.reduce((a,v)=>a+(v.state?units(v.state.stakeTotal,v.state.decimals):0),0);
 const idxSeries=()=>HIST.map(h=>h.score).filter(n=>typeof n==='number');
-const stakedNow=val;
 
 const img=m=>m.i?`url(images/${m.i})`:'none';
 const ini=m=>m.n.split(' ').map(w=>w[0]).join('').slice(0,2);
@@ -453,7 +453,7 @@ const vRow=v=>{const s=v.state,r=v.readout;
  if(!s||!r)return `<div class="row"><div class="ri"><div class="rn bb">${esc(v.topic)}</div><div class="mu">${esc(v.error||'not read from chain')}</div></div><span class="pill fade">UNREAD</span></div>`;
  const odds=s.settled?`side ${s.winningSide===1?'YES':s.winningSide===2?'NO':'—'}`:s.launched?`opened ${(s.priceBps/100).toFixed(2)}`:'not launched';
  return `<a class="row" href="https://solscan.io/account/${esc(s.vault)}?cluster=devnet" target="_blank" rel="noopener"><div class="ri"><div class="rn bb">${esc(v.topic)}</div>
- <div class="mu">pot ${amt(s.stakeTotal,s.decimals)} · yes ${amt(s.yesTotal,s.decimals)} / no ${amt(s.noTotal,s.decimals)} · ${esc(v.epochDay)}</div>
+ <div class="mu">pot ${amt(s.stakeTotal,vdec(s))} · yes ${amt(s.yesTotal,vdec(s))} / no ${amt(s.noTotal,vdec(s))} · ${esc(v.epochDay)}</div>
  <div class="mu">${esc(r.reason)}</div></div><span class="pill ${livePhase(r.phase)?'ride':'fade'}">${esc(PHASE[r.phase]||r.phase)}</span>
  <div class="rp"><div class="mono">${odds}</div><div class="mono mu">${s.commitCount} stake${s.commitCount===1?'':'s'}</div></div></a>`};
 // ── positions: the published vault list, plus the vaults this browser opened
@@ -533,13 +533,16 @@ const posRow=p=>{const ph=phaseOfDoc(p),s=p.state,h=HOLD.get(p.vault),held=heldL
  const meta=[p.side?p.side.toUpperCase():'',p.amount?usd(p.amount)+' in':'',s?'pot '+amt(s.stakeTotal,vdec(s)):p.epochDay].filter(Boolean).join(' · ');
  const end=ph==='trading'?s.marketEndTs:ph==='staking'?s.commitEndTs:null;
  const herr=HERR.get(p.vault),pending=holdPending.has(p.vault);
- const value=held||(pending?'reading':herr?'unread':p.amount?usd(p.amount):'no tokens');
+ const price=s&&s.launched&&s.marketEndTs*1000>Date.now()?s.priceBps/10000:null;
+ const val=price!==null&&h?Number(h.yes)*price+Number(h.no)*(1-price):null;
+ const pnl=val!==null&&p.amount>0?val-p.amount:null;
+ const value=val!==null?usd(val):(held||(pending?'reading':herr?'unread':p.amount?usd(p.amount):'no tokens'));
  return `<button class="prow" data-pos="${esc(p.vault)}" aria-label="${esc(p.topic)}, ${esc(PHASE[ph]||ph)}">
   <div class="ph prow-th ${pic?'':'n'}" style="--img:${pic?'url('+pic+')':'none'}"><b style="font-size:15px">${esc(initialsOf(p.topic))}</b></div>
   <div class="prow-inf"><div class="prow-nm">${esc(p.topic)}</div><div class="prow-tg">${esc(meta)}</div></div>
   <span class="pill ${ph==='unread'?'mu':livePhase(ph)?'ride':'fade'}">${esc(SHORT[ph]||ph)}</span>
   ${series?`<svg class="prow-sp" viewBox="0 0 100 26" preserveAspectRatio="none" role="img" aria-label="Wikipedia views for ${esc(p.topic)} over ${series.length} days"><polyline points="${sparkPts(series)}" vector-effect="non-scaling-stroke" stroke="${series[series.length-1]>=series[0]?'var(--up)':'var(--dn)'}"/></svg>`:''}
-  <div class="prow-rt"><div class="prow-v">${esc(value)}</div><div class="prow-t">${end?clock(end*1000):(SHORT[ph]||ph).toLowerCase()}</div></div>
+  <div class="prow-rt"><div class="prow-v">${esc(value)}</div><div class="prow-t">${pnl!==null?`<span class="${pnl>=0?'up':'dn'}">${signedMoney(pnl)}</span>`:(end?clock(end*1000):(SHORT[ph]||ph).toLowerCase())}</div></div>
  </button>`};
 const histRow=p=>{const r=pnlOf(p),s=p.state,ph=phaseOfDoc(p);
  const label=r?(r.won?'WON':'LOST'):ph==='settled'?'SETTLED':ph==='voided'?'VOIDED':ph==='staking'?'STAKING':'OPEN';
@@ -600,7 +603,7 @@ async function renderAgent(){const el=$('#agent');if(!el)return;
   return}
  try{const a=await window.PulseWallet.agent(),trades=a.trades||[];
   el.innerHTML=`<div class="wrap"><div class="grid"><div class="c g12"><div class="agent-head"><div class="ava">F</div><div><div class="bb" style="font-size:26px">FADE</div><div class="mu">The contrarian counterparty. Its own wallet, its own money.</div></div></div>
-   <div class="big bb">${usd(a.collateral)}</div><div class="balrow"><span class="chip mu">${a.sol.toFixed(3)} SOL</span><span class="mu mono">${esc(a.address)}</span></div>
+   <div class="lbl">Agent wallet balance, not yours</div><div class="big bb">${usd(a.collateral)}</div><div class="balrow"><span class="chip mu">${a.sol.toFixed(3)} SOL</span><span class="mu mono">${esc(a.address)}</span></div>
    <p class="mu" style="margin-top:12px;max-width:76ch">Every stake you place is answered on the other side. The agent reads the pool after your trade and buys the side you did not, at the price your stake set. It is a second signed transaction, not a simulated fill.</p></div>
    <div class="c g12"><div class="ch"><h2 class="lbl">Last counter-trades</h2><span class="cnt">${trades.length}</span></div>${trades.length?trades.map(agentRow).join(''):'<div class="empty">No counter-trades yet. Open a pulse and it will take the other side.</div>'}</div></div></div>`}
  catch(e){el.innerHTML=`<div class="wrap"><div class="c"><div class="lbl">Agent</div><p class="mu" style="margin-top:8px">${esc(e.message||'The agent could not be read.')}</p></div></div>`}}
@@ -732,12 +735,10 @@ function renderDetail(k){const m=MK[k],sc=m.level>=2?'up':m.level<1.1?'dn':'mu',
   <div class="timer"><div class="lbl">Closes in</div><div class="bb" data-end="${m.end}">${clock(m.end)}</div></div></div></div>`;
  const cv=$('#detail #dc');cv._p=eh.length>1?eh.map(x=>x.value):[m.value];ro.observe(cv);requestAnimationFrame(()=>chart(cv,cv._p))}
 
-// ── global paint: the staked total and the wallet figures are different
+// ── global paint: the index line and the wallet figures are different
 // quantities, so each has its own hook. Opening a sheet repaints the portfolio,
 // and must not overwrite the wallet balance the service just returned.
-function paint(){const v=stakedNow(),[w,c]=usd(v).split('.');
- $$('[data-staked]').forEach(e=>e.innerHTML=e.dataset.staked?`${w}<small>.${c}</small>`:usd(v));
- const readOn=VDOC&&VDOC.checkedAt?VDOC.checkedAt.slice(0,10):'';
+function paint(){const readOn=VDOC&&VDOC.checkedAt?VDOC.checkedAt.slice(0,10):'';
  $$('[data-plc]').forEach(e=>{e.textContent=VS.length?`${VS.length} vault${VS.length===1?'':'s'}`:'no vaults';e.title=readOn?'read '+readOn:''});
  $$('[data-plc-date]').forEach(e=>e.textContent=readOn?'updated '+readOn:'not read yet');
  drawIndex()}
@@ -889,7 +890,10 @@ $('#w-max').onclick=()=>{wa.value='0';wOk()};
 $('#w-go').onclick=()=>{toast('Withdrawals are not enabled yet.')};
 
 // ── wallet: the wallet service signs for the signed-in account
+let lastSync=0,syncing=false;
 async function syncWallet(){
+ if(syncing)return;
+ syncing=true;lastSync=Date.now();
  WALLET=null;
  const copy=$('#w-connect'),addr=$('#w-addr');
  copy.disabled=true;copy.textContent='COPY ADDRESS';
@@ -903,6 +907,10 @@ async function syncWallet(){
   $$('[data-bal]').forEach(e=>e.textContent=usd(w.collateral));
   $$('[data-sol]').forEach(e=>e.textContent=w.sol.toFixed(3)+' SOL');
   $$('[data-cash]').forEach(e=>e.textContent=usd(w.collateral));
+  const [bw,bc]=usd(w.collateral).split('.');
+  $$('[data-wbal]').forEach(e=>e.innerHTML=`${bw}<small>.${bc}</small>`);
+  $$('[data-wsol]').forEach(e=>e.textContent=w.sol.toFixed(3)+' SOL');
+  $$('[data-wupd]').forEach(e=>e.textContent='updated '+new Date().toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit'}));
   // The wallet address is what identifies this account's vaults.
   renderPositions();
   // A pulse whose stake window has closed since this page was last open still
@@ -912,8 +920,13 @@ async function syncWallet(){
   CASH=null;
   addr.textContent='Your devnet wallet did not load.';
   $$('[data-bal]').forEach(e=>e.textContent='—');$$('[data-sol]').forEach(e=>e.textContent='—');$$('[data-cash]').forEach(e=>e.textContent='—');
+  $$('[data-wbal]').forEach(e=>e.textContent='');$$('[data-wsol]').forEach(e=>e.textContent='');
   copy.disabled=false;copy.textContent='TRY AGAIN';
-  toast(e.message||'The wallet service is unavailable')}}
+  toast(e.message||'The wallet service is unavailable')}finally{syncing=false}}
+// Funding lands on chain, not in the tab that asked for it, so coming back to
+// the window re-reads the wallet instead of trusting the number painted at boot.
+addEventListener('focus',()=>{if(Date.now()-lastSync>20000)void syncWallet()});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&Date.now()-lastSync>20000)void syncWallet()});
 $('#w-connect').onclick=async()=>{
  if(!WALLET){await syncWallet();return}
  try{await navigator.clipboard.writeText(WALLET);toast('Wallet address copied')}
@@ -1216,7 +1229,8 @@ $('#tx-ok').onclick=async()=>{
   // replaces the create-time entry for the same vault.
   if(T.view)rememberVault({vault,topic:T.view.n,epochDay:T.view.day,threshold:100,comparison:'above',side,amount});
   renderPositions();loadLocalStates();
-  txDone(vault,signatures,side,amount,T.mode==='open',agentNote);
+  void syncWallet();
+ txDone(vault,signatures,side,amount,T.mode==='open',agentNote);
  }catch(e){toast(e.message||'The transaction did not land; nothing changed')}
  finally{stopWait();ok.textContent=label;ok.disabled=false}};
 
