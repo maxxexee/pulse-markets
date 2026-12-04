@@ -1159,6 +1159,7 @@ function renderPos(){
  const p=positions().find(x=>x.vault===POSV);if(!p)return;
  const ph=phaseOfDoc(p),s=p.state,h=HOLD.get(POSV)||null,held=heldLine(h),herr=HERR.get(POSV)||null,
   pending=holdPending.has(POSV),market=liveMarket(s),series=SERIES.get(POSV)||tSeries(p.topic);
+ const tok=h?Number(h.yes)+Number(h.no):0,staked=!!h&&p.amount>0&&tok===0;
  $('#pos-t').textContent=p.topic;
  $('#pos-m').textContent=[p.side?p.side.toUpperCase():'Position',p.epochDay,(PHASE[ph]||ph).toLowerCase()].filter(Boolean).join(' · ');
  const rows=`<dl style="margin:16px 0">
