@@ -295,7 +295,6 @@ a{color:inherit;text-decoration:none}
           <div class="pos-hdr"><h2 class="lbl">Active positions</h2><span style="display:flex;align-items:center;gap:10px"><span class="cnt" id="pcount"></span><button class="btn glass sm" data-open="cr">Create pulse</button></span></div>
           <p class="mu" style="margin-bottom:2px">Your stake picks a side. The other side can join for one minute, then everyone's stakes set the price and the day's signed snapshot decides who wins.</p>
           <div id="plist"></div></div>
-        <div class="c g4 eq"><div class="ch"><h2 class="lbl">Trending now</h2><a class="mu" href="#/trending">View all</a></div><div id="mini" class="list"></div></div>
       </div></div>
     </section>
     <section class="scr" id="markets">
@@ -488,7 +487,9 @@ function positions(){const by=new Map(VS.filter(v=>WALLET&&v.state&&v.state.auth
  // A finished local read supersedes the published snapshot, and its reason with it.
  return [...by.values()].map(p=>{if(!localState.has(p.vault))return p;
   const state=localState.get(p.vault);
-  return{...p,state,readout:null,error:state?null:'no account answered at this address'}}).filter(p=>!hiddenSet().has(p.vault))}
+  return{...p,state,readout:null,error:state?null:'no account answered at this address'}})
+  .filter(p=>p.state||p.amount>0)
+  .filter(p=>!hiddenSet().has(p.vault))}
 // ── holdings: what can actually be sold. A vault knows the stake, not the
 // tokens, so a position asks the wallet service before it offers a sell.
 // A failed read is not a zero balance. HOLD holds answers, HERR holds failures,
@@ -516,7 +517,14 @@ async function refreshHold(vault,market){
  if(!vault||!market||!window.PulseWallet||WALLET===null)return;
  try{HOLD.set(vault,await PW().tokens(market));HERR.delete(vault);renderPositions()}
  catch(e){HERR.set(vault,e.message||'the balance read failed');renderPositions()}}
+// The published attention series for the topic a position rides, so its card
+// carries the same line the pulse page draws. Nothing here is a price history:
+// the line is Wikipedia views, and every label that shows it says so.
+const SERIES=new Map();
 const tEntry=n=>GSEARCH.find(x=>x.n.toLowerCase()===String(n).toLowerCase())||null;
+const tSeries=n=>{const g=tEntry(n);if(!g)return null;const p=lineFor(g);return p&&p.length>1?p:null};
+const sparkPts=h=>{const mx=Math.max(...h),mn=Math.min(...h);
+ return h.map((v,i)=>(i/(h.length-1)*100).toFixed(1)+','+(24-(v-mn)/(mx-mn||1)*20).toFixed(1)).join(' ')};
 // The phase in the row is short enough to sit beside the name; the full sentence
 // it stands for is in the sheet, where the position is closed.
 const SHORT={unread:'UNREAD',staking:'LIVE','below-minimum':'NO MARKET','ready-to-launch':'QUEUED',trading:'OPEN','awaiting-resolution':'CLOSED',settled:'SETTLED',voided:'VOIDED'};
@@ -534,14 +542,16 @@ function posLine(p,ph,s){
  return 'Waiting for the signed snapshot.'}
 // A position is a row, not a link to an explorer: the attention line stays in
 // the row and a click opens the sheet where the position can be sold.
-const posRow=p=>{const ph=phaseOfDoc(p),s=p.state,h=HOLD.get(p.vault),held=heldLine(h),g=tEntry(p.topic),pic=g&&g.img&&!g.noimg?g.img:null;
+const posRow=p=>{const ph=phaseOfDoc(p),s=p.state,h=HOLD.get(p.vault),held=heldLine(h),g=tEntry(p.topic),series=tSeries(p.topic),pic=g&&g.img&&!g.noimg?g.img:null;SERIES.set(p.vault,series);
  const meta=[p.side?p.side.toUpperCase():'',p.amount?usd(p.amount)+' in':'',s?'pot '+usd(vaultTotal(s)):p.epochDay].filter(Boolean).join(' · ');
  const end=ph==='trading'?s.marketEndTs:ph==='staking'?s.commitEndTs:null;
  const herr=HERR.get(p.vault),pending=holdPending.has(p.vault);
  // A stake is money in the pot, not a token holding, so it has no market
  // value and no P&L until the pulse settles; showing 0.00 for it was a lie.
  const tok=h?Number(h.yes)+Number(h.no):0;
- const staked=p.amount>0&&tok===0;
+ // Only a token read that came back empty counts. Before the read lands, a
+ // market buy must not be relabelled a stake and lose its close buttons.
+ const staked=!!h&&p.amount>0&&tok===0;
  const price=s&&s.launched&&s.marketEndTs*1000>Date.now()?s.priceBps/10000:null;
  const val=price!==null&&tok>0?Number(h.yes)*price+Number(h.no)*(1-price):null;
  const pnl=val!==null&&p.amount>0?val-p.amount:null;
@@ -550,6 +560,7 @@ const posRow=p=>{const ph=phaseOfDoc(p),s=p.state,h=HOLD.get(p.vault),held=heldL
   <div class="ph prow-th ${pic?'':'n'}" style="--img:${pic?'url('+pic+')':'none'}"><b style="font-size:15px">${esc(initialsOf(p.topic))}</b></div>
   <div class="prow-inf"><div class="prow-nm">${esc(p.topic)}</div><div class="prow-tg">${esc(meta)}</div></div>
   <span class="pill ${ph==='unread'?'mu':livePhase(ph)?'ride':'fade'}">${esc(SHORT[ph]||ph)}</span>
+  ${series?`<svg class="prow-sp" viewBox="0 0 100 26" preserveAspectRatio="none" role="img" aria-label="Wikipedia views for ${esc(p.topic)} over ${series.length} days"><polyline points="${sparkPts(series)}" vector-effect="non-scaling-stroke" stroke="${series[series.length-1]>=series[0]?'var(--up)':'var(--dn)'}"/></svg>`:''}
   <div class="prow-rt"><div class="prow-v">${esc(value)}</div><div class="prow-t">${staked?'staked':pnl!==null?`<span class="${pnl>=0?'up':'dn'}">${signedMoney(pnl)}</span>`:(end?clock(end*1000):(SHORT[ph]||ph).toLowerCase())}</div></div>
  </button>`};
 const histRow=p=>{const r=pnlOf(p),s=p.state,ph=phaseOfDoc(p);
@@ -1143,7 +1154,7 @@ function openPos(vault){if(!vault)return;POSV=vault;openM('pos');renderPos()}
 function renderPos(){
  const p=positions().find(x=>x.vault===POSV);if(!p)return;
  const ph=phaseOfDoc(p),s=p.state,h=HOLD.get(POSV)||null,held=heldLine(h),herr=HERR.get(POSV)||null,
-  pending=holdPending.has(POSV),market=liveMarket(s);
+  pending=holdPending.has(POSV),market=liveMarket(s),series=SERIES.get(POSV)||tSeries(p.topic);
  $('#pos-t').textContent=p.topic;
  $('#pos-m').textContent=[p.side?p.side.toUpperCase():'Position',p.epochDay,(PHASE[ph]||ph).toLowerCase()].filter(Boolean).join(' · ');
  const rows=`<dl style="margin:16px 0">
@@ -1177,6 +1188,7 @@ function renderPos(){
  <div class="pv"><div class="pv-big">${staked?usd(p.amount):(held||(herr?'Tokens unread':pending?'Reading':market?(h?'No tokens':'No tokens'):p.amount?usd(p.amount):'No position'))}</div>${p.side?`<span class="pv-side ${esc(p.side)}">${esc(p.side.toUpperCase())}</span>`:''}</div>
  <div class="mu" style="margin-top:6px">${staked?'Your stake in the pot. A stake has no sell; it pays when the pulse settles.':held?'Your token balance, which is what a sale returns to the wallet.':herr?'The wallet service did not answer, so what you hold is unknown rather than empty.':market?'You hold no YES or NO on this market. Buy from the pulse to open a position.':p.amount?'Your stake in this pulse.':'No position has been read from devnet yet.'}</div>
  ${s?`<p class="mu" style="margin-top:8px">${posLine(p,ph,s)}</p>`:''}
+ ${series?`<div class="pos-chart"><div class="split mu"><span class="lbl">Attention</span><span>Wikipedia views, not a price · ${series.length} days</span></div><canvas class="cv sm" id="pos-chart" role="img" aria-label="Wikipedia views for ${esc(p.topic)} over ${series.length} days"></canvas></div>`:''}
  ${rows}${action}
  <button class="btn glass f" id="pos-hide" style="margin-top:10px">HIDE FROM DASHBOARD</button>
  <p class="mu" id="pos-note" role="status" aria-live="polite" hidden style="margin-top:12px"></p>`;
