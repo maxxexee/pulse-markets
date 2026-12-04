@@ -490,6 +490,7 @@ function positions(){const by=new Map(VS.filter(v=>WALLET&&v.state&&v.state.auth
   const state=localState.get(p.vault);
   return{...p,state,readout:null,error:state?null:'no account answered at this address'}})
   .filter(p=>p.state||p.amount>0)
+  .filter(p=>phaseOfDoc(p)!=='below-minimum')
   .filter(p=>!hiddenSet().has(p.vault))}
 // ── holdings: what can actually be sold. A vault knows the stake, not the
 // tokens, so a position asks the wallet service before it offers a sell.
@@ -1170,12 +1171,9 @@ function renderPos(){
  const sideTotal=s?units(p.side==='yes'?s.yesTotal:s.noTotal,vdec(s)):0;
  const winPayout=s&&sideTotal>0?p.amount*vaultTotal(s)/sideTotal:null;
  let action;
- if(staked&&ph!=='settled'&&ph!=='voided') action=`<div class="lbl" style="margin-bottom:8px">Staked, not bought</div>
-  <p class="mu">You put ${usd(p.amount)} on ${p.side?p.side.toUpperCase():'your side'} during the stake window. A stake has no sell; it pays when the pulse settles.</p>
-  ${winPayout!==null?`<dl style="margin:12px 0"><div class="pos-row"><dt class="mu">If ${p.side?p.side.toUpperCase():'your side'} wins</dt><dd class="up">${usd(winPayout)}</dd></div><div class="pos-row"><dt class="mu">If it loses</dt><dd>$0.00</dd></div></dl>`:''}
-  ${s&&s.marketEndTs?`<p class="mu">Closes in <span data-end="${s.marketEndTs*1000}">${clock(s.marketEndTs*1000)}</span>. Then the resolver settles the pot.</p>`:''}`;
- else if(market){const y=h?Number(h.yes)||0:0,n=h?Number(h.no)||0:0;
+ if(market){const y=h?Number(h.yes)||0:0,n=h?Number(h.no)||0:0;
   action=`<div class="lbl" style="margin-bottom:8px">Close position</div>
+  ${staked?`<p class="mu" style="margin-bottom:12px">You staked ${usd(p.amount)} into the pot, so there are no YES or NO tokens to sell${winPayout!==null?`; this pays ${usd(winPayout)} if ${p.side?p.side.toUpperCase():'your side'} wins and $0.00 if it loses`:''}.</p>`:''}
   <p class="mu" style="margin-bottom:12px">A sale returns the whole balance to your wallet at the market price.</p>
   <div class="pair"><button class="btn ride f" data-sell="yes" ${y>0?'':'disabled'}>SELL ${y>0?y.toFixed(2)+' ':''}YES</button>
   <button class="btn fade f" data-sell="no" ${n>0?'':'disabled'}>SELL ${n>0?n.toFixed(2)+' ':''}NO</button></div>`+
