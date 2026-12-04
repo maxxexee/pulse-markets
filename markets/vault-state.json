@@ -1,6 +1,6 @@
 {
   "schema": "pulse.vaults/1",
-  "checkedAt": "2026-12-04T20:05:12.897Z",
+  "checkedAt": "2026-12-04T20:16:24.994Z",
   "rpcUrl": "https://api.devnet.solana.com",
   "programId": "GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y",
   "vaults": [
@@ -39,6 +39,43 @@
       "readout": {
         "phase": "settled",
         "reason": "Settled yes from a 25.00 pool. The pot is frozen."
+      }
+    },
+    {
+      "vault": "4aVfdNy3KJqioP8EUoPDYcv3h4uhAPoMkbxbxWz16Rfp",
+      "topic": "Sam Lloyd",
+      "kind": "trend",
+      "epochDay": "2026-12-03",
+      "threshold": 100,
+      "comparison": "above",
+      "note": "Opened from the dashboard on 2026-12-04; launched and trading on its own market.",
+      "state": {
+        "vault": "4aVfdNy3KJqioP8EUoPDYcv3h4uhAPoMkbxbxWz16Rfp",
+        "authority": "GRPWexHVTfE126dG8voRe7FX67FPm8c5FmjC2yWN34PV",
+        "collateralMint": "FLPyUfeBk3fviNUYm1GvZXqEZrPap1DMbKpVaZThiznc",
+        "name": "PULSE Sam Lloyd above 100 on 2026-12-03",
+        "decimals": 6,
+        "commitEndTs": 1796412250,
+        "marketEndTs": 1796498650,
+        "yesTotal": "10000000",
+        "noTotal": "5000000",
+        "stakeTotal": "15000000",
+        "minTotal": "10000000",
+        "commitCount": 2,
+        "launched": true,
+        "priceBps": 6666,
+        "market": "4oUEigMayG5rhZxzbF9uMiytMi39TzvSZ99UsVH93SGv",
+        "winningSide": 0,
+        "settled": false,
+        "payoutPool": "0",
+        "paidOut": "0",
+        "refunding": false,
+        "voided": false
+      },
+      "error": null,
+      "readout": {
+        "phase": "trading",
+        "reason": "Launched at 66.66% yes. The stakes set that price."
       }
     }
   ]
