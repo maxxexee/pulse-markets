@@ -865,7 +865,7 @@ function crReport(r, vault, signature){
  return vault}
 CR.go.onclick=async()=>{const r=crCheck();if(!r||!r.ok)return;
  const topic=r.article.replaceAll('_',' ').replaceAll('"',''),day=crDay(),threshold=CR.th.value.trim();
- const name=`PULSE ${topic} ${crCmp} ${threshold || 0} on ${day}`;
+ const name=vaultName(topic,threshold || 0,day);
  if(!WALLET){
   CR.out.textContent=`node src/cli.ts vault-open --name "${name}" --commit-secs 3600 --market-secs 3600 --min-total 20 --lp-bps 5000`+
    `\n\n${crCommands(r,'<address>')}`+
@@ -952,6 +952,10 @@ if(window.PulseWallet)syncWallet();
 // it. The program enforces the timer and requires it to close before trading
 // opens, so the window is the program's one-minute minimum and the sheet opens
 // trading itself when it closes: no countdown to babysit, no second button.
+// A vault name is 64 bytes on chain. Losing the parenthetical keeps the topic
+// readable ("John Kennedy", not "John Kennedy (Louisiana politicia") and the
+// trim is the last resort for a genuinely long title.
+const vaultName=(topic,threshold,day)=>{let t=String(topic).replace(/\s*\([^)]*\)\s*$/,'').trim()||String(topic);const enc=new TextEncoder();const build=x=>`PULSE ${x} above ${threshold} on ${day}`;while(enc.encode(build(t)).length>64&&t.length>1)t=t.slice(0,-1);return build(t)};
 const STAKE_WINDOW_SECS=60;
 // The wallet service refuses a market under an hour, so an hour is the floor.
 const MARKET_WINDOW_SECS=3600;
@@ -1251,7 +1255,7 @@ $('#tx-ok').onclick=async()=>{
    // The floor is never more than the stake just placed, so the pulse this
    // sheet opens can always reach it and open trading.
    const floor=Math.max(1,Math.min(20,Math.floor(amount)));
-   const opened=await PW().create({name:`PULSE ${topic} above 100 on ${day}`,commitSecs:STAKE_WINDOW_SECS,marketSecs:MARKET_WINDOW_SECS,minTotal:floor,lpBps:5000});
+   const opened=await PW().create({name:vaultName(topic,100,day),commitSecs:STAKE_WINDOW_SECS,marketSecs:MARKET_WINDOW_SECS,minTotal:floor,lpBps:5000});
    vault=opened.vault;signatures.push(opened.signature);
    rememberVault({vault,topic,epochDay:day,threshold:100,comparison:'above'});
    renderPositions();
