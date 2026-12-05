@@ -325,8 +325,16 @@ outcome.
 
 ## Accounts and sign-in
 
-Sign-in is Neon Managed Better Auth on the `production` branch. Allowed origins
-are configured there, so a new hostname needs an entry before its redirect works.
+Sign-in is Neon Managed Better Auth on the `production` branch, or a Solana
+wallet. A wallet signs a message the wallet function issued, not a transaction;
+the function spends the challenge once and returns a 24 hour session token. The
+account is `solana:<address>`, and its devnet trading wallet is still the
+custodial one the function provisions, so both sign-in paths reach the same
+routes.
+
+Allowed origins are configured in Neon for the auth server and in
+`PULSE_ALLOWED_ORIGINS` (defaults in `wallet-service/src/config.ts`) for the
+wallet function, so a new hostname needs both entries.
 
 Google uses Neon's shared development credentials, which means the consent screen
 shows Neon's name rather than the project's. A production deployment needs its own

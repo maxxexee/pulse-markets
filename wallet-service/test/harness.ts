@@ -10,6 +10,7 @@ import type { Chain, PulseInput } from '../src/chain.ts';
 import type { WalletConfig } from '../src/config.ts';
 import { createHandler, type HandlerDeps, type WalletAccounts } from '../src/handler.ts';
 import type { StakeRecord, StakeView, StoredWallet } from '../src/store.ts';
+import type { WalletSessions } from '../src/wallet-auth.ts';
 
 const ORIGIN = 'https://app.test';
 export const PROGRAM_ID = new PublicKey('GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y');
@@ -206,6 +207,22 @@ class FakeChain implements Chain {
   }
 }
 
+const SESSIONS: WalletSessions = {
+  async challenge(target, origin) {
+    return {
+      message: `${origin} challenge for ${target.toBase58()}`,
+      expiresAt: new Date(Date.now() + 300_000).toISOString(),
+    };
+  },
+  async redeem(message) {
+    return {
+      token: 'wallet-session',
+      address: message.split(' for ')[1] ?? PublicKey.default.toBase58(),
+      expiresAt: new Date(Date.now() + 86_400_000).toISOString(),
+    };
+  },
+};
+
 export function harness(options: Partial<HandlerDeps> = {}) {
   const store = new FakeStore();
   const chain = new FakeChain();
@@ -214,6 +231,7 @@ export function harness(options: Partial<HandlerDeps> = {}) {
     store,
     chain,
     config: CONFIG,
+    sessions: SESSIONS,
     ...options,
   });
   return { handler, store, chain };

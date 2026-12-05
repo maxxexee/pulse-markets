@@ -16,10 +16,12 @@ import {
   json,
   readBody,
   RequestError,
+  text,
   vaultName,
   wholeNumber,
 } from './http.ts';
 import type { StakeRecord, StakeView, StoredWallet } from './store.ts';
+import type { WalletSessions } from './wallet-auth.ts';
 
 /** The store surface the routes need. WalletStore satisfies it. */
 export interface WalletAccounts {
@@ -37,6 +39,7 @@ export interface HandlerDeps {
   readonly store: WalletAccounts;
   readonly chain: Chain;
   readonly config: WalletConfig;
+  readonly sessions: WalletSessions;
 }
 
 const MIN_COMMIT_SECS = 60;
@@ -83,6 +86,32 @@ export async function account(deps: HandlerDeps, request: Request): Promise<stri
   const userId = await deps.verify(request.headers.get('authorization'));
   if (userId === null) throw new RequestError(401, 'sign in first');
   return userId;
+}
+
+/** Issues the message a wallet signs. No session exists until it is redeemed. */
+export async function signInChallenge(
+  deps: HandlerDeps,
+  request: Request,
+  cors: Record<string, string>,
+): Promise<Response> {
+  const body = await readBody(request);
+  const wallet = address(body.address, 'address');
+  const origin = request.headers.get('origin') ?? deps.config.allowedOrigins[0] ?? '';
+  return json(200, await deps.sessions.challenge(wallet, origin), cors);
+}
+
+/** Trades a signed challenge for a session every other route accepts. */
+export async function signIn(
+  deps: HandlerDeps,
+  request: Request,
+  cors: Record<string, string>,
+): Promise<Response> {
+  const body = await readBody(request);
+  const session = await deps.sessions.redeem(
+    text(body.message, 'message'),
+    text(body.signature, 'signature'),
+  );
+  return json(200, session, cors);
 }
 
 export async function provision(deps: HandlerDeps, userId: string): Promise<StoredWallet> {

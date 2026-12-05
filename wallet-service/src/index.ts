@@ -7,12 +7,13 @@
  */
 import { Pool } from 'pg';
 import { Keypair } from '@solana/web3.js';
-import { neonAuthVerifier } from './auth.ts';
+import { anyOfVerifier, neonAuthVerifier, pulseSessionVerifier, sessionKey } from './auth.ts';
 import { SolanaChain } from './chain.ts';
 import { configFromEnv, ConfigError } from './config.ts';
 import { parseKey, WalletKeyError } from './crypto.ts';
 import { createHandler } from './handler.ts';
 import { ensureSchema, WalletStore } from './store.ts';
+import { WalletSignIn } from './wallet-auth.ts';
 
 function required(name: string): string {
   const value = process.env[name]?.trim();
@@ -50,11 +51,21 @@ pool.on('error', (error) => console.error('wallet store connection error', error
 await ensureSchema(pool).catch((error: unknown) =>
   console.error('schema check failed; the public trade book may be empty', error),
 );
-const store = new WalletStore(pool, masterKey());
+const key = masterKey();
+const store = new WalletStore(pool, key);
 const chain = new SolanaChain(config, sponsorFrom(required('PULSE_SPONSOR_KEY')));
-const verify = neonAuthVerifier({
-  jwksUrl: required('NEON_AUTH_JWKS_URL'),
-  issuer: new URL(required('NEON_AUTH_BASE_URL')).origin,
+const sessionSecret = sessionKey(key);
+const sessions = new WalletSignIn({
+  store,
+  allowedOrigins: config.allowedOrigins,
+  sessionKey: sessionSecret,
 });
+const verify = anyOfVerifier(
+  neonAuthVerifier({
+    jwksUrl: required('NEON_AUTH_JWKS_URL'),
+    issuer: new URL(required('NEON_AUTH_BASE_URL')).origin,
+  }),
+  pulseSessionVerifier(sessionSecret),
+);
 
-export default createHandler({ verify, store, chain, config });
+export default createHandler({ verify, store, chain, config, sessions });

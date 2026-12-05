@@ -16,6 +16,8 @@ import {
   provision,
   PUBLIC_BOOK_LIMIT,
   redeem,
+  signIn,
+  signInChallenge,
   stake,
   walletView,
   type HandlerDeps,
@@ -36,6 +38,12 @@ async function route(
   }
   if (request.method === 'GET' && path === '/health') {
     return json(200, { ok: true }, cors);
+  }
+  if (request.method === 'POST' && path === '/wallet/auth/challenge') {
+    return await signInChallenge(deps, request, cors);
+  }
+  if (request.method === 'POST' && path === '/wallet/auth') {
+    return await signIn(deps, request, cors);
   }
   if (request.method === 'GET' && (path === '/wallet' || path === '')) {
     const userId = await account(deps, request);

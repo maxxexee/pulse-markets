@@ -91,6 +91,11 @@ export async function ensureSchema(pool: Pool): Promise<void> {
   await pool.query(
     'CREATE INDEX IF NOT EXISTS pulse_stakes_by_vault ON pulse_stakes (vault, created_at DESC)',
   );
+  await pool.query(`
+    CREATE TABLE IF NOT EXISTS pulse_login_nonces (
+      nonce text PRIMARY KEY,
+      expires_at timestamptz NOT NULL
+    )`);
 }
 
 export class WalletStoreError extends Error {
@@ -167,6 +172,33 @@ export class WalletStore {
                OR funding_started_at < now() - make_interval(mins => $2::int))
         RETURNING user_id`,
       [accountId, FUNDING_CLAIM_MINUTES],
+    );
+    return (result.rowCount ?? 0) === 1;
+  }
+
+  /**
+   * Stores one login challenge and drops the ones that can no longer be spent.
+   *
+   * The nonce is the only thing tying a signed message to a request this service
+   * answered, so it is written before the page is told the message.
+   */
+  async rememberChallenge(nonce: string, expiresAt: Date): Promise<void> {
+    await this.pool.query(
+      `INSERT INTO pulse_login_nonces (nonce, expires_at)
+       VALUES ($1, $2)
+       ON CONFLICT (nonce) DO NOTHING`,
+      [nonce, expiresAt],
+    );
+    await this.pool.query('DELETE FROM pulse_login_nonces WHERE expires_at < now()');
+  }
+
+  /** Removes a challenge, so the same signed message cannot sign in twice. */
+  async spendChallenge(nonce: string): Promise<boolean> {
+    const result = await this.pool.query(
+      `DELETE FROM pulse_login_nonces
+        WHERE nonce = $1 AND expires_at > now()
+        RETURNING nonce`,
+      [nonce],
     );
     return (result.rowCount ?? 0) === 1;
   }
