@@ -1,6 +1,6 @@
 {
   "schema": "pulse.vaults/1",
-  "checkedAt": "2026-12-05T18:26:13.598Z",
+  "checkedAt": "2026-12-05T21:04:26.739Z",
   "rpcUrl": "https://api.devnet.solana.com",
   "programId": "GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y",
   "vaults": [
@@ -74,8 +74,8 @@
       },
       "error": null,
       "readout": {
-        "phase": "trading",
-        "reason": "Launched at 66.66% yes. The stakes set that price."
+        "phase": "awaiting-resolution",
+        "reason": "Past its market end and not resolved yet. Nothing more can be staked."
       }
     }
   ]
