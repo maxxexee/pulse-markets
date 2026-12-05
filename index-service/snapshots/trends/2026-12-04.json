@@ -1,0 +1,126 @@
+{
+  "trends": {
+    "schema": "pulse-trends/1",
+    "epochDay": "2026-12-04",
+    "generatedAt": "2026-12-05T14:51:33.625Z",
+    "method": "wikipedia-top-v1",
+    "definitionId": "discovery-v1",
+    "definitionSha256": "e250e2deca5505f8d4bdc2ca36a8cc567111e767c26c25283eb50f2579651fe0",
+    "settings": {
+      "candidateLimit": 24,
+      "baselineWindowDays": 7,
+      "minBaselineDays": 3,
+      "minBaselineViews": 1000,
+      "minViews": 20000,
+      "minMomentum": 100,
+      "maxResults": 6,
+      "excludedTopicPrefixes": [
+        "List_of_",
+        "Lists_of_",
+        "Deaths_in_",
+        "Timeline_of_",
+        "Index_of_"
+      ]
+    },
+    "entries": [
+      {
+        "article": "Justin_Tucker",
+        "topic": "Justin Tucker",
+        "views": 59876,
+        "baseline": 6692,
+        "baselineDays": 7,
+        "momentum": 794.8,
+        "sources": [
+          {
+            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Justin_Tucker/daily/20261127/20261204",
+            "retrievedAt": "2026-12-05T14:51:27.241Z",
+            "payloadSha256": "18b99e8dee740e9d3d6de4e96d3faf19aeb0b3f9c041142a430939180b2f7311"
+          }
+        ]
+      },
+      {
+        "article": "John_Kennedy_(Louisiana_politician)",
+        "topic": "John Kennedy (Louisiana politician)",
+        "views": 106377,
+        "baseline": 11927,
+        "baselineDays": 7,
+        "momentum": 791.9,
+        "sources": [
+          {
+            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/John_Kennedy_(Louisiana_politician)/daily/20261127/20261204",
+            "retrievedAt": "2026-12-05T14:51:27.241Z",
+            "payloadSha256": "db170bdabbe3813e545567e61f4f478f10a7a8b3a003edcb9a62ef9b6b664265"
+          }
+        ]
+      },
+      {
+        "article": "Eetha",
+        "topic": "Eetha",
+        "views": 90311,
+        "baseline": 12696,
+        "baselineDays": 7,
+        "momentum": 611.3,
+        "sources": [
+          {
+            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Eetha/daily/20261127/20261204",
+            "retrievedAt": "2026-12-05T14:51:27.241Z",
+            "payloadSha256": "4aec58c4c3193ee707089453d52dd4df770446d228536b399ef2deae56ebd733"
+          }
+        ]
+      },
+      {
+        "article": "Lisa_Bonet",
+        "topic": "Lisa Bonet",
+        "views": 87300,
+        "baseline": 13810,
+        "baselineDays": 7,
+        "momentum": 532.1,
+        "sources": [
+          {
+            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Lisa_Bonet/daily/20261127/20261204",
+            "retrievedAt": "2026-12-05T14:51:27.241Z",
+            "payloadSha256": "284a99d4b6b84a13b057be7e9a28031b0d436844dfae11fe22cd5f9bf770348d"
+          }
+        ]
+      },
+      {
+        "article": "Priya_Saroj",
+        "topic": "Priya Saroj",
+        "views": 75569,
+        "baseline": 12511,
+        "baselineDays": 7,
+        "momentum": 504,
+        "sources": [
+          {
+            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Priya_Saroj/daily/20261127/20261204",
+            "retrievedAt": "2026-12-05T14:51:27.241Z",
+            "payloadSha256": "003f6a3b369d434c7b1bae1b7a062c4e4de765cf8f62abd30d342c663ee44bb4"
+          }
+        ]
+      },
+      {
+        "article": "Pride_and_Prejudice_(2026_TV_series)",
+        "topic": "Pride and Prejudice (2026 TV series)",
+        "views": 71875,
+        "baseline": 11934,
+        "baselineDays": 7,
+        "momentum": 502.3,
+        "sources": [
+          {
+            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Pride_and_Prejudice_(2026_TV_series)/daily/20261127/20261204",
+            "retrievedAt": "2026-12-05T14:51:27.241Z",
+            "payloadSha256": "c7019c1dfdc595b35dd60843ace53a8b7b68e65b1050c17c784b152b22d769d3"
+          }
+        ]
+      }
+    ],
+    "prevDigest": "1c56887115dc024ce73e56890ed50ab21ad187964a9f758d2d0ab2965828e8cd"
+  },
+  "attestation": {
+    "alg": "ed25519",
+    "publicKey": "BDFyypNLd5eGdxSjtCUGasgjZm1MFU6WBAbpt1c6ncmc",
+    "signature": "Qecp1HnA+fo/oTUt2g4RsjZ1FTx5R3zHriURmlPF9EatA8xoB3gGodtXZT20t+kOMUKjoe/0ucR+SDMI1iIoCw==",
+    "payloadSha256": "717b8d05edab26daaf888e6649427edb0fd9646124ae8ea02bd10041a642c70f",
+    "canonicalization": "json-sorted-keys-v1"
+  }
+}
