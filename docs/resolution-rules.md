@@ -14,6 +14,7 @@ settlement engine in `resolver/` implements exactly this document.
 | `threshold` | Index points, `0` to `100`, at most two decimals. |
 | `comparison` | `above` or `below`. |
 | `epochDay` | UTC day whose published index resolves the market. |
+| `entityId` | Optional. Settles on that entity's `wikipedia-pageviews` level score instead of the headline. |
 | `minConfidence` | Snapshot coverage floor, `0` to `1`. Default `0.5`. |
 | `createdAt` | When the terms were fixed. |
 | `id` | SHA-256 of the canonical terms. Derived, never chosen. |
@@ -36,12 +37,15 @@ its terms is rejected.
    it. The id names the terms and the hash fixes them: without the pin, a reader
    trusts the publisher to keep meaning the same thing by the same name.
 5. `snapshot.epochDay` must equal the market's `epochDay`.
-6. `snapshot.index.score` must be present. A snapshot where no series scored
-   cannot settle anything.
+6. For a headline market, `snapshot.index.score` must be present. For a subject
+   market (`entityId` set), the `wikipedia-pageviews` series must carry a scored
+   entry for that entity, and that entry's `score` is the score the threshold
+   reads. A snapshot where no series scored cannot settle anything.
 7. `snapshot.coverage.coverageRatio` must be at least `minConfidence`. A score read
    from a fragment of the basket is published but not settlement grade.
-8. `above` resolves YES when `score > threshold`; `below` resolves YES when
-   `score < threshold`.
+8. `above` resolves YES when the score is above the threshold; `below` resolves
+   YES when it is below. The score is the headline index, or the named entity's
+   level score when the market has an `entityId`.
 
 ## Ties
 
@@ -51,9 +55,9 @@ market must not depend on an unstated convention.
 
 ## Settlement record
 
-The resolver emits the market id, the terms it applied, the index score, the
-outcome, the tie policy, the snapshot payload hash and signer, and the
-timestamp. The payload hash is what makes the outcome auditable later: it pins
+The resolver emits the market id, the terms it applied, the score it used
+(headline or subject, with the subject id when there was one), the outcome, the
+tie policy, the snapshot payload hash and signer, and the timestamp. The payload hash is what makes the outcome auditable later: it pins
 the exact bytes the decision was read from.
 
 ## On-chain settlement
@@ -103,4 +107,7 @@ pot and the 20 on the losing side paid nothing. Signatures are in
 Still unexercised on a chain: the binary `create --on-chain` and
 `resolve --on-chain` market path, and `vault-resolve` with `--spec` and
 `--trends` rather than `--side`. The decision those use is the same tested
-function, but the transaction has not been sent.
+function, but the transaction has not been sent. A subject market's decision has
+been run against the published 2026-12-04 snapshot (NVIDIA scored 86.8, so a bar
+of 80 resolved YES and a bar of 95 resolved NO), but its vault settlement has not
+been sent either.

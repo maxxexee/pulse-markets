@@ -12,7 +12,8 @@ import {
   definitionDigest,
   type IndexDefinition,
 } from '@pulse/index-core/index-definition.ts';
-import { SNAPSHOT_SCHEMA, type IndexSnapshot } from '@pulse/index-core/snapshot.ts';
+import { SNAPSHOT_SCHEMA, type IndexSnapshot, type SignalSeries } from '@pulse/index-core/snapshot.ts';
+import type { ScoringConfig } from '@pulse/index-core/scoring.ts';
 import { createMarketSpec, type MarketSpec } from '../src/domain/market.ts';
 import { decide, resolveMarket } from '../src/domain/resolution.ts';
 
@@ -40,6 +41,54 @@ interface SnapshotOptions {
   readonly definitionId?: string;
   readonly epochDay?: string;
   readonly definitionSha256?: string;
+  readonly entityScore?: number;
+  readonly entityStatus?: 'scored' | 'insufficient-data';
+  readonly withoutSeries?: boolean;
+}
+
+const SCORING: ScoringConfig = {
+  name: 'pulse-level-v1',
+  baselineWindowDays: 180,
+  minBaselineDays: 7,
+  midpoint: 50,
+  pointsPerDoubling: 12.5,
+  baselineMethod: 'median',
+  baselinePrior: 0,
+  minTargetValue: 0,
+};
+
+function seriesFor(options: SnapshotOptions): SignalSeries {
+  const day = options.epochDay ?? DAY;
+  const score = options.entityScore ?? 86.8;
+  const entity =
+    options.entityStatus === 'insufficient-data'
+      ? {
+          status: 'insufficient-data' as const,
+          entityId: 'nvidia',
+          day,
+          value: null,
+          baselineDays: 180,
+          reason: 'missing-target-day' as const,
+        }
+      : {
+          status: 'scored' as const,
+          entityId: 'nvidia',
+          day,
+          value: 38123,
+          baseline: 4954,
+          baselineDays: 180,
+          level: 7.7,
+          score,
+        };
+  return {
+    id: 'wikipedia-pageviews',
+    label: 'Wikipedia pageviews, English',
+    unit: 'views',
+    scoring: SCORING,
+    index: { score, scoredEntities: 1, totalEntities: 1 },
+    momentum: null,
+    entities: [entity],
+  };
 }
 
 function snapshotFor(options: SnapshotOptions = {}): IndexSnapshot {
@@ -65,7 +114,7 @@ function snapshotFor(options: SnapshotOptions = {}): IndexSnapshot {
       weightScored: options.coverageRatio ?? 0.8571,
       oldestSourceAt: '2026-11-20T00:02:00.000Z',
     },
-    series: [],
+    series: options.withoutSeries === true ? [] : [seriesFor(options)],
     sources: [],
   };
 }
@@ -196,6 +245,54 @@ test('rejects a snapshot below the market coverage floor', () => {
   assert.equal(failure(resolveMarket(specFor(signer), signed, NOW)), 'insufficient-coverage');
   const lowered = specFor(signer, { minConfidence: 0.1 });
   assert.equal(settlement(resolveMarket(lowered, signed, NOW)).outcome, 'yes');
+});
+
+test('an entity market settles on that entity score, not the headline', () => {
+  const signer = newSigner();
+  const spec = specFor(signer, { entityId: 'nvidia', threshold: 80 });
+  const resolved = settlement(
+    resolveMarket(
+      spec,
+      signSnapshot(snapshotFor({ score: 10, entityScore: 86.8 }), signer),
+      NOW,
+    ),
+  );
+  assert.equal(resolved.outcome, 'yes');
+  assert.equal(resolved.entityId, 'nvidia');
+  assert.equal(resolved.indexScore, 86.8);
+});
+
+test('an entity market rejects a snapshot without its series', () => {
+  const signer = newSigner();
+  const spec = specFor(signer, { entityId: 'nvidia', threshold: 80 });
+  assert.equal(
+    failure(resolveMarket(spec, signSnapshot(snapshotFor({ withoutSeries: true }), signer), NOW)),
+    'missing-series',
+  );
+});
+
+test('an entity market rejects an entity the snapshot did not score', () => {
+  const signer = newSigner();
+  const spec = specFor(signer, { entityId: 'nvidia', threshold: 80 });
+  assert.equal(
+    failure(
+      resolveMarket(spec, signSnapshot(snapshotFor({ entityStatus: 'insufficient-data' }), signer), NOW),
+    ),
+    'entity-not-scored',
+  );
+});
+
+test('an entity market rejects an entity absent from the snapshot', () => {
+  const signer = newSigner();
+  const spec = specFor(signer, { entityId: 'openai', threshold: 80 });
+  assert.equal(
+    failure(resolveMarket(spec, signSnapshot(snapshotFor(), signer), NOW)),
+    'missing-entity',
+  );
+});
+
+test('an entity id must be a lowercase id', () => {
+  assert.throws(() => specFor(newSigner(), { entityId: 'NVIDIA' }), /entityId/);
 });
 
 test('a malformed signature is a rejection, not a crash', () => {

@@ -39,6 +39,13 @@ export interface MarketDefinition {
   readonly comparison: ThresholdComparison;
   /** UTC epoch day whose published index resolves the market. */
   readonly epochDay: string;
+  /**
+   * Entity whose English pageviews level score settles the market.
+   *
+   * Absent means the headline index score. A subject market names one entity
+   * so a card can trade that name without a second index definition.
+   */
+  readonly entityId?: string;
   /** Minimum snapshot coverage ratio accepted, 0 to 1. */
   readonly minConfidence: number;
   /** ISO timestamp the terms were fixed. */
@@ -57,6 +64,7 @@ export type MarketErrorKind =
   | 'invalid-day'
   | 'invalid-signer'
   | 'invalid-coverage'
+  | 'invalid-entity'
   | 'invalid-definition';
 
 export class MarketError extends Error {
@@ -125,6 +133,12 @@ export function createMarketSpec(definition: MarketDefinition): MarketSpec {
     throw new MarketError(
       'invalid-coverage',
       `minConfidence must be 0 to 1, got ${definition.minConfidence}`,
+    );
+  }
+  if (definition.entityId !== undefined && !/^[a-z0-9][a-z0-9-]*$/.test(definition.entityId)) {
+    throw new MarketError(
+      'invalid-entity',
+      `entityId must be a lowercase id, got ${definition.entityId}`,
     );
   }
   return { ...definition, id: sha256Hex(canonicalJson(definition)) };

@@ -57,6 +57,13 @@ test('the registry accepts a vault and keeps its terms', () => {
   assert.equal(parsed?.threshold, 300);
 });
 
+test('a subject entry keeps the entity it settles', () => {
+  const [parsed] = parseVaultRegistry({
+    vaults: [entry({ kind: 'attention', entityId: 'nvidia' })],
+  });
+  assert.equal(parsed?.entityId, 'nvidia');
+});
+
 test('a malformed vault is refused by index, not by file', () => {
   assert.throws(
     () => parseVaultRegistry({ vaults: [entry({ vault: 'not-an-address' })] }),
