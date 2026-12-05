@@ -10,6 +10,35 @@ test('a request without a verified token gets nothing', async () => {
   assert.equal(response.status, 401);
 });
 
+test('a wallet challenge is issued without a session', async () => {
+  const { handler } = harness();
+  const response = await handler.fetch(
+    request('/wallet/auth/challenge', {
+      method: 'POST',
+      body: { address: Keypair.generate().publicKey.toBase58() },
+      auth: false,
+    }),
+  );
+  assert.equal(response.status, 200);
+  const body = (await response.json()) as { message: string };
+  assert.match(body.message, /^https:\/\/app\.test challenge for/);
+});
+
+test('a wallet sign-in returns the session the service minted', async () => {
+  const { handler } = harness();
+  const response = await handler.fetch(
+    request('/wallet/auth', {
+      method: 'POST',
+      body: { message: 'https://app.test challenge for 7xK', signature: 'sig' },
+      auth: false,
+    }),
+  );
+  assert.equal(response.status, 200);
+  const body = (await response.json()) as { token: string; address: string };
+  assert.equal(body.token, 'wallet-session');
+  assert.equal(body.address, '7xK');
+});
+
 test('the first visit provisions one wallet and funds it once', async () => {
   const { handler, store, chain } = harness();
   const first = await handler.fetch(request('/wallet'));

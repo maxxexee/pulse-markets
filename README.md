@@ -387,6 +387,13 @@ no number.
 | Resolver key `HtKksj7hpYiHRcUt2ET21JD8V47B16ztYcs84HUv6dLP` | The resolver environment only | Record the winning side and settle a vault it opened | Claim other people's positions or change a market's terms |
 | Per-account wallet key | The wallet service, server side | Build and sign a user's stakes, trades and claims | Withdraw, or sign anything the user did not ask for |
 
+Sign-in is either a Neon Auth account (email or Google) or a Solana wallet. A
+wallet sign-in is a signed message, not a transaction: the page asks the wallet
+service for a single-use challenge, the wallet signs it, and the service returns
+a 24 hour session that every other route accepts. The session names the account
+`solana:<address>`, and trading still runs through the custodial devnet wallet
+PULSE provisions for it, because the browser never signs a transaction.
+
 The browser never holds a key and never builds a transaction. It sends an intent
 (a vault, a side, an amount) to the wallet service, which builds and signs the
 transaction and returns the signature. Instruction encoding lives in

@@ -1,5 +1,6 @@
 /**
- * Browser auth for the sign-up page, on Neon's Managed Better Auth client.
+ * Browser auth for the sign-up page: Neon's Managed Better Auth client, plus
+ * sign-in with a Solana wallet.
  *
  * The page is static, so every call here goes straight to the branch's hosted
  * auth server. `__PULSE_AUTH_URL__` is replaced with that URL when the bundle is
@@ -80,6 +81,120 @@ export function signInWithGoogle() {
   );
 }
 
+/** The session a wallet sign-in returns, kept for the wallet service to read. */
+const WALLET_SESSION_STORAGE = 'pulse.wallet.session';
+const NO_WALLET = 'No Solana wallet found. Install Phantom or Solflare, then try again.';
+const NO_SERVICE = 'The wallet service is not configured on this deploy.';
+const DECLINED = 'The wallet request was declined.';
+
+function walletBase() {
+  return (window.PULSE_WALLET_URL || '').replace(/\/+$/, '');
+}
+
+/** The first injected wallet that can both connect and sign a message. */
+function walletProvider() {
+  const candidates = [
+    window.phantom?.solana,
+    window.solana,
+    window.solflare,
+    window.backpack,
+  ];
+  return (
+    candidates.find(
+      (provider) =>
+        provider !== undefined &&
+        typeof provider.connect === 'function' &&
+        typeof provider.signMessage === 'function',
+    ) ?? null
+  );
+}
+
+function clearWalletSession() {
+  try {
+    window.localStorage.removeItem(WALLET_SESSION_STORAGE);
+  } catch {
+    // Storage can be blocked; the sign-in itself still worked.
+  }
+}
+
+/** The stored wallet session, or null when it is absent or has expired. */
+function readWalletSession() {
+  let stored;
+  try {
+    stored = JSON.parse(window.localStorage.getItem(WALLET_SESSION_STORAGE) || 'null');
+  } catch {
+    return null;
+  }
+  if (typeof stored?.token !== 'string' || typeof stored?.address !== 'string') return null;
+  if (typeof stored.expiresAt !== 'string' || Date.parse(stored.expiresAt) <= Date.now()) {
+    clearWalletSession();
+    return null;
+  }
+  return stored;
+}
+
+function toBase64(bytes) {
+  let binary = '';
+  for (const byte of bytes) binary += String.fromCharCode(byte);
+  return window.btoa(binary);
+}
+
+async function postJson(path, body) {
+  const response = await fetch(walletBase() + path, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify(body),
+  });
+  let payload = {};
+  try {
+    payload = await response.json();
+  } catch {
+    payload = {};
+  }
+  if (!response.ok) {
+    return { ok: false, message: payload.error || 'The wallet service refused the request.' };
+  }
+  return { ok: true, payload };
+}
+
+/**
+ * Signs the service's challenge with an injected wallet and keeps the session.
+ *
+ * The wallet signs a message, never a transaction: holdings stay in the PULSE
+ * devnet wallet and this only proves which address is asking to sign in.
+ */
+export async function signInWithWallet() {
+  const provider = walletProvider();
+  if (provider === null) return { ok: false, message: NO_WALLET };
+  if (walletBase() === '') return { ok: false, message: NO_SERVICE };
+  try {
+    const connection = await provider.connect();
+    const address = (connection?.publicKey ?? provider.publicKey)?.toString() ?? '';
+    if (address === '') {
+      return { ok: false, message: 'The wallet did not share an address.' };
+    }
+    const challenge = await postJson('/wallet/auth/challenge', { address });
+    if (!challenge.ok) return challenge;
+    const message = challenge.payload.message;
+    if (typeof message !== 'string') return { ok: false, message: UNEXPLAINED };
+
+    const signed = await provider.signMessage(new TextEncoder().encode(message), 'utf8');
+    const signature = signed?.signature ?? signed;
+    if (signature === undefined) return { ok: false, message: UNEXPLAINED };
+
+    const session = await postJson('/wallet/auth', {
+      message,
+      signature: toBase64(new Uint8Array(signature)),
+    });
+    if (!session.ok) return session;
+    window.localStorage.setItem(WALLET_SESSION_STORAGE, JSON.stringify(session.payload));
+    return { ok: true, user: { wallet: session.payload.address } };
+  } catch (error) {
+    if (error?.code === 4001) return { ok: false, message: DECLINED };
+    return { ok: false, message: describeFailure(error) };
+  }
+}
+
 /**
  * Mints the short-lived token the wallet service verifies.
  *
@@ -87,6 +202,8 @@ export function signInWithGoogle() {
  * never sees a wallet key.
  */
 export function getToken() {
+  const wallet = readWalletSession();
+  if (wallet !== null) return Promise.resolve({ ok: true, token: wallet.token });
   return run(
     () => client.getSession(),
     (data) => ({ ok: true, token: data?.session?.token ?? null }),
@@ -94,6 +211,10 @@ export function getToken() {
 }
 
 export function getCurrentUser() {
+  const wallet = readWalletSession();
+  if (wallet !== null) {
+    return Promise.resolve({ ok: true, user: { wallet: wallet.address } });
+  }
   return run(
     () => client.getSession(),
     (data) => (data?.user ? { ok: true, user: data.user } : { ok: true, user: null }),
@@ -101,6 +222,7 @@ export function getCurrentUser() {
 }
 
 export function signOut() {
+  clearWalletSession();
   return run(
     () => client.signOut(),
     () => ({ ok: true }),

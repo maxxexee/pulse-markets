@@ -14,6 +14,7 @@ import { WalletKeyError } from './crypto.ts';
 const JSON_TYPE = 'application/json; charset=utf-8';
 const MAX_BODY_CHARS = 4096;
 const MAX_NAME_BYTES = 64;
+const MAX_FIELD_CHARS = 2048;
 
 export class RequestError extends Error {
   readonly status: number;
@@ -100,6 +101,14 @@ export function amount(value: unknown, config: WalletConfig): { base: bigint; wh
     throw new RequestError(400, 'amount has more decimals than the collateral mint');
   }
   return { base, whole: normalized };
+}
+
+export function text(value: unknown, field: string): string {
+  if (typeof value !== 'string' || value.trim() === '') {
+    throw new RequestError(400, `${field} is required`);
+  }
+  if (value.length > MAX_FIELD_CHARS) throw new RequestError(413, `${field} is too long`);
+  return value;
 }
 
 export function vaultName(value: unknown): string {

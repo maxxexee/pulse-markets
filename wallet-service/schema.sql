@@ -35,3 +35,12 @@ CREATE TABLE IF NOT EXISTS pulse_stakes (
 
 CREATE INDEX IF NOT EXISTS pulse_stakes_by_vault
   ON pulse_stakes (vault, created_at DESC);
+
+-- Wallet login challenges, single use. A row is written when the service issues
+-- the message and deleted when its signature is redeemed, so a captured
+-- signature cannot sign in a second time. Pruned by expires_at.
+
+CREATE TABLE IF NOT EXISTS pulse_login_nonces (
+  nonce text PRIMARY KEY,
+  expires_at timestamptz NOT NULL
+);

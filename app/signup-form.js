@@ -8,6 +8,7 @@ import {
   getCurrentUser,
   signInWithEmail,
   signInWithGoogle,
+  signInWithWallet,
   signOut,
   signUpWithEmail,
 } from './auth-client.bundle.js';
@@ -129,6 +130,7 @@ function wireReveal() {
 
 function wireOptions() {
   byId('googleOption')?.addEventListener('click', () => void submitGoogle());
+  byId('walletOption')?.addEventListener('click', () => void submitWallet());
   byId('emailOption')?.addEventListener('click', showEmailForm);
   byId('backToOptions')?.addEventListener('click', showOptions);
 }
@@ -153,8 +155,15 @@ function showSignedIn(user) {
 
   form.hidden = true;
   session.hidden = false;
-  text.textContent = `Signed in as ${user.email}`;
+  text.textContent = user.wallet
+    ? `Signed in with wallet ${shortWallet(user.wallet)}`
+    : `Signed in as ${user.email}`;
   if (intro) intro.hidden = true;
+}
+
+/** A wallet address is long; the ends identify it. */
+function shortWallet(address) {
+  return address.length <= 10 ? address : `${address.slice(0, 4)}...${address.slice(-4)}`;
 }
 
 function showSignedOut() {
@@ -202,6 +211,18 @@ async function submitGoogle() {
   // A successful call navigates to Google, so only a failure returns here.
   setBusy(false);
   if (!result.ok) showNotice(result.message);
+}
+
+async function submitWallet() {
+  setBusy(true);
+  const result = await signInWithWallet();
+  setBusy(false);
+  if (!result.ok) {
+    showNotice(result.message);
+    return;
+  }
+  showSignedIn(result.user);
+  window.location.assign(DASHBOARD_URL);
 }
 
 function wireForm() {
