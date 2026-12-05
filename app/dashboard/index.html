@@ -831,9 +831,14 @@ let CASH=null;
 const short=a=>a?`${a.slice(0,4)}...${a.slice(-4)}`:'';
 // Vaults this browser opened. Without this a second RIDE would try to open the
 // same pulse again before the next vault-state publish reaches the page.
-const newVaults=()=>{try{return JSON.parse(sessionStorage.getItem('pulse_vaults')||'[]')}catch(e){return[]}};
+// Kept in localStorage: sessionStorage forgot the list when the tab closed, so
+// a live position could vanish behind a refresh while the money stayed on chain.
+const VAULT_KEY='pulse_vaults';
+const readVaults=store=>{try{return JSON.parse(store.getItem(VAULT_KEY)||'[]')}catch(e){return[]}};
+const newVaults=()=>{const all=[...readVaults(sessionStorage),...readVaults(localStorage)]
+ .filter(v=>v&&v.vault);const by=new Map(all.map(v=>[v.vault,v]));return [...by.values()]};
 function rememberVault(v){const all=newVaults().filter(x=>x.vault!==v.vault);all.unshift(v);
- try{sessionStorage.setItem('pulse_vaults',JSON.stringify(all.slice(0,20)))}catch(e){}};
+ try{localStorage.setItem(VAULT_KEY,JSON.stringify(all.slice(0,20)));sessionStorage.removeItem(VAULT_KEY)}catch(e){}};
 const vaultFor=view=>newVaults().find(v=>v.topic.toLowerCase()===view.n.toLowerCase())||
  VS.find(v=>v.topic.toLowerCase()===view.n.toLowerCase())||null;
 const CR={a:$('#cr-a'),d:$('#cr-d'),th:$('#cr-th'),go:$('#cr-go'),v:$('#cr-v'),out:$('#cr-out'),sub:$('#cr-sub')};
