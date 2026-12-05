@@ -14,7 +14,7 @@ import type { WalletSessions } from '../src/wallet-auth.ts';
 
 const ORIGIN = 'https://app.test';
 export const PROGRAM_ID = new PublicKey('GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y');
-const MINT = new PublicKey('FLPyUfeBk3fviNUYm1GvZXqEZrPap1DMbKpVaZThiznc');
+export const MINT = new PublicKey('4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU');
 const USER = Keypair.generate();
 
 const CONFIG: WalletConfig = {
@@ -24,7 +24,8 @@ const CONFIG: WalletConfig = {
   collateralDecimals: 6,
   resolver: new PublicKey('HtKksj7hpYiHRcUt2ET21JD8V47B16ztYcs84HUv6dLP'),
   demoLamports: 20_000_000n,
-  demoTokenBaseUnits: 50_000_000n,
+  demoTokenBaseUnits: 0n,
+  faucetUrl: 'https://faucet.test',
   maxStakeBaseUnits: 1_000_000_000n,
   agentStakeBaseUnits: 5_000_000n,
   allowedOrigins: [ORIGIN],
@@ -141,7 +142,22 @@ class FakeChain implements Chain {
   readonly swaps: Array<{ direction: SwapDirection; amount: bigint; minOutput: bigint }> = [];
   readonly claims: string[] = [];
   readonly redemptions: string[] = [];
-  collateral = 50;
+  readonly withdrawals: Array<{ destination: string; amount: bigint }> = [];
+  heldCollateral = 50;
+
+  async collateral(): Promise<bigint> {
+    return BigInt(Math.round(this.heldCollateral * 1_000_000));
+  }
+
+  async withdraw(
+    _wallet: Keypair,
+    destination: PublicKey,
+    amount: bigint,
+  ): Promise<string> {
+    this.calls.push('withdraw');
+    this.withdrawals.push({ destination: destination.toBase58(), amount });
+    return 'withdraw-signature';
+  }
 
   async claim(_wallet: Keypair, address: PublicKey): Promise<string> {
     this.claims.push(address.toBase58());
@@ -159,7 +175,7 @@ class FakeChain implements Chain {
   }
 
   async balances(): Promise<{ sol: number; collateral: number }> {
-    return { sol: 0.02, collateral: this.collateral };
+    return { sol: 0.02, collateral: this.heldCollateral };
   }
 
   async readVault(): Promise<VaultRead | null> {

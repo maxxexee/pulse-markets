@@ -20,6 +20,7 @@ import {
   signInChallenge,
   stake,
   walletView,
+  withdraw,
   type HandlerDeps,
   type WalletAccounts,
 } from './routes.ts';
@@ -57,6 +58,9 @@ async function route(
   }
   if (request.method === 'POST' && path === '/wallet/redeem') {
     return await redeem(deps, request, await account(deps, request), cors);
+  }
+  if (request.method === 'POST' && path === '/wallet/withdraw') {
+    return await withdraw(deps, request, await account(deps, request), cors);
   }
   if (request.method === 'POST' && path === '/wallet/pulse') {
     return await openPulse(deps, request, await account(deps, request), cors);

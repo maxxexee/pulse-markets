@@ -6,7 +6,7 @@ import { ChainActionError, SolanaChain } from '../src/chain.ts';
 import type { WalletConfig } from '../src/config.ts';
 
 const PROGRAM_ID = new PublicKey('GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y');
-const MINT = new PublicKey('FLPyUfeBk3fviNUYm1GvZXqEZrPap1DMbKpVaZThiznc');
+const MINT = new PublicKey('4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU');
 const CONFIG: WalletConfig = {
   rpcUrl: 'http://localhost',
   programId: PROGRAM_ID,
@@ -14,7 +14,8 @@ const CONFIG: WalletConfig = {
   collateralDecimals: 6,
   resolver: new PublicKey('HtKksj7hpYiHRcUt2ET21JD8V47B16ztYcs84HUv6dLP'),
   demoLamports: 20_000_000n,
-  demoTokenBaseUnits: 50_000_000n,
+  demoTokenBaseUnits: 0n,
+  faucetUrl: null,
   maxStakeBaseUnits: 1_000_000_000n,
   agentStakeBaseUnits: 5_000_000n,
   allowedOrigins: ['https://app.test'],

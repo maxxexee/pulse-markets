@@ -266,6 +266,91 @@
 
     .limits svg { flex-shrink: 0; margin-top: 2px; }
 
+    /* Wallet picker. The dialog is the panel; its backdrop blurs the page so
+       the choice is the only thing in focus. */
+    .wallet-dialog {
+      width: min(430px, calc(100vw - 32px));
+      max-height: calc(100dvh - 32px);
+      padding: 22px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+    }
+
+    .wallet-dialog::backdrop {
+      background: rgba(8, 8, 8, 0.55);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+    }
+
+    .wallet-head {
+      display: flex; align-items: flex-start; justify-content: space-between;
+      gap: 12px;
+    }
+
+    .wallet-head h2 {
+      font-family: var(--font-display); font-size: 17px; font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .wallet-sub { margin-top: 6px; font-size: 12.5px; line-height: 1.45; color: var(--dim); }
+
+    .wallet-close {
+      display: grid; place-items: center; flex-shrink: 0;
+      width: 32px; height: 32px; margin: -4px -6px 0 0;
+      border: 0; border-radius: 8px; background: transparent; color: var(--dim);
+      cursor: pointer; transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .wallet-close:hover { background: rgba(255, 255, 255, 0.06); color: var(--text); }
+
+    .wallet-list { display: flex; flex-direction: column; gap: 8px; margin-top: 18px; }
+
+    .wallet {
+      display: flex; align-items: center; gap: 12px;
+      width: 100%; min-height: 56px; padding: 10px 12px;
+      border: 1px solid #2b2b2b; border-radius: 10px;
+      background: rgba(255, 255, 255, 0.015); color: var(--text);
+      font-family: inherit; text-align: left; cursor: pointer;
+      transition: background 0.16s ease, border-color 0.16s ease, opacity 0.16s ease;
+    }
+
+    .wallet:hover { background: rgba(255, 255, 255, 0.045); border-color: #414141; }
+    .wallet:disabled { opacity: 0.4; cursor: progress; }
+
+    .wallet-mark {
+      display: grid; place-items: center; flex-shrink: 0;
+      width: 30px; height: 30px;
+      border: 1px solid var(--border); border-radius: 8px;
+      font-family: var(--font-display); font-size: 12px; font-weight: 600;
+    }
+
+    .wallet-name { font-size: 14px; font-weight: 500; }
+
+    .wallet-state {
+      margin-left: auto; font-size: 11px; letter-spacing: 0.06em;
+      text-transform: uppercase; color: var(--faint);
+    }
+
+    .wallet[data-installed='true'] .wallet-state { color: var(--dim); }
+
+    .wallet[data-installed='true'] .wallet-state::before {
+      content: ''; display: inline-block; width: 5px; height: 5px; margin-right: 6px;
+      border-radius: 50%; background: var(--live); vertical-align: 1px;
+    }
+
+    .wallet-go {
+      flex-shrink: 0; color: var(--faint);
+      transition: transform 0.16s ease, color 0.16s ease;
+    }
+
+    .wallet:hover .wallet-go { transform: translateX(2px); color: var(--text); }
+
+    .wallet-note { margin-top: 14px; font-size: 12.5px; line-height: 1.45; color: var(--dim); }
+    .wallet-note a { color: var(--text); text-underline-offset: 2px; }
+
     @media (prefers-reduced-motion: reduce) {
       * { transition: none !important; animation: none !important; }
     }
@@ -420,6 +505,63 @@
       </div>
     </section>
   </main>
+
+  <dialog class="wallet-dialog" id="walletDialog" aria-labelledby="walletTitle">
+    <div class="wallet-head">
+      <div>
+        <h2 id="walletTitle">Choose a wallet</h2>
+        <p class="wallet-sub">Signing in proves the address. It never moves funds.</p>
+      </div>
+      <button type="button" class="wallet-close" id="walletClose"
+        aria-label="Close wallet picker">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="1.7" aria-hidden="true">
+          <path d="m6 6 12 12M18 6 6 18" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="wallet-list">
+      <button type="button" class="wallet" data-wallet="phantom">
+        <span class="wallet-mark" aria-hidden="true">P</span>
+        <span class="wallet-name">Phantom</span>
+        <span class="wallet-state">Not installed</span>
+        <svg class="wallet-go" width="14" height="14" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="m9.5 6 6 6-6 6" />
+        </svg>
+      </button>
+      <button type="button" class="wallet" data-wallet="solflare">
+        <span class="wallet-mark" aria-hidden="true">S</span>
+        <span class="wallet-name">Solflare</span>
+        <span class="wallet-state">Not installed</span>
+        <svg class="wallet-go" width="14" height="14" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="m9.5 6 6 6-6 6" />
+        </svg>
+      </button>
+      <button type="button" class="wallet" data-wallet="backpack">
+        <span class="wallet-mark" aria-hidden="true">B</span>
+        <span class="wallet-name">Backpack</span>
+        <span class="wallet-state">Not installed</span>
+        <svg class="wallet-go" width="14" height="14" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="m9.5 6 6 6-6 6" />
+        </svg>
+      </button>
+      <button type="button" class="wallet" data-wallet="jupiter">
+        <span class="wallet-mark" aria-hidden="true">J</span>
+        <span class="wallet-name">Jupiter</span>
+        <span class="wallet-state">Not installed</span>
+        <svg class="wallet-go" width="14" height="14" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="m9.5 6 6 6-6 6" />
+        </svg>
+      </button>
+    </div>
+
+    <p class="wallet-note" id="walletNote" role="status" hidden></p>
+  </dialog>
 
   <script src="./dashboard/wallet-config.js"></script>
   <script src="./dot-wordmark.js"></script>

@@ -111,7 +111,7 @@ async function blocked(
   if (balances.collateral + 1e-9 < needed) {
     return {
       ok: false,
-      reason: 'The agent wallet is out of test dollars, so it sat this one out.',
+      reason: 'The agent wallet is out of USDC, so it sat this one out.',
     };
   }
   return null;

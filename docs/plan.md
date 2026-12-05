@@ -4,7 +4,7 @@ Living document. It states where the product is, what is proven, what is still
 invented, and what happens next. Update it when the state changes rather than
 adding a second copy.
 
-Last updated: 2026-12-02.
+Last updated: 2026-12-05.
 
 ## What the product is
 
@@ -119,6 +119,9 @@ transaction, but any vault already in that state is stuck for the grace period.
   run and `FLPyUfeBk3fviNUYm1GvZXqEZrPap1DMbKpVaZThiznc` for the 2026-12-02
   one. The wallet that owns the 11-29 vault and mint,
   `AQ3T2eBduTxP4efJEJ6dASnFj3REBVyZEKLdT58xCatr`, is not on this machine.
+  The current devnet config points at Circle's devnet USDC
+  (`4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU`), which is test money;
+  no real USDC has been used.
 - A market created before its settlement day ends and resolved after it. The
   2026-12-02 run created the terms after 2026-12-01 had closed, because that
   was the only signed trend epoch available. The settlement path is proven;
@@ -156,7 +159,9 @@ neon deploy --env .env.local
 
 Keep `PULSE_WALLET_KEY` stable: it seals every stored secret, so rotating it
 makes the existing wallets unreadable. `neon.ts` declares the function and pins
-the test mint and resolver. The export
+Circle devnet USDC and the resolver. New wallets are funded with 0.01 SOL for
+fees, not collateral; the Add funds tab links to the Circle faucet, and
+`/wallet` returns the mint and the faucet URL for the page. The export
 writes `PULSE_WALLET_URL` into `dashboard/wallet-config.js`; until that variable
 is set, the site publishes without a wallet and says so instead of failing the
 index. The JWT check has not been run against a real Neon Auth token: the Neon
@@ -165,9 +170,16 @@ CLI is not signed in on this machine, so no function is deployed yet.
 ## What is still fake or stale
 
 - The dashboard wallet is custodial: a Neon Function holds the key of each
-  signed-in account's devnet wallet and signs creation, stakes and launch. The
-  page only sends intents. Withdrawal is still disabled, so nothing moves funds
-  out, and the wallet holds test tokens only.
+  signed-in account's devnet wallet and signs creation, stakes, launch and a
+  withdrawal to an address the account names. The page only sends intents. The
+  wallet holds devnet USDC only, which is test money.
+- Vaults in `markets/vault-state.json` were opened against the old test mint
+  (`FLPyUfeBk3fviNUYm1GvZXqEZrPap1DMbKpVaZThiznc`). The stake route now refuses
+  them because the config names USDC; open new vaults for the demo. The old
+  ones are still readable.
+- Mainnet has not been run. The pm-AMM program is executable at the same
+  address on mainnet (checked 2026-12-05), but no mainnet transaction exists,
+  and the resolver and sponsor keys hold nothing there.
 - `markets/vault-state.json` is a read, not a subscription. It is only as fresh
   as the last `resolver vault-state` run, and the page prints `checkedAt` for
   that reason. Nothing refreshes it on a schedule yet.

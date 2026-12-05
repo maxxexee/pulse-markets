@@ -212,8 +212,7 @@ against it, without asking PULSE for permission.
    void path.
 4. Trading runs until the market end time. Buy, sell, or hold.
 5. The resolver reads the signed epoch for that day and settles. Winners claim
-   from the pot, and anyone holding winning market tokens redeems them at one
-   test dollar each. The payout lands in the same wallet the balance card reads.
+   from the pot, and anyone holding winning market tokens redeems them at    one USDC each. The payout lands in the same wallet the balance card reads.
 
 ## Why the record holds up
 
@@ -385,7 +384,7 @@ no number.
 | --- | --- | --- | --- |
 | Publisher key | The publish job, from a secret | Sign index snapshots and trend epochs | Move funds, resolve a vault, or change a signed day after the fact |
 | Resolver key `HtKksj7hpYiHRcUt2ET21JD8V47B16ztYcs84HUv6dLP` | The resolver environment only | Record the winning side and settle a vault it opened | Claim other people's positions or change a market's terms |
-| Per-account wallet key | The wallet service, server side | Build and sign a user's stakes, trades and claims | Withdraw, or sign anything the user did not ask for |
+| Per-account wallet key | The wallet service, server side | Build and sign a user's stakes, trades, claims and withdrawals | Touch another account's wallet, or send more than its own balance |
 
 Sign-in is either a Neon Auth account (email or Google) or a Solana wallet. A
 wallet sign-in is a signed message, not a transaction: the page asks the wallet
@@ -544,8 +543,8 @@ failure handling are in [`docs/operations.md`](docs/operations.md).
 ### Addresses
 
 - pm-AMM program: `GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y`
-- Collateral mint on devnet: `FLPyUfeBk3fviNUYm1GvZXqEZrPap1DMbKpVaZThiznc`
-  (6 decimals, test mint created for the devnet runs)
+- Collateral mint on devnet: `4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU`
+  (Circle devnet USDC, 6 decimals; test money, not real USDC)
 - Publisher key: `BDFyypNLd5eGdxSjtCUGasgjZm1MFU6WBAbpt1c6ncmc`
 - Resolver key: `HtKksj7hpYiHRcUt2ET21JD8V47B16ztYcs84HUv6dLP`
 
@@ -557,9 +556,15 @@ against 20 no opened at 0.20, resolved yes, and the 5 claimed the full 25 pot. T
 dashboard sends the same instructions through the wallet service, which holds each
 account's key server side.
 
-Not in this build: withdrawals, a mainnet path, and signature checks in the
-browser. A settled market's winning tokens are redeemed from the dashboard at
-one test dollar each; a stake in the pot is claimed separately. The browser shows
+Vaults opened before the USDC switch stay pinned to the old test mint and are
+refused by the stake route; new vaults use Circle devnet USDC.
+
+Not in this build: a mainnet path, and signature checks in the browser. A wallet
+can send its devnet USDC to any Solana address its owner names; SOL stays behind
+to pay network fees. New wallets get SOL for fees only, not USDC: the Circle
+faucet gives 10 devnet USDC per address every 24 hours, and the Add funds tab
+links to it. A settled market's winning tokens are redeemed from the dashboard
+at one USDC each; a stake in the pot is claimed separately. The browser shows
 the published document and its fingerprint; the signature check happens in the
 library, the CLI and the settlement path.
 

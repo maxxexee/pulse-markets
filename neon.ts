@@ -17,14 +17,19 @@ export default defineConfig({
       env: {
         PULSE_WALLET_KEY: { value: process.env.PULSE_WALLET_KEY, required: true },
         PULSE_SPONSOR_KEY: { value: process.env.PULSE_SPONSOR_KEY, required: true },
-        PULSE_COLLATERAL_MINT: "FLPyUfeBk3fviNUYm1GvZXqEZrPap1DMbKpVaZThiznc",
+        // Circle's devnet USDC. Test money, but the same mint a real deploy
+        // would use on mainnet, so the code path is the production one.
+        PULSE_COLLATERAL_MINT: "4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU",
         PULSE_COLLATERAL_DECIMALS: "6",
         PULSE_RESOLVER: "HtKksj7hpYiHRcUt2ET21JD8V47B16ztYcs84HUv6dLP",
         // 0.01 SOL covers fees for thousands of demo transactions and stays
         // inside what the sponsor holds; a wallet that asks for more is a
         // funding transfer the sponsor cannot pay for.
         PULSE_DEMO_LAMPORTS: "10000000",
-        PULSE_DEMO_TOKENS: "50000000",
+        // Fees only. New wallets are not gifted collateral; users bring devnet
+        // USDC from the Circle faucet, and a mainnet deploy sets this to zero.
+        PULSE_DEMO_TOKENS: "0",
+        PULSE_FAUCET_URL: "https://faucet.circle.com",
         PULSE_MAX_STAKE: "1000000000",
         PULSE_AGENT_STAKE: "5000000",
       },

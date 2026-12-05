@@ -75,7 +75,7 @@ input:focus{border-color:#3a3a3a}
     <div class="lbl">Your wallet</div>
     <p class="meta" id="wallet-line"></p>
     <div class="hr"></div>
-    <div class="lbl">Amount, test dollars</div>
+    <div class="lbl">Amount, USDC</div>
     <div class="row">
       <input id="amount" type="number" min="0.01" step="0.01" value="1" inputmode="decimal">
     </div>
@@ -155,7 +155,7 @@ async function loadWallet() {
     const wallet = await window.PulseWallet.wallet();
     $('wallet-line').innerHTML =
       short(wallet.address) +
-      ' · ' + wallet.collateral.toFixed(2) + ' test dollars · ' + wallet.sol.toFixed(3) + ' SOL' +
+      ' · ' + wallet.collateral.toFixed(2) + ' USDC · ' + wallet.sol.toFixed(3) + ' SOL' +
       ' · <a href="' + SOLSCAN + '/account/' + wallet.address + '?cluster=devnet" target="_blank" rel="noreferrer">solscan</a>';
   } catch (error) {
     $('wallet-line').textContent = error instanceof Error ? error.message : 'Could not read the wallet.';

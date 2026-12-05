@@ -325,14 +325,17 @@ a{color:inherit;text-decoration:none}
 <!-- Wallet -->
 <div class="ov" id="wl" role="dialog" aria-modal="true" aria-labelledby="wl-t"><div class="sh">
   <div class="sh-h"><div class="bb" id="wl-t">WALLET</div><button class="x" data-close aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div>
-  <div class="wbal"><div><div class="lbl">Total balance</div><div class="bb" data-bal></div></div><div class="sol" data-sol></div></div>
+  <div class="wbal"><div><div class="lbl">USDC balance</div><div class="bb" data-bal></div></div><div class="sol" data-sol></div></div>
   <div class="tabs" id="wtabs" role="tablist"><button role="tab" aria-selected="true" data-t="0">Add funds</button><button role="tab" aria-selected="false" data-t="1">Withdraw</button><button role="tab" aria-selected="false" data-t="2">Activity</button></div>
   <div class="pad pane on" id="wp0"><div class="lbl" style="margin-bottom:8px">Wallet</div><div class="addr" id="w-addr">Setting up your devnet wallet. This usually takes a few seconds.</div>
-    <button class="btn p f" id="w-connect" disabled>COPY ADDRESS</button><p class="mu" style="text-align:center;margin-top:12px">This devnet wallet belongs to your PULSE account, whichever wallet you signed in with. Test tokens, not real funds. SOL pays network fees; a trade spends test dollars. Withdrawals are not enabled.</p></div>
+    <button class="btn p f" id="w-connect" disabled>COPY ADDRESS</button>
+    <a class="btn o f" id="w-faucet" style="margin-top:8px" target="_blank" rel="noopener" hidden>GET DEVNET USDC</a>
+    <p class="mu" style="text-align:center;margin-top:12px">This devnet wallet belongs to your PULSE account. Send devnet USDC to this address to trade. SOL pays network fees; USDC is the collateral. Devnet only, no real funds.</p></div>
   <div class="pad pane" id="wp1"><div class="fld"><label class="lbl" for="w-d">Destination address</label><input class="in" id="w-d" placeholder="Solana wallet address" autocomplete="off" spellcheck="false"></div>
-    <div class="fld"><label class="lbl" for="w-a">Amount (SOL)</label><input class="in" id="w-a" inputmode="decimal" placeholder="0.00" autocomplete="off"></div>
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px"><span class="mu">Available <b data-sol="n"></b></span><button class="cc" id="w-max">MAX</button></div>
-    <button class="btn p f" id="w-go" disabled>WITHDRAW SOL</button></div>
+    <div class="fld"><label class="lbl" for="w-a">Amount (USDC)</label><input class="in" id="w-a" inputmode="decimal" placeholder="0.00" autocomplete="off"></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px"><span class="mu">Available <b data-bal="n"></b></span><button class="cc" id="w-max">MAX</button></div>
+    <button class="btn p f" id="w-go" disabled>WITHDRAW USDC</button>
+    <p class="mu" style="margin-top:12px">Sends USDC to a Solana address you name. SOL stays in the wallet to pay network fees.</p></div>
   <div class="pad pane" id="wp2">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><span class="lbl">Your activity</span><span class="cnt" id="act-count"></span></div>
     <div id="act-list"></div>
@@ -344,7 +347,7 @@ a{color:inherit;text-decoration:none}
   <div class="sh-h"><div><div class="bb" id="tx-t"></div><div class="mu" id="tx-m"></div></div><button class="x" data-close aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div>
   <p class="mu" id="tx-status" role="status" aria-live="polite" style="padding:10px 24px 0" hidden></p>
   <div id="tx-f">
-    <div class="amt"><div class="mu">Amount in USD</div><label><span id="tx-d">$</span><input id="tx-a" inputmode="decimal" placeholder="0" autocomplete="off" aria-label="Amount in USD"></label><div class="mu">Wallet <b data-cash></b></div></div>
+    <div class="amt"><div class="mu">Amount in USDC</div><label><span id="tx-d">$</span><input id="tx-a" inputmode="decimal" placeholder="0" autocomplete="off" aria-label="Amount in USDC"></label><div class="mu">Wallet <b data-cash></b></div></div>
     <div class="quick" id="quick"><button data-q="10">$10</button><button data-q="25">$25</button><button data-q="50">$50</button><button data-q="100">$100</button><button data-q="max">MAX</button></div>
     <p class="mu" id="tx-guard" role="status" aria-live="polite" style="padding:0 24px 12px;color:var(--dn)" hidden></p>
     <p class="mu" id="tx-note" style="padding:0 24px 12px" hidden></p>
@@ -509,7 +512,7 @@ const hiddenSet=()=>{try{return new Set(JSON.parse(localStorage.getItem('pm.hidd
 const hidePos=v=>{const s=hiddenSet();s.add(v);try{localStorage.setItem('pm.hidden',JSON.stringify([...s]))}catch(e){}};
 const markClaimed=v=>{const s=claimedSet();s.add(v);try{localStorage.setItem('pm.claimed',JSON.stringify([...s]))}catch(e){}};
 const heldLine=h=>h?[Number(h.yes)>0?`${Number(h.yes).toFixed(2)} YES`:'',Number(h.no)>0?`${Number(h.no).toFixed(2)} NO`:''].filter(Boolean).join(' · '):'';
-// claimWinnings pays one test dollar per winning token and burns the losing
+// claimWinnings pays one USDC per winning token and burns the losing
 // side in the same instruction, so only a winning balance is worth a button.
 const heldOnWin=(h,win)=>!!h&&(win===1?Number(h.yes)>0:win===2?Number(h.no)>0:false);
 const winningHeld=(h,win)=>!h?0:win===1?Number(h.yes)||0:win===2?Number(h.no)||0:0;
@@ -853,7 +856,7 @@ function stopWait(){clearInterval(txTimer);const el=$('#tx-status');if(el){el.hi
 const RULES=window.PulseRules||null;
 const TX=window.PulseTx||null;
 let WALLET=null;
-// The test dollars this wallet can spend. SOL pays fees and buys nothing.
+// The USDC this wallet can spend. SOL pays fees and buys nothing.
 let CASH=null;
 const short=a=>a?`${a.slice(0,4)}...${a.slice(-4)}`:'';
 // Vaults this browser opened. Without this a second RIDE would try to open the
@@ -938,10 +941,23 @@ crShow();
 // ── wallet
 function wTab(i){$('#wtabs').style.setProperty('--i',i);$$('#wtabs button').forEach((b,j)=>b.setAttribute('aria-selected',i===j));$$('.pane').forEach((p,j)=>p.classList.toggle('on',i===j))}
 $('#wtabs').onclick=e=>{const b=e.target.closest('button');b&&wTab(+b.dataset.t)};
-const wd=$('#w-d'),wa=$('#w-a'),wOk=()=>{$('#w-go').disabled=true};
-wd.oninput=wOk;wa.oninput=()=>{wa.value=wa.value.replace(/[^\d.]/g,'');wOk()};
-$('#w-max').onclick=()=>{wa.value='0';wOk()};
-$('#w-go').onclick=()=>{toast('Withdrawals are not enabled yet.')};
+const wd=$('#w-d'),wa=$('#w-a');
+const wOk=()=>{const a=parseFloat(wa.value)||0;
+ $('#w-go').disabled=!(CASH!==null&&wd.value.trim()!==''&&a>0&&a<=CASH+1e-9)};
+wd.oninput=wOk;
+wa.oninput=()=>{wa.value=wa.value.replace(/[^\d.]/g,'');wOk()};
+$('#w-max').onclick=()=>{wa.value=CASH===null?'':(Math.floor(CASH*100)/100).toFixed(2);wOk()};
+$('#w-go').onclick=async()=>{
+ const destination=wd.value.trim(),amount=parseFloat(wa.value)||0;
+ if(destination===''||!(amount>0))return;
+ const b=$('#w-go');b.disabled=true;b.textContent='SENDING…';
+ try{
+  await PW().withdraw(destination,amount);
+  toast(`Sent ${amount.toFixed(2)} USDC to ${destination.slice(0,4)}…${destination.slice(-4)}`);
+  wd.value='';wa.value='';void syncWallet();
+ }catch(e){toast(e.message||'The withdrawal did not land.')}
+ finally{b.textContent='WITHDRAW USDC';wOk()}
+};
 
 // ── wallet: the wallet service signs for the signed-in account
 let lastSync=0,syncing=false;
@@ -955,6 +971,8 @@ async function syncWallet(){
  try{const w=await PW().wallet();
   WALLET=w.address;
   CASH=w.collateral;
+  const faucet=$('#w-faucet');
+  if(faucet){faucet.hidden=!w.faucetUrl;if(w.faucetUrl)faucet.href=w.faucetUrl}
   addr.textContent=WALLET;
   copy.disabled=false;copy.textContent='COPY ADDRESS';
   $('#ini').textContent=WALLET.slice(0,1).toUpperCase();
@@ -973,6 +991,7 @@ async function syncWallet(){
   void openPending();
  }catch(e){
   CASH=null;
+  const faucet=$('#w-faucet');if(faucet)faucet.hidden=true;
   addr.textContent='Your devnet wallet did not load.';
   $$('[data-bal]').forEach(e=>e.textContent='—');$$('[data-sol]').forEach(e=>e.textContent='—');$$('[data-cash]').forEach(e=>e.textContent='—');
   $$('[data-wbal]').forEach(e=>e.textContent='');$$('[data-wsol]').forEach(e=>e.textContent='');
@@ -1041,7 +1060,7 @@ function tAmt(){ta.value=ta.value.replace(/[^\d.]/g,'');const a=parseFloat(ta.va
  const short=CASH!==null&&a>CASH+1e-9;
  $('#tx-ok').disabled=!(a>0)||short;
  const g=$('#tx-guard');
- if(g){g.hidden=!short;g.textContent=short?`This wallet holds ${usd(CASH)} in test dollars. Lower the amount, or add funds from the wallet.`:''}
+ if(g){g.hidden=!short;g.textContent=short?`This wallet holds ${usd(CASH)} in USDC. Lower the amount, or send USDC to the wallet.`:''}
  const note=$('#tx-note');
  if(note){const staking=T.mode!=='market'&&T.mode!=='none';
   note.hidden=!staking;note.textContent=staking?(T.mode==='subject'?`Opens a market on ${MK[T.k].n} above ${T.threshold} for ${T.day}. It settles from that day's signed index snapshot.`:'A pulse that has not opened trading yet takes a stake, and that stake is held until it settles. Trading opens when the stake window closes.'):''}

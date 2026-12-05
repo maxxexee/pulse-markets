@@ -11,6 +11,7 @@ import {
   signInWithWallet,
   signOut,
   signUpWithEmail,
+  walletCatalog,
 } from './auth-client.bundle.js';
 
 const MIN_PASSWORD_LENGTH = 8;
@@ -130,7 +131,6 @@ function wireReveal() {
 
 function wireOptions() {
   byId('googleOption')?.addEventListener('click', () => void submitGoogle());
-  byId('walletOption')?.addEventListener('click', () => void submitWallet());
   byId('emailOption')?.addEventListener('click', showEmailForm);
   byId('backToOptions')?.addEventListener('click', showOptions);
 }
@@ -213,16 +213,82 @@ async function submitGoogle() {
   if (!result.ok) showNotice(result.message);
 }
 
-async function submitWallet() {
-  setBusy(true);
-  const result = await signInWithWallet();
-  setBusy(false);
+/** Marks each row with what the browser actually reports. */
+function paintWalletChoices() {
+  const dialog = byId('walletDialog');
+  if (!dialog) return;
+  for (const wallet of walletCatalog()) {
+    const row = dialog.querySelector(`[data-wallet="${wallet.id}"]`);
+    if (row === null) continue;
+    row.dataset.installed = String(wallet.installed);
+    const state = row.querySelector('.wallet-state');
+    if (state) state.textContent = wallet.installed ? 'Detected' : 'Not installed';
+  }
+}
+
+/** A line of feedback, plus a way to install a wallet this browser lacks. */
+function showWalletNote(message, install) {
+  const note = byId('walletNote');
+  if (!note) return;
+  note.textContent = '';
+  note.hidden = message === '';
+  if (message === '') return;
+  note.append(message);
+  if (install === undefined) return;
+  const link = document.createElement('a');
+  link.href = install.url;
+  link.target = '_blank';
+  link.rel = 'noopener';
+  link.textContent = ` Get ${install.name}`;
+  note.append(link);
+}
+
+function setWalletBusy(busy) {
+  const dialog = byId('walletDialog');
+  if (!dialog) return;
+  dialog.setAttribute('aria-busy', String(busy));
+  for (const row of dialog.querySelectorAll('[data-wallet]')) row.disabled = busy;
+}
+
+function openWalletPicker() {
+  const dialog = byId('walletDialog');
+  if (!dialog) return;
+  paintWalletChoices();
+  showWalletNote('');
+  setWalletBusy(false);
+  dialog.showModal();
+  const rows = [...dialog.querySelectorAll('[data-wallet]')];
+  const first = rows.find((row) => row.dataset.installed === 'true') ?? rows[0];
+  first?.focus();
+}
+
+async function chooseWallet(id) {
+  const wallet = walletCatalog().find((entry) => entry.id === id);
+  setWalletBusy(true);
+  showWalletNote('Check your wallet to approve the sign-in.');
+  const result = await signInWithWallet(id);
+  setWalletBusy(false);
   if (!result.ok) {
-    showNotice(result.message);
+    const install =
+      result.installUrl !== undefined && wallet !== undefined
+        ? { name: wallet.name, url: result.installUrl }
+        : undefined;
+    showWalletNote(result.message, install);
     return;
   }
+  byId('walletDialog')?.close();
   showSignedIn(result.user);
   window.location.assign(DASHBOARD_URL);
+}
+
+function wireWalletPicker() {
+  const dialog = byId('walletDialog');
+  if (!dialog) return;
+  byId('walletOption')?.addEventListener('click', openWalletPicker);
+  byId('walletClose')?.addEventListener('click', () => dialog.close());
+  for (const row of dialog.querySelectorAll('[data-wallet]')) {
+    row.addEventListener('click', () => void chooseWallet(row.dataset.wallet));
+  }
 }
 
 function wireForm() {
@@ -287,6 +353,7 @@ async function restoreSession() {
 
 function init() {
   wireOptions();
+  wireWalletPicker();
   wireReveal();
   wireForm();
   wireModeSwitch();

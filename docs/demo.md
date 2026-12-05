@@ -4,8 +4,8 @@ One pulse from open to settlement, on devnet, with every step visible on chain.
 
 ## What has to be true before the demo
 
-1. The wallet holds devnet SOL for fees and some of the demo collateral
-   (`DAmJXCEBFggX9cKkpYTseaLtrsbnecJ8gZoCGGucfKCJ`, six decimals). The wallet modal
+1. The wallet holds devnet SOL for fees and some Circle devnet USDC
+   (`4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU`, six decimals). The wallet modal
    prints both balances once connected, so check it there rather than guessing.
 2. The site is the build from `main`, not a stale tab. The export stamps the
    bundles, so a reload picks up a new one.
@@ -13,8 +13,11 @@ One pulse from open to settlement, on devnet, with every step visible on chain.
    an existing vault. It is a read, not a subscription; the page prints
    `checkedAt` for exactly that reason.
 
-If the wallet has no collateral, the stake fails at the token transfer and the
-page shows the chain error. Fund the wallet first; the page cannot mint.
+If the wallet has no USDC, the stake fails at the token transfer and the page
+shows the chain error. Get devnet USDC from faucet.circle.com and send it to the
+address on the Add funds tab; the page cannot mint. FADE is a separate wallet:
+send it devnet USDC from the faucet before the demo, because it cannot
+counter-trade with an empty wallet. Its address is on the Agent tab.
 
 ## The five beats
 
@@ -54,11 +57,10 @@ NO with reason `topic-not-published`; that case is defined, not an error.
 
 ## Known limits to say out loud
 
-- The page does not resolve, settle or withdraw. Resolution is deliberately not a
-  user action: it reads a signed snapshot, and the resolver key is not in the
-  browser.
-- A wallet without the demo collateral cannot stake. That is a funding step, not
-  a bug.
+- The page does not resolve or settle. Resolution is deliberately not a user
+  action: it reads a signed snapshot, and the resolver key is not in the browser.
+  Withdrawals move the account's free devnet USDC only.
+- A wallet without devnet USDC cannot stake. That is a funding step, not a bug.
 - A new vault is on chain immediately, but the Portfolio card comes from
   `vault-state.json`, so it appears there only after a `vault-state` run and an
   export. The success panel is the record until then.

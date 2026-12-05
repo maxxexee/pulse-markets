@@ -75,6 +75,8 @@ export interface LaunchedPulse {
 export interface Chain {
   fund(address: PublicKey): Promise<FundingState>;
   balances(address: PublicKey): Promise<{ sol: number; collateral: number }>;
+  collateral(owner: PublicKey): Promise<bigint>;
+  withdraw(wallet: Keypair, destination: PublicKey, amountBaseUnits: bigint): Promise<string>;
   readVault(address: PublicKey): Promise<VaultRead | null>;
   create(wallet: Keypair, input: PulseInput): Promise<OpenedPulse>;
   stake(wallet: Keypair, vault: PublicKey, side: Side, amountBaseUnits: bigint): Promise<string>;
@@ -149,6 +151,42 @@ export class SolanaChain implements Chain {
       sol: lamports / 1_000_000_000,
       collateral: Number(tokens) / 10 ** this.config.collateralDecimals,
     };
+  }
+
+  /** The wallet's free collateral, in base units, read without float division. */
+  async collateral(owner: PublicKey): Promise<bigint> {
+    return this.tokenBalance(userCollateralAta(this.config.collateralMint, owner));
+  }
+
+  /**
+   * Sends the wallet's free USDC to another address.
+   *
+   * The destination's token account is created when it is missing, with the
+   * sender paying its rent, the same way a stake creates the accounts it needs.
+   * Only the wallet's own key signs, so the transfer cannot exceed its balance.
+   */
+  async withdraw(
+    wallet: Keypair,
+    destination: PublicKey,
+    amountBaseUnits: bigint,
+  ): Promise<string> {
+    const source = userCollateralAta(this.config.collateralMint, wallet.publicKey);
+    const target = userCollateralAta(this.config.collateralMint, destination);
+    const instructions: TransactionInstruction[] = [];
+    if ((await this.connection.getAccountInfo(target)) === null) {
+      instructions.push(
+        createAssociatedTokenAccountInstruction(
+          wallet.publicKey,
+          target,
+          destination,
+          this.config.collateralMint,
+        ),
+      );
+    }
+    instructions.push(
+      createTransferInstruction(source, target, wallet.publicKey, amountBaseUnits),
+    );
+    return this.send(wallet, instructions);
   }
 
   async readVault(address: PublicKey): Promise<VaultRead | null> {
@@ -334,7 +372,7 @@ export class SolanaChain implements Chain {
   /**
    * Burns the wallet's YES and NO tokens on a resolved market.
    *
-   * The program pays one test dollar per winning token and burns the losing
+   * The program pays one USDC per winning token and burns the losing
    * side in the same instruction, so nothing is left behind. Only the holder
    * can redeem, which is why this is signed with the account's key.
    */

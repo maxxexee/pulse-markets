@@ -13,6 +13,7 @@ import type { WalletConfig } from './config.ts';
 import {
   address,
   amount,
+  collateralUnits,
   json,
   readBody,
   RequestError,
@@ -70,8 +71,8 @@ function collateralAmount(base: bigint, decimals: number): string {
 /** The stake the wallet cannot cover, named without a program log. */
 function shortOfBalance(held: number, needed: number): string {
   return (
-    `your devnet wallet holds ${held.toFixed(2)} test dollars and this stake is ` +
-    `${needed.toFixed(2)}; open the wallet to top it up, then try again`
+    `your devnet wallet holds ${held.toFixed(2)} USDC and this stake is ` +
+    `${needed.toFixed(2)}; send USDC to it, then try again`
   );
 }
 
@@ -177,7 +178,7 @@ export async function claim(
  * Redeems the account's tokens on a resolved market.
  *
  * The page names the market; the service signs for the account and the program
- * pays one test dollar per winning token. An unresolved market, another mint or
+ * pays one USDC per winning token. An unresolved market, another mint or
  * a wallet with nothing on the winning side is refused before a fee is spent.
  */
 export async function redeem(
@@ -213,6 +214,50 @@ export async function redeem(
   return json(200, { market: marketAddress.toBase58(), signature }, cors);
 }
 
+/**
+ * Sends the account's free USDC to an address it names.
+ *
+ * The service signs for the account and can only move what that account holds.
+ * The destination is the caller's choice because the funds are theirs; an
+ * amount above the balance, or the wallet's own address, is refused before a
+ * fee is spent.
+ */
+export async function withdraw(
+  deps: HandlerDeps,
+  request: Request,
+  userId: string,
+  cors: Record<string, string>,
+): Promise<Response> {
+  const body = await readBody(request);
+  const destination = address(body.address, 'address');
+  const wallet = await provision(deps, userId);
+  const owner = new PublicKey(wallet.address);
+  if (destination.equals(owner)) {
+    throw new RequestError(409, 'that is this wallet; enter the address to send to');
+  }
+  const held = await deps.chain.collateral(owner);
+  const send = collateralUnits(body.amount, deps.config);
+  if (send.base > held) {
+    const available = Number(held) / 10 ** deps.config.collateralDecimals;
+    throw new RequestError(
+      409,
+      `your wallet holds ${available.toFixed(2)} USDC; lower the amount`,
+    );
+  }
+  let signature: string;
+  try {
+    signature = await deps.chain.withdraw(keypair(wallet), destination, send.base);
+  } catch (error) {
+    const detail = error instanceof Error ? error.message : 'the withdrawal did not land';
+    throw new RequestError(502, detail);
+  }
+  return json(
+    200,
+    { address: destination.toBase58(), amount: send.whole, signature },
+    cors,
+  );
+}
+
 export async function walletView(
   deps: HandlerDeps,
   userId: string,
@@ -228,6 +273,9 @@ export async function walletView(
       address: current.address,
       sol: balances.sol,
       collateral: balances.collateral,
+      collateralMint: deps.config.collateralMint.toBase58(),
+      collateralDecimals: deps.config.collateralDecimals,
+      faucetUrl: deps.config.faucetUrl,
       funded: current.fundedAt !== null,
     },
     cors,

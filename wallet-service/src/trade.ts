@@ -90,7 +90,7 @@ export async function swap(
     if (balances.collateral + 1e-9 < amountIn.whole) {
       throw new RequestError(
         409,
-        `your wallet holds ${balances.collateral.toFixed(2)} test dollars and this buy is ` +
+        `your wallet holds ${balances.collateral.toFixed(2)} USDC and this buy is ` +
           `${amountIn.whole.toFixed(2)}; top it up and try again`,
       );
     }

@@ -83,30 +83,86 @@ export function signInWithGoogle() {
 
 /** The session a wallet sign-in returns, kept for the wallet service to read. */
 const WALLET_SESSION_STORAGE = 'pulse.wallet.session';
-const NO_WALLET = 'No Solana wallet found. Install Phantom or Solflare, then try again.';
 const NO_SERVICE = 'The wallet service is not configured on this deploy.';
 const DECLINED = 'The wallet request was declined.';
+
+/**
+ * Wallets the picker offers, in the order a reader is most likely to hold one.
+ *
+ * Globals are read at call time, so a late-loading or disabled extension is
+ * reflected the next time the picker opens. `window.solana` alone cannot name a
+ * wallet, because more than one extension claims it, so each entry reads its own
+ * global first and falls back only to a provider that identifies itself.
+ */
+const WALLETS = [
+  {
+    id: 'phantom',
+    name: 'Phantom',
+    installUrl: 'https://phantom.app/download',
+    injected: () => [
+      window.phantom?.solana,
+      window.solana?.isPhantom === true ? window.solana : null,
+    ],
+  },
+  {
+    id: 'solflare',
+    name: 'Solflare',
+    installUrl: 'https://solflare.com/download',
+    injected: () => [
+      window.solflare,
+      window.solana?.isSolflare === true ? window.solana : null,
+    ],
+  },
+  {
+    id: 'backpack',
+    name: 'Backpack',
+    installUrl: 'https://backpack.app/download',
+    injected: () => [window.backpack?.solana, window.backpack],
+  },
+  {
+    id: 'jupiter',
+    name: 'Jupiter',
+    installUrl: 'https://jup.ag/wallet',
+    injected: () => [window.jupiter?.solana, window.jupiter],
+  },
+];
 
 function walletBase() {
   return (window.PULSE_WALLET_URL || '').replace(/\/+$/, '');
 }
 
-/** The first injected wallet that can both connect and sign a message. */
-function walletProvider() {
-  const candidates = [
-    window.phantom?.solana,
-    window.solana,
-    window.solflare,
-    window.backpack,
-  ];
+/** A provider is usable only if it can both connect and sign a message. */
+function canSign(provider) {
   return (
-    candidates.find(
-      (provider) =>
-        provider !== undefined &&
-        typeof provider.connect === 'function' &&
-        typeof provider.signMessage === 'function',
-    ) ?? null
+    provider !== null &&
+    typeof provider === 'object' &&
+    typeof provider.connect === 'function' &&
+    typeof provider.signMessage === 'function'
   );
+}
+
+function walletEntry(id) {
+  return WALLETS.find((wallet) => wallet.id === id) ?? null;
+}
+
+/** The injected provider for one wallet, or null when it is not installed. */
+function walletProvider(id) {
+  const entry = walletEntry(id);
+  if (entry === null) return null;
+  return entry.injected().find(canSign) ?? null;
+}
+
+/**
+ * What the picker shows: every supported wallet, whether this browser has it,
+ * and where to install the ones it does not. Detection runs per call.
+ */
+export function walletCatalog() {
+  return WALLETS.map(({ id, name, installUrl }) => ({
+    id,
+    name,
+    installUrl,
+    installed: walletProvider(id) !== null,
+  }));
 }
 
 function clearWalletSession() {
@@ -158,14 +214,24 @@ async function postJson(path, body) {
 }
 
 /**
- * Signs the service's challenge with an injected wallet and keeps the session.
+ * Signs the service's challenge with the chosen wallet and keeps the session.
  *
  * The wallet signs a message, never a transaction: holdings stay in the PULSE
  * devnet wallet and this only proves which address is asking to sign in.
+ *
+ * @param {string} id a wallet id from {@link walletCatalog}
  */
-export async function signInWithWallet() {
-  const provider = walletProvider();
-  if (provider === null) return { ok: false, message: NO_WALLET };
+export async function signInWithWallet(id) {
+  const entry = walletEntry(id);
+  if (entry === null) return { ok: false, message: UNEXPLAINED };
+  const provider = walletProvider(id);
+  if (provider === null) {
+    return {
+      ok: false,
+      message: `${entry.name} is not installed in this browser.`,
+      installUrl: entry.installUrl,
+    };
+  }
   if (walletBase() === '') return { ok: false, message: NO_SERVICE };
   try {
     const connection = await provider.connect();

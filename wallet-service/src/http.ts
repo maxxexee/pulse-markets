@@ -88,19 +88,33 @@ export function wholeNumber(value: unknown, field: string, min: number, max: num
   return value;
 }
 
-export function amount(value: unknown, config: WalletConfig): { base: bigint; whole: number } {
+/**
+ * A positive collateral amount in base units, with no policy limit.
+ *
+ * Decimals beyond the mint are refused rather than rounded, because rounding
+ * would move an amount the caller did not ask for.
+ */
+export function collateralUnits(
+  value: unknown,
+  config: WalletConfig,
+): { base: bigint; whole: number } {
   if (typeof value !== 'number' || !Number.isFinite(value) || value <= 0) {
     throw new RequestError(400, 'amount must be greater than zero');
   }
   const base = toBaseUnits(value, config.collateralDecimals);
-  if (base > config.maxStakeBaseUnits) {
-    throw new RequestError(400, 'amount is above the single-stake limit');
-  }
   const normalized = Number(base) / 10 ** config.collateralDecimals;
   if (Math.abs(normalized - value) > 1e-9) {
     throw new RequestError(400, 'amount has more decimals than the collateral mint');
   }
   return { base, whole: normalized };
+}
+
+export function amount(value: unknown, config: WalletConfig): { base: bigint; whole: number } {
+  const parsed = collateralUnits(value, config);
+  if (parsed.base > config.maxStakeBaseUnits) {
+    throw new RequestError(400, 'amount is above the single-stake limit');
+  }
+  return parsed;
 }
 
 export function text(value: unknown, field: string): string {
