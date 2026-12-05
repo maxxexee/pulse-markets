@@ -71,6 +71,7 @@ a{color:inherit;text-decoration:none}
 .axis{display:flex;justify-content:space-between;margin-top:6px}
 .row{display:flex;align-items:center;gap:12px;padding:12px;margin:0 -12px;border-radius:12px;transition:background .15s,transform .15s}
 .row:hover{background:var(--s2)}.row:active{transform:scale(.99)}
+.row.actbtn{width:100%;background:none;border:0;color:inherit;font:inherit;text-align:left;cursor:pointer}
 .th{width:44px;height:44px;border-radius:10px;flex-shrink:0}
 .ri{flex:1;min-width:0}
 .rn{font-size:19px;line-height:1.1}
@@ -480,6 +481,10 @@ const pnlOf=p=>{const s=p.state;if(!s||!s.settled||!p.side||!(p.amount>0))return
  const payout=p.amount*pool/share;
  return{pnl:payout-p.amount,won:true}};
 const signedMoney=n=>`${n<0?'−':'+'}${usd(n)}`;
+// Money the account is still owed is not history. A settled win that has not
+// been claimed stays in the open list, so the claim is one click from the
+// dashboard instead of a link out to the explorer.
+const claimableOf=p=>{const s=p.state,r=pnlOf(p);return !!(s&&s.settled&&r&&r.won&&!claimedSet().has(p.vault))};
 // A published vault is this account's only when the wallet that opened it is
 // the signed-in wallet; the rest stay in the devnet list on the markets tab.
 function positions(){const by=new Map(VS.filter(v=>WALLET&&v.state&&v.state.authority===WALLET).map(v=>[v.vault,{...v}]));
@@ -565,16 +570,19 @@ const posRow=p=>{const ph=phaseOfDoc(p),s=p.state,h=HOLD.get(p.vault),held=heldL
   ${series?`<svg class="prow-sp" viewBox="0 0 100 26" preserveAspectRatio="none" role="img" aria-label="Wikipedia views for ${esc(p.topic)} over ${series.length} days"><polyline points="${sparkPts(series)}" vector-effect="non-scaling-stroke" stroke="${series[series.length-1]>=series[0]?'var(--up)':'var(--dn)'}"/></svg>`:''}
   <div class="prow-rt"><div class="prow-v">${esc(value)}</div><div class="prow-t">${staked?'staked':pnl!==null?`<span class="${pnl>=0?'up':'dn'}">${signedMoney(pnl)}</span>`:(end?clock(end*1000):(SHORT[ph]||ph).toLowerCase())}</div></div>
  </button>`};
-const histRow=p=>{const r=pnlOf(p),s=p.state,ph=phaseOfDoc(p);
- const label=r?(r.won?'WON':'LOST'):ph==='settled'?'SETTLED':ph==='voided'?'VOIDED':ph==='staking'?'STAKING':'OPEN';
- return `<a class="row" href="https://solscan.io/account/${esc(p.vault)}?cluster=devnet" target="_blank" rel="noopener"><div class="ri"><div class="rn bb">${esc(p.topic)}</div><div class="mu">${[p.side?p.side.toUpperCase():'',p.amount?usd(p.amount):'',esc(p.epochDay)].filter(Boolean).join(' · ')}</div></div><div class="rp"><div class="mono ${r?(r.pnl>=0?'up':'dn'):'mu'}">${r?signedMoney(r.pnl):label}</div><div class="mono mu">${r?label:(s?'':'UNREAD')}</div></div></a>`};
+const histRow=p=>{const r=pnlOf(p),s=p.state,ph=phaseOfDoc(p),claim=claimableOf(p);
+ const label=claim?'CLAIM':r?(r.won?'WON':'LOST'):ph==='settled'?'SETTLED':ph==='voided'?'VOIDED':ph==='staking'?'STAKING':'OPEN';
+ const inner=`<div class="ri"><div class="rn bb">${esc(p.topic)}</div><div class="mu">${[p.side?p.side.toUpperCase():'',p.amount?usd(p.amount):'',esc(p.epochDay)].filter(Boolean).join(' · ')}</div></div><div class="rp"><div class="mono ${r?(r.pnl>=0?'up':'dn'):'mu'}">${r?signedMoney(r.pnl):label}</div><div class="mono ${claim?'up':'mu'}">${r?label:(s?'':'UNREAD')}</div></div>`;
+ return claim
+  ? `<button class="row actbtn" data-pos="${esc(p.vault)}" aria-label="Claim ${esc(p.topic)}">${inner}</button>`
+  : `<a class="row" href="https://solscan.io/account/${esc(p.vault)}?cluster=devnet" target="_blank" rel="noopener">${inner}</a>`};
 // Settled bets and open stakes in one list, the way an exchange shows activity.
 // A closed position is history, so it sits in the wallet sheet's activity tab
 // rather than beside the open positions as if it were still something to act on.
 function renderActivity(rows){const el=$('#act-list');if(!el)return;
  el.innerHTML=rows.length?rows.map(histRow).join(''):'<div class="empty">No activity yet. Stakes you open show up here.</div>';
  const n=$('#act-count');if(n)n.textContent=rows.length?rows.length+(rows.length===1?' entry':' entries'):'empty'}
-function renderPositions(){const all=positions(),closed=all.filter(p=>['settled','voided'].includes(phaseOfDoc(p))),open=all.filter(p=>!closed.includes(p));
+function renderPositions(){const all=positions(),closed=all.filter(p=>['settled','voided'].includes(phaseOfDoc(p))&&!claimableOf(p)),open=all.filter(p=>!closed.includes(p));
  $('#plist').innerHTML=open.length?open.map(posRow).join(''):'<div class="empty">No open positions. Ride or fade a pulse to open one.</div>';
  $('#pcount').textContent=open.length?open.length+' open':'none open';
  void loadHoldings();
