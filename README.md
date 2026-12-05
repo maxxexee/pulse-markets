@@ -2,6 +2,8 @@
 
 An attention index you can trade, published with the proof attached.
 
+![The PULSE landing page: an attention index and a live market on it](docs/screenshots/hero.png)
+
 ## What it is
 
 PULSE is a scoreboard for the internet's attention, and a place to trade on it.
@@ -472,6 +474,8 @@ history publishes `null`, never a guess.
 
 The verify page shows today's fingerprint:
 [pulsemarkets.tech/verify](https://pulsemarkets.tech/verify/).
+
+![The verify page: one fingerprint for the day, the epoch it covers and the key that signed it](docs/screenshots/verify.png)
 
 To check the whole document:
 
