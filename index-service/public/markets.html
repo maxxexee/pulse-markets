@@ -207,9 +207,9 @@
       function question(market) {
         const side = market.comparison === 'below' ? 'below' : 'above';
         if (isTrend(market)) {
-          return `Will ${esc(market.topic)} pageview momentum close ${side} ${fmt(market.threshold, 1)}% at the epoch ending ${esc(market.epochDay)}?`;
+          return `${esc(market.topic)} pageview momentum, ${esc(market.epochDay)}: ${side} ${fmt(market.threshold, 1)}%`;
         }
-        return `Will the PULSE attention index close ${side} ${fmt(market.threshold)} at the epoch ending ${esc(market.epochDay)}?`;
+        return `PULSE attention index, ${esc(market.epochDay)}: ${side} ${fmt(market.threshold)}`;
       }
 
       /**
@@ -253,7 +253,7 @@
         const yes = above ? score > market.threshold : score < market.threshold;
         const tie = score === market.threshold;
         return {
-          label: yes ? 'would resolve yes' : 'would resolve no',
+          label: `resolves ${yes === above ? (above ? 'above' : 'below') : above ? 'below' : 'above'}`,
           kind: yes ? 'yes' : 'no',
           note:
             `Index ${fmt(score)} against ${fmt(market.threshold)}` +
@@ -304,7 +304,7 @@
         const yes = above ? entry.momentum > market.threshold : entry.momentum < market.threshold;
         const tie = entry.momentum === market.threshold;
         return {
-          label: yes ? 'would resolve yes' : 'would resolve no',
+          label: `resolves ${yes === above ? (above ? 'above' : 'below') : above ? 'below' : 'above'}`,
           kind: yes ? 'yes' : 'no',
           note:
             `Momentum ${fmt(entry.momentum, 1)}% against ${fmt(market.threshold, 1)}%` +

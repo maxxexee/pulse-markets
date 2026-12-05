@@ -227,8 +227,8 @@
 
       function question(market) {
         const side = market.comparison === 'below' ? 'below' : 'above';
-        return `Will the PULSE index finish ${side} ${thresholdText(market)} ` +
-          `on ${esc(prettyDay(market.epochDay))}?`;
+        return `PULSE index, ${esc(prettyDay(market.epochDay))}: ` +
+          `${side} ${thresholdText(market)}`;
       }
 
       /** Days this market's terms can be measured over. */
