@@ -323,6 +323,15 @@ reference that was later revised is still the reference the snapshot names.
 Markets settle on the index score, not on momentum, so this cannot change an
 outcome.
 
+## Accounts and sign-in
+
+Sign-in is Neon Managed Better Auth on the `production` branch. Allowed origins
+are configured there, so a new hostname needs an entry before its redirect works.
+
+Google uses Neon's shared development credentials, which means the consent screen
+shows Neon's name rather than the project's. A production deployment needs its own
+OAuth client and its own verified origin.
+
 ## Failure modes
 
 | Symptom | Meaning | Action |
