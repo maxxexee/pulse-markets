@@ -58,6 +58,7 @@ window.PulseWallet = {
   create: (input) => call('/wallet/pulse', input),
   launch: (vault) => call('/wallet/launch', { vault }),
   claim: (vault) => call('/wallet/claim', { vault }),
+  redeem: (market) => call('/wallet/redeem', { market }),
   trades: (vault) => read('/trades?vault=' + encodeURIComponent(vault)),
   agent: () => read('/agent'),
   market: (address) => read('/market?market=' + encodeURIComponent(address)),

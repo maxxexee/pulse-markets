@@ -144,6 +144,46 @@ export async function claim(
   return json(200, { vault: vaultAddress.toBase58(), signature }, cors);
 }
 
+/**
+ * Redeems the account's tokens on a resolved market.
+ *
+ * The page names the market; the service signs for the account and the program
+ * pays one test dollar per winning token. An unresolved market, another mint or
+ * a wallet with nothing on the winning side is refused before a fee is spent.
+ */
+export async function redeem(
+  deps: HandlerDeps,
+  request: Request,
+  userId: string,
+  cors: Record<string, string>,
+): Promise<Response> {
+  const body = await readBody(request);
+  const marketAddress = address(body.market, 'market');
+  const market = await deps.chain.readMarket(marketAddress);
+  if (market === null) throw new RequestError(404, 'market not found');
+  if (!market.resolved) throw new RequestError(409, 'this market has not resolved yet');
+  if (market.collateralMint !== deps.config.collateralMint.toBase58()) {
+    throw new RequestError(409, 'this market uses another collateral mint');
+  }
+  if (market.winningSide !== 1 && market.winningSide !== 2) {
+    throw new RequestError(409, 'this market has no winning side to redeem');
+  }
+  const wallet = await provision(deps, userId);
+  const held = await deps.chain.tokenBalances(new PublicKey(wallet.address), marketAddress);
+  const winning = market.winningSide === 1 ? held.yes : held.no;
+  if (!(winning > 0)) {
+    throw new RequestError(409, 'this wallet holds no tokens on the winning side to redeem');
+  }
+  let signature: string;
+  try {
+    signature = await deps.chain.redeem(keypair(wallet), marketAddress);
+  } catch (error) {
+    const detail = error instanceof Error ? error.message : 'the redemption did not land';
+    throw new RequestError(502, detail);
+  }
+  return json(200, { market: marketAddress.toBase58(), signature }, cors);
+}
+
 export async function walletView(
   deps: HandlerDeps,
   userId: string,

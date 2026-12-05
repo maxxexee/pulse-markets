@@ -89,6 +89,7 @@ export interface Chain {
     minOutputBaseUnits: bigint,
   ): Promise<string>;
   claim(wallet: Keypair, vault: PublicKey): Promise<string>;
+  redeem(wallet: Keypair, market: PublicKey): Promise<string>;
 }
 
 /**
@@ -327,16 +328,26 @@ export class SolanaChain implements Chain {
    * than the resolver's. The program is the judge of whether the position won.
    */
   async claim(wallet: Keypair, vault: PublicKey): Promise<string> {
+    return String(await this.client(wallet).send.claimBet(vault));
+  }
+
+  /**
+   * Burns the wallet's YES and NO tokens on a resolved market.
+   *
+   * The program pays one test dollar per winning token and burns the losing
+   * side in the same instruction, so nothing is left behind. Only the holder
+   * can redeem, which is why this is signed with the account's key.
+   */
+  async redeem(wallet: Keypair, market: PublicKey): Promise<string> {
+    return String(await this.client(wallet).send.claimWinnings(market));
+  }
+
+  /** The pm-AMM client bound to one account's key. */
+  private client(wallet: Keypair): PmAmmClient {
     const provider = new anchor.AnchorProvider(this.connection, new anchor.Wallet(wallet), {
       commitment: 'confirmed',
     });
-    const client = PmAmmClient.fromProvider(
-      provider,
-      this.config.programId,
-      this.config.collateralMint,
-    );
-    const signature = await client.send.claimBet(vault);
-    return String(signature);
+    return PmAmmClient.fromProvider(provider, this.config.programId, this.config.collateralMint);
   }
 
   /**

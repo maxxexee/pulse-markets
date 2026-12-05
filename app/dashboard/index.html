@@ -384,7 +384,7 @@ a{color:inherit;text-decoration:none}
 <script src="pulse-tx.js"></script>
 <script src="pulse-data.js"></script>
 <script src="wallet-config.js"></script>
-<script type="module" src="wallet-client.js?v=20261204-claim"></script>
+<script type="module" src="wallet-client.js?v=20261205-redeem"></script>
 <script>
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -509,17 +509,28 @@ const hiddenSet=()=>{try{return new Set(JSON.parse(localStorage.getItem('pm.hidd
 const hidePos=v=>{const s=hiddenSet();s.add(v);try{localStorage.setItem('pm.hidden',JSON.stringify([...s]))}catch(e){}};
 const markClaimed=v=>{const s=claimedSet();s.add(v);try{localStorage.setItem('pm.claimed',JSON.stringify([...s]))}catch(e){}};
 const heldLine=h=>h?[Number(h.yes)>0?`${Number(h.yes).toFixed(2)} YES`:'',Number(h.no)>0?`${Number(h.no).toFixed(2)} NO`:''].filter(Boolean).join(' · '):'';
+// claimWinnings pays one test dollar per winning token and burns the losing
+// side in the same instruction, so only a winning balance is worth a button.
+const heldOnWin=(h,win)=>!!h&&(win===1?Number(h.yes)>0:win===2?Number(h.no)>0:false);
+const winningHeld=(h,win)=>!h?0:win===1?Number(h.yes)||0:win===2?Number(h.no)||0:0;
+const redeemableOf=p=>{const s=p.state;return !!(s&&s.settled&&s.market&&heldOnWin(HOLD.get(p.vault),s.winningSide))};
 const liveMarket=s=>s&&s.launched&&s.market&&nowSec()<s.marketEndTs?s.market:null;
+// Tokens outlive the trading window, so a resolved market still has balances
+// that a redemption burns. Reads after the close use the market address too.
+const marketOf=s=>s&&s.launched&&s.market?s.market:null;
 async function loadHoldings(){
  if(WALLET===null||!window.PulseWallet||!window.PulseWallet.tokens)return;
- const todo=positions().filter(p=>liveMarket(p.state)).filter(p=>!HOLD.has(p.vault)&&!holdPending.has(p.vault)&&!HERR.has(p.vault));
+ const todo=positions().filter(p=>marketOf(p.state)).filter(p=>!HOLD.has(p.vault)&&!holdPending.has(p.vault)&&!HERR.has(p.vault));
  if(!todo.length)return;
  todo.forEach(p=>holdPending.add(p.vault));
  let seen=false;
- await Promise.all(todo.map(async p=>{try{HOLD.set(p.vault,await PW().tokens(liveMarket(p.state)));HERR.delete(p.vault)}
+ await Promise.all(todo.map(async p=>{const market=marketOf(p.state);
+  try{if(!market)return;HOLD.set(p.vault,await PW().tokens(market));HERR.delete(p.vault)}
   catch(e){HERR.set(p.vault,e.message||'the balance read failed')}
   finally{holdPending.delete(p.vault);seen=true}}));
- if(seen)renderPositions()}
+ // An open position sheet shows the same balances, so a read that lands
+ // while it is open repaints it as well.
+ if(seen){renderPositions();if(POSV)renderPos()}}
 async function refreshHold(vault,market){
  if(!vault||!market||!window.PulseWallet||WALLET===null)return;
  try{HOLD.set(vault,await PW().tokens(market));HERR.delete(vault);renderPositions()}
@@ -570,11 +581,11 @@ const posRow=p=>{const ph=phaseOfDoc(p),s=p.state,h=HOLD.get(p.vault),held=heldL
   ${series?`<svg class="prow-sp" viewBox="0 0 100 26" preserveAspectRatio="none" role="img" aria-label="Wikipedia views for ${esc(p.topic)} over ${series.length} days"><polyline points="${sparkPts(series)}" vector-effect="non-scaling-stroke" stroke="${series[series.length-1]>=series[0]?'var(--up)':'var(--dn)'}"/></svg>`:''}
   <div class="prow-rt"><div class="prow-v">${esc(value)}</div><div class="prow-t">${staked?'staked':pnl!==null?`<span class="${pnl>=0?'up':'dn'}">${signedMoney(pnl)}</span>`:(end?clock(end*1000):(SHORT[ph]||ph).toLowerCase())}</div></div>
  </button>`};
-const histRow=p=>{const r=pnlOf(p),s=p.state,ph=phaseOfDoc(p),claim=claimableOf(p);
- const label=claim?'CLAIM':r?(r.won?'WON':'LOST'):ph==='settled'?'SETTLED':ph==='voided'?'VOIDED':ph==='staking'?'STAKING':'OPEN';
+const histRow=p=>{const r=pnlOf(p),s=p.state,ph=phaseOfDoc(p),claim=claimableOf(p),redeemNow=redeemableOf(p),act=claim||redeemNow;
+ const label=claim?'CLAIM':redeemNow?'REDEEM':r?(r.won?'WON':'LOST'):ph==='settled'?'SETTLED':ph==='voided'?'VOIDED':ph==='staking'?'STAKING':'OPEN';
  const inner=`<div class="ri"><div class="rn bb">${esc(p.topic)}</div><div class="mu">${[p.side?p.side.toUpperCase():'',p.amount?usd(p.amount):'',esc(p.epochDay)].filter(Boolean).join(' · ')}</div></div><div class="rp"><div class="mono ${r?(r.pnl>=0?'up':'dn'):'mu'}">${r?signedMoney(r.pnl):label}</div><div class="mono ${claim?'up':'mu'}">${r?label:(s?'':'UNREAD')}</div></div>`;
- return claim
-  ? `<button class="row actbtn" data-pos="${esc(p.vault)}" aria-label="Claim ${esc(p.topic)}">${inner}</button>`
+ return act
+  ? `<button class="row actbtn" data-pos="${esc(p.vault)}" aria-label="${claim?'Claim':'Redeem'} ${esc(p.topic)}">${inner}</button>`
   : `<a class="row" href="https://solscan.io/account/${esc(p.vault)}?cluster=devnet" target="_blank" rel="noopener">${inner}</a>`};
 // Settled bets and open stakes in one list, the way an exchange shows activity.
 // A closed position is history, so it sits in the wallet sheet's activity tab
@@ -582,7 +593,7 @@ const histRow=p=>{const r=pnlOf(p),s=p.state,ph=phaseOfDoc(p),claim=claimableOf(
 function renderActivity(rows){const el=$('#act-list');if(!el)return;
  el.innerHTML=rows.length?rows.map(histRow).join(''):'<div class="empty">No activity yet. Stakes you open show up here.</div>';
  const n=$('#act-count');if(n)n.textContent=rows.length?rows.length+(rows.length===1?' entry':' entries'):'empty'}
-function renderPositions(){const all=positions(),closed=all.filter(p=>['settled','voided'].includes(phaseOfDoc(p))&&!claimableOf(p)),open=all.filter(p=>!closed.includes(p));
+function renderPositions(){const all=positions(),closed=all.filter(p=>['settled','voided'].includes(phaseOfDoc(p))&&!claimableOf(p)&&!redeemableOf(p)),open=all.filter(p=>!closed.includes(p));
  $('#plist').innerHTML=open.length?open.map(posRow).join(''):'<div class="empty">No open positions. Ride or fade a pulse to open one.</div>';
  $('#pcount').textContent=open.length?open.length+' open':'none open';
  void loadHoldings();
@@ -595,6 +606,22 @@ async function loadLocalStates(){
  if(!pending.length||!TX)return;
  await Promise.all(pending.map(async v=>{try{localState.set(v.vault,await TX.readVault(v.vault))}catch(e){localState.set(v.vault,null)}}));
  renderPositions()}
+// The settlement is written by the resolver after the market end, so the state
+// read at boot can say trading for a pulse that already settled. A settled read
+// is what turns a position into a CLAIM, so the vaults waiting on one are
+// re-read on a slow clock instead of on a reload the tab may never get.
+async function refreshSettling(){
+ if(!TX)return;
+ const due=positions().filter(p=>p.state&&p.state.launched&&!p.state.settled&&!p.state.voided&&nowSec()>=p.state.marketEndTs).map(p=>p.vault);
+ if(!due.length)return;
+ let moved=false;
+ await Promise.all(due.map(async vault=>{
+  try{const next=await TX.readVault(vault);if(next&&next.settled){localState.set(vault,next);moved=true}}
+  catch(e){/* the next poll reads again; a failed read is not a verdict */}
+ }));
+ if(!moved)return;
+ renderPositions();
+ if(POSV)renderPos()}
 // ── discovered trends: every published day, so a topic that drops off stays readable
 const GD=window.PULSE_DISCOVERY||{},gslug=t=>t.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const TD=(window.PULSE_TREND_DAYS&&window.PULSE_TREND_DAYS.length)?window.PULSE_TREND_DAYS:[{day:GD.day,entries:GD.entries||[]}];
@@ -952,7 +979,7 @@ async function syncWallet(){
 // Funding lands on chain, not in the tab that asked for it, so coming back to
 // the window re-reads the wallet instead of trusting the number painted at boot.
 addEventListener('focus',()=>{if(Date.now()-lastSync>20000)void syncWallet()});
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&Date.now()-lastSync>20000)void syncWallet()});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible')return;void refreshSettling();if(Date.now()-lastSync>20000)void syncWallet()});
 $('#w-connect').onclick=async()=>{
  if(!WALLET){await syncWallet();return}
  try{await navigator.clipboard.writeText(WALLET);toast('Wallet address copied')}
@@ -1159,6 +1186,10 @@ async function detectMarket(vault){
   tAmt()
  }catch(e){stakeLabel()}}
 function txDoneMarket(signature,side,amount,sold){
+ // A market on another account's pulse leaves no position row otherwise, and
+ // the tokens bought there are what a later sell or redemption is paid from.
+ if(T.view&&T.vault&&!newVaults().some(v=>v.vault===T.vault))
+  rememberVault({vault:T.vault,topic:T.view.n,epochDay:T.view.day});
  $('#tx-f').hidden=true;$('#tx-s').hidden=false;
  $('#tx-st').textContent=sold?'SOLD':'BOUGHT';
  $('#tx-ss').textContent=sold
@@ -1197,10 +1228,18 @@ function renderPos(){
   <p class="mu" style="margin-bottom:12px">A sale returns the whole balance to your wallet at the market price.</p>
   ${y>0||n>0?`<div class="pair">${y>0?`<button class="btn ride f" data-sell="yes">SELL ${y.toFixed(2)} YES</button>`:''}${n>0?`<button class="btn fade f" data-sell="no">SELL ${n.toFixed(2)} NO</button>`:''}</div>`:''}`+
   (herr||pending?`<p class="mu" style="margin-top:10px;color:var(--dn)">${herr?'Your YES and NO balance could not be read: '+esc(herr)+'. Selling stays off until it can be.':'Reading your YES and NO balance.'}</p><button class="btn glass f" id="pos-retry" style="margin-top:8px" ${pending?'disabled':''}>RETRY BALANCE</button>`:'')}
- else if(s&&s.settled){const win=s.winningSide===1?'yes':s.winningSide===2?'no':null,r=pnlOf(p),paid=claimedSet().has(p.vault);
-  if(paid) action=`<div class="lbl" style="margin-bottom:8px">Settled</div><p class="mu">This pulse settled ${win||'without a side'}. Your payout was claimed and is in your wallet.</p>`
-  else if(win&&(p.side===win||!p.side)) action=`<div class="lbl" style="margin-bottom:8px">You won</div><p class="mu">This pulse settled ${win}. Claiming pays your share of the ${usd(vaultTotal(s))} pot into your wallet.</p><button class="btn p f" id="pos-claim">CLAIM ${r?usd(p.amount+r.pnl):'PAYOUT'}</button>`
-  else action=`<div class="lbl" style="margin-bottom:8px">Settled</div><p class="mu">This pulse settled ${win||'without a side'}. ${p.side&&win&&p.side!==win?'Your side lost, so there is nothing to claim.':'Nothing is left to sell.'}</p>`}
+ else if(s&&s.settled){const win=s.winningSide===1?'yes':s.winningSide===2?'no':null,r=pnlOf(p),paid=claimedSet().has(p.vault),
+  tokensWon=heldOnWin(h,s.winningSide),tokensWin=winningHeld(h,s.winningSide),blocks=[],
+  stakeWin=!!p.side&&p.side===win&&p.amount>0&&!paid;
+  // The stake pot and the market tokens are separate payouts, so a wallet that
+  // did both is offered both buttons instead of one hiding the other.
+  if(paid)blocks.push(`<div class="lbl" style="margin-bottom:8px">Stake settled</div><p class="mu">This pulse settled ${win||'without a side'}. Your stake payout was claimed and is in your wallet.</p>`);
+  else if(stakeWin)blocks.push(`<div class="lbl" style="margin-bottom:8px">You won</div><p class="mu">This pulse settled ${win}. Claiming pays your share of the ${usd(vaultTotal(s))} pot into your wallet.</p><button class="btn p f" id="pos-claim">CLAIM ${r?usd(p.amount+r.pnl):'PAYOUT'}</button>`);
+  else if(p.side&&p.amount>0)blocks.push(`<div class="lbl" style="margin-bottom:8px">Stake settled</div><p class="mu">This pulse settled ${win||'without a side'}. ${win&&p.side!==win?'Your side lost, so there is nothing to claim.':'Nothing is left to claim.'}</p>`);
+  if(tokensWon)blocks.push(`<div class="lbl" style="margin-bottom:8px">Redeem tokens</div><p class="mu">You hold ${held}. Redeeming burns both sides and pays ${usd(tokensWin)} for the winning ${win.toUpperCase()} tokens.</p><button class="btn p f" id="pos-redeem">REDEEM ${usd(tokensWin)}</button>`);
+  else if(tok>0)blocks.push(`<div class="lbl" style="margin-bottom:8px">Tokens settled</div><p class="mu">This market settled ${win||'without a side'}, and the tokens in this wallet are on the losing side, so they pay nothing.</p>`);
+  if(!blocks.length)blocks.push(`<div class="lbl" style="margin-bottom:8px">Settled</div><p class="mu">This pulse settled ${win||'without a side'}. Nothing is left to sell or claim.</p>`);
+  action=blocks.join('')}
  else if(s&&s.launched) action=`<div class="lbl" style="margin-bottom:8px">Market ended</div><p class="mu">Trading closed at the end time. The position settles from the signed snapshot.</p>`
  else if(s) action=`<div class="lbl" style="margin-bottom:8px">Before trading opens</div><p class="mu">A stake is a ticket in the pot, and the pot is split by the signed snapshot. The program has no sell instruction for a stake, so this one is held until it settles.</p>`
  else action=`<p class="mu">This vault has not answered a read from devnet, so there is nothing to close yet.</p>`;
@@ -1219,6 +1258,12 @@ function renderPos(){
   try{await PW().claim(POSV);markClaimed(POSV);toast('Claimed into your wallet');void syncWallet();renderPos()}
   catch(e){claimBtn.disabled=false;claimBtn.textContent='CLAIM';
    const n=$('#pos-note');if(n){n.hidden=false;n.textContent=e.message||'The claim did not land; nothing changed'}}};
+ const redeemBtn=$('#pos-redeem');
+ if(redeemBtn)redeemBtn.onclick=async()=>{redeemBtn.disabled=true;redeemBtn.textContent='REDEEMING...';
+  try{const out=await PW().redeem(s.market);toast('Redeemed into your wallet');void syncWallet();await refreshHold(POSV,s.market);renderPos();
+   const n=$('#pos-note');if(n){n.hidden=false;n.innerHTML=`Redeemed ${held}. <a href="https://solscan.io/tx/${esc(out.signature)}?cluster=devnet" target="_blank" rel="noopener">Transaction</a>`}}
+  catch(e){redeemBtn.disabled=false;redeemBtn.textContent='REDEEM';
+   const n=$('#pos-note');if(n){n.hidden=false;n.textContent=e.message||'The redemption did not land; nothing changed'}}};
  const hideBtn=$('#pos-hide');
  if(hideBtn)hideBtn.onclick=()=>{hidePos(POSV);renderPositions();closeM($('#pos'));toast('Hidden here. The stake is still on chain.')};
  const retry=$('#pos-retry');
@@ -1253,7 +1298,7 @@ $('#tx-ok').onclick=async()=>{
  if(T.mode==='market'){
   const ok=$('#tx-ok'),label=ok.textContent;ok.disabled=true;ok.textContent='SENDING...';
   waitNote();
-  try{const r=await PW().swap(T.market,side==='ride'?'usdcToYes':'usdcToNo',amount);HOLD.delete(T.vault);HERR.delete(T.vault);void loadHoldings();void syncWallet();txDoneMarket(r.signature,side,amount,false)}
+  try{const r=await PW().swap(T.market,side==='ride'?'usdcToYes':'usdcToNo',amount);HOLD.delete(T.vault);HERR.delete(T.vault);txDoneMarket(r.signature,side,amount,false);void loadHoldings();void loadLocalStates();void syncWallet()}
   catch(e){toast(e.message||'The trade did not land; nothing changed')}
   finally{stopWait();ok.textContent=label;ok.disabled=false}
   return;
@@ -1286,6 +1331,8 @@ $('#tx-ok').onclick=async()=>{
 // No simulation loop: a position only changes when the chain does, and the
 // chain is read once per publish, so a ticking number here would be invented.
 setInterval(()=>$$('[data-end]').forEach(e=>e.textContent=clock(+e.dataset.end)),1000);
+// Settlement is the one chain change this page waits for without being asked.
+setInterval(()=>{if(document.visibilityState==='visible')void refreshSettling()},20000);
 
 // ── boot
 const qEl=$('#q');
