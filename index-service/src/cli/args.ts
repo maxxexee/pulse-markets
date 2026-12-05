@@ -16,6 +16,7 @@ export const COMMAND_OPTIONS = {
   'catch-up': { type: 'string' },
   'max-age-days': { type: 'string' },
   out: { type: 'string' },
+  all: { type: 'boolean' },
   force: { type: 'boolean' },
   help: { type: 'boolean' },
 } satisfies ParseArgsOptionsConfig;

@@ -234,6 +234,19 @@ today's published numbers in a minute.
 
 ## How it works
 
+### Why Solana
+
+The market that settles on these records is a Solana program. The collateral is
+USDC on Solana, the wallets are Solana wallets, and the daily chain is anchored
+in a Solana account. That is the product reason for the chain: the number, the
+timestamp and the settlement live on one ledger instead of a database and an
+API.
+
+The anchor does not make the publisher key trustless. It makes what the key
+signed immutable and order-enforced. A reader can recompute the epoch from the
+source URLs the record names, compare it with the account, and see the same
+bytes the market settled on.
+
 ### Two signed records
 
 PULSE publishes two documents. Both use the same canonicalisation, the same
@@ -296,6 +309,43 @@ epoch. The first chained day carries `genesis` instead. There is no third state,
 so a day cannot be inserted into the middle of the record later without breaking
 a link, and a day that is present but unchained is evidence of a number, not of a
 date.
+
+### The chain on Solana
+
+The JSON stays at its published URL; Solana holds the commitment to it.
+`programs/pulse-registry` keeps one account per day at `[b"day", epochDay]`
+under the registry program, plus a registry account that stores the publisher
+and the chain tip.
+
+Each day account stores:
+
+| Field | Meaning |
+| --- | --- |
+| `day` | `YYYY-MM-DD` |
+| `payload_sha256` | The same fingerprint as `attestation.payloadSha256` |
+| `prev_digest` | The fingerprint of the previous published day, or none for the first |
+| `signature` | The Ed25519 attestation over the canonical JSON |
+| `signer` | The publisher that wrote the day |
+| `uri` | Where the JSON is served |
+| `slot` | When the account was written |
+
+`anchor_day` refuses a write unless the signer is the registry publisher and
+`prev_digest` equals the registry tip, so the program enforces the order that
+`verify-chain` checks offchain. A day that is already written cannot be replaced.
+
+The program authenticates the writer by the transaction signature. It stores the
+epoch signature so a reader can verify the JSON at `uri`; it cannot verify that
+signature itself without the JSON bytes.
+
+Program ID: `7KFSESroBqWMJrC3rAkCeoGCBwxWWsUSjDtxEywWPHCf`. The local validator
+end-to-end test anchors every published day and verifies it. Deploying to devnet
+is the one-time step in [operations](docs/operations.md#deploying-the-registry);
+it needs a funded program payer and a publisher with SOL for the day accounts.
+
+The trust boundary is still the publisher key. The registry makes its output
+immutable and auditable; it does not make one oracle key decentralized. Moving
+the publisher to a multisig or a threshold of independent signers is the next
+step, not something the account layout solves.
 
 ### What a pulse pins
 
@@ -421,6 +471,8 @@ The rule ids are stable (`basket-member`, `not-published`, `duplicate-pulse`,
 ### Repo layout
 
 ```
+programs/
+  pulse-registry/ onchain registry: one account per signed trend day
 packages/
   index-core/     canonical JSON, fingerprints, signatures, scoring, discovery,
                   pulse creation rules, and the client used to read a published day

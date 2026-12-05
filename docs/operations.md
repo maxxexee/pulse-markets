@@ -32,6 +32,9 @@ Each run:
 - refreshes the display-only social panel, which cannot fail the job
 - `verify-chain` stops the run when a trend epoch does not commit to its
   predecessor
+- anchors each signed trend day that is not onchain yet, then runs
+  `verify-anchor --all`; both steps are skipped until
+  `PULSE_REGISTRY_PROGRAM_ID` is configured
 - `health --max-age-days 2` stops the run when the newest index is stale
 - exports the static site, deploys it to Brimble, and commits the signed days
   back to `main` so the next run starts from them
@@ -43,6 +46,49 @@ replace a signed epoch.
 from the sources it names and compares every score against the signed record. A
 difference usually means Wikipedia or Hacker News revised a daily figure after
 publication, and the snapshot is already signed and cannot be rewritten.
+
+## Deploying the registry
+
+`programs/pulse-registry` is an Anchor program. The program ID is
+`7KFSESroBqWMJrC3rAkCeoGCBwxWWsUSjDtxEywWPHCf`; the keypair that controls
+upgrades is `<repo>/.keys/pulse-registry-program.json`, which is gitignored.
+Back it up. The local validator test has anchored every published day; devnet
+needs a funded program payer.
+
+Build the SBF artifact after tests. A native test build can leave a host library
+at the same path, and the loader rejects it:
+
+```
+cargo build-sbf --sbf-out-dir target/deploy
+```
+
+Deploy with a funded keypair, then initialize the registry. The initialization
+signer becomes the publisher.
+
+```
+solana program deploy target/deploy/pulse_registry.so \
+  --program-id .keys/pulse-registry-program.json \
+  --url https://api.devnet.solana.com \
+  --keypair /path/to/funded-deploy-keypair.json
+
+cd index-service
+PULSE_RPC_URL=https://api.devnet.solana.com \
+PULSE_REGISTRY_PROGRAM_ID=7KFSESroBqWMJrC3rAkCeoGCBwxWWsUSjDtxEywWPHCf \
+node src/cli.ts registry-init
+```
+
+The deploy costs about 1.3 SOL for the current program size. Each day account
+costs about 0.0037 SOL of rent plus the transaction fee, paid by the publisher
+key, so fund it with enough for the days you intend to anchor. Set the
+`PULSE_REGISTRY_PROGRAM_ID` repository variable and the `PULSE_RPC_URL` secret.
+The workflow skips both onchain steps while the variable is empty; once it is
+set, an unanchored epoch fails the run before the deploy.
+
+`anchor --all` resumes from the registry tip, so a retry after a partial run
+writes only the missing tail. `verify-anchor --all` compares every local epoch
+with its account and the registry tip. The export also reads
+`PULSE_REGISTRY_PROGRAM_ID`, so `api/trend-epoch/chain` names each day's account
+once the program is configured.
 
 ## The index definition
 

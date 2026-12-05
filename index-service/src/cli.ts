@@ -5,6 +5,7 @@ import { runCalibrate } from './cli/calibrate-command.ts';
 import { discover } from './cli/discover-command.ts';
 import { runExport } from './cli/export-command.ts';
 import { runHealth } from './cli/health-command.ts';
+import { runAnchor, runRegistryInit, runVerifyAnchor } from './cli/registry-command.ts';
 import { runServe } from './cli/serve-command.ts';
 import { defaultDay } from './cli/snapshots.ts';
 import { runSocial } from './cli/social-command.ts';
@@ -25,6 +26,9 @@ const COMMANDS: Readonly<Record<string, CommandHandler>> = {
   discover: async (values) => discover(await dayOrLatest(values)),
   export: runExport,
   health: runHealth,
+  anchor: runAnchor,
+  'registry-init': async () => runRegistryInit(),
+  'verify-anchor': runVerifyAnchor,
   serve: runServe,
   social: runSocial,
   verify: async (values) => runVerify(await dayOrLatest(values)),

@@ -15,7 +15,7 @@ signer, its own digest and its own thresholds.
 | --- | --- |
 | `api/trend-epoch/<day>` | The signed document for one day. This is the evidence. |
 | `api/trend-epoch/latest` | The newest signed document. |
-| `api/trend-epoch/chain` | Every published day, its payload hash and the hash it commits to. |
+| `api/trend-epoch/chain` | Every published day, its payload hash, the hash it commits to, and the onchain account when the registry is configured. |
 | `api/methodology` | Thresholds in force, definition digest, changelog hash. |
 | `api/methodology-changelog` | Dated rule changes. |
 | `api/trend-rejections/<day>` | Topics measured and dropped by a threshold, with numbers. |
@@ -57,6 +57,13 @@ and from the file host.
    `entries`.
 6. Record the payload hash, the signer, the momentum, the outcome and the time.
    The payload hash is what a dispute cites.
+
+The onchain registry is the independent anchor for step 4. For a day to be
+fully auditable, the Solana account at `[b"day", epochDay]` under
+`7KFSESroBqWMJrC3rAkCeoGCBwxWWsUSjDtxEywWPHCf` must carry the same payload
+hash, prev digest and signature. The resolver currently reads the signed epoch
+and does not fetch the account; wiring that check is the next trust-minimization
+step, not a claim this document makes today.
 
 An epoch for the day that does not exist yet is not a NO. Wait, or void the
 market by its own terms. Resolving NO because a file is missing rewards whoever

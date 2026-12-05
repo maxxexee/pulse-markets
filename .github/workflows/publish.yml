@@ -156,6 +156,25 @@ jobs:
         working-directory: index-service
         run: node src/cli.ts verify-chain
 
+      # Gated on the program id so the site keeps publishing until the program
+      # is deployed. Once the id is set, an epoch that cannot be anchored fails
+      # before the deploy instead of shipping a record the chain cannot vouch for.
+      - name: Anchor the signed epochs onchain
+        if: vars.PULSE_REGISTRY_PROGRAM_ID != ''
+        working-directory: index-service
+        env:
+          PULSE_RPC_URL: ${{ secrets.PULSE_RPC_URL }}
+          PULSE_REGISTRY_PROGRAM_ID: ${{ vars.PULSE_REGISTRY_PROGRAM_ID }}
+        run: node src/cli.ts anchor --all
+
+      - name: Verify the onchain anchors
+        if: vars.PULSE_REGISTRY_PROGRAM_ID != ''
+        working-directory: index-service
+        env:
+          PULSE_RPC_URL: ${{ secrets.PULSE_RPC_URL }}
+          PULSE_REGISTRY_PROGRAM_ID: ${{ vars.PULSE_REGISTRY_PROGRAM_ID }}
+        run: node src/cli.ts verify-anchor --all
+
       # Fails the job rather than publishing an index that is behind.
       - name: Check the published index is current
         working-directory: index-service
@@ -163,6 +182,8 @@ jobs:
 
       - name: Export the site
         working-directory: index-service
+        env:
+          PULSE_REGISTRY_PROGRAM_ID: ${{ vars.PULSE_REGISTRY_PROGRAM_ID }}
         run: node src/cli.ts export --out .site
 
       - name: Install the Brimble CLI

@@ -128,6 +128,8 @@ export interface TrendChainDay {
   readonly entries: number;
   /** `legacy` for an epoch signed before chaining started. */
   readonly prevDigest: string | null;
+  /** Onchain account for the day, present when the registry is configured. */
+  readonly anchor?: string;
 }
 
 export interface TrendChainCheck {
@@ -198,14 +200,20 @@ export async function verifyTrendChain(snapshotsDir: string): Promise<TrendChain
 }
 
 /** The published chain manifest: one line per epoch and every broken link. */
-export function chainManifest(check: TrendChainCheck): string {
+export function chainManifest(
+  check: TrendChainCheck,
+  anchors: ReadonlyMap<string, string> = new Map(),
+): string {
   return JSON.stringify(
     {
       schema: 'pulse-trends-chain/1',
       chainStart: check.chainStart,
       ok: check.ok,
       problems: check.problems,
-      days: check.days,
+      days: check.days.map((day) => {
+        const anchor = anchors.get(day.day);
+        return anchor === undefined ? day : { ...day, anchor };
+      }),
     },
     null,
     2,

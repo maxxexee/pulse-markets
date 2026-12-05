@@ -9,6 +9,7 @@ import { DISCOVERY_V1 } from '@pulse/index-core/discovery.ts';
 import { signTrendEpoch } from '@pulse/index-core/trend-epoch.ts';
 import { coveragePayload } from '../src/app/trend-coverage.ts';
 import {
+  chainManifest,
   publishTrendEpoch,
   readSignedTrendEpoch,
   trendEpochFor,
@@ -196,6 +197,26 @@ test('a published day is not signed a second time', async () => {
   const kept = await readSignedTrendEpoch(join(trendsDir(snapshotsDir), '2026-11-19.json'));
   assert.equal(kept?.attestation.payloadSha256, first.attestation.payloadSha256);
   assert.equal((await verifyTrendChain(snapshotsDir)).ok, true);
+});
+
+test('the chain manifest carries an onchain account when one is supplied', async () => {
+  const snapshotsDir = await tempSnapshots();
+  const signed = await publishTrendEpoch({
+    record: record('2026-11-19', 'A'),
+    snapshotsDir,
+    signer: signer(),
+    now: new Date('2026-11-20T00:00:00Z'),
+  });
+  const chain = await verifyTrendChain(snapshotsDir);
+  const anchored = JSON.parse(
+    chainManifest(chain, new Map([[signed.trends.epochDay, 'DayAccount111']])),
+  ) as { days: Array<{ day: string; anchor?: string }> };
+  assert.equal(anchored.days[0]?.anchor, 'DayAccount111');
+
+  const plain = JSON.parse(chainManifest(chain)) as {
+    days: Array<{ day: string; anchor?: string }>;
+  };
+  assert.equal('anchor' in (plain.days[0] ?? {}), false);
 });
 
 test('the coverage inventory lists only days that were actually signed', async () => {
