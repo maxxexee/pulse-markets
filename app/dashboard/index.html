@@ -351,7 +351,7 @@ a{color:inherit;text-decoration:none}
     <dl class="sum" id="tx-sum" hidden><div><dt class="mu">You buy</dt><dd id="tx-p">—</dd></div><div><dt class="mu">If your side wins</dt><dd id="tx-e">—</dd></div></dl>
     <div class="pad"><button class="btn f" id="tx-ok" disabled></button></div>
   </div>
-  <div class="ok" id="tx-s" hidden><div class="ok-i"><svg class="i" style="width:30px;height:30px"><use href="#i-ok"/></svg></div><div class="bb" id="tx-st" style="font-size:32px">POSITION OPEN</div><div class="mu" id="tx-ss"></div><div class="mono" id="tx-sa" style="width:100%"></div><div class="agent-line" id="tx-agent" hidden></div><p class="mu" id="tx-wait" style="max-width:34ch" hidden></p><button class="btn p f" id="tx-launch" style="margin-top:12px" hidden>TRY AGAIN</button><button class="btn o f" data-close style="margin-top:8px">DONE</button></div>
+  <div class="ok" id="tx-s" hidden><div class="ok-i"><svg class="i" style="width:30px;height:30px"><use href="#i-ok"/></svg></div><div class="bb" id="tx-st" style="font-size:32px">POSITION OPEN</div><div class="mu" id="tx-ss"></div><div class="mono" id="tx-sa" style="width:100%"></div><pre class="mono" id="tx-terms" hidden style="width:100%;max-height:180px;overflow:auto;text-align:left;font-size:11px;line-height:1.5;white-space:pre-wrap;padding:12px;border:1px solid var(--ln);border-radius:10px;margin-top:12px"></pre><div class="agent-line" id="tx-agent" hidden></div><p class="mu" id="tx-wait" style="max-width:34ch" hidden></p><button class="btn p f" id="tx-launch" style="margin-top:12px" hidden>TRY AGAIN</button><button class="btn o f" data-close style="margin-top:8px">DONE</button></div>
 </div></div>
 
 <!-- Create pulse -->
@@ -866,8 +866,10 @@ const newVaults=()=>{const all=[...readVaults(sessionStorage),...readVaults(loca
  .filter(v=>v&&v.vault);const by=new Map(all.map(v=>[v.vault,v]));return [...by.values()]};
 function rememberVault(v){const all=newVaults().filter(x=>x.vault!==v.vault);all.unshift(v);
  try{localStorage.setItem(VAULT_KEY,JSON.stringify(all.slice(0,20)));sessionStorage.removeItem(VAULT_KEY)}catch(e){}};
-const vaultFor=view=>newVaults().find(v=>v.topic.toLowerCase()===view.n.toLowerCase())||
- VS.find(v=>v.topic.toLowerCase()===view.n.toLowerCase())||null;
+// A subject vault trades one constituent, so a trend topic with the same name
+// must not adopt it: only a plain pulse may answer a discovery view.
+const vaultFor=view=>newVaults().find(v=>!v.entityId&&v.topic.toLowerCase()===view.n.toLowerCase())||
+ VS.find(v=>!v.entityId&&v.topic.toLowerCase()===view.n.toLowerCase())||null;
 const CR={a:$('#cr-a'),d:$('#cr-d'),th:$('#cr-th'),go:$('#cr-go'),v:$('#cr-v'),out:$('#cr-out'),sub:$('#cr-sub')};
 const crBasket=window.PULSE_BASKET||[];
 // Every article any signed board has measured, so a pulse is only offered on a
@@ -1002,17 +1004,35 @@ const MARKET_WINDOW_SECS=3600;
 // The create form opens a vault nobody has staked, so it keeps the hour its own
 // printed `vault-open` command uses rather than the trade sheet's minute.
 const CREATE_WINDOW_SECS=3600;
-const T={side:'ride',k:'',mode:'none',vault:null,view:null,market:null},ta=$('#tx-a');
+// A constituent market settles on that entity's English pageviews level in the
+// signed snapshot, so the same 0 to 100 scale the cards show is the bar. The
+// day is the next one whose snapshot is not published yet.
+const subjectDay=()=>{const latest=IX&&IX.epochDay?IX.epochDay:'';const today=new Date().toISOString().slice(0,10);
+ if(!latest)return today;const next=new Date(Date.parse(latest+'T00:00:00Z')+864e5).toISOString().slice(0,10);
+ return today>next?today:next};
+const subjectBar=m=>Math.min(95,Math.max(5,Math.round((Number(m.ts)||50)/5)*5));
+// The market has to outlive the index day, because settlement waits for that
+// day's signed snapshot.
+const subjectSecs=day=>Math.max(3600,Math.ceil((Date.parse(day+'T00:00:00Z')+864e5-Date.now())/1000));
+const subjectVault=(entity,day)=>[...newVaults(),...VS].find(v=>v.entityId===entity&&v.epochDay===day);
+const subjectReport=()=>{const entity=T.entity,topic=MK[entity].n,day=T.day,bar=T.threshold,
+ signer=window.PULSE_SIGNER||'<publisher key>',hash=IX.definitionSha256||'<definition sha256>',
+ slug=`${entity}-above-${bar}-${day}`,at=new Date().toISOString();
+ return `markets/vaults.json entry:\n{"vault":"${T.vault}","topic":"${topic}","kind":"attention","entityId":"${entity}","epochDay":"${day}","threshold":${bar},"comparison":"above"}\n\nnode src/cli.ts create --entity ${entity} --threshold ${bar} --comparison above --day ${day} --definition ${IX.definitionId} --definition-sha256 ${hash} --signer ${signer} --created-at ${at} > markets/${slug}.json\n\nnode src/cli.ts vault-resolve --vault ${T.vault} --spec markets/${slug}.json --snapshot ../index-service/snapshots/${day}.json`};
+const T={side:'ride',k:'',mode:'none',vault:null,view:null,market:null,entity:null,day:null,threshold:0},ta=$('#tx-a');
 // The label follows the mode, and the mode is only settled after the market
 // read. A vault that already trades is a token buy, not a stake, so the button
 // waits for that answer instead of sending money down the wrong instruction.
 function stakeLabel(){const ok=$('#tx-ok'),constituent=MK[T.k]&&MK[T.k].weight>0;
- ok.textContent=T.mode==='none'?(constituent?'INDEX CONSTITUENT':'NOT A PULSE'):(T.mode==='open'?'CREATE AND BUY':'BUY');
+ ok.textContent=T.mode==='none'?(constituent?'INDEX CONSTITUENT':'NOT A PULSE'):(T.mode==='subject'||T.mode==='open'?'CREATE AND BUY':'BUY');
  ok.className='btn f '+(T.side==='ride'?'ride':'fade');tAmt()}
-function tx(side,k){Object.assign(T,{side,k,market:null});const r=side==='ride',view=G.find(x=>'g--'+x.k===k),vault=view?vaultFor(view):null;
- T.view=view||null;T.vault=vault?vault.vault:null;T.mode=vault?'stake':(view&&view.a?'open':'none');
- $('#tx-t').textContent=r?'RIDE':'FADE';$('#tx-t').className='bb '+(r?'up':'dn');$('#tx-m').textContent=MK[k].t;
- $('#tx-f').hidden=false;$('#tx-s').hidden=true;$('#tx-agent').hidden=true;ta.value='';stakeLabel();openM('tx');
+function tx(side,k){Object.assign(T,{side,k,market:null});const r=side==='ride',view=G.find(x=>'g--'+x.k===k),vault=view?vaultFor(view):null,
+ subject=!view&&MK[k]&&MK[k].weight>0,day=subject?subjectDay():null,existing=subject?subjectVault(k,day):null;
+ T.view=view||null;T.vault=vault?vault.vault:(existing?existing.vault:null);
+ T.mode=subject?(existing?'stake':'subject'):(vault?'stake':(view&&view.a?'open':'none'));
+ T.entity=subject?k:null;T.day=day;T.threshold=subject?subjectBar(MK[k]):0;
+ $('#tx-t').textContent=r?'RIDE':'FADE';$('#tx-t').className='bb '+(r?'up':'dn');$('#tx-m').textContent=subject?`${MK[k].n} above ${T.threshold} · settles ${day}`:MK[k].t;
+ $('#tx-f').hidden=false;$('#tx-s').hidden=true;$('#tx-terms').hidden=true;$('#tx-agent').hidden=true;ta.value='';stakeLabel();openM('tx');
  if(T.vault){const ok=$('#tx-ok');ok.disabled=true;ok.textContent='CHECKING MARKET…';void detectMarket(T.vault)}}
 function tAmt(){ta.value=ta.value.replace(/[^\d.]/g,'');const a=parseFloat(ta.value)||0;
  ta.style.width=Math.max(1,ta.value.length)+'ch';$('#tx-d').className=a?T.side:'';
@@ -1024,7 +1044,7 @@ function tAmt(){ta.value=ta.value.replace(/[^\d.]/g,'');const a=parseFloat(ta.va
  if(g){g.hidden=!short;g.textContent=short?`This wallet holds ${usd(CASH)} in test dollars. Lower the amount, or add funds from the wallet.`:''}
  const note=$('#tx-note');
  if(note){const staking=T.mode!=='market'&&T.mode!=='none';
-  note.hidden=!staking;note.textContent=staking?'A pulse that has not opened trading yet takes a stake, and that stake is held until it settles. Trading opens when the stake window closes.':''}
+  note.hidden=!staking;note.textContent=staking?(T.mode==='subject'?`Opens a market on ${MK[T.k].n} above ${T.threshold} for ${T.day}. It settles from that day's signed index snapshot.`:'A pulse that has not opened trading yet takes a stake, and that stake is held until it settles. Trading opens when the stake window closes.'):''}
  $('#tx-p').textContent=a?`${usd(a)} · ${T.side.toUpperCase()}`:'—';
  $('#tx-e').textContent=a?(T.mode==='market'?'sell anytime at the market price':'your share of the pot if your side wins'):'—';
  // No amount, no summary: two em dashes are noise on a form that has not been
@@ -1155,14 +1175,17 @@ async function armLaunch(vault){
  }catch(e){wait.hidden=false;wait.textContent='The pulse could not be read back from devnet. Reopen your positions to try again.'}}
 function txDone(vault,signatures,side,amount,opened,agent){
  $('#tx-f').hidden=true;$('#tx-s').hidden=false;
- $('#tx-st').textContent=opened?'PULSE OPENED':'BOUGHT';
+ const subject=T.mode==='subject';
+ $('#tx-st').textContent=opened?(subject?'INDEX MARKET OPENED':'PULSE OPENED'):'BOUGHT';
  $('#tx-ss').textContent=opened
-  ?`${usd(amount)} on ${side==='yes'?'YES':'NO'}. You opened this pulse. Trading opens by itself when the ${Math.round(STAKE_WINDOW_SECS/60)}-minute stake window closes.`
+  ?(subject?`${usd(amount)} on ${side==='yes'?'YES':'NO'}. You opened ${MK[T.entity].n} above ${T.threshold} for ${T.day}. Trading opens by itself when the ${Math.round(STAKE_WINDOW_SECS/60)}-minute stake window closes.`:`${usd(amount)} on ${side==='yes'?'YES':'NO'}. You opened this pulse. Trading opens by itself when the ${Math.round(STAKE_WINDOW_SECS/60)}-minute stake window closes.`)
   :`${usd(amount)} on ${side==='yes'?'YES':'NO'}. Your buy is in; the pot is every stake and the signed snapshot decides which side wins.`;
  // One address per row: a vault and a tx run together read as one string.
  $('#tx-sa').innerHTML='<dl class="sum" style="padding:0;border:0;text-align:left">'+
   `<div><dt class="mu">Vault</dt><dd><a href="${TX.explorerAccount(vault)}" target="_blank" rel="noopener">${short(vault)}</a></dd></div>`+
   signatures.map(s=>`<div><dt class="mu">Tx</dt><dd><a href="https://solscan.io/tx/${s}?cluster=devnet" target="_blank" rel="noopener">${short(s)}</a></dd></div>`).join('')+'</dl>';
+ const terms=$('#tx-terms');
+ if(terms){terms.hidden=!subject;terms.textContent=subject?subjectReport():''}
  const a=$('#tx-agent');
  if(agent&&agent.ok){a.hidden=false;a.innerHTML=`<div class="lbl">Agent took the other side</div><p>${esc(agent.reason)}</p><a class="mono" style="font-size:11px" href="https://solscan.io/tx/${esc(agent.signature)}?cluster=devnet" target="_blank" rel="noopener">${short(agent.signature)}</a>`}
  else if(agent&&agent.reason){a.hidden=false;a.innerHTML=`<div class="lbl">Agent</div><p>${esc(agent.reason)}</p>`}
@@ -1288,7 +1311,7 @@ $('#tx-ok').onclick=async()=>{
  const k=T.k,n=MK[k].n,amount=parseFloat(ta.value)||0,side=T.side==='ride'?'yes':'no';
  if(T.mode==='none'){
   if(k.startsWith('t--')){toast(`${n} settles from the signed snapshot, so no vault stakes it.`);return}
-  if(MK[k]&&MK[k].weight>0){toast(`${n} is an index constituent; trade it with the index threshold markets.`);return}
+  if(MK[k]&&MK[k].weight>0){toast(`${n} is an index constituent; open its card to trade it.`);return}
   if(T.view){toast(`${n} is an index constituent, so a pulse on it is refused.`);return}
   toast('No vault is attached to this row.');return}
  if(!TX){toast('The chain reads are missing from this copy.');return}
@@ -1307,24 +1330,25 @@ $('#tx-ok').onclick=async()=>{
  waitNote();
  try{
   let vault=T.vault,agentNote=null;const signatures=[];
-  if(T.mode==='open'){
-   const view=T.view,topic=view.n,day=view.day;
-   if(!day){toast('This topic has no board day to settle on.');return}
+  if(T.mode==='open'||T.mode==='subject'){
+   const subject=T.mode==='subject',view=T.view,topic=subject?MK[T.k].n:view.n,day=subject?T.day:view.day,threshold=subject?T.threshold:100;
+   if(!day){toast(subject?'The index has no day to settle on.':'This topic has no board day to settle on.');return}
    // The floor is never more than the stake just placed, so the pulse this
    // sheet opens can always reach it and open trading.
    const floor=Math.max(1,Math.min(20,Math.floor(amount)));
-   const opened=await PW().create({name:vaultName(topic,100,day),commitSecs:STAKE_WINDOW_SECS,marketSecs:MARKET_WINDOW_SECS,minTotal:floor,lpBps:5000});
-   vault=opened.vault;signatures.push(opened.signature);
-   rememberVault({vault,topic,epochDay:day,threshold:100,comparison:'above'});
+   const opened=await PW().create({name:vaultName(topic,threshold,day),commitSecs:STAKE_WINDOW_SECS,marketSecs:subject?subjectSecs(day):MARKET_WINDOW_SECS,minTotal:floor,lpBps:5000});
+   vault=opened.vault;T.vault=vault;signatures.push(opened.signature);
+   rememberVault(subject?{vault,topic,epochDay:day,threshold,comparison:'above',entityId:T.k,kind:'attention'}:{vault,topic,epochDay:day,threshold:100,comparison:'above'});
    renderPositions();
   }
   const stake=await PW().stake(vault,side,amount);agentNote=stake.agent;signatures.push(stake.signature);
   // The side and amount are what the position list needs for P&L, so this
   // replaces the create-time entry for the same vault.
-  if(T.view)rememberVault({vault,topic:T.view.n,epochDay:T.view.day,threshold:100,comparison:'above',side,amount});
+  if(T.mode==='subject')rememberVault({vault,topic:MK[T.k].n,epochDay:T.day,threshold:T.threshold,comparison:'above',entityId:T.k,kind:'attention',side,amount});
+  else if(T.view)rememberVault({vault,topic:T.view.n,epochDay:T.view.day,threshold:100,comparison:'above',side,amount});
   renderPositions();loadLocalStates();
   void syncWallet();
- txDone(vault,signatures,side,amount,T.mode==='open',agentNote);
+ txDone(vault,signatures,side,amount,T.mode==='open'||T.mode==='subject',agentNote);
  }catch(e){toast(e.message||'The transaction did not land; nothing changed')}
  finally{stopWait();ok.textContent=label;ok.disabled=false}};
 

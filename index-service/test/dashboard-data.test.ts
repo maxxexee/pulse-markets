@@ -13,6 +13,8 @@ const SNAPSHOT = {
   series: [],
 };
 
+const SIGNER = 'BDFyypNLd5eGdxSjtCUGasgjZm1MFU6WBAbpt1c6ncmc';
+
 const INDEX_SPEC = {
   kind: 'index-threshold',
   id: 'a'.repeat(64),
@@ -51,7 +53,10 @@ async function withDirs(run: (dirs: { snapshotsDir: string; marketsDir: string; 
   await mkdir(marketsDir, { recursive: true });
   try {
     await writeFile(join(snapshotsDir, '2026-12-01.json'), JSON.stringify({ snapshot: SNAPSHOT }));
-    await writeFile(join(snapshotsDir, 'latest.json'), JSON.stringify({ snapshot: SNAPSHOT }));
+    await writeFile(
+      join(snapshotsDir, 'latest.json'),
+      JSON.stringify({ snapshot: SNAPSHOT, attestation: { publicKey: SIGNER } }),
+    );
     await writeFile(join(marketsDir, 'attention-above-55-2026-12-01.json'), JSON.stringify(INDEX_SPEC));
     await writeFile(join(marketsDir, 'trend-above-300-2026-12-01.json'), JSON.stringify(TREND_SPEC));
     await run({ snapshotsDir, marketsDir, imagesDir });
@@ -72,5 +77,17 @@ test('the dashboard rail publishes index markets only', async () => {
 
     assert.equal(markets.length, 1);
     assert.equal(markets[0]?.spec.kind, 'index-threshold');
+  });
+});
+
+/** A subject market's printed spec is only complete with the key that signed it. */
+test('the dashboard data publishes the snapshot signer', async () => {
+  await withDirs(async ({ snapshotsDir, marketsDir, imagesDir }) => {
+    const body = await dashboardData({ snapshotsDir, marketsDir, imagesDir });
+    const line = body
+      .split('\n')
+      .find((row) => row.startsWith('window.PULSE_SIGNER = '));
+
+    assert.equal(line, `window.PULSE_SIGNER = "${SIGNER}";`);
   });
 });

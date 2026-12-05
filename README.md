@@ -99,9 +99,11 @@ finite positions, not a perpetual position. If you want to stay in a name after
 the close, you open the next pulse on it and the measurement is already running.
 
 Today the index exists as a published daily number and as threshold markets the
-resolver settles from it. Per-subject markets, a position on Musk alone rather
-than on the basket, and the longer windows that make holding feel like holding,
-are the next instruments this design points at.
+resolver settles from it, on the basket or on one constituent. A constituent
+market settles on that entity's own level score in the signed snapshot for the
+day it names, so a position on Musk alone uses the same mechanism as a position
+on the index. The longer windows that make holding feel like holding are the next
+instrument this design points at.
 
 ### Where this goes: an attention perp
 
@@ -548,10 +550,9 @@ against 20 no opened at 0.20, resolved yes, and the 5 claimed the full 25 pot. T
 dashboard sends the same instructions through the wallet service, which holds each
 account's key server side.
 
-Not in this build: withdrawals, a mainnet path, per-subject markets on one
-constituent, and signature checks in the browser. A settled market's winning
-tokens are redeemed from the dashboard at one test dollar each; a stake in the
-pot is claimed separately. The browser shows
+Not in this build: withdrawals, a mainnet path, and signature checks in the
+browser. A settled market's winning tokens are redeemed from the dashboard at
+one test dollar each; a stake in the pot is claimed separately. The browser shows
 the published document and its fingerprint; the signature check happens in the
 library, the CLI and the settlement path.
 

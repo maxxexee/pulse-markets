@@ -22,6 +22,8 @@ export class VaultRegistryError extends Error {
 interface VaultTerms {
   readonly topic: string;
   readonly kind: 'trend' | 'attention';
+  /** Entity a subject market settles, absent on a headline index vault. */
+  readonly entityId?: string;
   readonly epochDay: string;
   readonly threshold: number;
   readonly comparison: 'above' | 'below';
@@ -91,7 +93,18 @@ function parseTerms(record: Record<string, unknown>, where: string): VaultTerms 
   if (typeof threshold !== 'number' || !Number.isFinite(threshold)) {
     throw new VaultRegistryError(`${where}: threshold must be a number`);
   }
-  return { topic, kind, epochDay, threshold, comparison };
+  const entityId = record['entityId'];
+  if (entityId !== undefined && typeof entityId !== 'string') {
+    throw new VaultRegistryError(`${where}: entityId must be a string`);
+  }
+  return {
+    topic,
+    kind,
+    ...(typeof entityId === 'string' ? { entityId } : {}),
+    epochDay,
+    threshold,
+    comparison,
+  };
 }
 
 function parseEntry(raw: unknown, index: number): VaultEntry {

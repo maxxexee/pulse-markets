@@ -36,7 +36,7 @@ import {
 } from './adapters/pm-amm.ts';
 
 const USAGE = `Usage:
-  node src/cli.ts create --threshold 55 --comparison above --day 2026-11-20 --signer <base58>
+  node src/cli.ts create --threshold 55 --comparison above --day 2026-11-20 --signer <base58> [--entity nvidia]
   node src/cli.ts create --kind trend --article Grand_Theft_Auto_VI --threshold 300 \\
     --comparison above --day 2026-11-20 --signer <base58> --definition-sha256 <64 hex>
   node src/cli.ts resolve --spec market.json --snapshot snapshots/2026-11-20.json [--now ISO] [--out resolution.json]
@@ -114,6 +114,7 @@ function marketFrom(
   if (values.kind === 'trend') {
     return trendMarketFrom(values);
   }
+  const entityId = optional(values, 'entity');
   const definition: MarketDefinition = {
     definitionId: required(values, 'definition'),
     ...pinnedFrom(optional(values, 'definition-sha256')),
@@ -121,6 +122,7 @@ function marketFrom(
     threshold: Number(required(values, 'threshold')),
     comparison: required(values, 'comparison') as MarketDefinition['comparison'],
     epochDay: required(values, 'day'),
+    ...(entityId === undefined ? {} : { entityId }),
     minConfidence: Number(values['min-confidence'] ?? DEFAULT_MIN_CONFIDENCE),
     createdAt: required(values, 'created-at'),
   };
@@ -152,6 +154,7 @@ function specFromFile(raw: Partial<MarketSpec>): MarketSpec {
     threshold: raw.threshold as number,
     comparison: raw.comparison as MarketDefinition['comparison'],
     epochDay: raw.epochDay as string,
+    ...(raw.entityId === undefined ? {} : { entityId: raw.entityId }),
     minConfidence: raw.minConfidence as number,
     createdAt: raw.createdAt as string,
   });
@@ -424,6 +427,7 @@ async function main(): Promise<void> {
         threshold: { type: 'string' },
         comparison: { type: 'string' },
         day: { type: 'string' },
+        entity: { type: 'string' },
         article: { type: 'string' },
         topic: { type: 'string' },
         'min-views': { type: 'string' },

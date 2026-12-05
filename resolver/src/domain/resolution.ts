@@ -11,13 +11,22 @@ export type ResolutionErrorKind =
   | 'wrong-definition'
   | 'wrong-epoch'
   | 'missing-index'
-  | 'insufficient-coverage';
+  | 'insufficient-coverage'
+  | 'missing-series'
+  | 'missing-entity'
+  | 'entity-not-scored';
+
+/** The series whose per-entity level score each constituent card shows. */
+const ENTITY_SERIES_ID = 'wikipedia-pageviews';
 
 export interface Resolution {
   readonly status: 'resolved';
   readonly marketId: string;
   readonly definitionId: string;
   readonly epochDay: string;
+  /** The entity a subject market settled, null when it settled the headline. */
+  readonly entityId: string | null;
+  /** The score the threshold was applied to. */
   readonly indexScore: number;
   readonly threshold: number;
   readonly comparison: ThresholdComparison;
@@ -106,10 +115,6 @@ function readEvidence(spec: MarketSpec, signed: SignedSnapshot): Evidence {
       `snapshot is for ${signed.snapshot.epochDay}, market settles on ${spec.epochDay}`,
     );
   }
-  const score = signed.snapshot.index.score;
-  if (score === null) {
-    return evidenceError('missing-index', 'snapshot has no headline index score');
-  }
   const coverageRatio = coverageRatioOf(signed.snapshot.coverage);
   if (coverageRatio === null || coverageRatio < spec.minConfidence) {
     return evidenceError(
@@ -117,7 +122,28 @@ function readEvidence(spec: MarketSpec, signed: SignedSnapshot): Evidence {
       `snapshot coverage ${coverageRatio} is below the market floor ${spec.minConfidence}`,
     );
   }
-  return { score, error: null };
+  if (spec.entityId === undefined) {
+    const score = signed.snapshot.index.score;
+    if (score === null) {
+      return evidenceError('missing-index', 'snapshot has no headline index score');
+    }
+    return { score, error: null };
+  }
+  const series = signed.snapshot.series.find((item) => item.id === ENTITY_SERIES_ID);
+  if (series === undefined) {
+    return evidenceError('missing-series', `snapshot has no ${ENTITY_SERIES_ID} series`);
+  }
+  const entity = series.entities.find((item) => item.entityId === spec.entityId);
+  if (entity === undefined) {
+    return evidenceError(
+      'missing-entity',
+      `snapshot has no ${spec.entityId} in ${ENTITY_SERIES_ID}`,
+    );
+  }
+  if (entity.status !== 'scored' || !Number.isFinite(entity.score)) {
+    return evidenceError('entity-not-scored', `${spec.entityId} was not scored on ${spec.epochDay}`);
+  }
+  return { score: entity.score, error: null };
 }
 
 function evidenceError(kind: ResolutionErrorKind, message: string): Evidence {
@@ -144,6 +170,7 @@ export function resolveMarket(spec: MarketSpec, signed: SignedSnapshot, now: Dat
       marketId: spec.id,
       definitionId: spec.definitionId,
       epochDay: spec.epochDay,
+      entityId: spec.entityId ?? null,
       indexScore: score,
       threshold: spec.threshold,
       comparison: spec.comparison,
