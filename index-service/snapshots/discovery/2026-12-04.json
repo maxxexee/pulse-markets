@@ -1,0 +1,477 @@
+{
+  "day": "2026-12-04",
+  "generatedAt": "2026-12-05T14:51:27.241Z",
+  "method": "wikipedia-top-v1",
+  "settings": {
+    "candidateLimit": 24,
+    "baselineWindowDays": 7,
+    "minBaselineDays": 3,
+    "minBaselineViews": 1000,
+    "minViews": 20000,
+    "minMomentum": 100,
+    "maxResults": 6,
+    "excludedTopicPrefixes": [
+      "List_of_",
+      "Lists_of_",
+      "Deaths_in_",
+      "Timeline_of_",
+      "Index_of_"
+    ]
+  },
+  "contextModel": "google/gemini-2.5-flash-lite",
+  "entries": [
+    {
+      "article": "Justin_Tucker",
+      "topic": "Justin Tucker",
+      "views": 59876,
+      "baseline": 6692,
+      "baselineDays": 7,
+      "momentum": 794.8,
+      "history": [
+        {
+          "day": "2026-11-27",
+          "value": 5300
+        },
+        {
+          "day": "2026-11-28",
+          "value": 1366
+        },
+        {
+          "day": "2026-11-29",
+          "value": 14689
+        },
+        {
+          "day": "2026-11-30",
+          "value": 13521
+        },
+        {
+          "day": "2026-12-01",
+          "value": 5163
+        },
+        {
+          "day": "2026-12-02",
+          "value": 2971
+        },
+        {
+          "day": "2026-12-03",
+          "value": 3831
+        },
+        {
+          "day": "2026-12-04",
+          "value": 59876
+        }
+      ],
+      "link": "https://en.wikipedia.org/wiki/Justin_Tucker",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Justin_Tucker_JUL2024_%2853880733153%29.jpg/330px-Justin_Tucker_JUL2024_%2853880733153%29.jpg",
+      "sources": [
+        {
+          "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Justin_Tucker/daily/20261127/20261204",
+          "retrievedAt": "2026-12-05T14:51:27.241Z",
+          "payloadSha256": "18b99e8dee740e9d3d6de4e96d3faf19aeb0b3f9c041142a430939180b2f7311"
+        }
+      ],
+      "context": {
+        "text": "Justin Tucker is an American professional football placekicker known for his record-breaking field goals and numerous accolades.",
+        "model": "google/gemini-2.5-flash-lite",
+        "promptVersion": "trend-context-v1",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Justin_Tucker"
+      }
+    },
+    {
+      "article": "John_Kennedy_(Louisiana_politician)",
+      "topic": "John Kennedy (Louisiana politician)",
+      "views": 106377,
+      "baseline": 11927,
+      "baselineDays": 7,
+      "momentum": 791.9,
+      "history": [
+        {
+          "day": "2026-11-27",
+          "value": 3955
+        },
+        {
+          "day": "2026-11-28",
+          "value": 4046
+        },
+        {
+          "day": "2026-11-29",
+          "value": 2949
+        },
+        {
+          "day": "2026-11-30",
+          "value": 2687
+        },
+        {
+          "day": "2026-12-01",
+          "value": 3783
+        },
+        {
+          "day": "2026-12-02",
+          "value": 5995
+        },
+        {
+          "day": "2026-12-03",
+          "value": 60075
+        },
+        {
+          "day": "2026-12-04",
+          "value": 106377
+        }
+      ],
+      "link": "https://en.wikipedia.org/wiki/John_Kennedy_(Louisiana_politician)",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/John_N._Kennedy_official_portrait.jpg/330px-John_N._Kennedy_official_portrait.jpg",
+      "sources": [
+        {
+          "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/John_Kennedy_(Louisiana_politician)/daily/20261127/20261204",
+          "retrievedAt": "2026-12-05T14:51:27.241Z",
+          "payloadSha256": "db170bdabbe3813e545567e61f4f478f10a7a8b3a003edcb9a62ef9b6b664265"
+        }
+      ],
+      "leadSummary": "John Neely Kennedy is an American politician and attorney who has served as the junior United States senator from Louisiana since 2017. A member of the Republican Party, he served as the Louisiana State Treasurer from 2000 to 2017, Secretary of the Louisiana Department of Revenue from 1996 to 1999, and as special counsel and later cabinet member to Governor Buddy Roemer from 1988 to 1992.",
+      "leadSource": "https://en.wikipedia.org/wiki/John_Kennedy_(Louisiana_politician)"
+    },
+    {
+      "article": "Eetha",
+      "topic": "Eetha",
+      "views": 90311,
+      "baseline": 12696,
+      "baselineDays": 7,
+      "momentum": 611.3,
+      "history": [
+        {
+          "day": "2026-11-27",
+          "value": 10146
+        },
+        {
+          "day": "2026-11-28",
+          "value": 9444
+        },
+        {
+          "day": "2026-11-29",
+          "value": 9029
+        },
+        {
+          "day": "2026-11-30",
+          "value": 9558
+        },
+        {
+          "day": "2026-12-01",
+          "value": 13980
+        },
+        {
+          "day": "2026-12-02",
+          "value": 15364
+        },
+        {
+          "day": "2026-12-03",
+          "value": 21352
+        },
+        {
+          "day": "2026-12-04",
+          "value": 90311
+        }
+      ],
+      "link": "https://en.wikipedia.org/wiki/Eetha",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/en/3/31/Eetha_poster.jpg",
+      "sources": [
+        {
+          "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Eetha/daily/20261127/20261204",
+          "retrievedAt": "2026-12-05T14:51:27.241Z",
+          "payloadSha256": "4aec58c4c3193ee707089453d52dd4df770446d228536b399ef2deae56ebd733"
+        }
+      ],
+      "leadSummary": "Eetha is a 2026 Indian Hindi-language musical dance biographical film directed by Laxman Utekar, who also co-produced with Dinesh Vijan and Karishma Sharma under Maddock Films and Kathputli Creations. It stars Shraddha Kapoor in the titular role as the Tamasha and Lavani artist Vithabai Bhau Mang Narayangaonkar, alongside Randeep Hooda, Mohammed Zeeshan Ayyub, Siddharth Jadhav, Ishtiyak Khan and…",
+      "leadSource": "https://en.wikipedia.org/wiki/Eetha"
+    },
+    {
+      "article": "Lisa_Bonet",
+      "topic": "Lisa Bonet",
+      "views": 87300,
+      "baseline": 13810,
+      "baselineDays": 7,
+      "momentum": 532.1,
+      "history": [
+        {
+          "day": "2026-11-27",
+          "value": 4392
+        },
+        {
+          "day": "2026-11-28",
+          "value": 5889
+        },
+        {
+          "day": "2026-11-29",
+          "value": 6576
+        },
+        {
+          "day": "2026-11-30",
+          "value": 5372
+        },
+        {
+          "day": "2026-12-01",
+          "value": 5019
+        },
+        {
+          "day": "2026-12-02",
+          "value": 7306
+        },
+        {
+          "day": "2026-12-03",
+          "value": 62118
+        },
+        {
+          "day": "2026-12-04",
+          "value": 87300
+        }
+      ],
+      "link": "https://en.wikipedia.org/wiki/Lisa_Bonet",
+      "imageUrl": null,
+      "sources": [
+        {
+          "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Lisa_Bonet/daily/20261127/20261204",
+          "retrievedAt": "2026-12-05T14:51:27.241Z",
+          "payloadSha256": "284a99d4b6b84a13b057be7e9a28031b0d436844dfae11fe22cd5f9bf770348d"
+        }
+      ],
+      "context": {
+        "text": "Lisa Bonet is an American actress known for her role as Denise Huxtable on *The Cosby Show*.",
+        "model": "google/gemini-2.5-flash-lite",
+        "promptVersion": "trend-context-v1",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Lisa_Bonet"
+      }
+    },
+    {
+      "article": "Priya_Saroj",
+      "topic": "Priya Saroj",
+      "views": 75569,
+      "baseline": 12511,
+      "baselineDays": 7,
+      "momentum": 504,
+      "history": [
+        {
+          "day": "2026-11-27",
+          "value": 1093
+        },
+        {
+          "day": "2026-11-28",
+          "value": 1123
+        },
+        {
+          "day": "2026-11-29",
+          "value": 1054
+        },
+        {
+          "day": "2026-11-30",
+          "value": 8624
+        },
+        {
+          "day": "2026-12-01",
+          "value": 24133
+        },
+        {
+          "day": "2026-12-02",
+          "value": 17814
+        },
+        {
+          "day": "2026-12-03",
+          "value": 33736
+        },
+        {
+          "day": "2026-12-04",
+          "value": 75569
+        }
+      ],
+      "link": "https://en.wikipedia.org/wiki/Priya_Saroj",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Priya_Saroj_MP.jpg/330px-Priya_Saroj_MP.jpg",
+      "sources": [
+        {
+          "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Priya_Saroj/daily/20261127/20261204",
+          "retrievedAt": "2026-12-05T14:51:27.241Z",
+          "payloadSha256": "003f6a3b369d434c7b1bae1b7a062c4e4de765cf8f62abd30d342c663ee44bb4"
+        }
+      ],
+      "context": {
+        "text": "Priya Saroj is an Indian politician and lawyer known for representing the Machhlishahr constituency in the Lok Sabha.",
+        "model": "google/gemini-2.5-flash-lite",
+        "promptVersion": "trend-context-v1",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Priya_Saroj"
+      }
+    },
+    {
+      "article": "Pride_and_Prejudice_(2026_TV_series)",
+      "topic": "Pride and Prejudice (2026 TV series)",
+      "views": 71875,
+      "baseline": 11934,
+      "baselineDays": 7,
+      "momentum": 502.3,
+      "history": [
+        {
+          "day": "2026-11-27",
+          "value": 3115
+        },
+        {
+          "day": "2026-11-28",
+          "value": 3697
+        },
+        {
+          "day": "2026-11-29",
+          "value": 4196
+        },
+        {
+          "day": "2026-11-30",
+          "value": 4383
+        },
+        {
+          "day": "2026-12-01",
+          "value": 7830
+        },
+        {
+          "day": "2026-12-02",
+          "value": 9204
+        },
+        {
+          "day": "2026-12-03",
+          "value": 51111
+        },
+        {
+          "day": "2026-12-04",
+          "value": 71875
+        }
+      ],
+      "link": "https://en.wikipedia.org/wiki/Pride_and_Prejudice_(2026_TV_series)",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/en/f/ff/Pride_and_Prejudice_Netflix_poster.jpeg",
+      "sources": [
+        {
+          "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Pride_and_Prejudice_(2026_TV_series)/daily/20261127/20261204",
+          "retrievedAt": "2026-12-05T14:51:27.241Z",
+          "payloadSha256": "c7019c1dfdc595b35dd60843ace53a8b7b68e65b1050c17c784b152b22d769d3"
+        }
+      ],
+      "context": {
+        "text": "This is a British television miniseries based on Jane Austen's novel, starring Emma Corrin and Jack Lowden.",
+        "model": "google/gemini-2.5-flash-lite",
+        "promptVersion": "trend-context-v1",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Pride_and_Prejudice_(2026_TV_series)"
+      }
+    }
+  ],
+  "rejected": [
+    {
+      "article": "Warren_Buffett",
+      "topic": "Warren Buffett",
+      "reason": "momentum-below-floor",
+      "views": 208979,
+      "baseline": 390265,
+      "baselineDays": 7,
+      "momentum": -46.5
+    },
+    {
+      "article": "Michael_Caine",
+      "topic": "Michael Caine",
+      "reason": "momentum-below-floor",
+      "views": 208019,
+      "baseline": 588117,
+      "baselineDays": 7,
+      "momentum": -64.6
+    },
+    {
+      "article": ".xxx",
+      "topic": ".xxx",
+      "reason": "momentum-below-floor",
+      "views": 100281,
+      "baseline": 232704,
+      "baselineDays": 7,
+      "momentum": -56.9
+    },
+    {
+      "article": "Chi_McBride",
+      "topic": "Chi McBride",
+      "reason": "momentum-below-floor",
+      "views": 95361,
+      "baseline": 65150,
+      "baselineDays": 7,
+      "momentum": 46.4
+    },
+    {
+      "article": "Scene_(2026_film)",
+      "topic": "Scene (2026 film)",
+      "reason": "no-views",
+      "views": null,
+      "baseline": null,
+      "baselineDays": 0,
+      "momentum": null
+    },
+    {
+      "article": "Ansel_Adams",
+      "topic": "Ansel Adams",
+      "reason": "momentum-below-floor",
+      "views": 77724,
+      "baseline": 91357,
+      "baselineDays": 7,
+      "momentum": -14.9
+    },
+    {
+      "article": "Shakira_Caine",
+      "topic": "Shakira Caine",
+      "reason": "momentum-below-floor",
+      "views": 76417,
+      "baseline": 137663,
+      "baselineDays": 7,
+      "momentum": -44.5
+    },
+    {
+      "article": "Jeff_Bezos",
+      "topic": "Jeff Bezos",
+      "reason": "momentum-below-floor",
+      "views": 75208,
+      "baseline": 44780,
+      "baselineDays": 7,
+      "momentum": 67.9
+    },
+    {
+      "article": "Madan_Mitra",
+      "topic": "Madan Mitra",
+      "reason": "baseline-below-floor",
+      "views": 69503,
+      "baseline": 59,
+      "baselineDays": 7,
+      "momentum": 117701.7
+    },
+    {
+      "article": "Elizabeth_Holmes",
+      "topic": "Elizabeth Holmes",
+      "reason": "momentum-below-floor",
+      "views": 68056,
+      "baseline": 105798,
+      "baselineDays": 7,
+      "momentum": -35.7
+    },
+    {
+      "article": "You_Can_See_Everything",
+      "topic": "You Can See Everything",
+      "reason": "momentum-below-floor",
+      "views": 66525,
+      "baseline": 90426,
+      "baselineDays": 7,
+      "momentum": -26.4
+    },
+    {
+      "article": "Johnson_Wen",
+      "topic": "Johnson Wen",
+      "reason": "baseline-below-floor",
+      "views": 64311,
+      "baseline": 16,
+      "baselineDays": 7,
+      "momentum": 398286.7
+    },
+    {
+      "article": "Shinkichi_Sakurada",
+      "topic": "Shinkichi Sakurada",
+      "reason": "baseline-below-floor",
+      "views": 62714,
+      "baseline": 3,
+      "baselineDays": 7,
+      "momentum": 2438777.8
+    }
+  ]
+}
