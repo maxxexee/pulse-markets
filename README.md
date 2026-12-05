@@ -1,58 +1,436 @@
-# PULSE Markets
+# PULSE
 
-Resolution layer for pm-AMM: attention-index prediction markets on Solana.
+An attention index you can trade, published with the proof attached.
 
-## The gap
+## What it is
 
-pm-AMM (Predict) can create and trade prediction markets, but settlement is
-manual and there is no oracle. Someone has to decide the outcome and sign it.
-Predict's own documentation names resolution and oracles as the first thing
-missing from the stack.
+PULSE is a scoreboard for the internet's attention, and a place to trade on it.
 
-PULSE supplies that piece. It maintains an attention index, publishes a signed
-snapshot of it every epoch, and resolves threshold markets against the snapshot.
+Every day it counts how many times people read about seven tech names on
+Wikipedia, in seven language editions, and how many stories about them ran on
+Hacker News. The seven are Nvidia, OpenAI, Anthropic, Jensen Huang, Sam Altman,
+Elon Musk and Solana. The counts become one number between 0 and 100: 50 is a
+normal day for those names, 71 is busier, 30 is quiet. Each day is signed and
+published, so everyone is reading the same score.
 
-Example market:
+That number is the index. The seven names and their normal days stay the same, so
+a 71 next week means what a 71 means today. A leaderboard changes with the news.
+An index does not.
 
-> Will the PULSE Attention Index close above 72.0 at the epoch ending
-> 2026-12-20T00:00:00Z?
+The market is where you take a side. A **pulse** is the short one: one name, one
+day, one number to beat. The site calls the two sides RIDE, for above that number,
+and FADE, for below it. Sell before the close if you change your mind, or hold it
+to the end, and the side that is right is paid from the pot. The index has markets
+of its own, on the score itself, for the longer view.
 
-## Components
+PULSE is a measurement product with a market attached, not a prediction market
+with a data feed bolted on. The record is the product. A market is one way a
+reader takes a position on it.
 
-1. **Index service.** Computes the index for each epoch from a defined set of
-   sources and publishes a signed, timestamped snapshot. The index definition is
-   fixed before any market is created, so the resolution of a market cannot be
-   argued after the fact.
-2. **Resolver and market factory.** Creates `PULSE_ATTENTION_ABOVE_X_AT_T`
-   markets on the pm-AMM program and resolves them from the published snapshot
-   once the epoch closes. Resolution rules and the dispute window are written
-   into the market metadata at creation time.
-3. **Markets UI.** The market list with each spec's terms and a settlement
-   preview against the published snapshot. Each signed-in account gets a
-   provisioned devnet wallet, and the wallet function signs its stakes and
-   launches; withdrawal is not wired.
+Devnet only. Nothing here handles real money.
 
-## Repo layout
+## What is fixed, and what moves
+
+Questions about this project usually start here, so the two halves are worth
+separating.
+
+| Layer | What it is | Fixed or live |
+| --- | --- | --- |
+| Index | A 0 to 100 attention score for seven subjects | Basket, sources and anchors fixed per definition version; the score is published daily |
+| Board | The topics that trended on a given day | Rebuilt from that day's ranking, never hand edited |
+| Pulse | One topic, one day, one number to beat | Terms fixed at creation and pinned before money moves |
+| Market | The price of the two sides | Live for as long as trading is open |
+| Settlement | Which side takes the pot | Decided once, from the signed record |
+
+The index is fixed on purpose. If the basket could be reshuffled after the fact,
+a score would mean nothing and a market could never settle on the definition it
+traded under. Changing the rules means a new definition id and a new digest, so
+an old pulse still settles under the terms it pinned.
+
+The trading is live on purpose. Once a pulse opens, its price is whatever the
+next trade makes it, not a number the operator prints. A position can be sold
+before the close, so nobody is locked in until the day ends. Only the payout is
+binary, because the bar was either cleared or it was not. The position itself has
+a price the whole way and an exit at any time before the close.
+
+## Why the index
+
+Crypto gave people a way to hold a position in something they think will matter,
+and to change that position whenever they want. Attention is the same kind of
+asset, and it is the input every internet business already pays for. PULSE turns
+it into a number, and the index is the part built to be held.
+
+The seven subjects are the blue chips. Nvidia, OpenAI, Anthropic, Jensen Huang,
+Sam Altman, Elon Musk, Solana. Each one has a page people read, a product cycle
+and someone who posts. Their attention does not fire once and stop. It comes back
+on launches, earnings, arguments and accidents, which is what makes them worth
+following every day instead of once.
+
+A post like Musk's quantum computing argument from a few days ago is the shape of
+event the index is built for. It does not resolve on the day it happens and it is
+not about one article. A pulse can put a bar on one topic for one day and close
+the book tomorrow. The index keeps measuring Musk against his own baseline after
+the thread is dead, and a position on that keeps existing with it.
+
+| | Pulse | Index |
+| --- | --- | --- |
+| Horizon | one day | as long as the position runs |
+| Question | did this clear a bar today | is attention to the basket above normal |
+| Settles on | that day's signed board | the signed snapshot for a named day |
+| Reads like | a trade on a news cycle | a position in a theme |
+
+The mechanics are the same in both: pick a side, let the crowd price it, sell
+before the close if you change your mind. What changes is the clock. A pulse is
+built for the day a story breaks. The index is built for the view you hold across
+many days, the way you hold a token you believe in instead of scalping it.
+
+That is also why the basket is small and fixed. Seven names describe where tech
+attention is going and few enough that one person can follow all of them. Adding
+a name is a new definition version, not a quiet edit, so a position opened today
+means the same thing in March.
+
+The index never expires. It publishes a score every day, for as long as the
+record exists, and it is the same seven names in March as it was in November.
+What expires is the position: a pulse names a day, its market closes, and the
+payout lands. So the honest shape of this product is a perpetual measurement with
+finite positions, not a perpetual position. If you want to stay in a name after
+the close, you open the next pulse on it and the measurement is already running.
+
+Today the index exists as a published daily number and as threshold markets the
+resolver settles from it. Per-subject markets, a position on Musk alone rather
+than on the basket, and the longer windows that make holding feel like holding,
+are the next instruments this design points at.
+
+### Where this goes: an attention perp
+
+The endgame is a synthetic perp on attention. You pick a name, go long or short,
+and your bag is green or red because of how loud the internet is about that name,
+not because a market closed on a Tuesday. No expiry. Hold it as long as you want,
+close it when you change your mind.
+
+Four things are missing, and none of them is copy:
+
+- **A mark that moves at the speed of the timeline.** A perp cannot be marked once
+  a day. It needs the same sources read continuously, at minute or second
+  resolution, combined into a number a position can be in profit or loss against.
+- **Funding.** The wrong side pays the right side on a schedule. That payment is
+  what keeps the price near the mark instead of drifting with whoever is loudest.
+- **Margin and liquidation.** Leverage only exists if the position can be closed
+  for you when attention moves against it.
+- **A program path that never expires a market**, so nobody gets timed out of a
+  thesis by a timestamp.
+
+Every live market today closes at a timestamp and pays once. That is the honest
+distance between this build and the perp, written down so nobody has to guess
+which one they are trading.
+
+## What we read, and with what
+
+The table below is the whole data surface. Every row says what it is allowed to
+do.
+
+| Input | Tool and endpoint | Role |
+| --- | --- | --- |
+| English Wikipedia pageviews | Wikimedia Pageviews API, `wikimedia.org/api/rest_v1/metrics/pageviews`, keyless | The number a topic pulse settles on; 60 percent of the index |
+| Six non-English editions | Same API, German, French, Spanish, Japanese, Russian and Chinese | 15 percent of the index |
+| Hacker News stories | Algolia HN Search API, `hn.algolia.com/api/v1/search`, stories only, counts only | 25 percent of the index, so it settles index markets |
+| Wikipedia daily top | Same pageviews API, `top/en.wikipedia/all-access` | Nominates up to 24 candidates for the day's board |
+| X trends | `api.twitterapi.io`, worldwide and US lists (a third party API, not X's own) | Nominates up to 12 candidates; never supplies a number |
+| Wikipedia search | `en.wikipedia.org/w/api.php` | Turns a trend phrase into an article |
+| Wikidata | `wikidata.org/w/api.php` | Resolves the non-English titles once, at calibration |
+| X posts | `api.twitterapi.io` | Social strip on the page; display only |
+| Bluesky posts | `api.bsky.app` AppView search | Social strip on the page; display only, likes only |
+| Lead image | Serper image search, Wikimedia Commons | Display only |
+| One-line context | A model completion, falling back to Wikipedia's own lead | Display only |
+
+A topic pulse settles on English pageviews alone. An index market settles on the
+index score, which is 60 percent English pageviews, 15 percent the six non-English
+editions and 25 percent Hacker News stories. Nothing else in that table can move
+a payout.
+
+The pageview count is the tape, not the product. It is used because it is public,
+keyless and expensive to inflate: there is no account to register and no
+promotion to buy that changes how many times a page was read. Every count that
+settles ships with its provenance in the signed epoch: the public URL it was read
+from, when it was read, and a SHA-256 of the response. Refetch the URL and you get
+the same number, or you have found a lie.
+
+X and Bluesky are excluded from settlement on purpose. Their counts sit behind an
+authenticated API, they change after publication and they can be bought, and a
+source that can be bought is not a settlement source. They still earn their place
+on the page: X trends are how a story Wikipedia has not ranked yet gets nominated
+at all, and the social strips show what people are posting beside the number. The
+panel is published with `settlementWeight: 0` so nothing downstream can mistake
+it for an input.
+
+## The oracle problem
+
+Every prediction market has one hard dependency: something has to say what
+happened.
+
+A Solana program cannot read a web page. It can only be handed accounts and
+bytes. So a market on chain either trusts a person to type the outcome in, trusts
+a committee to sign it, or trusts a token vote. Each of those brings back the
+party the market was supposed to remove: someone whose word is the result. That
+is the oracle problem, and it is why most markets on real world events turn out
+to be markets on an operator.
+
+PULSE makes the outcome a record that can be checked instead of a statement that
+has to be believed.
+
+- The numbers are published daily, before the market they will settle has closed.
+- The document is canonicalised, hashed with SHA-256, and signed with an Ed25519
+  key that is also a Solana address.
+- Each day commits to the hash of the day before it, so the past cannot be
+  quietly edited.
+- A market pins the signer, the definition digest, the day and the bar at
+  creation.
+- Settlement recomputes the hash, verifies the signature, checks every pin, and
+  refuses the payout if any of them disagree.
+
+What is left is authorship. The signature proves which key published these bytes,
+and the pinned digest proves the terms did not move after the trade. It does not
+prove that every pageview was counted correctly, which is why the source URLs and
+response hashes ship inside the record: anyone can refetch them and check the
+arithmetic.
+
+That is also why PULSE is not a prediction market with a nice chart. The record
+is the product, and a market is one consumer of it. Any program can read the same
+day through `@pulse/index-core`, verify it locally, and settle its own contract
+against it, without asking PULSE for permission.
+
+## The loop
+
+1. A topic trends on the board: it showed up with real momentum on a signed day.
+2. You open or join a pulse and pick a side.
+3. The stake window is short. If the pulse reaches its minimum, trading opens by
+   itself. If it does not, it never opens and the stakes come back through the
+   void path.
+4. Trading runs until the market end time. Buy, sell, or hold.
+5. The resolver reads the signed epoch for that day and settles. Winners claim
+   from the pot. The payout lands in the same wallet the balance card reads.
+
+## Why the record holds up
+
+The numbers are published before the outcome matters, and they are signed. Each
+day has a canonical document, a SHA-256 fingerprint of that document, and an
+Ed25519 signature over the same bytes. The signing key is a Solana address, not a
+certificate authority, so the proof is something you can check on a laptop, in a
+library, or on chain later.
+
+The settlement path does not accept a number typed by a person. It loads the
+signed epoch, recomputes the fingerprint, verifies the signature, checks that the
+signer and the terms digest match what the market pinned, and only then compares
+momentum against the threshold. A pulse also cannot be settled early: the
+program refuses resolve before the market end with `MarketNotExpired` (6003).
+
+The details are below. Skip to [How it works](#how-it-works) if you want the
+mechanism, or [Verify it yourself](#verify-it-yourself) if you want to check
+today's published numbers in a minute.
+
+## How it works
+
+### Two signed records
+
+PULSE publishes two documents. Both use the same canonicalisation, the same
+fingerprint rule and the same signature scheme.
+
+| Record | Schema | What it is | Used by |
+| --- | --- | --- | --- |
+| Index snapshot | `pulse.index.snapshot/4` | A score for a fixed basket of seven entities, built from English pageviews, six non-English editions and Hacker News story counts | Index threshold markets |
+| Trend epoch | `pulse-trends/1` | The day's discovered topics with views, baseline, momentum, thresholds and source URLs | Pulses on a trending topic |
+
+A pulse settles on the trend epoch. The index score is a separate product, and
+mixing the two would let a market settle on a number it did not name.
+
+### Fingerprints and signatures
+
+A fingerprint is a SHA-256 hash. It is computed over the document after
+canonicalisation, so the same numbers always produce the same hash, whatever
+order a JSON library decides to print keys in.
+
+```
+document
+  -> canonical JSON (keys sorted recursively, no insignificant whitespace, UTF-8)
+  -> SHA-256
+  -> fingerprint, written as attestation.payloadSha256
+  -> Ed25519 signature over those exact bytes, written as attestation.signature
+```
+
+Four fields travel with every signed document:
+
+| Field | Meaning |
+| --- | --- |
+| `alg` | Always `ed25519` |
+| `publicKey` | Base58 Ed25519 key. 32 bytes, so it is a valid Solana address |
+| `signature` | Base64 signature over the canonical bytes |
+| `payloadSha256` | Hex SHA-256 of the same bytes, so the signed payload can be identified without re-signing |
+| `canonicalization` | `json-sorted-keys-v1`. The rule is named so it cannot drift silently |
+
+Verification is defined once, in `packages/index-core/src/attestation.ts`, and
+both documents use it:
+
+1. Recompute `SHA-256(canonicalJson(document))` and require it to equal
+   `payloadSha256`.
+2. Require `alg` to be `ed25519`.
+3. Rebuild the public key from the base58 bytes and verify the signature over the
+   same canonical bytes.
+
+A trend epoch has one extra check. Its `definitionSha256` must equal the digest
+of its own `method` and `settings`. Without that, a publisher could sign a valid
+document whose stated thresholds were not the thresholds it measured under, and
+every market pinning the old digest would settle under rules it never agreed to.
+
+Change one digit in the document and both the fingerprint and the signature
+change. A fingerprint is what a dispute cites: it names exactly one set of
+numbers.
+
+### The chain of days
+
+Each epoch may carry `prevDigest`, the payload hash of the most recent earlier
+epoch. The first chained day carries `genesis` instead. There is no third state,
+so a day cannot be inserted into the middle of the record later without breaking
+a link, and a day that is present but unchained is evidence of a number, not of a
+date.
+
+### What a pulse pins
+
+When a pulse is created, it names the terms it will settle under:
+
+| Field | Meaning |
+| --- | --- |
+| `signer` | The publisher address. Today `BDFyypNLd5eGdxSjtCUGasgjZm1MFU6WBAbpt1c6ncmc` |
+| `definitionId` | `discovery-v1` |
+| `definitionSha256` | Digest of the discovery method and settings |
+| `epochDay` | The UTC day being settled |
+| `article` | The Wikipedia article id, matched on `article`, not on the display label |
+| `threshold` | The momentum bar, in percent |
+| `comparison` | `above` or `below` |
+
+Settlement refuses the epoch when any of these disagree. The resolver code that
+enforces it is `evidenceError` in `resolver/src/domain/trend-resolution.ts`: it
+rejects an unverified signature, an untrusted signer, a different definition
+digest, and a different day before it computes anything.
+
+Ties resolve NO, and a topic that is absent from the epoch resolves NO. Both are
+written into the terms, because a settlement source that needs a meeting to
+explain a missing row is not a settlement source.
+
+### Momentum
+
+Discovery is deliberately boring:
+
+- Candidates are the top 24 English Wikipedia articles by views on the day, plus
+  up to 12 article names resolved from the worldwide and US X trend lists. List
+  pages, deaths lists, timelines and indexes are excluded. The X list only
+  nominates: every number below is measured on pageviews, whatever put the
+  article forward.
+- A candidate needs at least 20,000 views on the day, at least 3 days of prior
+  history, and a prior-week baseline of at least 1,000 mean daily views.
+- `momentum = (views - baseline) / baseline * 100`, rounded to one decimal.
+- A candidate needs momentum of at least 100 percent to be listed.
+- Every accepted topic carries its pageview URLs, retrieval time and response
+  hash into the signed epoch, and every rejected topic is published with the
+  reason it failed: `views-below-floor`, `too-few-baseline-days`,
+  `baseline-below-floor`, `momentum-below-floor`, or `no-views`.
+
+The thresholds live in `settings`, and `settings` is inside the digest that a
+pulse pins. Lowering a bar later produces a different digest and cannot settle an
+older market.
+
+### From open to payout
+
+A pulse is a pm-AMM **bet vault**, plus a market on top of it once trading opens.
+
+| Phase | What happens | Who can move it |
+| --- | --- | --- |
+| Staking | Both sides take stakes. The pot is the sum | Anyone |
+| Launched | Trading opens at the price the stakes set | Anyone |
+| Trading | Positions buy and sell against the market reserves | Anyone |
+| Resolving | The winning side is recorded from the signed epoch | Resolver only |
+| Settled | The pot is frozen and the payout pool fixed | Resolver only |
+| Claimed | Each holder pulls `pot * stake / winning stake` | Position holder |
+
+The program enforces the window bounds before a transaction is built: stake
+windows from 1 minute to 7 days, markets from 1 hour to 30 days. A vault that
+never reaches its minimum cannot launch, and its stakes come back only through
+the void path, so the app refuses to buy into a pulse that never opened.
+
+The opening price is not set by anyone. A pulse that takes 5 on yes and 20 on no
+opens at 0.20, because 5 of the 25 in the pot is on yes. Winners are paid from
+the frozen pot by share of the winning side, so the pot is never paid twice and a
+payout can never exceed what it holds.
+
+Measured on devnet, 2026-11-29: 5 yes against 20 no opened at 0.20, resolved yes,
+the 5 claimed the full 25 pot, and the 20 claimed nothing. The transaction
+signatures are in [`docs/plan.md`](docs/plan.md).
+
+Once trading is open, the vault is a regular pm-AMM market: you buy and sell
+tokens against reserves. pm-AMM stores reserves, not a price, so the app does not
+print a live mark. A number that looks like a price and is not one is worse than
+no number.
+
+### Who holds which key
+
+| Key | Held by | Can do | Cannot do |
+| --- | --- | --- | --- |
+| Publisher key | The publish job, from a secret | Sign index snapshots and trend epochs | Move funds, resolve a vault, or change a signed day after the fact |
+| Resolver key `HtKksj7hpYiHRcUt2ET21JD8V47B16ztYcs84HUv6dLP` | The resolver environment only | Record the winning side and settle a vault it opened | Claim other people's positions or change a market's terms |
+| Per-account wallet key | The wallet service, server side | Build and sign a user's stakes, trades and claims | Withdraw, or sign anything the user did not ask for |
+
+The browser never holds a key and never builds a transaction. It sends an intent
+(a vault, a side, an amount) to the wallet service, which builds and signs the
+transaction and returns the signature. Instruction encoding lives in
+`packages/pm-amm-tx`, and `resolver/test/pulse-tx.test.ts` compares its bytes,
+account lists and PDA derivations against the SDK, so the two paths cannot drift
+apart unnoticed.
+
+### The page's own rules
+
+Before a wallet is asked to open a pulse, the page runs the same creation check
+the service runs, bundled from `packages/index-core/src/pulse-creation.ts`:
+
+- The article must be a real Wikipedia article id.
+- The settle day must be a closed day: a day that is already signed cannot trade.
+- The topic must appear on a signed discovery board, or the pulse could never
+  settle.
+- A basket constituent is refused, because the index already measures it.
+- A duplicate pulse on the same topic and day is refused, and so is the same
+  story under a different title, matched on surname rather than exact label.
+
+The rule ids are stable (`basket-member`, `not-published`, `duplicate-pulse`,
+`same-story`) so the UI can explain the refusal without inventing a message.
+
+## Technical reference
+
+### Repo layout
 
 ```
 packages/
-  index-core/    published terms, scoring, snapshot and verification shared by
-                 the index service and the resolver
-index-service/   index computation, signed epoch snapshots, public pages
-wallet-service/  custodial devnet wallet: one keypair per signed-in account
-app/             landing page and markets front end, served at the root and at
-                 /app/
-resolver/        market factory and settlement
-markets/         published market specs, one JSON file each
-docs/            index definition, snapshot format, resolution rules, operations
-ops/             headless check of the trend cards
+  index-core/     canonical JSON, fingerprints, signatures, scoring, discovery,
+                  pulse creation rules, and the client used to read a published day
+  pm-amm-tx/      instruction encoders for vault and market transactions
+index-service/    index computation, signed epochs, the public pages and JSON API
+wallet-service/   custodial devnet wallets, stakes, trades, claims, agent account
+app/              landing page and the markets dashboard
+resolver/         market factory, settlement engine and the vault CLI
+markets/          published market specs and the on-chain vault registry
+ops/              headless checks of the published cards
+docs/             index definition, resolution rules, operations, handover state
 ```
 
-Install once at the root: `npm install`. Workspaces link `@pulse/index-core`
-into both services, so a change to the terms, scoring or verification code reaches
-the index service and the resolver together.
+Install once at the root: `npm install`. Workspaces link `@pulse/index-core` into
+the services, so a change to the terms or the verification code reaches the index
+service and the resolver together.
 
-Reading the index from another program uses the same package:
+Each row of the source table is one adapter under
+`index-service/src/adapters/`: `wikipedia-pageviews.ts`, `wikipedia-global.ts`,
+`hacker-news.ts`, `wikipedia-top.ts`, `wikipedia-search.ts`, `x-trends.ts`,
+`twitter.ts`, `bluesky.ts`, `wikimedia-titles.ts`, `image-search.ts`, and the
+model client in `chat-completion.ts`.
+
+Reading a published day from another program uses the same package and does not
+trust the host:
 
 ```ts
 import { readLatest, readHistory } from '@pulse/index-core';
@@ -60,172 +438,58 @@ import { readLatest, readHistory } from '@pulse/index-core';
 const { snapshot, verified } = await readLatest({ baseUrl: 'https://pulsemarkets.tech' });
 if (verified) console.log(snapshot.epochDay, snapshot.index.score);
 
-// every reading carries the signature check made locally; the host is not trusted
 for (const day of await readHistory({ baseUrl: 'https://pulsemarkets.tech' })) {
   console.log(day.day, day.index);
 }
 ```
 
-Live: [app](https://pulsemarkets.tech/) ·
-[index](https://pulsemarkets.tech/index/) ·
-[markets](https://pulsemarkets.tech/markets.html)
+### The index: `pulse-attention-v6`
 
-## Status
+A fixed basket of seven entities, each pinned to one English Wikipedia article,
+six non-English editions and one Hacker News query. Every constituent has a
+frozen anchor: its daily volume over the 180-day base period ending 2026-11-17.
+Anchors do not move inside a definition version. New terms mean a new version and
+a new id.
 
-The index service is implemented and publishes signed daily snapshots. The
-resolver's terms, id derivation and settlement engine are implemented in
-`resolver/`. Create and resolve are wired to the pm-AMM program through
-`@pm-amm/sdk`, behind `--on-chain` in the resolver CLI, for program
-`GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y`.
+| Signal | Unit | Weight | Scoring |
+| --- | --- | --- | --- |
+| English pageviews | views | 0.60 | `pulse-level-v1`, median anchor |
+| Non-English pageviews | views | 0.15 | `pulse-level-v1`, six editions |
+| Hacker News stories | stories | 0.25 | `pulse-level-counts-v1`, smoothed mean anchor, floor of 3 |
 
-A trend is staked rather than bought. The `vault-*` commands run the bet vault
-flow (open, bet, launch, resolve, settle, claim), and the whole loop has been run
-on devnet: a 5 on yes against a 20 on no opened at 0.20, resolved yes, and the 5
-claimed the 25 pot while the 20 claimed nothing. The opening price is the stakes,
-not a setting. Settlement reads the same signed epoch as the market record, so
-the chain outcome cannot disagree with it.
+Score per entity: `clamp(50 + 12.5 * log2(value / anchor), 0, 100)`. Constituent
+weights are base-period volume shares, capped at 25 percent and redistributed,
+because measured 30-day shares are lopsided enough that one entity would set the
+series. The headline score is the weighted mean of the signals that scored,
+renormalised over what scored, with a published coverage ratio beside it. A 71
+from 2 of 21 series is not the same claim as a 71 from 21, and the record says
+which one it is.
 
-The dashboard's vault list is read from the chain, not invented. `vault-state`
-takes the hand-written registry in `markets/vaults.json`, reads each vault
-account over RPC, and writes `markets/vault-state.json`; the export carries that
-file to the page, which prints the pot, both sides, the opening odds and a phase
-with its reason, plus the `checkedAt` of the read. pm-AMM stores reserves, not a
-price, so there is no live mark and none is invented.
+Momentum on the index is the change against the snapshot 7 days earlier. Missing
+history publishes `null`, never a guess.
 
-The page also sends transactions, but it never holds a key. A signed-in account
-asks the `wallet` Neon Function for its provisioned devnet wallet, then sends
-intents: RIDE or FADE stakes that side of a pulse, opening the vault first when
-the topic has no pulse yet; both buttons return the signature and a Solscan
-link. Creating a pulse runs the same check as every other caller, then opens the
-vault on devnet with the resolver named, so the outcome still comes from the
-signed snapshot and not from whoever clicked. The service builds and signs every
-transaction; the page sends a vault, a side and an amount, never a transaction
-or a key. The instruction encoders live in `packages/pm-amm-tx`, and
-`resolver/test/pulse-tx.test.ts` builds the same three through the SDK and
-compares the bytes, the account list and the PDA derivations.
+### Verify it yourself
 
-A second account, FADE, is the demo counterparty. It has its own devnet wallet
-and takes the other side of every stake a signed-in account places. The
-counter-trade is a separate signed transaction, and the reason printed beside it
-is computed from the pool the user's stake just created. Filled trades are
-written to `pulse_stakes`, so `GET /trades?vault=` can show a pulse's buyers and
-their transaction signatures, and `GET /agent` returns the agent wallet and its
-last ten counter-trades for the Agent page. The wallet service creates its
-tables on boot when they are missing, so a fresh database needs no manual
-migration.
+The verify page shows today's fingerprint:
+[pulsemarkets.tech/verify](https://pulsemarkets.tech/verify/).
 
-What the page does not do: resolve or settle (that reads the signed epoch, so it
-stays in the resolver CLI), withdrawals, and any mainnet path. Devnet only.
-[`docs/plan.md`](docs/plan.md) holds the current state, the gaps, and the next
-steps; [`docs/demo.md`](docs/demo.md) is the run sheet for a live demo.
+To check the whole document:
 
-Index definition, version `pulse-attention-v6`. The full definition, including
-anchors and weights, is embedded in every snapshot beside its SHA-256
-(`definitionSha256`), so a market can pin the exact terms instead of a name.
-
-- Basket of seven entities, each pinned to a fixed Wikipedia article and a
-  fixed Hacker News query.
-- Every constituent has a frozen anchor: its daily volume over the 180-day base
-  period ending 2026-11-17. A rolling baseline moved with each entity's own slow
-  trend, so the same score meant different things in different months and a
-  market could not say what it was settling on. Anchors do not move inside a
-  definition version; new terms mean a new version and a new id.
-- Three signals with published weights:
-  - `wikipedia-pageviews` (`pulse-level-v1`, weight 0.60): daily pageviews of
-    the English article, median anchor over the base period.
-  - `wikipedia-pageviews-global` (`pulse-level-v1`, weight 0.15): daily
-    pageviews summed over the German, French, Spanish, Japanese, Russian and
-    Chinese articles. Each constituent's per-edition titles are resolved from
-    Wikidata during calibration and frozen into the definition, so a build and a
-    verify read exactly the pages the terms name. This is a second population on
-    the same Wikimedia dataset, not a second independent supplier.
-  - `hacker-news-stories` (`pulse-level-counts-v1`, weight 0.25): daily story
-    mentions from the public Algolia API, smoothed mean anchor (prior of 1), and
-    no score below 3 stories where a unit is noise.
-- Score: `clamp(50 + 12.5 * log2(value / anchor), 0, 100)` per entity.
-- Constituent weight, inside each signal: base-period volume share, capped at
-  25 percent and redistributed. Measured 30-day pageview shares are lopsided
-  enough (one entity at 40 percent, another under 1 percent) that an uncapped
-  share would let a single entity set the series.
-- Signal index: weighted mean of that signal's entity scores. An entity with no
-  anchor or no value for the day is reported as unscored and excluded, and the
-  remaining weights are renormalised over what did score, never guessed.
-- Headline index: weighted mean of the signal indices that scored, at their
-  published weights, renormalised over the signals that scored. Readership
-  carries 0.75 because it is dense and filtered upstream, split between English
-  (0.60) and the six other editions (0.15); story counts carry 0.25 because they
-  are sparse and skew technical.
-- Momentum: the change in the index against the snapshot 7 days earlier, scored
-  as `clamp(50 + delta, 0, 100)`. Missing history publishes `null`, not a guess.
-- Coverage: series scored over series expected, published beside the score as
-  a coverage ratio, plus `weightScored`, the share of headline weight that
-  actually scored, summed over constituents rather than taken from the series
-  headline. A 71 from 2 of 21 series is not the same claim as a 71 from 21.
-- Snapshot: canonical JSON, SHA-256, signed with Ed25519. The signing key is a
-  Solana address, so snapshot signatures can be checked on chain later.
-
-Source survey, including the social platforms tested and rejected and the
-measured reasons no free news count survived, is in
-[`docs/attention-sources.md`](docs/attention-sources.md).
-
-Every input is a public URL recorded in the snapshot, so a third party can
-refetch it and recompute the score without access to this server. The formula
-must be frozen before a market is created on it.
-
-```
-npm install                 # once, at the repository root
+```sh
 cd index-service
-node src/cli.ts build     # compute, sign and publish the previous UTC day
-node src/cli.ts calibrate --base-day 2026-11-16 --days 180   # rebuild the definition
-node src/cli.ts social    # optional display-only social panel
-node src/cli.ts health    # exits 1 unless the latest snapshot is current
 node src/cli.ts verify    # recompute the latest epoch from its sources and compare
-node src/cli.ts export --out .site   # same pages and JSON as plain files
-node src/cli.ts serve     # public index page and JSON API on :8080
+node src/cli.ts health    # exits 1 unless the latest signed day is current
 ```
 
-```
-gh workflow run publish.yml   # publish and deploy now; also runs daily at 07:17 UTC
-```
+To check a settlement decision without touching the chain:
 
-A published day is never overwritten, a day read from less than half the basket
-is refused outright, and a missed day is caught up on the next run. Signing key
-custody and failure handling are in [`docs/operations.md`](docs/operations.md).
-
-```
+```sh
 cd resolver
-node src/cli.ts create  --threshold 55 --comparison above --day 2026-11-20 --signer <base58> \
-                        --definition-sha256 <64 hex>   # optional: pin the exact terms
-node src/cli.ts resolve --spec market.json --snapshot ../index-service/snapshots/2026-11-20.json
-node src/cli.ts vault-state   # reads markets/vaults.json, writes markets/vault-state.json
-
-# A discovered topic settles on the signed trend epoch, not the index score.
-node src/cli.ts create  --kind trend --article Grand_Theft_Auto_VI --threshold 300 \
-                        --comparison above --day 2026-11-20 --signer <base58> \
-                        --definition-sha256 <64 hex>
-node src/cli.ts resolve --kind trend --spec trend-market.json \
-                        --trends ../index-service/snapshots/trends/2026-11-20.json
+node src/cli.ts resolve --kind trend --spec market.json \
+  --trends ../index-service/snapshots/trends/2026-12-01.json
 ```
 
-The social panel is fetched from twitterapi.io and shown beside the index. It is
-display only: `settlementWeight` is `0`, no social number reaches the score, and
-without `TWITTERAPI_IO_KEY` the panel is simply not published.
-
-Market terms, identity and tie policy are in
-[`docs/resolution-rules.md`](docs/resolution-rules.md).
-
-A build publishes nothing unless every source answered, so a failing source
-leaves the previous snapshot in place and exits non-zero with the source and
-entity named. Retry later; snapshots are never written with a source silently
-left out.
-
-Devnet only. Nothing here handles real funds. The devnet run above used a test
-mint created for it, not the published devnet USDC mint.
-
-## Settling a pulse
-
-A bet vault stops trading at its market end time. It is then settled in two
-authorized steps, and every holder collects on their own position.
+### Settling a pulse
 
 ```sh
 cd resolver
@@ -233,41 +497,62 @@ node src/cli.ts vault-resolve --vault <vault> --side yes
 node src/cli.ts vault-settle  --vault <vault>
 ```
 
-The resolver key in `resolver/.env.local` is the only signer for both; the
-wallet service never holds it. `vault-resolve` also takes `--spec <market.json>
---trends <epoch.json>` and reads the outcome from the signed snapshot, so the
-chain outcome cannot drift from the published record.
+`vault-resolve` also accepts `--spec <market.json> --trends <epoch.json>` and reads
+the outcome from the signed epoch, so the chain outcome cannot disagree with the
+published record. `--side` exists for operators who already hold the verified
+outcome and is the same decision written down.
 
-A holder then collects from the site: a settled position on the winning side
-shows CLAIM in its sheet, the wallet service signs `claimBet` for that account
-(`POST /wallet/claim`), and the payout lands in the same wallet the balance card
-and its chart read, so both move when the claim confirms.
+A holder collects from the site: a settled position on the winning side shows
+CLAIM, the wallet service signs `claimBet` for that account, and the payout lands
+in the wallet the balance card reads, so both move together.
 
-## Accounts
+### Publishing
 
-Sign-up on the app pages is Neon's Managed Better Auth, hosted on the
-`production` branch of the `pulse` project. `neon.ts` declares the service and
-`neon deploy` turns it on; the branch auth URL lands in `.env.local` as
-`NEON_AUTH_BASE_URL`.
-
-The pages are static, so `app/auth-client.js` imports the auth SDK and is
-bundled to `app/auth-client.bundle.js` by `export` and `serve` before the site
-is written. Both commands stop with an error when the auth URL is missing,
-rather than publish a page that cannot sign anyone up.
-
-Origins are allowlisted on the branch, and `localhost` is approved for local
-testing only as `localhost`, not `127.0.0.1`:
-
-```
-neon neon-auth domain add https://maxxexee.github.io
-neon neon-auth domain list
+```sh
+cd index-service
+node src/cli.ts build     # compute, sign and publish the previous UTC day
+node src/cli.ts export --out .site
+node src/cli.ts serve     # public pages and JSON API on :8080
 ```
 
-Google sign-in uses Neon's shared development credentials, which show Neon's
-name on the consent screen. Production needs your own OAuth client:
-`neon neon-auth oauth-provider add --provider-id google`.
+```sh
+gh workflow run publish.yml   # publish and deploy now; also runs daily at 07:17 UTC
+```
 
+A published day is never overwritten, a day read from less than half the basket is
+refused, and a missed day is caught up on the next run. Signing key custody and
+failure handling are in [`docs/operations.md`](docs/operations.md).
+
+### Addresses
 
 - pm-AMM program: `GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y`
-- Devnet collateral mint (mUSDC, 6 decimals):
-  `3WQ8hCqTNwjrh8WzE2XyoZoUrd1miPcwWfMkmFPUMEWZ`
+- Collateral mint on devnet: `FLPyUfeBk3fviNUYm1GvZXqEZrPap1DMbKpVaZThiznc`
+  (6 decimals, test mint created for the devnet runs)
+- Publisher key: `BDFyypNLd5eGdxSjtCUGasgjZm1MFU6WBAbpt1c6ncmc`
+- Resolver key: `HtKksj7hpYiHRcUt2ET21JD8V47B16ztYcs84HUv6dLP`
+
+### Status
+
+Devnet only, and the loop closes: signed daily epochs, vault open, stake, launch,
+trade, resolve, settle and claim. Measured through the CLI end to end: 5 yes
+against 20 no opened at 0.20, resolved yes, and the 5 claimed the full 25 pot. The
+dashboard sends the same instructions through the wallet service, which holds each
+account's key server side.
+
+Not in this build: withdrawals, a mainnet path, per-subject markets on one
+constituent, claiming tokens bought on the live market after close (claiming
+covers staked positions), and signature checks in the browser. The browser shows
+the published document and its fingerprint; the signature check happens in the
+library, the CLI and the settlement path.
+
+Sign-in, hosting and key custody: [`docs/operations.md`](docs/operations.md).
+
+Index definition, sources, tie policy and the settlement contract in full:
+[`docs/resolution-rules.md`](docs/resolution-rules.md) and
+[`docs/trend-settlement.md`](docs/trend-settlement.md). Current state and known
+gaps: [`docs/plan.md`](docs/plan.md). Live demo run sheet:
+[`docs/demo.md`](docs/demo.md).
+
+---
+
+Live: [app](https://pulsemarkets.tech/) | [index](https://pulsemarkets.tech/index/) | [verify](https://pulsemarkets.tech/verify/) | [markets](https://pulsemarkets.tech/markets.html)
