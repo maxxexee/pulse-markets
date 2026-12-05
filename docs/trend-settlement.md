@@ -71,6 +71,10 @@ Two NOs are not the same, and the record says which one happened:
   `baseline-below-floor`, `momentum-below-floor`, or `no-views`.
 - The topic appears nowhere. It was not a candidate that day: not in the top 24 by
   views, or excluded as a list or roundup page. There is nothing to measure.
+- The topic cleared every threshold and was cut by the six-topic cap. The cap is
+  applied after the rules, so the topic is in neither the entries nor
+  `api/trend-rejections/<day>`. It still resolves NO, because settlement reads
+  `entries`.
 
 The ledger starts on 2026-11-19. Days before it have the file with an empty
 `rejected` list, which is a gap in the record and not a day where nothing failed.

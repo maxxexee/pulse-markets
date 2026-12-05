@@ -210,7 +210,8 @@ against it, without asking PULSE for permission.
    void path.
 4. Trading runs until the market end time. Buy, sell, or hold.
 5. The resolver reads the signed epoch for that day and settles. Winners claim
-   from the pot. The payout lands in the same wallet the balance card reads.
+   from the pot, and anyone holding winning market tokens redeems them at one
+   test dollar each. The payout lands in the same wallet the balance card reads.
 
 ## Why the record holds up
 
@@ -331,6 +332,10 @@ Discovery is deliberately boring:
   history, and a prior-week baseline of at least 1,000 mean daily views.
 - `momentum = (views - baseline) / baseline * 100`, rounded to one decimal.
 - A candidate needs momentum of at least 100 percent to be listed.
+- The six highest-momentum topics are published. A topic that clears every bar
+  but ranks seventh is measured and not listed: the cap is not a rule failure,
+  so it is not in the rejection record, and a pulse on it resolves NO because
+  settlement reads the published entries.
 - Every accepted topic carries its pageview URLs, retrieval time and response
   hash into the signed epoch, and every rejected topic is published with the
   reason it failed: `views-below-floor`, `too-few-baseline-days`,
@@ -544,8 +549,9 @@ dashboard sends the same instructions through the wallet service, which holds ea
 account's key server side.
 
 Not in this build: withdrawals, a mainnet path, per-subject markets on one
-constituent, claiming tokens bought on the live market after close (claiming
-covers staked positions), and signature checks in the browser. The browser shows
+constituent, and signature checks in the browser. A settled market's winning
+tokens are redeemed from the dashboard at one test dollar each; a stake in the
+pot is claimed separately. The browser shows
 the published document and its fingerprint; the signature check happens in the
 library, the CLI and the settlement path.
 
