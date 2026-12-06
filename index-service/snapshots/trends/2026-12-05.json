@@ -1,0 +1,126 @@
+{
+  "trends": {
+    "schema": "pulse-trends/1",
+    "epochDay": "2026-12-05",
+    "generatedAt": "2026-12-06T16:26:40.314Z",
+    "method": "wikipedia-top-v1",
+    "definitionId": "discovery-v1",
+    "definitionSha256": "e250e2deca5505f8d4bdc2ca36a8cc567111e767c26c25283eb50f2579651fe0",
+    "settings": {
+      "candidateLimit": 24,
+      "baselineWindowDays": 7,
+      "minBaselineDays": 3,
+      "minBaselineViews": 1000,
+      "minViews": 20000,
+      "minMomentum": 100,
+      "maxResults": 6,
+      "excludedTopicPrefixes": [
+        "List_of_",
+        "Lists_of_",
+        "Deaths_in_",
+        "Timeline_of_",
+        "Index_of_"
+      ]
+    },
+    "entries": [
+      {
+        "article": "Billie_Holiday",
+        "topic": "Billie Holiday",
+        "views": 63502,
+        "baseline": 2751,
+        "baselineDays": 7,
+        "momentum": 2208,
+        "sources": [
+          {
+            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Billie_Holiday/daily/20261128/20261205",
+            "retrievedAt": "2026-12-06T16:26:34.058Z",
+            "payloadSha256": "802f25f1736d90d66ea72487dad19eea5d131e0e7779e5af3647008419ee00b8"
+          }
+        ]
+      },
+      {
+        "article": "Murder_of_Tara_Lynn_Grant",
+        "topic": "Murder of Tara Lynn Grant",
+        "views": 93464,
+        "baseline": 4158,
+        "baselineDays": 7,
+        "momentum": 2148,
+        "sources": [
+          {
+            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Murder_of_Tara_Lynn_Grant/daily/20261128/20261205",
+            "retrievedAt": "2026-12-06T16:26:34.058Z",
+            "payloadSha256": "f2860eaa80b845e3360da0a5001f9793eed183c1b5effde6b192c2c54cfa9c49"
+          }
+        ]
+      },
+      {
+        "article": "Jake_Dickert",
+        "topic": "Jake Dickert",
+        "views": 68304,
+        "baseline": 4137,
+        "baselineDays": 7,
+        "momentum": 1551.2,
+        "sources": [
+          {
+            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Jake_Dickert/daily/20261128/20261205",
+            "retrievedAt": "2026-12-06T16:26:34.058Z",
+            "payloadSha256": "c676c64239f9842c9575566b85279e581c1f76b8f6d9d0e4633b36c733b3eb53"
+          }
+        ]
+      },
+      {
+        "article": "Nidal_Hasan",
+        "topic": "Nidal Hasan",
+        "views": 525694,
+        "baseline": 37123,
+        "baselineDays": 7,
+        "momentum": 1316.1,
+        "sources": [
+          {
+            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Nidal_Hasan/daily/20261128/20261205",
+            "retrievedAt": "2026-12-06T16:26:34.058Z",
+            "payloadSha256": "648c839496eb74119425d92f23d660429f54408c60d4d20ebcdcf7825723a7d0"
+          }
+        ]
+      },
+      {
+        "article": "Execution_by_firing_squad",
+        "topic": "Execution by firing squad",
+        "views": 62732,
+        "baseline": 4614,
+        "baselineDays": 7,
+        "momentum": 1259.7,
+        "sources": [
+          {
+            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Execution_by_firing_squad/daily/20261128/20261205",
+            "retrievedAt": "2026-12-06T16:26:34.058Z",
+            "payloadSha256": "93fa62c36acdc95e247e25cfbed6ca52061cee793afb8cd9457a7176f258a454"
+          }
+        ]
+      },
+      {
+        "article": "2009_Fort_Hood_shooting",
+        "topic": "2009 Fort Hood shooting",
+        "views": 122878,
+        "baseline": 12039,
+        "baselineDays": 7,
+        "momentum": 920.7,
+        "sources": [
+          {
+            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/2009_Fort_Hood_shooting/daily/20261128/20261205",
+            "retrievedAt": "2026-12-06T16:26:34.058Z",
+            "payloadSha256": "d1b9b5cf6613deb8552db4fece24d2a822799f7b788ff74bc2c30d089cadbfc2"
+          }
+        ]
+      }
+    ],
+    "prevDigest": "717b8d05edab26daaf888e6649427edb0fd9646124ae8ea02bd10041a642c70f"
+  },
+  "attestation": {
+    "alg": "ed25519",
+    "publicKey": "BDFyypNLd5eGdxSjtCUGasgjZm1MFU6WBAbpt1c6ncmc",
+    "signature": "ugJIsNPRFktCmKD/HYAwuUkCzfamPHqTztKQKeiY0LKxCiDM4xubdoyuwBSkmqmlfTXY7QEzZMidiG848Tr2Dw==",
+    "payloadSha256": "8668c7a4cb91f8f03cadd226feb70b4801ce302bedc611f38feb6961f91ddd26",
+    "canonicalization": "json-sorted-keys-v1"
+  }
+}
