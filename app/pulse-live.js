@@ -469,7 +469,7 @@ function epochMeta(epochDay) {
   const days = epochAge(epochDay);
   if (days === null) return `Epoch ${epochDay}`;
   const when = days === 0 ? 'today' : days === 1 ? 'yesterday' : `${days} days ago`;
-  return `Epoch ${epochDay} \u00b7 as of ${when}${days >= 3 ? ' \u2014 stale' : ''}`;
+  return `${epochDay} \u00b7 as of ${when}${days >= 3 ? ' \u00b7 stale' : ''}`;
 }
 
 async function loadTrends() {
@@ -501,6 +501,10 @@ async function loadTrends() {
     buildTicker(trends);
     buildCards(trends);
     setMeta(epochMeta(payload.epochDay));
+    setCardStatus(
+      `Latest signed epoch: ${payload.epochDay}. Wikipedia publishes daily pageviews with a lag, ` +
+        'so the newest complete day can trail today by a day or two. These cards are not a live ranking.',
+    );
   } catch (error) {
     console.warn('[Pulse] Could not load published trends:', error.message);
     if (liveData.length === 0) {

@@ -3,9 +3,9 @@
  * gets the page's gradient card, so this map can lag the basket without breaking
  * anything.
  *
- * Local files sit beside the page, so they are named without a directory. The
- * rest are Wikimedia lead images, keyless and stable, served at a width the
- * cards can use at 2x.
+ * Local files are named relative to the site's /app/ directory. The rest are
+ * Wikimedia lead images, keyless and stable, served at a width the cards can
+ * use at 2x.
  */
 function commons(hash: string, file: string, width = 330): string {
   const [first, second] = hash.split('/');
@@ -16,7 +16,7 @@ function commons(hash: string, file: string, width = 330): string {
 }
 
 export const ENTITY_IMAGES: Readonly<Record<string, string>> = {
-  openai: 'openai.webp',
+  openai: 'dashboard/images/e-openai.jpg',
   'elon-musk': 'elon.webp',
   solana: 'solana.webp',
   nvidia: commons('7/75', '2788-2888_San_Tomas_Expwy.jpg'),
