@@ -229,6 +229,15 @@ export class WalletStore {
     );
   }
 
+  /** Whether one transaction signature is already in the book. */
+  async hasStake(signature: string): Promise<boolean> {
+    const result = await this.pool.query(
+      'SELECT 1 FROM pulse_stakes WHERE signature = $1 LIMIT 1',
+      [signature],
+    );
+    return (result.rowCount ?? 0) > 0;
+  }
+
   /** The public book for one vault, newest first. */
   async publicStakes(vault: string, limit: number): Promise<readonly StakeView[]> {
     const result = await this.pool.query<StakeRow>(

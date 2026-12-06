@@ -112,6 +112,10 @@ class FakeStore implements WalletAccounts {
     });
   }
 
+  async hasStake(signature: string): Promise<boolean> {
+    return this.trades.some((trade) => trade.signature === signature);
+  }
+
   async publicStakes(vault: string, limit: number): Promise<readonly StakeView[]> {
     return this.trades.filter((trade) => trade.vault === vault).slice(0, limit);
   }
@@ -143,7 +147,44 @@ class FakeChain implements Chain {
   readonly claims: string[] = [];
   readonly redemptions: string[] = [];
   readonly withdrawals: Array<{ destination: string; amount: bigint }> = [];
+  readonly prepared: string[] = [];
   heldCollateral = 50;
+  confirmed = true;
+
+  async prepareStake(): Promise<{ transaction: string }> {
+    this.calls.push('prepare-stake');
+    this.prepared.push('stake');
+    return { transaction: 'unsigned-stake' };
+  }
+
+  async prepareCreate(): Promise<{ transaction: string; vault: string; vaultId: string }> {
+    this.calls.push('prepare-create');
+    return { transaction: 'unsigned-create', vault: betVaultPda(7n, PROGRAM_ID).toBase58(), vaultId: '7' };
+  }
+
+  async prepareLaunch(): Promise<{ transaction: string; market: string }> {
+    this.calls.push('prepare-launch');
+    return { transaction: 'unsigned-launch', market: marketPda(42n, PROGRAM_ID).toBase58() };
+  }
+
+  async prepareSwap(): Promise<{ transaction: string }> {
+    this.calls.push('prepare-swap');
+    return { transaction: 'unsigned-swap' };
+  }
+
+  async prepareClaim(): Promise<{ transaction: string }> {
+    this.calls.push('prepare-claim');
+    return { transaction: 'unsigned-claim' };
+  }
+
+  async prepareRedeem(): Promise<{ transaction: string }> {
+    this.calls.push('prepare-redeem');
+    return { transaction: 'unsigned-redeem' };
+  }
+
+  async confirmSignature(): Promise<boolean> {
+    return this.confirmed;
+  }
 
   async collateral(): Promise<bigint> {
     return BigInt(Math.round(this.heldCollateral * 1_000_000));

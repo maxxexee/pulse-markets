@@ -326,11 +326,13 @@ a{color:inherit;text-decoration:none}
 <div class="ov" id="wl" role="dialog" aria-modal="true" aria-labelledby="wl-t"><div class="sh">
   <div class="sh-h"><div class="bb" id="wl-t">WALLET</div><button class="x" data-close aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div>
   <div class="wbal"><div><div class="lbl">USDC balance</div><div class="bb" data-bal></div></div><div class="sol" data-sol></div></div>
-  <div class="tabs" id="wtabs" role="tablist"><button role="tab" aria-selected="true" data-t="0">Add funds</button><button role="tab" aria-selected="false" data-t="1">Withdraw</button><button role="tab" aria-selected="false" data-t="2">Activity</button></div>
+  <div class="tabs" id="wtabs" role="tablist"><button role="tab" aria-selected="true" data-t="0">Add funds</button><button role="tab" aria-selected="false" data-t="1" id="w-withdraw-tab">Withdraw</button><button role="tab" aria-selected="false" data-t="2">Activity</button></div>
   <div class="pad pane on" id="wp0"><div class="lbl" style="margin-bottom:8px">Wallet</div><div class="addr" id="w-addr">Setting up your devnet wallet. This usually takes a few seconds.</div>
     <button class="btn p f" id="w-connect" disabled>COPY ADDRESS</button>
     <a class="btn o f" id="w-faucet" style="margin-top:8px" target="_blank" rel="noopener" hidden>GET DEVNET USDC</a>
-    <p class="mu" style="text-align:center;margin-top:12px">This devnet wallet belongs to your PULSE account. Send devnet USDC to this address to trade. SOL pays network fees; USDC is the collateral. Devnet only, no real funds.</p></div>
+    <button class="btn o f" id="w-legacy" style="margin-top:8px" hidden>MOVE DEMO USDC</button>
+    <p class="mu" id="w-legacy-note" style="text-align:center;margin-top:8px" hidden></p>
+    <p class="mu" id="w-note" style="text-align:center;margin-top:12px">This devnet wallet belongs to your PULSE account. Send devnet USDC to this address to trade. SOL pays network fees; USDC is the collateral. Devnet only, no real funds.</p></div>
   <div class="pad pane" id="wp1"><div class="fld"><label class="lbl" for="w-d">Destination address</label><input class="in" id="w-d" placeholder="Solana wallet address" autocomplete="off" spellcheck="false"></div>
     <div class="fld"><label class="lbl" for="w-a">Amount (USDC)</label><input class="in" id="w-a" inputmode="decimal" placeholder="0.00" autocomplete="off"></div>
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px"><span class="mu">Available <b data-bal="n"></b></span><button class="cc" id="w-max">MAX</button></div>
@@ -385,9 +387,10 @@ a{color:inherit;text-decoration:none}
 
 <script src="pulse-rules.js"></script>
 <script src="pulse-tx.js"></script>
+<script src="wallet-sign.js"></script>
 <script src="pulse-data.js"></script>
 <script src="wallet-config.js"></script>
-<script type="module" src="wallet-client.js?v=20261205-redeem"></script>
+<script type="module" src="wallet-client.js?v=20261206-self"></script>
 <script>
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -858,6 +861,9 @@ const TX=window.PulseTx||null;
 let WALLET=null;
 // The USDC this wallet can spend. SOL pays fees and buys nothing.
 let CASH=null;
+// Wallet sign-in is self-custody; Google and email keep the demo wallet.
+let SELF=false;
+let LEGACY=0;
 const short=a=>a?`${a.slice(0,4)}...${a.slice(-4)}`:'';
 // Vaults this browser opened. Without this a second RIDE would try to open the
 // same pulse again before the next vault-state publish reaches the page.
@@ -958,6 +964,15 @@ $('#w-go').onclick=async()=>{
  }catch(e){toast(e.message||'The withdrawal did not land.')}
  finally{b.textContent='WITHDRAW USDC';wOk()}
 };
+$('#w-legacy').onclick=async()=>{
+ const b=$('#w-legacy');b.disabled=true;b.textContent='MOVING…';
+ try{
+  const r=await PW().legacyWithdraw();
+  toast(`Moved ${r.amount.toFixed(2)} USDC to your wallet`);
+  void syncWallet();
+ }catch(e){toast(e.message||'The demo USDC could not be moved')}
+ finally{b.disabled=false;b.textContent='MOVE DEMO USDC'}
+};
 
 // ── wallet: the wallet service signs for the signed-in account
 let lastSync=0,syncing=false;
@@ -971,8 +986,21 @@ async function syncWallet(){
  try{const w=await PW().wallet();
   WALLET=w.address;
   CASH=w.collateral;
+  SELF=w.mode==='self';
+  LEGACY=w.legacy?.collateral||0;
   const faucet=$('#w-faucet');
   if(faucet){faucet.hidden=!w.faucetUrl;if(w.faucetUrl)faucet.href=w.faucetUrl}
+  const wtab=$('#w-withdraw-tab'),wpane=$('#wp1');
+  if(wtab)wtab.style.display=SELF?'none':'';
+  if(wpane){if(SELF&&wpane.classList.contains('on'))wTab(0);wpane.style.display=SELF?'none':''}
+  const legacyBtn=$('#w-legacy'),legacyNote=$('#w-legacy-note');
+  if(legacyBtn)legacyBtn.hidden=!(SELF&&LEGACY>0);
+  if(legacyNote){legacyNote.hidden=!(SELF&&LEGACY>0);
+   legacyNote.textContent=SELF&&LEGACY>0?`Your earlier demo wallet holds ${usd(LEGACY)} USDC. Move it here to trade with it.`:'';}
+  const note=$('#w-note');
+  if(note)note.textContent=SELF
+   ?'This is your wallet. PULSE never holds its key; your wallet signs every trade. SOL pays network fees and USDC is the collateral. Devnet only, no real funds.'
+   :'This devnet wallet belongs to your PULSE account. Send devnet USDC to this address to trade. SOL pays network fees; USDC is the collateral. Devnet only, no real funds.';
   addr.textContent=WALLET;
   copy.disabled=false;copy.textContent='COPY ADDRESS';
   $('#ini').textContent=WALLET.slice(0,1).toUpperCase();
@@ -990,8 +1018,16 @@ async function syncWallet(){
   // needs opening, and that cannot wait for the tab that placed the stake.
   void openPending();
  }catch(e){
-  CASH=null;
+  CASH=null;SELF=false;LEGACY=0;
   const faucet=$('#w-faucet');if(faucet)faucet.hidden=true;
+  const legacyBtn=$('#w-legacy'),legacyNote=$('#w-legacy-note');
+  if(legacyBtn)legacyBtn.hidden=true;
+  if(legacyNote)legacyNote.hidden=true;
+  const wtab=$('#w-withdraw-tab'),wpane=$('#wp1');
+  if(wtab)wtab.style.display='';
+  if(wpane)wpane.style.display='';
+  const note=$('#w-note');
+  if(note)note.textContent='This devnet wallet belongs to your PULSE account. Send devnet USDC to this address to trade. SOL pays network fees; USDC is the collateral. Devnet only, no real funds.';
   addr.textContent='Your devnet wallet did not load.';
   $$('[data-bal]').forEach(e=>e.textContent='—');$$('[data-sol]').forEach(e=>e.textContent='—');$$('[data-cash]').forEach(e=>e.textContent='—');
   $$('[data-wbal]').forEach(e=>e.textContent='');$$('[data-wsol]').forEach(e=>e.textContent='');

@@ -31,6 +31,7 @@ export interface WalletAccounts {
   claimFunding(accountId: string): Promise<boolean>;
   finishFunding(accountId: string, funded: boolean): Promise<void>;
   recordStake(record: StakeRecord): Promise<void>;
+  hasStake(signature: string): Promise<boolean>;
   publicStakes(vault: string, limit: number): Promise<readonly StakeView[]>;
   agentStakes(limit: number): Promise<readonly StakeView[]>;
 }
@@ -49,6 +50,23 @@ const MIN_MARKET_SECS = 3600;
 const MAX_MIN_TOTAL = 1_000_000;
 const MAX_LP_BPS = 10_000;
 export const PUBLIC_BOOK_LIMIT = 20;
+
+/** Wallet sign-in issues an account id of this shape, with the address after it. */
+const SELF_PREFIX = 'solana:';
+
+export function isSelfCustody(userId: string): boolean {
+  return userId.startsWith(SELF_PREFIX) && userId.length > SELF_PREFIX.length;
+}
+
+/** The address the signed-in wallet proved it owns. */
+export function selfAddress(userId: string): PublicKey {
+  if (!isSelfCustody(userId)) throw new RequestError(400, 'this is not a wallet account');
+  try {
+    return new PublicKey(userId.slice(SELF_PREFIX.length));
+  } catch {
+    throw new RequestError(401, 'the wallet address in this session is invalid');
+  }
+}
 
 /** The user's key, decrypted for the length of one send. */
 function keypair(wallet: StoredWallet): Keypair {
@@ -163,6 +181,18 @@ export async function claim(
   const vault = await deps.chain.readVault(vaultAddress);
   if (vault === null) throw new RequestError(404, 'vault not found');
   if (!vault.settled) throw new RequestError(409, 'this pulse has not settled yet');
+  if (isSelfCustody(userId)) {
+    if (deps.chain.prepareClaim === undefined) {
+      throw new RequestError(501, 'self-custody is not available on this deploy');
+    }
+    try {
+      const prepared = await deps.chain.prepareClaim(selfAddress(userId), vaultAddress);
+      return json(200, { vault: vaultAddress.toBase58(), ...prepared, mode: 'self' }, cors);
+    } catch (error) {
+      const detail = error instanceof Error ? error.message : 'the claim could not be prepared';
+      throw new RequestError(502, detail);
+    }
+  }
   const wallet = await provision(deps, userId);
   let signature: string;
   try {
@@ -198,6 +228,24 @@ export async function redeem(
   if (market.winningSide !== 1 && market.winningSide !== 2) {
     throw new RequestError(409, 'this market has no winning side to redeem');
   }
+  if (isSelfCustody(userId)) {
+    if (deps.chain.prepareRedeem === undefined) {
+      throw new RequestError(501, 'self-custody is not available on this deploy');
+    }
+    const owner = selfAddress(userId);
+    const held = await deps.chain.tokenBalances(owner, marketAddress);
+    const winning = market.winningSide === 1 ? held.yes : held.no;
+    if (!(winning > 0)) {
+      throw new RequestError(409, 'this wallet holds no tokens on the winning side to redeem');
+    }
+    try {
+      const prepared = await deps.chain.prepareRedeem(owner, marketAddress);
+      return json(200, { market: marketAddress.toBase58(), ...prepared, mode: 'self' }, cors);
+    } catch (error) {
+      const detail = error instanceof Error ? error.message : 'the redemption could not be prepared';
+      throw new RequestError(502, detail);
+    }
+  }
   const wallet = await provision(deps, userId);
   const held = await deps.chain.tokenBalances(new PublicKey(wallet.address), marketAddress);
   const winning = market.winningSide === 1 ? held.yes : held.no;
@@ -228,6 +276,12 @@ export async function withdraw(
   userId: string,
   cors: Record<string, string>,
 ): Promise<Response> {
+  if (isSelfCustody(userId)) {
+    throw new RequestError(
+      409,
+      'this wallet is self-custody; send USDC from the wallet you signed in with',
+    );
+  }
   const body = await readBody(request);
   const destination = address(body.address, 'address');
   const wallet = await provision(deps, userId);
@@ -277,6 +331,81 @@ export async function walletView(
       collateralDecimals: deps.config.collateralDecimals,
       faucetUrl: deps.config.faucetUrl,
       funded: current.fundedAt !== null,
+      mode: 'custodial',
+      custodial: true,
+    },
+    cors,
+  );
+}
+
+/**
+ * The wallet the browser proved it owns, read from chain.
+ *
+ * No key is provisioned and no demo funds are sent. The old custodial wallet is
+ * reported separately when it still holds the demo USDC, so the page can offer
+ * to move it instead of hiding the balance.
+ */
+export async function selfWalletView(
+  deps: HandlerDeps,
+  userId: string,
+  cors: Record<string, string>,
+): Promise<Response> {
+  const owner = selfAddress(userId);
+  const balances = await deps.chain.balances(owner);
+  const stored = await deps.store.get(userId);
+  let legacy: { address: string; collateral: number } | null = null;
+  if (stored !== null) {
+    const old = await deps.chain.balances(new PublicKey(stored.address));
+    if (old.collateral > 0) legacy = { address: stored.address, collateral: old.collateral };
+  }
+  return json(
+    200,
+    {
+      address: owner.toBase58(),
+      sol: balances.sol,
+      collateral: balances.collateral,
+      collateralMint: deps.config.collateralMint.toBase58(),
+      collateralDecimals: deps.config.collateralDecimals,
+      faucetUrl: deps.config.faucetUrl,
+      funded: balances.sol > 0 || balances.collateral > 0,
+      mode: 'self',
+      custodial: false,
+      legacy,
+    },
+    cors,
+  );
+}
+
+/**
+ * Moves the old demo wallet's USDC to the self-custody address.
+ *
+ * This is the one time the service still signs for a wallet account: the funds
+ * were sent to a service-held key before wallet sign-in became self-custody, and
+ * the only destination is the address that signed in.
+ */
+export async function legacyWithdraw(
+  deps: HandlerDeps,
+  userId: string,
+  cors: Record<string, string>,
+): Promise<Response> {
+  const owner = selfAddress(userId);
+  const stored = await deps.store.get(userId);
+  if (stored === null) throw new RequestError(404, 'this account has no demo wallet');
+  const held = await deps.chain.collateral(new PublicKey(stored.address));
+  if (held <= 0n) throw new RequestError(409, 'the demo wallet is empty');
+  let signature: string;
+  try {
+    signature = await deps.chain.withdraw(keypair(stored), owner, held);
+  } catch (error) {
+    const detail = error instanceof Error ? error.message : 'the transfer did not land';
+    throw new RequestError(502, detail);
+  }
+  return json(
+    200,
+    {
+      address: owner.toBase58(),
+      amount: Number(held) / 10 ** deps.config.collateralDecimals,
+      signature,
     },
     cors,
   );
@@ -294,7 +423,9 @@ export async function stake(
   const side = body.side;
   if (side !== 'yes' && side !== 'no') throw new RequestError(400, 'side must be yes or no');
   const wager = amount(body.amount, config);
-  const wallet = await provision(deps, userId);
+  const self = isSelfCustody(userId);
+  const wallet = self ? null : await provision(deps, userId);
+  const owner = self ? selfAddress(userId) : new PublicKey(wallet!.address);
 
   const vault = await chain.readVault(vaultAddress);
   if (vault === null) throw new RequestError(404, 'pulse not found');
@@ -303,16 +434,24 @@ export async function stake(
   }
   if (vault.settled || vault.voided) throw new RequestError(409, 'this pulse is closed');
   if (nowSeconds() >= vault.commitEndTs) throw new RequestError(409, 'staking has closed');
-  const balances = await chain.balances(new PublicKey(wallet.address));
+  const balances = await chain.balances(owner);
   if (balances.collateral + 1e-9 < wager.whole) {
     throw new RequestError(409, shortOfBalance(balances.collateral, wager.whole));
   }
 
-  const signature = await chain.stake(keypair(wallet), vaultAddress, side, wager.base);
+  if (self) {
+    if (chain.prepareStake === undefined) {
+      throw new RequestError(501, 'self-custody is not available on this deploy');
+    }
+    const prepared = await chain.prepareStake(owner, vaultAddress, side, wager.base);
+    return json(200, { ...prepared, mode: 'self' }, cors);
+  }
+
+  const signature = await chain.stake(keypair(wallet!), vaultAddress, side, wager.base);
   await store
     .recordStake({
       vault: vaultAddress.toBase58(),
-      address: wallet.address,
+      address: owner.toBase58(),
       role: 'trader',
       side,
       amountBase: wager.base,
@@ -325,6 +464,70 @@ export async function stake(
   // The agent reacts to the pool the stake just created, not to the totals
   // from before it. A failed read leaves the pre-stake totals, which still
   // make a truthful sentence about the price the agent is paying.
+  const after = (await chain.readVault(vaultAddress).catch(() => null)) ?? vault;
+  const agentTrade =
+    userId === AGENT_ACCOUNT_ID
+      ? null
+      : await counterStake(agentDeps(deps), {
+          vaultAddress: vaultAddress.toBase58(),
+          userSide: side,
+          vault: after,
+        });
+  return json(200, { signature, agent: agentTrade }, cors);
+}
+
+/**
+ * Records a self-custody stake after the browser wallet has sent it.
+ *
+ * The signature is checked against devnet first, so a client cannot write a
+ * trade into the public book without a transaction that actually landed.
+ */
+export async function stakeConfirm(
+  deps: HandlerDeps,
+  request: Request,
+  userId: string,
+  cors: Record<string, string>,
+): Promise<Response> {
+  if (!isSelfCustody(userId)) {
+    throw new RequestError(400, 'this route is for self-custody stakes');
+  }
+  const { config, chain, store } = deps;
+  const body = await readBody(request);
+  const vaultAddress = address(body.vault, 'vault');
+  const side = body.side;
+  if (side !== 'yes' && side !== 'no') throw new RequestError(400, 'side must be yes or no');
+  const wager = amount(body.amount, config);
+  const signature = text(body.signature, 'signature');
+  const owner = selfAddress(userId);
+
+  // A reconnecting page can confirm the same landed transaction twice. The
+  // book insert is already idempotent; the agent's counter-trade must be too.
+  if (await store.hasStake(signature)) {
+    return json(200, { signature, agent: null, duplicate: true }, cors);
+  }
+
+  if (chain.confirmSignature === undefined) {
+    throw new RequestError(501, 'confirmation is not available on this deploy');
+  }
+  if (!(await chain.confirmSignature(signature))) {
+    throw new RequestError(409, 'that stake is not confirmed on devnet yet');
+  }
+
+  const vault = await chain.readVault(vaultAddress);
+  if (vault === null) throw new RequestError(404, 'pulse not found');
+  await store
+    .recordStake({
+      vault: vaultAddress.toBase58(),
+      address: owner.toBase58(),
+      role: 'trader',
+      side,
+      amountBase: wager.base,
+      decimals: config.collateralDecimals,
+      signature,
+      note: '',
+    })
+    .catch((error: unknown) => console.error('recording a trade failed', error));
+
   const after = (await chain.readVault(vaultAddress).catch(() => null)) ?? vault;
   const agentTrade =
     userId === AGENT_ACCOUNT_ID
@@ -356,6 +559,13 @@ export async function openPulse(
     minTotal: wholeNumber(body.minTotal ?? 0, 'minTotal', 0, MAX_MIN_TOTAL),
     lpBps: wholeNumber(body.lpBps ?? 5000, 'lpBps', 0, MAX_LP_BPS),
   };
+  if (isSelfCustody(userId)) {
+    if (deps.chain.prepareCreate === undefined) {
+      throw new RequestError(501, 'self-custody is not available on this deploy');
+    }
+    const prepared = await deps.chain.prepareCreate(selfAddress(userId), input);
+    return json(200, { ...prepared, mode: 'self' }, cors);
+  }
   const wallet = await provision(deps, userId);
   const opened = await deps.chain.create(keypair(wallet), input);
   return json(
@@ -378,10 +588,12 @@ export async function launch(
   const { chain, config } = deps;
   const body = await readBody(request);
   const vaultAddress = address(body.vault, 'vault');
-  const wallet = await provision(deps, userId);
+  const self = isSelfCustody(userId);
+  const wallet = self ? null : await provision(deps, userId);
+  const owner = self ? selfAddress(userId) : new PublicKey(wallet!.address);
   const vault = await chain.readVault(vaultAddress);
   if (vault === null) throw new RequestError(404, 'pulse not found');
-  if (vault.authority !== wallet.address) {
+  if (vault.authority !== owner.toBase58()) {
     throw new RequestError(403, 'only the account that opened this pulse can open trading');
   }
   if (vault.launched) throw new RequestError(409, 'trading is already open for this pulse');
@@ -394,7 +606,14 @@ export async function launch(
     throw new RequestError(409, shortOfMinimum(total, minimum, config.collateralDecimals));
   }
 
-  const launched = await chain.launch(keypair(wallet), vaultAddress);
+  if (self) {
+    if (chain.prepareLaunch === undefined) {
+      throw new RequestError(501, 'self-custody is not available on this deploy');
+    }
+    const prepared = await chain.prepareLaunch(owner, vaultAddress);
+    return json(200, { ...prepared, mode: 'self' }, cors);
+  }
+  const launched = await chain.launch(keypair(wallet!), vaultAddress);
   return json(
     200,
     { signature: launched.signature, market: launched.market.toBase58() },

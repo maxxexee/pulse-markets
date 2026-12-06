@@ -11,14 +11,18 @@ import {
   account,
   agentDeps,
   claim,
+  isSelfCustody,
   launch,
+  legacyWithdraw,
   openPulse,
   provision,
   PUBLIC_BOOK_LIMIT,
   redeem,
+  selfWalletView,
   signIn,
   signInChallenge,
   stake,
+  stakeConfirm,
   walletView,
   withdraw,
   type HandlerDeps,
@@ -48,10 +52,17 @@ async function route(
   }
   if (request.method === 'GET' && (path === '/wallet' || path === '')) {
     const userId = await account(deps, request);
+    if (isSelfCustody(userId)) return await selfWalletView(deps, userId, cors);
     return await walletView(deps, userId, await provision(deps, userId), cors);
   }
   if (request.method === 'POST' && path === '/wallet/stake') {
     return await stake(deps, request, await account(deps, request), cors);
+  }
+  if (request.method === 'POST' && path === '/wallet/stake/confirm') {
+    return await stakeConfirm(deps, request, await account(deps, request), cors);
+  }
+  if (request.method === 'POST' && path === '/wallet/legacy/withdraw') {
+    return await legacyWithdraw(deps, await account(deps, request), cors);
   }
   if (request.method === 'POST' && path === '/wallet/claim') {
     return await claim(deps, request, await account(deps, request), cors);

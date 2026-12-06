@@ -9,7 +9,7 @@
 import { Keypair, PublicKey } from '@solana/web3.js';
 import { toBaseUnits, type SwapDirection, type MarketRead } from '@pulse/pm-amm-tx';
 import { address, amount, json, readBody, RequestError } from './http.ts';
-import { provision, type HandlerDeps } from './routes.ts';
+import { isSelfCustody, provision, selfAddress, type HandlerDeps } from './routes.ts';
 
 const DIRECTIONS: readonly SwapDirection[] = [
   'usdcToYes',
@@ -50,8 +50,10 @@ export async function tokens(
   const marketAddress = address(new URL(request.url).searchParams.get('market'), 'market');
   const market = await deps.chain.readMarket(marketAddress);
   if (market === null) throw new RequestError(404, 'market not found');
-  const wallet = await provision(deps, userId);
-  const balances = await deps.chain.tokenBalances(new PublicKey(wallet.address), marketAddress);
+  const owner = isSelfCustody(userId)
+    ? selfAddress(userId)
+    : new PublicKey((await provision(deps, userId)).address);
+  const balances = await deps.chain.tokenBalances(owner, marketAddress);
   return json(200, { market: marketAddress.toBase58(), ...balances }, cors);
 }
 
@@ -79,14 +81,16 @@ export async function swap(
   const swapDirection = direction(body.direction);
   const amountIn = amount(body.amount, config);
   const floor = minOutput(body.minOutput, config.collateralDecimals);
-  const wallet = await provision(deps, userId);
+  const self = isSelfCustody(userId);
+  const wallet = self ? null : await provision(deps, userId);
+  const owner = self ? selfAddress(userId) : new PublicKey(wallet!.address);
 
   const market = await chain.readMarket(marketAddress);
   if (market === null) throw new RequestError(404, 'market not found');
   assertTradeable(market, config.collateralMint.toBase58());
 
   if (buys(swapDirection)) {
-    const balances = await chain.balances(new PublicKey(wallet.address));
+    const balances = await chain.balances(owner);
     if (balances.collateral + 1e-9 < amountIn.whole) {
       throw new RequestError(
         409,
@@ -96,8 +100,26 @@ export async function swap(
     }
   }
 
+  if (self) {
+    if (chain.prepareSwap === undefined) {
+      throw new RequestError(501, 'self-custody is not available on this deploy');
+    }
+    const prepared = await chain.prepareSwap(
+      owner,
+      marketAddress,
+      swapDirection,
+      amountIn.base,
+      floor,
+    );
+    return json(
+      200,
+      { ...prepared, direction: swapDirection, amount: amountIn.whole, mode: 'self' },
+      cors,
+    );
+  }
+
   const signature = await chain.swap(
-    Keypair.fromSecretKey(wallet.secretKey),
+    Keypair.fromSecretKey(wallet!.secretKey),
     marketAddress,
     swapDirection,
     amountIn.base,

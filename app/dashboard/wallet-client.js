@@ -1,13 +1,13 @@
 /**
  * Browser client for the Pulse wallet service.
  *
- * The page never holds a key. It asks the service to sign an intent (stake,
- * create, launch) for the signed-in account, presenting the Neon Auth token the
- * auth bundle mints. Every failure resolves to a readable message, because the
- * service's own refusals carry the reason.
+ * For Google and email accounts the service signs each intent. For a wallet
+ * sign-in it returns an unsigned transaction instead, and the wallet the reader
+ * connected signs it here. Every failure resolves to a readable message,
+ * because the service's own refusals carry the reason.
  */
 
-import { getToken } from '../auth-client.bundle.js';
+import { getToken, getWalletProvider } from '../auth-client.bundle.js?v=20261206-self';
 
 // The published value is an origin, which may carry a trailing slash. Joining
 // `...tech//wallet` is a different path to the function, and it answers 404.
@@ -52,24 +52,49 @@ async function read(path) {
   return payload;
 }
 
+/** Asks the injected wallet to connect and returns it ready to sign. */
+async function walletSigner() {
+  const provider = getWalletProvider();
+  if (!provider) throw new Error('Reconnect the wallet you signed in with to sign this.');
+  await provider.connect();
+  return provider;
+}
+
+/** Sends a service-built transaction when the response is for a wallet account. */
+async function sendPrepared(result) {
+  if (typeof result.transaction !== 'string') return result;
+  if (!window.PulseSign) throw new Error('The wallet signer did not load; reload the page.');
+  const provider = await walletSigner();
+  const signature = await window.PulseSign.signAndSend(result.transaction, provider);
+  return { ...result, signature };
+}
+
 window.PulseWallet = {
   wallet: () => call('/wallet'),
-  stake: (vault, side, amount) => call('/wallet/stake', { vault, side, amount }),
-  create: (input) => call('/wallet/pulse', input),
-  launch: (vault) => call('/wallet/launch', { vault }),
-  claim: (vault) => call('/wallet/claim', { vault }),
-  redeem: (market) => call('/wallet/redeem', { market }),
+  stake: async (vault, side, amount) => {
+    const result = await call('/wallet/stake', { vault, side, amount });
+    if (!result.transaction) return result;
+    const signed = await sendPrepared(result);
+    return call('/wallet/stake/confirm', { vault, side, amount, signature: signed.signature });
+  },
+  create: async (input) => sendPrepared(await call('/wallet/pulse', input)),
+  launch: async (vault) => sendPrepared(await call('/wallet/launch', { vault })),
+  claim: async (vault) => sendPrepared(await call('/wallet/claim', { vault })),
+  redeem: async (market) => sendPrepared(await call('/wallet/redeem', { market })),
   withdraw: (address, amount) => call('/wallet/withdraw', { address, amount }),
+  legacyWithdraw: () => call('/wallet/legacy/withdraw', {}),
   trades: (vault) => read('/trades?vault=' + encodeURIComponent(vault)),
   agent: () => read('/agent'),
   market: (address) => read('/market?market=' + encodeURIComponent(address)),
   tokens: (market) => call('/wallet/tokens?market=' + encodeURIComponent(market)),
-  swap: (market, direction, amount, minOutput) =>
-    call('/wallet/swap', {
-      market,
-      direction,
-      amount,
-      ...(minOutput === undefined ? {} : { minOutput }),
-    }),
+  swap: async (market, direction, amount, minOutput) =>
+    sendPrepared(
+      await call('/wallet/swap', {
+        market,
+        direction,
+        amount,
+        ...(minOutput === undefined ? {} : { minOutput }),
+      }),
+    ),
 };
 window.dispatchEvent(new Event('pulse-wallet-ready'));

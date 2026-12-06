@@ -71,6 +71,20 @@ export interface LaunchedPulse {
   readonly signature: string;
 }
 
+/** An unsigned transaction, base64-encoded for the browser wallet. */
+export interface PreparedTransaction {
+  readonly transaction: string;
+}
+
+export interface PreparedPulse extends PreparedTransaction {
+  readonly vault: string;
+  readonly vaultId: string;
+}
+
+export interface PreparedLaunch extends PreparedTransaction {
+  readonly market: string;
+}
+
 /** The chain calls the handler is allowed to make, injectable for tests. */
 export interface Chain {
   fund(address: PublicKey): Promise<FundingState>;
@@ -92,6 +106,24 @@ export interface Chain {
   ): Promise<string>;
   claim(wallet: Keypair, vault: PublicKey): Promise<string>;
   redeem(wallet: Keypair, market: PublicKey): Promise<string>;
+  prepareCreate?(owner: PublicKey, input: PulseInput): Promise<PreparedPulse>;
+  prepareStake?(
+    owner: PublicKey,
+    vault: PublicKey,
+    side: Side,
+    amountBaseUnits: bigint,
+  ): Promise<PreparedTransaction>;
+  prepareLaunch?(owner: PublicKey, vault: PublicKey): Promise<PreparedLaunch>;
+  prepareSwap?(
+    owner: PublicKey,
+    market: PublicKey,
+    direction: SwapDirection,
+    amountBaseUnits: bigint,
+    minOutputBaseUnits: bigint,
+  ): Promise<PreparedTransaction>;
+  prepareClaim?(owner: PublicKey, vault: PublicKey): Promise<PreparedTransaction>;
+  prepareRedeem?(owner: PublicKey, market: PublicKey): Promise<PreparedTransaction>;
+  confirmSignature?(signature: string): Promise<boolean>;
 }
 
 /**
@@ -243,14 +275,46 @@ export class SolanaChain implements Chain {
     return { sol, tokens };
   }
 
-  async create(wallet: Keypair, input: PulseInput): Promise<OpenedPulse> {
-    const { instruction, vault, vaultId } = createBetVaultIx(
-      wallet.publicKey,
+  private createParts(
+    owner: PublicKey,
+    input: PulseInput,
+  ): { instruction: TransactionInstruction; vault: PublicKey; vaultId: bigint } {
+    return createBetVaultIx(
+      owner,
       { ...input, resolver: this.config.resolver.toBase58() },
       this.config.collateralMint,
       this.config.programId,
     );
+  }
+
+  async create(wallet: Keypair, input: PulseInput): Promise<OpenedPulse> {
+    const { instruction, vault, vaultId } = this.createParts(wallet.publicKey, input);
     return { vault, vaultId, signature: await this.send(wallet, [instruction]) };
+  }
+
+  async prepareCreate(owner: PublicKey, input: PulseInput): Promise<PreparedPulse> {
+    const { instruction, vault, vaultId } = this.createParts(owner, input);
+    return {
+      transaction: await this.prepared(owner, [instruction]),
+      vault: vault.toBase58(),
+      vaultId: vaultId.toString(),
+    };
+  }
+
+  private stakeInstruction(
+    owner: PublicKey,
+    vault: PublicKey,
+    side: Side,
+    amountBaseUnits: bigint,
+  ): TransactionInstruction {
+    return betCommitIx(
+      owner,
+      vault,
+      side,
+      amountBaseUnits,
+      this.config.collateralMint,
+      this.config.programId,
+    );
   }
 
   async stake(
@@ -259,32 +323,49 @@ export class SolanaChain implements Chain {
     side: Side,
     amountBaseUnits: bigint,
   ): Promise<string> {
-    const instruction = betCommitIx(
-      wallet.publicKey,
-      vault,
-      side,
-      amountBaseUnits,
-      this.config.collateralMint,
-      this.config.programId,
-    );
-    return this.send(wallet, [instruction]);
+    return this.send(wallet, [this.stakeInstruction(wallet.publicKey, vault, side, amountBaseUnits)]);
   }
 
-  async launch(wallet: Keypair, vault: PublicKey): Promise<LaunchedPulse> {
+  async prepareStake(
+    owner: PublicKey,
+    vault: PublicKey,
+    side: Side,
+    amountBaseUnits: bigint,
+  ): Promise<PreparedTransaction> {
+    return {
+      transaction: await this.prepared(owner, [
+        this.stakeInstruction(owner, vault, side, amountBaseUnits),
+      ]),
+    };
+  }
+
+  private launchParts(
+    owner: PublicKey,
+    vault: PublicKey,
+  ): { instruction: TransactionInstruction; market: PublicKey } {
     // The market id is independent of the vault id: launch opens a new market
     // and the vault records its address. The SDK picks a random u48 the same way.
     const marketId = randomId();
-    const instruction = launchBetVaultIx(
-      wallet.publicKey,
-      vault,
-      marketId,
-      this.config.collateralMint,
-      this.config.programId,
-    );
     return {
       market: marketPda(marketId, this.config.programId),
-      signature: await this.send(wallet, [instruction]),
+      instruction: launchBetVaultIx(
+        owner,
+        vault,
+        marketId,
+        this.config.collateralMint,
+        this.config.programId,
+      ),
     };
+  }
+
+  async launch(wallet: Keypair, vault: PublicKey): Promise<LaunchedPulse> {
+    const { instruction, market } = this.launchParts(wallet.publicKey, vault);
+    return { market, signature: await this.send(wallet, [instruction]) };
+  }
+
+  async prepareLaunch(owner: PublicKey, vault: PublicKey): Promise<PreparedLaunch> {
+    const { instruction, market } = this.launchParts(owner, vault);
+    return { transaction: await this.prepared(owner, [instruction]), market: market.toBase58() };
   }
 
   async readMarket(address: PublicKey): Promise<MarketRead | null> {
@@ -311,13 +392,13 @@ export class SolanaChain implements Chain {
    * missing ones are created first and the wallet pays their rent. The market
    * creator's fee account is created the same way, which is what the SDK does.
    */
-  async swap(
-    wallet: Keypair,
+  private async swapInstructions(
+    owner: PublicKey,
     market: PublicKey,
     direction: SwapDirection,
     amountBaseUnits: bigint,
     minOutputBaseUnits: bigint,
-  ): Promise<string> {
+  ): Promise<TransactionInstruction[]> {
     const read = await this.readMarket(market);
     if (read === null) throw new ChainActionError('chain-input', 'market not found');
     const mint = new PublicKey(read.collateralMint);
@@ -325,9 +406,9 @@ export class SolanaChain implements Chain {
     const noMint = new PublicKey(read.noMint);
     const creator = new PublicKey(read.authority);
     const accounts = [
-      { mint, owner: wallet.publicKey },
-      { mint: yesMint, owner: wallet.publicKey },
-      { mint: noMint, owner: wallet.publicKey },
+      { mint, owner },
+      { mint: yesMint, owner },
+      { mint: noMint, owner },
       { mint, owner: creator },
       { mint, owner: new PublicKey(PROTOCOL_DAO) },
     ];
@@ -336,16 +417,11 @@ export class SolanaChain implements Chain {
       const ata = userCollateralAta(entry.mint, entry.owner);
       if ((await this.connection.getAccountInfo(ata)) !== null) continue;
       instructions.push(
-        createAssociatedTokenAccountInstruction(
-          wallet.publicKey,
-          ata,
-          entry.owner,
-          entry.mint,
-        ),
+        createAssociatedTokenAccountInstruction(owner, ata, entry.owner, entry.mint),
       );
     }
     instructions.push(
-      swapIx(wallet.publicKey, {
+      swapIx(owner, {
         market,
         direction,
         amountIn: amountBaseUnits,
@@ -355,7 +431,47 @@ export class SolanaChain implements Chain {
         programId: this.config.programId,
       }),
     );
-    return this.send(wallet, instructions);
+    return instructions;
+  }
+
+  async swap(
+    wallet: Keypair,
+    market: PublicKey,
+    direction: SwapDirection,
+    amountBaseUnits: bigint,
+    minOutputBaseUnits: bigint,
+  ): Promise<string> {
+    return this.send(
+      wallet,
+      await this.swapInstructions(
+        wallet.publicKey,
+        market,
+        direction,
+        amountBaseUnits,
+        minOutputBaseUnits,
+      ),
+    );
+  }
+
+  async prepareSwap(
+    owner: PublicKey,
+    market: PublicKey,
+    direction: SwapDirection,
+    amountBaseUnits: bigint,
+    minOutputBaseUnits: bigint,
+  ): Promise<PreparedTransaction> {
+    return {
+      transaction: await this.prepared(
+        owner,
+        await this.swapInstructions(
+          owner,
+          market,
+          direction,
+          amountBaseUnits,
+          minOutputBaseUnits,
+        ),
+      ),
+    };
   }
 
   /**
@@ -380,6 +496,33 @@ export class SolanaChain implements Chain {
     return String(await this.client(wallet).send.claimWinnings(market));
   }
 
+  /** The claim instruction for a wallet that signs in the browser. */
+  async prepareClaim(owner: PublicKey, vault: PublicKey): Promise<PreparedTransaction> {
+    const instruction = await this.readClient().ix.claimBet({ signer: owner, betVault: vault });
+    return { transaction: await this.prepared(owner, [instruction]) };
+  }
+
+  /** The redemption instruction for a wallet that signs in the browser. */
+  async prepareRedeem(owner: PublicKey, market: PublicKey): Promise<PreparedTransaction> {
+    const instruction = await this.readClient().ix.claimWinnings({ signer: owner, market });
+    return { transaction: await this.prepared(owner, [instruction]) };
+  }
+
+  /** Whether devnet confirmed a signature the browser sent, and it succeeded. */
+  async confirmSignature(signature: string): Promise<boolean> {
+    const status = await this.signatureStatus(signature);
+    return status !== null && status !== undefined && status.err === null;
+  }
+
+  /** A read-only pm-AMM client, for instruction builders that do not sign. */
+  private readClient(): PmAmmClient {
+    return PmAmmClient.readOnly(
+      this.connection,
+      this.config.programId,
+      this.config.collateralMint,
+    );
+  }
+
   /** The pm-AMM client bound to one account's key. */
   private client(wallet: Keypair): PmAmmClient {
     const provider = new anchor.AnchorProvider(this.connection, new anchor.Wallet(wallet), {
@@ -397,6 +540,28 @@ export class SolanaChain implements Chain {
    * the send can have landed while the confirmation was still waiting; the
    * signature status is what decides.
    */
+  /**
+   * One unsigned transaction, base64-encoded for a browser wallet to sign.
+   *
+   * The fee payer is the wallet that will sign. The blockhash is fresh, so the
+   * browser has the usual window to sign and send; nothing here can move funds
+   * without that wallet's signature.
+   */
+  private async prepared(
+    owner: PublicKey,
+    instructions: TransactionInstruction[],
+  ): Promise<string> {
+    const transaction = new Transaction();
+    transaction.add(ComputeBudgetProgram.setComputeUnitLimit({ units: 1_400_000 }));
+    transaction.add(...instructions);
+    transaction.feePayer = owner;
+    const { blockhash } = await this.connection.getLatestBlockhash('confirmed');
+    transaction.recentBlockhash = blockhash;
+    return transaction
+      .serialize({ requireAllSignatures: false, verifySignatures: false })
+      .toString('base64');
+  }
+
   private async send(wallet: Keypair, instructions: TransactionInstruction[]): Promise<string> {
     const transaction = new Transaction();
     // 1.4M is the budget the SDK sets for these instructions; the 200k default
