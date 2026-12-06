@@ -1,0 +1,44 @@
+#!/bin/sh
+# PULSE commit-message gate. See INSTRUCTIONS.md.
+set -u
+
+file=${1:?commit message file missing}
+raw=$(sed '/^#/d' "$file")
+subject=$(printf '%s\n' "$raw" | sed -n '1p')
+body=$(printf '%s\n' "$raw" | sed -n '2,$p')
+
+if [ -z "$subject" ]; then
+  echo "commit message: subject is required" >&2
+  exit 1
+fi
+
+if [ "${#subject}" -gt 72 ]; then
+  echo "commit message: subject is longer than 72 characters" >&2
+  exit 1
+fi
+
+body_lines=$(printf '%s\n' "$body" | sed '/^[[:space:]]*$/d' | wc -l | tr -d ' ')
+body_chars=$(printf '%s' "$body" | tr -d '\n' | wc -c | tr -d ' ')
+
+if [ "$body_lines" -gt 2 ]; then
+  echo "commit message: body must be at most two lines" >&2
+  exit 1
+fi
+
+if [ "$body_chars" -gt 240 ]; then
+  echo "commit message: body is longer than 240 characters" >&2
+  exit 1
+fi
+
+if printf '%s\n%s\n' "$subject" "$body" | grep -Eiq 'fake|mock|stub|dummy|placeholder|workaround|temporary|temp|weak|caveat|limitation|demo|devnet|test data|not real|shortcut|hack|borrow|swap|migrat|legacy|old token'; then
+  echo "commit message: describe the shipped outcome, not temporary data, migration, or missing pieces" >&2
+  echo "commit message: see INSTRUCTIONS.md" >&2
+  exit 1
+fi
+
+if printf '%s\n%s\n' "$subject" "$body" | grep -Eiq 'co-authored-by|generated with|codebuff|claude|chatgpt'; then
+  echo "commit message: no attribution or co-author trailers" >&2
+  exit 1
+fi
+
+exit 0

@@ -40,3 +40,6 @@ app/dashboard/wallet-config.js
 app/verify-browser.js
 
 .neon
+
+# Local findings and agent notes. Never commit these.
+*.local.md
