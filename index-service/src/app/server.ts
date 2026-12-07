@@ -6,6 +6,7 @@ import { DEFAULT_MAX_AGE_DAYS, readSnapshotHealth } from '../adapters/health.ts'
 import { basketPayload, historyPayload, marketsPayload } from './payloads.ts';
 import { trendsPayload } from './trends.ts';
 import { rejectionsPayload } from './discovery.ts';
+import { readTapeTicks } from './tape.ts';
 import { ARTIFACT_TYPES, publishedArtifacts } from './published-artifacts.ts';
 import { rootPage } from './root-page.ts';
 import { isValidDay } from '@pulse/index-core/dates.ts';
@@ -22,6 +23,8 @@ export interface ServerOptions {
   readonly appDir: string;
   /** Directory of published docs, for the methodology contract. */
   readonly docsDir?: string;
+  /** JSONL written by `pulse tape --watch`; absent disables the tape route. */
+  readonly tapeFile?: string;
   /** Days of lag tolerated before /api/health reports stale. */
   readonly maxAgeDays?: number;
 }
@@ -177,6 +180,27 @@ async function route(
   }
   if (pathname === '/api/basket') {
     return json(200, basket);
+  }
+  if (pathname === '/api/tape/latest' || pathname.startsWith('/api/tape/latest/')) {
+    if (options.tapeFile === undefined) {
+      return json(503, JSON.stringify({ error: 'tape-not-configured' }));
+    }
+    const view = await readTapeTicks(options.tapeFile);
+    if (view.ticks.length === 0) {
+      return json(503, JSON.stringify({ error: 'tape-unavailable', checkedAt: view.checkedAt }));
+    }
+    if (pathname === '/api/tape/latest') {
+      return json(200, JSON.stringify(view));
+    }
+    const entity = decodeURIComponent(pathname.slice('/api/tape/latest/'.length));
+    if (!/^[a-z0-9-]+$/.test(entity)) {
+      return json(400, JSON.stringify({ error: 'invalid-entity' }));
+    }
+    const tick = view.ticks.find((entry) => entry.tick.entityId === entity);
+    if (tick === undefined) {
+      return json(404, JSON.stringify({ error: 'entity-not-on-tape' }));
+    }
+    return json(200, JSON.stringify({ schema: view.schema, checkedAt: view.checkedAt, ticks: [tick] }));
   }
   if (pathname === '/api/trends') {
     return json(200, await trendsPayload({ snapshotsDir: options.snapshotsDir, basket: options.basket }));

@@ -29,6 +29,7 @@ import {
   type WalletAccounts,
 } from './routes.ts';
 import { marketView, swap, tokens } from './trade.ts';
+import { perpAccount, perpClose, perpOpen, perpQuote, perpSweep } from './perp-routes.ts';
 
 export type { HandlerDeps, WalletAccounts };
 
@@ -95,6 +96,22 @@ async function route(
   }
   if (request.method === 'POST' && path === '/wallet/swap') {
     return await swap(deps, request, await account(deps, request), cors);
+  }
+  if (request.method === 'GET' && path === '/perp') {
+    return await perpAccount(deps, await account(deps, request), cors);
+  }
+  if (request.method === 'POST' && path === '/perp/quote') {
+    return await perpQuote(deps, request, await account(deps, request), cors);
+  }
+  if (request.method === 'POST' && path === '/perp/open') {
+    return await perpOpen(deps, request, await account(deps, request), cors);
+  }
+  if (request.method === 'POST' && path === '/perp/close') {
+    return await perpClose(deps, request, await account(deps, request), cors);
+  }
+
+  if (request.method === 'POST' && path === '/perp/sweep') {
+    return await perpSweep(deps, request, await account(deps, request), cors);
   }
   return json(404, { error: 'not-found' }, cors);
 }

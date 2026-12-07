@@ -1,15 +1,17 @@
 import assert from 'node:assert/strict';
 import { generateKeyPairSync } from 'node:crypto';
-import { mkdir, mkdtemp, readFile, writeFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, readFile, unlink, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
-import { signerFromKey } from '@pulse/index-core/attestation.ts';
+import { signerFromKey, signPayload, type Signer } from '@pulse/index-core/attestation.ts';
 import { DISCOVERY_V1 } from '@pulse/index-core/discovery.ts';
+import { canonicalJson, type IndexSnapshot } from '@pulse/index-core/snapshot.ts';
 import { signTrendEpoch } from '@pulse/index-core/trend-epoch.ts';
 import { coveragePayload } from '../src/app/trend-coverage.ts';
 import {
   chainManifest,
+  indexCommitmentFor,
   publishTrendEpoch,
   readSignedTrendEpoch,
   trendEpochFor,
@@ -48,6 +50,25 @@ function record(day: string, topic: string): DiscoveryRecord {
 
 async function tempSnapshots(): Promise<string> {
   return mkdtemp(join(tmpdir(), 'pulse-chain-'));
+}
+
+/**
+ * A signed index day, minimal on purpose: the chain checks the attestation over
+ * whatever object the file holds, not the snapshot's internal shape.
+ */
+async function writeSnapshot(
+  snapshotsDir: string,
+  day: string,
+  score: number,
+  key: Signer,
+): Promise<string> {
+  const snapshot = { epochDay: day, index: { score } } as unknown as IndexSnapshot;
+  const attestation = signPayload(Buffer.from(canonicalJson(snapshot), 'utf8'), key);
+  await writeFile(
+    join(snapshotsDir, `${day}.json`),
+    JSON.stringify({ snapshot, attestation }, null, 2),
+  );
+  return attestation.payloadSha256;
 }
 
 test('the first published day starts the chain at genesis', async () => {
@@ -197,6 +218,52 @@ test('a published day is not signed a second time', async () => {
   const kept = await readSignedTrendEpoch(join(trendsDir(snapshotsDir), '2026-11-19.json'));
   assert.equal(kept?.attestation.payloadSha256, first.attestation.payloadSha256);
   assert.equal((await verifyTrendChain(snapshotsDir)).ok, true);
+});
+
+test('an epoch commits to its index day, and a swapped snapshot is caught', async () => {
+  const snapshotsDir = await tempSnapshots();
+  const key = signer();
+  const hash = await writeSnapshot(snapshotsDir, '2026-11-19', 50, key);
+
+  const commitment = await indexCommitmentFor(snapshotsDir, '2026-11-19');
+  assert.equal(commitment?.payloadSha256, hash);
+  assert.equal(commitment?.signer, key.publicKey);
+
+  const signed = await publishTrendEpoch({
+    record: record('2026-11-19', 'A'),
+    snapshotsDir,
+    signer: key,
+    index: commitment ?? undefined,
+    now: new Date('2026-11-20T00:00:00Z'),
+  });
+  assert.equal(signed.trends.index?.payloadSha256, hash);
+
+  const chain = await verifyTrendChain(snapshotsDir);
+  assert.equal(chain.ok, true);
+  assert.equal(chain.days[0]?.indexPayloadSha256, hash);
+
+  // A differently signed snapshot for the same day. Both signatures are real;
+  // the anchored epoch no longer describes the file that is published.
+  await writeSnapshot(snapshotsDir, '2026-11-19', 60, key);
+  const swapped = await verifyTrendChain(snapshotsDir);
+  assert.equal(swapped.ok, false);
+  assert.match(swapped.problems.join('; '), /commits to index/);
+
+  // A day whose snapshot is gone is a problem, not a pass.
+  await unlink(join(snapshotsDir, '2026-11-19.json'));
+  const missing = await verifyTrendChain(snapshotsDir);
+  assert.equal(missing.ok, false);
+  assert.match(missing.problems.join('; '), /missing or does not verify/);
+});
+
+test('an unsigned snapshot cannot become a commitment', async () => {
+  const snapshotsDir = await tempSnapshots();
+  await writeFile(
+    join(snapshotsDir, '2026-11-19.json'),
+    JSON.stringify({ snapshot: { epochDay: '2026-11-19' } }),
+  );
+  assert.equal(await indexCommitmentFor(snapshotsDir, '2026-11-19'), null);
+  assert.equal(await indexCommitmentFor(snapshotsDir, '2026-11-20'), null);
 });
 
 test('the chain manifest carries an onchain account when one is supplied', async () => {

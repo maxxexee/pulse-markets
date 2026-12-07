@@ -87,6 +87,11 @@ window.PulseWallet = {
   agent: () => read('/agent'),
   market: (address) => read('/market?market=' + encodeURIComponent(address)),
   tokens: (market) => call('/wallet/tokens?market=' + encodeURIComponent(market)),
+  perpAccount: () => call('/perp'),
+  perpQuote: (input) => call('/perp/quote', input),
+  perpOpen: (input) => call('/perp/open', input),
+  perpClose: (input) => call('/perp/close', input),
+  perpSweep: (input) => call('/perp/sweep', input),
   swap: async (market, direction, amount, minOutput) =>
     sendPrepared(
       await call('/wallet/swap', {

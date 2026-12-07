@@ -1,7 +1,7 @@
 import { isValidDay } from '@pulse/index-core/dates.ts';
 import { loadSignerIfPresent } from '../adapters/attestation.ts';
 import { refreshDiscovery as refreshDiscoveryRecord } from '../app/discovery.ts';
-import { publishTrendEpoch } from '../app/trend-epoch.ts';
+import { indexCommitmentFor, publishTrendEpoch } from '../app/trend-epoch.ts';
 import { ENTITY_BASKET } from '../config/entities.ts';
 import { KEY_PATH, SNAPSHOTS_DIR } from './paths.ts';
 
@@ -35,6 +35,15 @@ export async function discover(day: string): Promise<void> {
       console.log(`trend epoch not signed: no key at ${KEY_PATH}`);
       return;
     }
+    // The anchored epoch is the only receipt an index day gets onchain, so a
+    // day whose snapshot cannot be verified is not signed at all. Signing it
+    // without the commitment would leave a gap that cannot be repaired: a day
+    // is signed once.
+    const index = await indexCommitmentFor(SNAPSHOTS_DIR, day);
+    if (index === null) {
+      console.log(`trend epoch not signed: no verifiable index snapshot for ${day}`);
+      return;
+    }
     // The index epoch is already published at this point. A signing problem here
     // must not fail the whole build, or the job would retry a day it cannot
     // publish again and leave the trend epoch missing anyway.
@@ -43,6 +52,7 @@ export async function discover(day: string): Promise<void> {
         record,
         snapshotsDir: SNAPSHOTS_DIR,
         signer,
+        index,
         now: new Date(),
       });
       console.log(`signed trend epoch by ${signed.attestation.publicKey}`);

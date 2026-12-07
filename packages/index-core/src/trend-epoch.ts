@@ -30,6 +30,24 @@ export interface TrendSource {
   readonly payloadSha256: string;
 }
 
+/**
+ * The published index day this epoch commits to.
+ *
+ * The registry keeps one anchored document per day and what it anchors is this
+ * epoch, so a commitment here puts the index snapshot's payload hash inside the
+ * signed, anchored document. That covers the index level a market settles on
+ * with the same onchain receipt, without a second account per day or a program
+ * upgrade.
+ */
+export interface IndexCommitment {
+  /** Day of the index snapshot being committed to. */
+  readonly epochDay: string;
+  /** Payload hash from the snapshot's own attestation. */
+  readonly payloadSha256: string;
+  /** The key that signed that snapshot. */
+  readonly signer: string;
+}
+
 export interface TrendEntry {
   readonly article: string;
   readonly topic: string;
@@ -55,6 +73,12 @@ export interface TrendEpoch {
   readonly definitionSha256: string;
   readonly settings: DiscoverySettings;
   readonly entries: readonly TrendEntry[];
+  /**
+   * The index day this epoch commits to. Added 2026-12-07, additive: epochs
+   * signed before it carry no field and still verify, they just do not cover an
+   * index snapshot.
+   */
+  readonly index?: IndexCommitment;
   /**
    * Payload hash of the most recent earlier epoch, or `genesis` for the first
    * chained day. Added 2026-11-19, additive: epochs signed before chaining
@@ -106,6 +130,14 @@ export function verifySignedTrendEpoch(signed: SignedTrendEpoch): boolean {
   }
   if (trendDefinitionDigest(epoch.method, epoch.settings) !== epoch.definitionSha256) {
     return false;
+  }
+  // The signature already covers the commitment, so this only rejects a
+  // commitment that is malformed rather than one that is wrong.
+  const commitment = epoch.index;
+  if (commitment !== undefined) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(commitment.epochDay)) return false;
+    if (!/^[0-9a-f]{64}$/.test(commitment.payloadSha256)) return false;
+    if (commitment.signer === '') return false;
   }
   return verifyAttestation(trendSigningPayload(epoch), signed.attestation);
 }

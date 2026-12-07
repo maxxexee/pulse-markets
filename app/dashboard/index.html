@@ -213,6 +213,20 @@ a{color:inherit;text-decoration:none}
 .quick button:disabled{opacity:.3;cursor:not-allowed}
 .sum{padding:16px 24px;display:grid;gap:10px;border-bottom:1px solid var(--ln)}
 .sum div{display:flex;justify-content:space-between;font-size:13px}.sum dd{font-family:'DM Mono';color:#ccc}
+/* perp ticket: the same sheet as ride/fade, priced by the signed tape */
+#tx-perp{border-bottom:1px solid var(--ln)}
+.perp-strip{display:grid;grid-template-columns:1fr auto;gap:12px;padding:14px 24px;border-bottom:1px solid var(--ln);background:linear-gradient(180deg,rgba(70,161,122,.05),transparent)}
+.perp-strip .mono{font-size:11px;margin-top:3px;color:#ccc}
+.perp-ver{text-align:right}.perp-ver .mono{color:var(--tx)}
+.perp-lev{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 24px;border-bottom:1px solid var(--ln)}
+.lev-btns{display:flex;gap:6px}
+.lev-btns button{width:42px;height:30px;border-radius:7px;border:1px solid #2c2c2c;background:var(--s2);font:11px 'DM Mono';color:#bbb;transition:all .15s}
+.lev-btns button:hover{border-color:#666;color:#fff}
+.lev-btns button.on{border-color:var(--upb);background:var(--upd);color:var(--up)}
+.perp-note{font-size:11px;line-height:1.6;padding:0 24px 14px;color:var(--mu)}
+#tx-perp .sum{border-bottom:0}
+@keyframes tapeflash{0%{text-shadow:0 0 12px currentColor}100%{text-shadow:none}}
+.prow-v.flash{animation:tapeflash .9s var(--ease)}
 .ok{display:grid;justify-items:center;gap:8px;padding:40px 24px 28px;text-align:center}
 .ok-i{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;margin-bottom:8px;background:rgba(255,255,255,.07);border:1px solid #2c2c2c;animation:pop .5s var(--ease)}
 @keyframes pop{from{transform:scale(.6);opacity:0}}
@@ -355,6 +369,13 @@ a{color:inherit;text-decoration:none}
     <p class="mu" id="tx-guard" role="status" aria-live="polite" style="padding:0 24px 12px;color:var(--dn)" hidden></p>
     <p class="mu" id="tx-note" style="padding:0 24px 12px" hidden></p>
     <dl class="sum" id="tx-sum" hidden><div><dt class="mu">You buy</dt><dd id="tx-p">—</dd></div><div><dt class="mu">If your side wins</dt><dd id="tx-e">—</dd></div></dl>
+    <div id="tx-perp" hidden>
+      <div class="perp-strip"><div><div class="lbl">Live tape</div><div class="mono" id="tx-tape">—</div></div><div class="perp-ver"><div class="lbl">Verified daily index</div><div class="mono" id="tx-verified">—</div></div></div>
+      <div class="perp-lev"><span class="lbl">Leverage</span><div class="lev-btns" id="tx-lev" role="group" aria-label="Leverage"><button type="button" data-lev="1">1×</button><button type="button" data-lev="2">2×</button><button type="button" data-lev="3">3×</button><button type="button" data-lev="5">5×</button></div></div>
+      <dl class="sum" id="tx-pq" hidden><div><dt class="mu">Entry</dt><dd id="tx-p-entry">—</dd></div><div><dt class="mu">Liquidation</dt><dd id="tx-p-liq">—</dd></div><div><dt class="mu">Fee</dt><dd id="tx-p-fee">—</dd></div><div><dt class="mu">Mark after fill</dt><dd id="tx-p-mark">—</dd></div></dl>
+      <p class="mu" id="tx-perr" role="status" aria-live="polite" style="padding:0 24px 12px;color:var(--dn)" hidden></p>
+      <p class="mu perp-note" id="tx-pnote">Demo margin, separate from your devnet wallet. 5× max, $2,500 depth, 5% maintenance. The tape is signed; the daily index badge is the verified product.</p>
+    </div>
     <div class="pad"><button class="btn f" id="tx-ok" disabled></button></div>
   </div>
   <div class="ok" id="tx-s" hidden><div class="ok-i"><svg class="i" style="width:30px;height:30px"><use href="#i-ok"/></svg></div><div class="bb" id="tx-st" style="font-size:32px">POSITION OPEN</div><div class="mu" id="tx-ss"></div><div class="mono" id="tx-sa" style="width:100%"></div><pre class="mono" id="tx-terms" hidden style="width:100%;max-height:180px;overflow:auto;text-align:left;font-size:11px;line-height:1.5;white-space:pre-wrap;padding:12px;border:1px solid var(--ln);border-radius:10px;margin-top:12px"></pre><div class="agent-line" id="tx-agent" hidden></div><p class="mu" id="tx-wait" style="max-width:34ch" hidden></p><button class="btn p f" id="tx-launch" style="margin-top:12px" hidden>TRY AGAIN</button><button class="btn o f" data-close style="margin-top:8px">DONE</button></div>
@@ -417,8 +438,72 @@ const M=((SIG&&SIG.entities)||[]).slice().sort((a,b)=>b.score-a.score).map((e,i)
  return {k:e.entityId,n,t:n,g:['PULSE 7',w.toFixed(1)+'% of index'],v:Math.round(e.value/1000),r:Math.round(e.score),
   s:null,se:null,sd:null,rk:i+1,ts:Math.round(e.score),c:0,i:IMGS[e.entityId]||DIMGS[e.entityId]||'',
   d:`${e.value.toLocaleString('en-US')} Wikipedia pageviews on ${e.day}, ${e.level.toFixed(2)}× the ${e.baselineDays}-day median of ${Math.round(e.baseline).toLocaleString('en-US')}. Level score ${e.score.toFixed(2)}; this name carries ${w.toFixed(1)}% of the index.`,
-  value:e.value,baseline:e.baseline,baselineDays:e.baselineDays,level:e.level,weight:w,day:e.day}});
+  value:e.value,baseline:e.baseline,baselineDays:e.baselineDays,level:e.level,weight:w,day:e.day,perp:true}});
 const MK=Object.fromEntries(M.map(m=>(m.v0=m.v,[m.k,m])));
+// ── attention tape + perp
+// The tape is the fast, experimental index; the daily index above stays the
+// verified product. TAPE holds the last signed tick the server published.
+const TAPE=new Map();
+let TAPE_FLASH=false,PERP=null,PERP_ERR='';
+const tapeOf=k=>TAPE.get(k)||null;
+const perpDepth=()=>PERP&&PERP.config?PERP.config.depth:2500;
+const perpMark=(index,skew,depth)=>index*(1+Math.max(-.5,Math.min(.5,(Number(skew)||0)/depth)));
+const perpMax=()=>Math.max(0,Math.min(PERP&&PERP.config?PERP.config.maxCollateral:250,PERP?PERP.balance:0));
+function perpState(p){
+ const entry=tapeOf(p.entityId),depth=perpDepth();
+ if(!entry)return {entry:null,index:null,mark:null,pnl:null,funding:0,equity:null,rate:0,hours:0};
+ const index=entry.tick.indexPrice,mark=perpMark(index,p.skew,depth),
+  hours=Math.max(0,(Date.now()-Date.parse(p.openedAt))/36e5),
+  cap=PERP&&PERP.config?PERP.config.fundingCapPerHour:.005,
+  rate=Math.max(-cap,Math.min(cap,((mark-index)/index)*24)),
+  // The ledger charges the change in the market's funding index since entry,
+  // so this is the same number the server will settle against.
+  funding=Number(p.fundingPaid||0)+p.size*mark*((Number(p.fundingIndex)||0)-(Number(p.fundingIndexEntry)||0)),
+  pnl=p.size*(mark-p.entryPrice);
+ return {entry,index,mark,pnl,funding,equity:p.collateral+pnl-funding,rate,hours}
+}
+// The sweep is the server's call, not the ticket's: the browser only relays the
+// signed ticks it already holds, and the ledger decides what is underwater. A
+// refusal is silent because the reader cannot act on it and the next poll tries
+// again.
+let SWEEPING=false;
+async function sweepPerp(){
+ if(SWEEPING||!window.PulseWallet||!PERP||!PERP.positions||!PERP.positions.length)return;
+ const ticks=new Map();
+ for(const p of PERP.positions){const e=tapeOf(p.entityId);if(e&&!e.stale)ticks.set(p.entityId,{entity:p.entityId,tape:e})}
+ if(!ticks.size)return;
+ SWEEPING=true;
+ try{const r=await PW().perpSweep({ticks:[...ticks.values()]});
+  const n=r&&r.liquidated?r.liquidated.length:0;
+  if(n){toast(`${n} position${n===1?' was':'s were'} liquidated`);await loadPerp();renderPositions();if(POSP!==null)renderPerpPos()}
+ }catch(e){/* a refused sweep changes nothing; the next tick retries */}
+ finally{SWEEPING=false}
+}
+function tapeLine(entry){
+ if(!entry)return 'No signed tape tick for this name yet';
+ const t=entry.tick,src=(t.sources||[]).map(s=>`${s.source} ${s.effectiveCount}`).join(' · ');
+ return `${String(t.status).toUpperCase()} · score ${t.score.toFixed(1)} · $${t.indexPrice.toFixed(2)}${src?' · '+src:''} · ${entry.ageSec}s old${entry.stale?' · STALE':''}`
+}
+function paintTape(){
+ $$('[data-tape]').forEach(e=>{const entry=tapeOf(e.dataset.tape);
+  e.textContent=entry?`tape ${entry.tick.score.toFixed(1)} · ${entry.tick.status}${entry.stale?' · stale':''}`:'tape —';
+  e.classList.toggle('dn',!!entry&&entry.stale)});
+ $$('[data-verified]').forEach(e=>{e.textContent=IX&&IX.index?`verified ${IX.epochDay} · ${IX.index.score.toFixed(2)}`:'daily index unavailable'})}
+async function loadTape(){
+ try{const r=await fetch(window.PULSE_TAPE_URL||'/api/tape/latest',{cache:'no-store'});
+  if(!r.ok)throw new Error('tape unavailable');
+  const body=await r.json(),next=new Map();let changed=false;
+  for(const entry of body.ticks||[]){if(!entry||!entry.tick)continue;
+   next.set(entry.tick.entityId,entry);const old=TAPE.get(entry.tick.entityId);
+   if(!old||old.tick.at!==entry.tick.at)changed=true}
+  TAPE.clear();for(const [k,v] of next)TAPE.set(k,v);
+  if(changed){TAPE_FLASH=true;setTimeout(()=>{TAPE_FLASH=false},900)}
+  paintTape();renderPositions();
+  void sweepPerp();
+  if(T.mode==='perp')txPerpPaint();
+  if(POSP!==null)renderPerpPos()
+ }catch(e){/* the ticket and rows say the tape is missing; no toast every five seconds */}
+}
 function applyTrendStatus(payload){
  const byId=new Map((payload.trends||[]).map(t=>[t.id,t]));
  M.forEach(m=>{const t=byId.get(m.k);if(!t)return;
@@ -617,9 +702,20 @@ const histRow=p=>{const r=pnlOf(p),s=p.state,ph=phaseOfDoc(p),claim=claimableOf(
 function renderActivity(rows){const el=$('#act-list');if(!el)return;
  el.innerHTML=rows.length?rows.map(histRow).join(''):'<div class="empty">No activity yet. Stakes you open show up here.</div>';
  const n=$('#act-count');if(n)n.textContent=rows.length?rows.length+(rows.length===1?' entry':' entries'):'empty'}
-function renderPositions(){const all=positions(),closed=all.filter(p=>['settled','voided'].includes(phaseOfDoc(p))&&!claimableOf(p)&&!redeemableOf(p)),open=all.filter(p=>!closed.includes(p));
- $('#plist').innerHTML=open.length?open.map(posRow).join(''):'<div class="empty">No open positions. Ride or fade a pulse to open one.</div>';
- $('#pcount').textContent=open.length?open.length+' open':'none open';
+const perpLiq=p=>{const m=(PERP&&PERP.config?PERP.config.maintenanceBps:500)/10000,size=p.size,
+ num=p.collateral-size*p.entryPrice,den=size>0?size*(m-1):-size*(1+m),price=num/den;
+ return Number.isFinite(price)&&price>0?price:null};
+const perpRow=p=>{const s=perpState(p),m=MK[p.entityId]||{n:String(p.entityId).toUpperCase(),i:''},long=p.side==='long',side=long?'LONG':'SHORT',liq=perpLiq(p),
+ flash=TAPE_FLASH?' flash':'';
+ return `<button class="prow perp" data-perp="${p.id}" aria-label="${esc(m.n)}, ${side} perp">
+  <div class="ph prow-th ${m.i?'':'n'}" style="--img:${m.i?'url(images/'+m.i+')':'none'}"><b style="font-size:13px">${esc(ini(m))}</b></div>
+  <div class="prow-inf"><div class="prow-nm">${esc(m.n)} <span class="pill ${long?'ride':'fade'}">${side} ${Number(p.leverage).toFixed(0)}×</span></div><div class="prow-tg">${usd(p.collateral)} margin · entry $${p.entryPrice.toFixed(2)} · liq ${liq===null?'—':'$'+liq.toFixed(2)}</div></div>
+  <div class="prow-rt"><div class="prow-v ${s.pnl===null?'':s.pnl>=0?'up':'dn'}${flash}">${s.pnl===null?'—':signedMoney(s.pnl)}</div><div class="prow-t">${s.mark===null?'no tape':'mark $'+s.mark.toFixed(2)} · ${s.entry?`${s.rate>=0?'+':''}${(s.rate*100).toFixed(2)}%/h`:'—'}</div></div>
+ </button>`};
+function renderPositions(){const all=positions(),closed=all.filter(p=>['settled','voided'].includes(phaseOfDoc(p))&&!claimableOf(p)&&!redeemableOf(p)),open=all.filter(p=>!closed.includes(p)),
+ perp=PERP&&PERP.positions?PERP.positions:[],rows=[...perp.map(perpRow),...open.map(posRow)];
+ $('#plist').innerHTML=rows.length?rows.join(''):'<div class="empty">No open positions. Ride or fade a pulse to open one.</div>';
+ $('#pcount').textContent=rows.length?`${rows.length} open${perp.length?` · ${perp.length} perp`:''}`:'none open';
  void loadHoldings();
  renderActivity([...closed,...open]);
  const vl=$('#vlist');if(!vl)return;
@@ -759,7 +855,7 @@ function renderFeed(){const m=M[0];
   ${hits.length?`<div class="rail">${hits.map(x=>card(x,`${vk(x.value)} views · ${x.sd||'7d n/a'}`)).join('')}</div>`:n?'':'<div class="add"><div class="mu">Nothing matches that. Try a person, topic or category.</div></div>'}</div>`;return}
  $('#feed').innerHTML=`<div ${ph(m,'hero')}>${m.i?'':`<b style="font-size:160px">${ini(m)}</b>`}<div class="hc"><div class="eyebrow"><i class="live"></i>Top of the PULSE 7 · <span data-v="${m.k}">${vk(m.value)}</span> views · ${esc(m.day)}</div><h2 class="ht bb">${m.t}</h2>
   <div class="tags"><span class="tag ${m.s==='fading'?'cool':'surge'}">${esc(m.se||'7d n/a')}${m.sd?` · ${esc(m.sd)}`:''}</span>${m.g.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
-  <div class="acts"><button class="btn ride" data-tx="ride" data-k="${m.k}">${ic('up')}RIDE</button><button class="btn fade" data-tx="fade" data-k="${m.k}">${ic('dn')}FADE</button><div class="pool"><span class="up">score ${m.ts}</span>·<span class="mu">${m.weight.toFixed(1)}% of index</span></div></div></div></div>
+  <div class="acts"><button class="btn ride" data-tx="ride" data-k="${m.k}">${ic('up')}RIDE</button><button class="btn fade" data-tx="fade" data-k="${m.k}">${ic('dn')}FADE</button><div class="pool"><span class="up">daily ${m.ts}</span>·<span class="mu" data-tape="${m.k}">tape —</span>·<span class="mu" data-verified>verified —</span></div></div></div></div>
  <div class="wrap" style="padding-top:0">
  <div class="sec"><h2 class="lbl">The PULSE 7</h2><span class="mu mono">${IX?'latest epoch '+IX.epochDay+' · 7 fixed names':'offline'}</span></div><div class="rail">${M.filter(x=>x.k!==m.k).map(x=>card(x,`${vk(x.value)} views · ${x.sd||'7d n/a'}`)).join('')}</div>
  <div class="sec"><h2 class="lbl">Latest discovery board</h2><span class="mu mono">${TODAY.day||'offline'}${GT.length?' · '+GT.length+' topics':' · signed snapshot'}</span></div>${GT.length?`<div class="rail">${GT.map(gCard).join('')}</div>`:'<div class="add"><div class="mu">No discovery snapshot loaded.</div></div>'}
@@ -802,6 +898,8 @@ function renderDetail(k){const m=MK[k],sc=m.level>=2?'up':m.level<1.1?'dn':'mu',
  <div class="dr c"><div><div class="ch" style="margin:0"><span class="lbl">Index weight</span><span class="mono mu">cap 25%</span></div><div class="track"><i style="width:${Math.min(100,m.weight*4)}%"></i></div><div class="split"><span class="up">${m.weight.toFixed(1)}% of index</span><span class="mu">${Math.round(m.baseline).toLocaleString('en-US')} median</span></div></div>
   <div class="hun"><div class="ava">${esc((SIG?SIG.label:'—')[0])}</div><div><div class="mono" style="font-size:13px">${esc(SIG?SIG.label:'signal')}</div><div class="mu">${esc(SIG?SIG.unit:'')} · ${m.baselineDays}-day median baseline</div></div><div class="mono up">${m.level.toFixed(2)}×</div></div>
   ${socStrip(k)}
+  <div class="ch" style="margin:14px 0 0"><span class="lbl">Live attention tape</span><span class="mono mu" data-tape="${k}">tape —</span></div>
+  <div class="note" style="margin:4px 0 0">RIDE and FADE open the perp priced by this signed tape. The daily index badge is the verified product: <span data-verified>—</span>.</div>
   <div class="pair"><button class="btn ride" data-tx="ride" data-k="${k}">${ic('up')}RIDE</button><button class="btn fade" data-tx="fade" data-k="${k}">${ic('dn')}FADE</button></div>
   <div class="timer"><div class="lbl">Closes in</div><div class="bb" data-end="${m.end}">${clock(m.end)}</div></div></div></div>`;
  const cv=$('#detail #dc');cv._p=eh.length>1?eh.map(x=>x.value):[m.value];ro.observe(cv);requestAnimationFrame(()=>chart(cv,cv._p))}
@@ -849,6 +947,8 @@ function route(){const[a,b]=location.hash.slice(2).split('/');let s='dash',i=0;
  if(s!=='detail'&&s!=='market'&&s!=='trend')parent=i;
  $$('.scr').forEach(e=>e.classList.toggle('on',e.id===s));$('#'+s).scrollTop=0;
  if(s==='feed')drawSparks();
+ // A detail page created after the last poll still gets the tape reading.
+ paintTape();
  [$('#nav'),$('#bnav')].forEach(n=>{n.style.setProperty('--i',i);$$('a',n).forEach(l=>l.classList.toggle('on',+l.dataset.i===i))});
 }
 addEventListener('hashchange',route);
@@ -857,9 +957,9 @@ addEventListener('hashchange',route);
 let opener;const topM=()=>$$('.ov.open').pop();
 function openM(id){const o=$('#'+id);opener=document.activeElement;o.classList.add('open');setTimeout(()=>($('input:not([type=hidden])',o)||$('.x',o)).focus({preventScroll:true}),150);paint();if(id==='cr'){CR.sub.textContent='one article, one day';crShow()}}
 function closeM(o){if(!o)return;o.classList.remove('open');opener&&opener.focus&&opener.focus()}
-document.addEventListener('click',e=>{const t=e.target.closest('[data-open],[data-tx],[data-close],[data-pos]');
+document.addEventListener('click',e=>{const t=e.target.closest('[data-open],[data-tx],[data-close],[data-pos],[data-perp]');
  if(e.target.classList.contains('ov'))return closeM(e.target);if(!t)return;
- if(t.dataset.pos!==undefined)openPos(t.dataset.pos);
+ if(t.dataset.perp!==undefined)openPerp(+t.dataset.perp);else if(t.dataset.pos!==undefined)openPos(t.dataset.pos);
  else if(t.dataset.open)openM(t.dataset.open);else if(t.dataset.close!==undefined)closeM(t.closest('.ov'));else tx(t.dataset.tx,t.dataset.k);
  // Settings sends Add funds and Withdraw to the wallet sheet's own tabs.
  if(t.dataset.open==='wl'&&t.dataset.tab)wTab(+t.dataset.tab)});
@@ -1031,12 +1131,12 @@ async function syncWallet(){
   $$('[data-wupd]').forEach(e=>e.textContent='updated '+new Date().toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit'}));
   recordBal(w.collateral);drawBal();
   // The wallet address is what identifies this account's vaults.
-  renderPositions();
+  renderPositions();void loadPerp();
   // A pulse whose stake window has closed since this page was last open still
   // needs opening, and that cannot wait for the tab that placed the stake.
   void openPending();
  }catch(e){
-  CASH=null;SELF=false;LEGACY=0;
+  CASH=null;SELF=false;LEGACY=0;PERP=null;PERP_ERR='';
   const faucet=$('#w-faucet');if(faucet)faucet.hidden=true;
   const legacyBtn=$('#w-legacy'),legacyNote=$('#w-legacy-note');
   if(legacyBtn)legacyBtn.hidden=true;
@@ -1092,42 +1192,95 @@ const subjectReport=()=>{const entity=T.entity,topic=MK[entity].n,day=T.day,bar=
  signer=window.PULSE_SIGNER||'<publisher key>',hash=IX.definitionSha256||'<definition sha256>',
  slug=`${entity}-above-${bar}-${day}`,at=new Date().toISOString();
  return `markets/vaults.json entry:\n{"vault":"${T.vault}","topic":"${topic}","kind":"attention","entityId":"${entity}","epochDay":"${day}","threshold":${bar},"comparison":"above"}\n\nnode src/cli.ts create --entity ${entity} --threshold ${bar} --comparison above --day ${day} --definition ${IX.definitionId} --definition-sha256 ${hash} --signer ${signer} --created-at ${at} > markets/${slug}.json\n\nnode src/cli.ts vault-resolve --vault ${T.vault} --spec markets/${slug}.json --snapshot ../index-service/snapshots/${day}.json`};
-const T={side:'ride',k:'',mode:'none',vault:null,view:null,market:null,entity:null,day:null,threshold:0},ta=$('#tx-a');
+const T={side:'ride',k:'',mode:'none',vault:null,view:null,market:null,entity:null,day:null,threshold:0,leverage:2,quote:null,quoteSeq:0},ta=$('#tx-a');
 // The label follows the mode, and the mode is only settled after the market
 // read. A vault that already trades is a token buy, not a stake, so the button
 // waits for that answer instead of sending money down the wrong instruction.
 function stakeLabel(){const ok=$('#tx-ok'),constituent=MK[T.k]&&MK[T.k].weight>0;
  ok.textContent=T.mode==='none'?(constituent?'PULSE 7 NAME':'NOT A PULSE'):(T.mode==='subject'||T.mode==='open'?'CREATE AND BUY':'BUY');
  ok.className='btn f '+(T.side==='ride'?'ride':'fade');tAmt()}
-function tx(side,k){Object.assign(T,{side,k,market:null});const r=side==='ride',view=G.find(x=>'g--'+x.k===k),vault=view?vaultFor(view):null,
+function tx(side,k){const view=G.find(x=>'g--'+x.k===k),perp=!view&&MK[k]&&MK[k].perp===true,r=side==='ride';
+ Object.assign(T,{side,k,market:null,leverage:2,quote:null,quoteSeq:0});
+ if(perp){
+  T.view=null;T.vault=null;T.mode='perp';T.entity=k;T.day=null;T.threshold=0;
+  $('#tx-t').textContent=r?'RIDE':'FADE';$('#tx-t').className='bb '+(r?'up':'dn');
+  $('#tx-m').textContent=`${MK[k].n} · attention perp · signed tape`;
+  $('#tx-f').hidden=false;$('#tx-s').hidden=true;$('#tx-terms').hidden=true;$('#tx-agent').hidden=true;$('#tx-launch').hidden=true;
+  $('#tx-perp').hidden=false;$('#tx-sum').hidden=true;$('#tx-pq').hidden=true;$('#tx-perr').hidden=true;$('#tx-perr').textContent='';
+  $('#tx-note').hidden=true;$('#tx-guard').hidden=true;
+  $('#tx-ok').textContent=r?'OPEN LONG':'OPEN SHORT';$('#tx-ok').className='btn f '+(r?'ride':'fade');$('#tx-ok').disabled=true;
+  $$('#tx-lev button').forEach(b=>b.classList.toggle('on',+b.dataset.lev===T.leverage));
+  ta.value='25';ta.style.width='2ch';$('#tx-d').className=r?'ride':'fade';
+  txPerpPaint();tAmt();openM('tx');return
+ }
+ const vault=view?vaultFor(view):null,
  subject=!view&&MK[k]&&MK[k].weight>0,day=subject?subjectDay():null,existing=subject?subjectVault(k,day):null;
  T.view=view||null;T.vault=vault?vault.vault:(existing?existing.vault:null);
  T.mode=subject?(existing?'stake':'subject'):(vault?'stake':(view&&view.a?'open':'none'));
  T.entity=subject?k:null;T.day=day;T.threshold=subject?subjectBar(MK[k]):0;
  $('#tx-t').textContent=r?'RIDE':'FADE';$('#tx-t').className='bb '+(r?'up':'dn');$('#tx-m').textContent=subject?`${MK[k].n} above ${T.threshold} · settles ${day}`:MK[k].t;
- $('#tx-f').hidden=false;$('#tx-s').hidden=true;$('#tx-terms').hidden=true;$('#tx-agent').hidden=true;ta.value='';stakeLabel();openM('tx');
+ $('#tx-f').hidden=false;$('#tx-s').hidden=true;$('#tx-terms').hidden=true;$('#tx-agent').hidden=true;
+ $('#tx-perp').hidden=true;$('#tx-pq').hidden=true;
+ ta.value='';stakeLabel();openM('tx');
  if(T.vault){const ok=$('#tx-ok');ok.disabled=true;ok.textContent='CHECKING MARKET…';void detectMarket(T.vault)}}
-function tAmt(){ta.value=ta.value.replace(/[^\d.]/g,'');const a=parseFloat(ta.value)||0;
+let quoteTimer=null;
+function schedulePerpQuote(){clearTimeout(quoteTimer);quoteTimer=setTimeout(()=>void requestPerpQuote(),250)}
+async function requestPerpQuote(){
+ if(T.mode!=='perp')return;
+ const entry=tapeOf(T.k),a=parseFloat(ta.value)||0;
+ if(!window.PulseWallet||WALLET===null||!entry||entry.stale||!(a>0)){txPerpPaint();return}
+ const seq=++T.quoteSeq;
+ try{const r=await PW().perpQuote({entity:T.k,side:T.side==='ride'?'long':'short',collateral:a,leverage:T.leverage,tape:entry});
+  if(seq!==T.quoteSeq||T.mode!=='perp')return;
+  T.quote=r.quote;txPerpPaint()
+ }catch(e){if(seq!==T.quoteSeq||T.mode!=='perp')return;
+  T.quote=null;const err=$('#tx-perr');if(err){err.hidden=false;err.textContent=e.message||'The quote was refused.'};const pq=$('#tx-pq');if(pq)pq.hidden=true}}
+function txPerpPaint(){
+ if(T.mode!=='perp')return;
+ const entry=tapeOf(T.k),q=T.quote;
+ const t=$('#tx-tape'),v=$('#tx-verified'),pn=$('#tx-pnote');
+ if(t)t.textContent=tapeLine(entry);
+ if(v)v.textContent=IX&&IX.index?`verified ${IX.epochDay} · ${IX.index.score.toFixed(2)}`:'daily index unavailable';
+ if(pn)pn.textContent=`Demo margin ${PERP?usd(PERP.balance):'—'} available, separate from your devnet wallet. ${PERP?PERP.config.maxLeverage:5}× max, $2,500 depth, 5% maintenance. The tape is signed; the daily index badge is the verified product.`;
+ $$('#tx-lev button').forEach(b=>b.classList.toggle('on',+b.dataset.lev===T.leverage));
+ const err=$('#tx-perr'),pq=$('#tx-pq');
+ if(!entry){if(err){err.hidden=false;err.textContent='No signed tape tick for this name yet. The perp cannot price without it.'}if(pq)pq.hidden=true;return}
+ if(entry.stale){if(err){err.hidden=false;err.textContent=`The tape is ${entry.ageSec}s old, outside the 180s window. Waiting for a fresh signed reading.`}if(pq)pq.hidden=true;return}
+ if(!q){if(err){err.hidden=false;err.textContent=WALLET===null?'Sign in to price and open the perp.':'Pricing against the signed tick…'}if(pq)pq.hidden=true;return}
+ if(err)err.hidden=true;
+ if(pq)pq.hidden=false;
+ const set=(id,text)=>{const e=$(id);if(e)e.textContent=text};
+ set('#tx-p-entry',`$${q.fillPrice.toFixed(2)} · ${usd(q.notional)} notional`);
+ set('#tx-p-liq',`$${q.liquidationPrice.toFixed(2)}`);
+ set('#tx-p-fee',usd(q.fee));
+ set('#tx-p-mark',`$${q.markAfter.toFixed(2)} · ${(q.fundingRatePerHour*100).toFixed(3)}%/h funding`)
+}
+function tAmt(){ta.value=ta.value.replace(/[^\d.]/g,'');const a=parseFloat(ta.value)||0,perp=T.mode==='perp';
  ta.style.width=Math.max(1,ta.value.length)+'ch';$('#tx-d').className=a?T.side:'';
  // The server refuses a buy the wallet cannot cover, so the sheet refuses it
  // first and names the balance instead of sending a request that fails.
- const short=CASH!==null&&a>CASH+1e-9;
- $('#tx-ok').disabled=!(a>0)||short;
+ const cap=perp?perpMax():(CASH===null?null:CASH),short=cap!==null&&a>cap+1e-9;
+ $('#tx-ok').disabled=!(a>0)||short||(perp&&!tapeOf(T.k));
  const g=$('#tx-guard');
- if(g){g.hidden=!short;g.textContent=short?`This wallet holds ${usd(CASH)} in USDC. Lower the amount, or send USDC to the wallet.`:''}
+ if(g){g.hidden=!short;g.textContent=short?(perp?`The perp margin holds ${usd(perpMax())}. Lower the collateral or close a position.`:`This wallet holds ${usd(CASH)} in USDC. Lower the amount, or send USDC to the wallet.`):''}
  const note=$('#tx-note');
- if(note){const staking=T.mode!=='market'&&T.mode!=='none';
-  note.hidden=!staking;note.textContent=staking?(T.mode==='subject'?`Opens a market on ${MK[T.k].n} above ${T.threshold} for ${T.day}. It settles from that day's signed index snapshot.`:'A pulse that has not opened trading yet takes a stake, and that stake is held until it settles. Trading opens when the stake window closes.'):''}
- $('#tx-p').textContent=a?`${usd(a)} · ${T.side.toUpperCase()}`:'—';
- $('#tx-e').textContent=a?(T.mode==='market'?'sell anytime at the market price':'your share of the pot if your side wins'):'—';
- // No amount, no summary: two em dashes are noise on a form that has not been
- // filled in yet.
- $('#tx-sum').hidden=!(a>0);
- $$('#quick button').forEach(b=>{const q=b.dataset.q;b.disabled=q!=='max'&&CASH!==null&&+q>CASH+1e-9;
+ if(note){if(perp){note.hidden=false;note.textContent=`${T.leverage}× on ${MK[T.k].n}. Demo margin is separate from your devnet wallet.`}
+  else{const staking=T.mode!=='market'&&T.mode!=='none';
+   note.hidden=!staking;note.textContent=staking?(T.mode==='subject'?`Opens a market on ${MK[T.k].n} above ${T.threshold} for ${T.day}. It settles from that day's signed index snapshot.`:'A pulse that has not opened trading yet takes a stake, and that stake is held until it settles. Trading opens when the stake window closes.'):''}}
+ if(perp){$('#tx-sum').hidden=true;T.quote=null;schedulePerpQuote()}
+ else{$('#tx-p').textContent=a?`${usd(a)} · ${T.side.toUpperCase()}`:'—';
+  $('#tx-e').textContent=a?(T.mode==='market'?'sell anytime at the market price':'your share of the pot if your side wins'):'—';
+  // No amount, no summary: two em dashes are noise on a form that has not been
+  // filled in yet.
+  $('#tx-sum').hidden=!(a>0)}
+ $$('#quick button').forEach(b=>{const q=b.dataset.q;b.disabled=q!=='max'&&cap!==null&&+q>cap+1e-9;
   b.classList.toggle('on',a>0&&q!=='max'&&+q===a)})}
 ta.oninput=tAmt;
+$('#tx-lev').onclick=e=>{const b=e.target.closest('button');if(!b||T.mode!=='perp')return;
+ T.leverage=+b.dataset.lev;T.quote=null;txPerpPaint();schedulePerpQuote()};
 $('#quick').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;
- ta.value=b.dataset.q==='max'?(CASH===null?'100':(Math.floor(CASH*100)/100).toFixed(2)):b.dataset.q;tAmt()};
+ const cap=T.mode==='perp'?perpMax():CASH;
+ ta.value=b.dataset.q==='max'?(cap===null?'100':(Math.floor(cap*100)/100).toFixed(2)):b.dataset.q;tAmt()};
 // RIDE and FADE cannot move money here, so they lead somewhere instead of
 // reporting that nothing happened: an open pulse sends the reader to its row,
 // and a topic without one opens the create form for that exact article and day.
@@ -1299,9 +1452,56 @@ function txDoneMarket(signature,side,amount,sold){
 
 // ── position sheet: buying happens on the pulse, and the position it leaves
 // behind is where it gets sold. Nothing else has to be opened to exit.
-let POSV='';
-function openPos(vault){if(!vault)return;POSV=vault;openM('pos');renderPos()}
+let POSV='',POSP=null;
+function openPos(vault){if(!vault)return;POSP=null;POSV=vault;openM('pos');renderPos()}
+function openPerp(id){POSP=id;POSV='';openM('pos');renderPerpPos()}
+async function loadPerp(){
+ if(!window.PulseWallet||WALLET===null){PERP=null;PERP_ERR='';renderPositions();return}
+ const had=PERP!==null;
+ try{PERP=await PW().perpAccount();PERP_ERR=''}
+ catch(e){PERP_ERR=e.message||'the perp account could not be read'}
+ renderPositions();if(POSP!==null)renderPerpPos();
+ // The account is the only side that knows what is open, so it triggers the
+ // sweep; the tape poll can arrive before the account does on a cold load.
+ void sweepPerp();
+ // A ticket opened before the account arrived still needs its margin and a
+ // first quote. Later polls must not clear a quote the reader is looking at.
+ if(!had&&T.mode==='perp'&&!$('#tx-f').hidden){txPerpPaint();tAmt()}
+}
+function renderPerpPos(){
+ const p=PERP&&PERP.positions?PERP.positions.find(x=>x.id===POSP):null;
+ if(!p){$('#pos-t').textContent='POSITION';$('#pos-m').textContent='attention perp';
+  $('#pos-body').innerHTML='<div class="empty">That perp position is no longer open.</div>';return}
+ const s=perpState(p),m=MK[p.entityId]||{n:String(p.entityId).toUpperCase()},long=p.side==='long',liq=perpLiq(p),
+  flash=TAPE_FLASH?' flash':'',pnl=s.pnl,eq=s.equity;
+ $('#pos-t').textContent=m.n;
+ $('#pos-m').textContent=`${long?'LONG':'SHORT'} ${Number(p.leverage).toFixed(0)}× · attention perp · demo margin`;
+ $('#pos-body').innerHTML=`
+  <div class="pv"><div class="pv-big ${pnl===null?'':pnl>=0?'up':'dn'}${flash}">${pnl===null?'—':signedMoney(pnl)}</div><span class="pv-side ${long?'yes':'no'}">${long?'LONG':'SHORT'} ${Number(p.leverage).toFixed(0)}×</span></div>
+  <div class="mu" style="margin:6px 0 16px">${s.entry?`mark $${s.mark.toFixed(2)} · tape index $${s.index.toFixed(2)} · ${s.entry.ageSec}s old${s.entry.stale?' · STALE':''}`:'No signed tape tick is available for this name.'}</div>
+  <dl class="pos-row"><dt class="mu">Margin</dt><dd>${usd(p.collateral)}</dd></dl>
+  <dl class="pos-row"><dt class="mu">Entry</dt><dd>$${p.entryPrice.toFixed(2)}</dd></dl>
+  <dl class="pos-row"><dt class="mu">Size</dt><dd>${p.size.toFixed(4)} index units</dd></dl>
+  <dl class="pos-row"><dt class="mu">Liquidation</dt><dd>${liq===null?'—':'$'+liq.toFixed(2)}</dd></dl>
+  <dl class="pos-row"><dt class="mu">Funding</dt><dd>${s.entry?`${signedMoney(-s.funding)} · ${(s.rate*100).toFixed(3)}%/h`:'—'}</dd></dl>
+  <dl class="pos-row"><dt class="mu">Equity</dt><dd>${eq===null?'—':usd(eq)}</dd></dl>
+  <div class="note">${s.entry&&s.entry.stale?'The tape tick is stale, so closing is refused until a fresh signed tick arrives.':'Closing fills against the current vAMM mark. Demo margin is separate from your devnet wallet.'}</div>
+  <button class="btn ${long?'fade':'ride'} f" id="pos-perp-close" style="margin-top:12px" ${s.entry&&!s.entry.stale?'':'disabled'}>CLOSE POSITION</button>
+  <p class="mu" id="pos-note" role="status" aria-live="polite" hidden style="margin-top:12px"></p>`;
+ const btn=$('#pos-perp-close');
+ if(btn)btn.onclick=async()=>{
+  const entry=tapeOf(p.entityId);
+  if(!entry||entry.stale){toast('The tape tick is stale; wait for the next signed reading.');return}
+  btn.disabled=true;btn.textContent='CLOSING...';
+  try{const r=await PW().perpClose({positionId:p.id,entity:p.entityId,tape:entry});
+   toast(`Closed for ${usd(r.credit)}`);
+   await loadPerp();renderPositions();renderPerpPos();
+   const n=$('#pos-note');if(n){n.hidden=false;n.textContent=`Closed at $${r.fillPrice.toFixed(2)}. ${r.credit>=p.collateral?'+':'-'}${usd(r.credit-p.collateral)} realised on ${usd(p.collateral)} margin.`}
+  }catch(e){btn.disabled=false;btn.textContent='CLOSE POSITION';toast(e.message||'The close did not land; the position is still open')}
+ };
+}
 function renderPos(){
+ if(POSP!==null){renderPerpPos();return}
  const p=positions().find(x=>x.vault===POSV);if(!p)return;
  const ph=phaseOfDoc(p),s=p.state,h=HOLD.get(POSV)||null,held=heldLine(h),herr=HERR.get(POSV)||null,
   pending=holdPending.has(POSV),market=liveMarket(s),series=SERIES.get(POSV)||tSeries(p.topic);
@@ -1382,6 +1582,24 @@ async function sellPos(side){
 
 $('#tx-ok').onclick=async()=>{
  const k=T.k,n=MK[k].n,amount=parseFloat(ta.value)||0,side=T.side==='ride'?'yes':'no';
+ if(T.mode==='perp'){
+  const ok=$('#tx-ok'),entry=tapeOf(T.k);
+  if(!WALLET){toast('Sign in to use your perp margin.');return}
+  if(!entry||entry.stale){toast('The signed tape tick is missing or stale; wait for the next reading.');return}
+  if(!(amount>0)){toast('Enter collateral to open the perp.');return}
+  if(!T.quote){toast('The quote is still loading; try again in a moment.');return}
+  ok.disabled=true;ok.textContent='OPENING...';
+  try{const r=await PW().perpOpen({entity:T.k,side:T.side==='ride'?'long':'short',collateral:amount,leverage:T.leverage,tape:entry});
+   $('#tx-f').hidden=true;$('#tx-s').hidden=false;
+   $('#tx-st').textContent=(T.side==='ride'?'LONG':'SHORT')+' OPENED';
+   $('#tx-ss').textContent=`${usd(amount)} margin at ${T.leverage}× on ${n}. Entry $${r.quote.fillPrice.toFixed(2)}, liquidation $${r.quote.liquidationPrice.toFixed(2)}.`;
+   $('#tx-sa').innerHTML=`<dl class="sum" style="padding:0;border:0;text-align:left"><div><dt class="mu">Position</dt><dd>#${r.positionId}</dd></div><div><dt class="mu">Perp margin left</dt><dd>${usd(r.balance)}</dd></div><div><dt class="mu">Tape</dt><dd>${esc(entry.tick.at)}</dd></div></dl>`;
+   $('#tx-terms').hidden=true;$('#tx-agent').hidden=true;$('#tx-wait').hidden=true;$('#tx-launch').hidden=true;
+   await loadPerp();renderPositions()
+  }catch(e){toast(e.message||'The perp did not open; nothing changed')}
+  finally{ok.disabled=false;ok.textContent=T.side==='ride'?'OPEN LONG':'OPEN SHORT'}
+  return
+ }
  if(T.mode==='none'){
   if(k.startsWith('t--')){toast(`${n} settles from the signed snapshot, so no vault stakes it.`);return}
   if(MK[k]&&MK[k].weight>0){toast(`${n} is one of the PULSE 7; open its card to trade it.`);return}
@@ -1440,7 +1658,11 @@ try{const u=JSON.parse(sessionStorage.getItem('pulse_user')||'{}');if(u.name)$('
 $('#mkcount').textContent=MKTS.length+' specs · each settles on one signed daily snapshot';
 $('#mlist').innerHTML=MKTS.length?MKTS.map(mktRow).join(''):'<div class="empty">No market specs published.</div>';
 renderLive();
-renderPositions();loadLocalStates();renderFeed();paint();route();loadSocial();loadTrendStatus();
+renderPositions();loadLocalStates();renderFeed();paint();route();loadSocial();loadTrendStatus();void loadTape();
+// The tape is the only number on this page that moves on its own. Poll it and
+// the perp account together, so the positions and the ticket use the same tick.
+setInterval(()=>{if(document.visibilityState==='visible')void loadTape()},5000);
+setInterval(()=>{if(document.visibilityState==='visible'&&WALLET)void loadPerp()},15000);
 // one handler for every detail screen, so a page never steps back twice
  document.addEventListener('click',e=>{if(!e.target.closest('#back'))return;
   if(history.length>1)return history.back();

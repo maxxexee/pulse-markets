@@ -44,3 +44,62 @@ CREATE TABLE IF NOT EXISTS pulse_login_nonces (
   nonce text PRIMARY KEY,
   expires_at timestamptz NOT NULL
 );
+
+-- Attention perps. Margin is an internal demo balance, separate from the
+-- custodial devnet wallet. The market row holds the global skew and is locked
+-- in the same transaction as every fill. Keep in step with src/store.ts.
+
+CREATE TABLE IF NOT EXISTS pulse_perp_accounts (
+  user_id text PRIMARY KEY,
+  balance numeric(20, 6) NOT NULL DEFAULT 0,
+  created_at timestamptz NOT NULL DEFAULT now()
+);
+
+CREATE TABLE IF NOT EXISTS pulse_perp_markets (
+  entity_id text PRIMARY KEY,
+  skew numeric(20, 8) NOT NULL DEFAULT 0,
+  -- Cumulative funding rate. A position owes the change since it opened.
+  funding_index numeric(24, 12) NOT NULL DEFAULT 0,
+  funding_at timestamptz NOT NULL DEFAULT now(),
+  updated_at timestamptz NOT NULL DEFAULT now()
+);
+
+CREATE TABLE IF NOT EXISTS pulse_perp_positions (
+  id bigserial PRIMARY KEY,
+  user_id text NOT NULL,
+  entity_id text NOT NULL,
+  side text NOT NULL CHECK (side IN ('long', 'short')),
+  size numeric(20, 8) NOT NULL,
+  entry_price numeric(20, 8) NOT NULL,
+  collateral numeric(20, 6) NOT NULL,
+  leverage numeric(10, 4) NOT NULL,
+  funding_paid numeric(20, 6) NOT NULL DEFAULT 0,
+  -- The market's funding index when this position opened.
+  funding_index numeric(24, 12) NOT NULL DEFAULT 0,
+  opened_at timestamptz NOT NULL DEFAULT now(),
+  closed_at timestamptz,
+  exit_price numeric(20, 8),
+  realized numeric(20, 6),
+  close_fee numeric(20, 6)
+);
+
+CREATE INDEX IF NOT EXISTS pulse_perp_positions_open
+  ON pulse_perp_positions (user_id, opened_at DESC) WHERE closed_at IS NULL;
+
+CREATE TABLE IF NOT EXISTS pulse_perp_fills (
+  id bigserial PRIMARY KEY,
+  position_id bigint NOT NULL,
+  user_id text NOT NULL,
+  entity_id text NOT NULL,
+  kind text NOT NULL CHECK (kind IN ('open', 'close', 'liquidation')),
+  side text NOT NULL,
+  size numeric(20, 8) NOT NULL,
+  price numeric(20, 8) NOT NULL,
+  fee numeric(20, 6) NOT NULL,
+  funding numeric(20, 6) NOT NULL DEFAULT 0,
+  net numeric(20, 6) NOT NULL,
+  at timestamptz NOT NULL DEFAULT now()
+);
+
+CREATE INDEX IF NOT EXISTS pulse_perp_fills_by_user
+  ON pulse_perp_fills (user_id, at DESC);

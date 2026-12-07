@@ -96,6 +96,72 @@ export async function ensureSchema(pool: Pool): Promise<void> {
       nonce text PRIMARY KEY,
       expires_at timestamptz NOT NULL
     )`);
+  await pool.query(`
+    CREATE TABLE IF NOT EXISTS pulse_perp_accounts (
+      user_id text PRIMARY KEY,
+      balance numeric(20, 6) NOT NULL DEFAULT 0,
+      created_at timestamptz NOT NULL DEFAULT now()
+    )`);
+  await pool.query(`
+    CREATE TABLE IF NOT EXISTS pulse_perp_markets (
+      entity_id text PRIMARY KEY,
+      skew numeric(20, 8) NOT NULL DEFAULT 0,
+      funding_index numeric(24, 12) NOT NULL DEFAULT 0,
+      funding_at timestamptz NOT NULL DEFAULT now(),
+      updated_at timestamptz NOT NULL DEFAULT now()
+    )`);
+  await pool.query(`
+    CREATE TABLE IF NOT EXISTS pulse_perp_positions (
+      id bigserial PRIMARY KEY,
+      user_id text NOT NULL,
+      entity_id text NOT NULL,
+      side text NOT NULL CHECK (side IN ('long', 'short')),
+      size numeric(20, 8) NOT NULL,
+      entry_price numeric(20, 8) NOT NULL,
+      collateral numeric(20, 6) NOT NULL,
+      leverage numeric(10, 4) NOT NULL,
+      funding_paid numeric(20, 6) NOT NULL DEFAULT 0,
+      funding_index numeric(24, 12) NOT NULL DEFAULT 0,
+      opened_at timestamptz NOT NULL DEFAULT now(),
+      closed_at timestamptz,
+      exit_price numeric(20, 8),
+      realized numeric(20, 6),
+      close_fee numeric(20, 6)
+    )`);
+  await pool.query(
+    'CREATE INDEX IF NOT EXISTS pulse_perp_positions_open ON pulse_perp_positions (user_id, opened_at DESC) WHERE closed_at IS NULL',
+  );
+  await pool.query(
+    'CREATE INDEX IF NOT EXISTS pulse_perp_positions_side ON pulse_perp_positions (entity_id, side) WHERE closed_at IS NULL',
+  );
+  // Tables created before funding moved to an index still need the columns.
+  await pool.query(
+    'ALTER TABLE pulse_perp_markets ADD COLUMN IF NOT EXISTS funding_index numeric(24, 12) NOT NULL DEFAULT 0',
+  );
+  await pool.query(
+    'ALTER TABLE pulse_perp_markets ADD COLUMN IF NOT EXISTS funding_at timestamptz NOT NULL DEFAULT now()',
+  );
+  await pool.query(
+    'ALTER TABLE pulse_perp_positions ADD COLUMN IF NOT EXISTS funding_index numeric(24, 12) NOT NULL DEFAULT 0',
+  );
+  await pool.query(`
+    CREATE TABLE IF NOT EXISTS pulse_perp_fills (
+      id bigserial PRIMARY KEY,
+      position_id bigint NOT NULL,
+      user_id text NOT NULL,
+      entity_id text NOT NULL,
+      kind text NOT NULL CHECK (kind IN ('open', 'close', 'liquidation')),
+      side text NOT NULL,
+      size numeric(20, 8) NOT NULL,
+      price numeric(20, 8) NOT NULL,
+      fee numeric(20, 6) NOT NULL,
+      funding numeric(20, 6) NOT NULL DEFAULT 0,
+      net numeric(20, 6) NOT NULL,
+      at timestamptz NOT NULL DEFAULT now()
+    )`);
+  await pool.query(
+    'CREATE INDEX IF NOT EXISTS pulse_perp_fills_by_user ON pulse_perp_fills (user_id, at DESC)',
+  );
 }
 
 export class WalletStoreError extends Error {

@@ -21,6 +21,7 @@ import {
   vaultName,
   wholeNumber,
 } from './http.ts';
+import type { PerpDesk } from './perp.ts';
 import type { StakeRecord, StakeView, StoredWallet } from './store.ts';
 import type { WalletSessions } from './wallet-auth.ts';
 
@@ -42,6 +43,8 @@ export interface HandlerDeps {
   readonly chain: Chain;
   readonly config: WalletConfig;
   readonly sessions: WalletSessions;
+  /** Absent on deploys that have not enabled the attention perp. */
+  readonly perp?: PerpDesk;
 }
 
 const MIN_COMMIT_SECS = 60;

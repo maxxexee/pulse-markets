@@ -84,6 +84,16 @@ key, so fund it with enough for the days you intend to anchor. Set the
 The workflow skips both onchain steps while the variable is empty; once it is
 set, an unanchored epoch fails the run before the deploy.
 
+The anchored document is the signed trend epoch, and each epoch commits to the
+index snapshot of its day: `trends.index` carries that snapshot's `epochDay`,
+`payloadSha256` and signer. `discover` refuses to sign a day whose snapshot does
+not verify, `verify-chain` compares the commitment with `snapshots/<day>.json`
+before the day can be anchored, and the exported `api/trend-epoch/chain` repeats
+the hash as `indexPayloadSha256`. That puts the index level under the same
+onchain receipt as its day without a second account or a program upgrade. Days
+anchored before 2026-12-07 carry no commitment, and because a day is signed once
+they cannot gain one later.
+
 `anchor --all` resumes from the registry tip, so a retry after a partial run
 writes only the missing tail. `verify-anchor --all` compares every local epoch
 with its account and the registry tip. The export also reads
@@ -320,6 +330,45 @@ curl -s localhost:8080/api/health         # 200 current, 503 missing, unverified
 One day of lag is healthy, because today's build has not run at the time you ask.
 Two days is a miss. Verification outranks freshness: a fresh snapshot that does
 not check out is reported as `unverified`, never `ok`.
+
+## Publish lag and anchor age
+
+The perp prices against the newest signed epoch, so how late a publish lands is
+now a trading parameter, not only a display annoyance. Measured on 2026-12-07:
+the workflow asks for five daily runs (`17 7,10,13,16,19`), and the runs that
+actually happened were 2026-12-05 16:25Z, 2026-12-06 00:59Z, 2026-12-07 01:14Z.
+Nothing fired at 07:17, 10:17 or 13:17 that day. The newest epoch at 14:43Z was
+2026-12-05, which put the newest observation 38.7 hours old.
+
+Age is measured from the end of the epoch day, not from `generatedAt`. An epoch
+for day D holds observations up to D+1T00:00Z, and a rerun can refresh
+`generatedAt` without adding a single observation. The perp refuses a tick whose
+anchor is more than 48 hours past that instant, which tolerates one missed daily
+publish (31 hours by the next morning) and pauses new risk after two (55 hours).
+
+A 24 hour bound would pause the market on ordinary mornings at the current
+publish rate, including during judging, so 48 is the operational number until
+the schedule is reliable. When a publish lands on time, normal age is 7 to 8
+hours and 24 becomes safe. The tick records `anchor.day`, `anchor.ageHours` and
+`anchor.stale`, so the age is visible rather than inferred.
+
+## The tape watcher
+
+`pulse tape --watch --out data/tape.jsonl` is the only writer of the tick the
+perp reads. Two vendor keys change what it can see, and both are optional:
+
+- `TWEXAPI_KEY`, X search. Metered at five credits per post returned, about 700
+  credits per basket tick, so a 45 second cadence exhausts a 20,000 credit trial
+  in about twenty minutes. Without the key the tape runs on Bluesky and
+  Wikipedia edits, and the scorer drops the X weight.
+- `SERPAPI_KEY`, Google Trends. One search per entity per day, 250 free calls a
+  month, which is about 210 for the basket. Without the key the trends tilt is
+  reported `disabled` and the remaining tilts reweight.
+
+The news tape needs no key. Its hourly buckets live in
+`index-service/data/news-buckets.jsonl` and the trends readings in
+`index-service/data/trends.jsonl`; both survive a restart, so a restart neither
+resets a baseline nor spends a search.
 
 ## The signing key
 

@@ -12,6 +12,7 @@ import { SolanaChain } from './chain.ts';
 import { configFromEnv, ConfigError } from './config.ts';
 import { parseKey, WalletKeyError } from './crypto.ts';
 import { createHandler } from './handler.ts';
+import { PerpLedger, perpConfigFromEnv } from './perp.ts';
 import { ensureSchema, WalletStore } from './store.ts';
 import { WalletSignIn } from './wallet-auth.ts';
 
@@ -53,6 +54,7 @@ await ensureSchema(pool).catch((error: unknown) =>
 );
 const key = masterKey();
 const store = new WalletStore(pool, key);
+const perp = new PerpLedger(pool, perpConfigFromEnv(process.env));
 const chain = new SolanaChain(config, sponsorFrom(required('PULSE_SPONSOR_KEY')));
 const sessionSecret = sessionKey(key);
 const sessions = new WalletSignIn({
@@ -68,4 +70,4 @@ const verify = anyOfVerifier(
   pulseSessionVerifier(sessionSecret),
 );
 
-export default createHandler({ verify, store, chain, config, sessions });
+export default createHandler({ verify, store, chain, config, sessions, perp });

@@ -6,6 +6,7 @@ import {
   type SocialTopicPanel,
   type SocialTopicQuery,
 } from '@pulse/index-core/social.ts';
+import type { TapePost } from '../tape/sample.ts';
 
 /**
  * The free, keyless half of the social panel.
@@ -24,6 +25,9 @@ const API_BASE = 'https://api.bsky.app';
 
 /** One page is 25 posts, which is far more than a two-line strip can use. */
 export const BLUESKY_LIMIT = 25;
+
+/** The tape asks for the largest page the AppView allows. */
+export const BLUESKY_TAPE_LIMIT = 100;
 
 /** Sequential and paced: the host is free, so there is no reason to burst it. */
 export const BLUESKY_DELAY_MS = 600;
@@ -89,6 +93,59 @@ export function parsePost(raw: unknown): SocialPost | null {
   };
 }
 
+/**
+ * Reads one post for the tape, keeping the engagement counts the panel does
+ * not need and the author DID so distinct accounts can be counted.
+ */
+export function parseTapePost(raw: unknown): TapePost | null {
+  if (raw === null || typeof raw !== 'object') return null;
+  const post = raw as Record<string, unknown>;
+  const uri = text(post['uri']);
+  const author = post['author'];
+  const record = post['record'];
+  if (uri === null || author === null || typeof author !== 'object') return null;
+  if (record === null || typeof record !== 'object') return null;
+  const account = author as Record<string, unknown>;
+  const fields = record as Record<string, unknown>;
+  const handle = text(account['handle']);
+  const did = text(account['did']) ?? handle;
+  const body = (text(fields['text']) ?? '').replace(/\s+/g, ' ').trim();
+  const createdAt = text(fields['createdAt']) ?? text(post['indexedAt']);
+  if (handle === null || did === null || createdAt === null || body === '') return null;
+  return {
+    id: uri,
+    author: handle,
+    authorId: did,
+    text: body,
+    createdAt,
+    likes: count(post['likeCount']),
+    reposts: count(post['repostCount']),
+    replies: count(post['replyCount']),
+    quotes: count(post['quoteCount']),
+    isRetweet: false,
+    isPromoted: false,
+  };
+}
+
+function parseLatest(body: string): readonly TapePost[] {
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(body);
+  } catch {
+    throw new BlueskyError('malformed', 'bluesky response is not JSON');
+  }
+  const posts = (parsed as SearchBody | null)?.posts;
+  if (!Array.isArray(posts)) {
+    throw new BlueskyError('malformed', 'bluesky response has no posts array');
+  }
+  const parsedPosts: TapePost[] = [];
+  for (const raw of posts) {
+    const post = parseTapePost(raw);
+    if (post !== null) parsedPosts.push(post);
+  }
+  return parsedPosts;
+}
+
 function parseSearch(body: string): readonly SocialPost[] {
   let parsed: unknown;
   try {
@@ -134,6 +191,47 @@ async function search(
     throw new BlueskyError('request-failed', `bluesky request returned HTTP ${response.status}`);
   }
   return parseSearch(await response.text());
+}
+
+export interface BlueskyLatestPage {
+  readonly posts: readonly TapePost[];
+  readonly fetchedAt: Date;
+}
+
+/**
+ * The latest search page for the tape.
+ *
+ * The panel asks for the ranked `top` result; the tape needs the newest page so
+ * a live window can be counted without waiting for engagement to accumulate.
+ */
+export async function fetchBlueskyLatest(options: {
+  readonly term: string;
+  readonly fetchImpl?: typeof fetch;
+  readonly limit?: number;
+  readonly now?: () => Date;
+}): Promise<BlueskyLatestPage> {
+  const url = new URL('/xrpc/app.bsky.feed.searchPosts', API_BASE);
+  url.searchParams.set('q', options.term);
+  url.searchParams.set('limit', String(options.limit ?? BLUESKY_TAPE_LIMIT));
+  url.searchParams.set('sort', 'latest');
+  url.searchParams.set('lang', 'en');
+
+  let response: Response;
+  try {
+    response = await (options.fetchImpl ?? fetch)(url.toString(), {
+      headers: { accept: 'application/json' },
+    });
+  } catch (error) {
+    const detail = error instanceof Error ? error.message : String(error);
+    throw new BlueskyError('request-failed', `bluesky request failed: ${detail}`);
+  }
+  if (!response.ok) {
+    throw new BlueskyError('request-failed', `bluesky request returned HTTP ${response.status}`);
+  }
+  return {
+    posts: parseLatest(await response.text()),
+    fetchedAt: options.now?.() ?? new Date(),
+  };
 }
 
 /**

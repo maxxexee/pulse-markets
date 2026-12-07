@@ -23,7 +23,9 @@ The market is where you take a side. A **pulse** is the short one: one name, one
 day, one number to beat. The site calls the two sides RIDE, for above that number,
 and FADE, for below it. Sell before the close if you change your mind, or hold it
 to the end, and the side that is right is paid from the pot. The index has markets
-of its own, on the score itself, for the longer view.
+of its own, on the score itself, for the longer view. Ride or Fade is the perp: a
+position on a single name with no expiry, marked by the tape rather than by the
+close of a day.
 
 PULSE is a measurement product with a market attached, not a prediction market
 with a data feed bolted on. The record is the product. A market is one way a
@@ -42,6 +44,7 @@ separating.
 | Board | The topics that trended on a given day | Rebuilt from that day's ranking, never hand edited |
 | Pulse | One topic, one day, one number to beat | Terms fixed at creation and pinned before money moves |
 | Market | The price of the two sides | Live for as long as trading is open |
+| Ride or Fade | A live price on one of the seven, no expiry | Mark moves with the tape and with open interest, every tick |
 | Settlement | Which side takes the pot | Decided once, from the signed record |
 
 The index is fixed on purpose. If the basket could be reshuffled after the fact,
@@ -102,31 +105,66 @@ Today the index exists as a published daily number and as threshold markets the
 resolver settles from it, on the basket or on one constituent. A constituent
 market settles on that entity's own level score in the signed snapshot for the
 day it names, so a position on Musk alone uses the same mechanism as a position
-on the index. The longer windows that make holding feel like holding are the next
-instrument this design points at.
+on the index. The perp below is the fast instrument on the same seven names; the
+longer windows on the index itself are still ahead.
 
-### Where this goes: an attention perp
+### Ride or Fade: the attention perp
 
-The endgame is a synthetic perp on attention. You pick a name, go long or short,
-and your bag is green or red because of how loud the internet is about that name,
-not because a market closed on a Tuesday. No expiry. Hold it as long as you want,
-close it when you change your mind.
+The perp is the fast market. Same seven names, no expiry, and instead of a bar to
+clear you hold a position on how loud the internet is about one name right now.
+RIDE is long attention, FADE is short.
 
-Four things are missing, and none of them is copy:
+It is not the index and it settles nothing. It is marked by the tape: X posts
+through TwexAPI, Bluesky posts with no account or key, and Wikipedia edits, read
+over a five minute window. A basket run takes about 45 seconds and publishes one
+signed tick per name, so the price a position is measured against keeps moving
+between daily epochs.
 
-- **A mark that moves at the speed of the timeline.** A perp cannot be marked once
-  a day. It needs the same sources read continuously, at minute or second
-  resolution, combined into a number a position can be in profit or loss against.
-- **Funding.** The wrong side pays the right side on a schedule. That payment is
-  what keeps the price near the mark instead of drifting with whoever is loudest.
-- **Margin and liquidation.** Leverage only exists if the position can be closed
-  for you when attention moves against it.
-- **A program path that never expires a market**, so nobody gets timed out of a
-  thesis by a timestamp.
+Turning counts into a score:
 
-Every live market today closes at a timestamp and pays once. That is the honest
-distance between this build and the perp, written down so nobody has to guess
-which one they are trading.
+- Every name is read in the same window, so the first comparison is against the
+  other six: `zCross = (effective - median) / max(1.4826 * MAD, 1)`. That makes
+  the very first tick usable, before any history exists.
+- After six windows a name is also compared with its own last hour, using the
+  same robust scale, and the two are blended in proportion to how much history
+  there is.
+- The blend is shrunk for sample size, `z * sqrt(n / (n + 20))`, pushed through
+  `score = 100 / (1 + exp(-z))`, then smoothed at 70 percent previous and 30
+  percent new.
+- A count is `min(posts, authors * 3)`, so a thousand posts from ten accounts
+  reads as thirty. A thin or failing source gets weight 0 and the others are
+  renormalised. If two sources disagree by more than 20 points the score is
+  pulled halfway to 50, and a tick that moves more than 10 points is clamped.
+
+So 50 is not "no attention". It is the basket's normal, and the score says where
+a name sits against that normal and against its own last hour.
+
+How that becomes a price:
+
+- `indexPrice = 2 * score`, so 50 is $100 and 78.5 is $157.
+- `mark = indexPrice * (1 + clamp(skew / depth, -0.5, 0.5))`, with `skew` the long
+  minus short open interest and `depth` $2,500 per name. Net open interest is
+  capped at half the depth, so the mark stops moving at $1,250 of skew.
+- A $100 long at zero skew moves the mark about 4 percent, and the fill is the
+  average mark. The ticket shows entry, mark after fill, fee and liquidation
+  before you commit.
+- 0.1 percent fee on notional, up to 5x leverage, 5 percent maintenance margin,
+  and a liquidation price at the mark on the ticket. Cross it and the next
+  sweep closes the position at that tick's price.
+- Funding is `rate = clamp(premium * 24, -0.005, 0.005)` per hour held, where
+  `premium` is the mark over the index. Each market adds up the rate it has
+  charged, so a position pays for the hours it held instead of paying at
+  whatever rate the closing moment happens to show. The side that is heavy pays
+  the other, which is the incentive to take the other side. It does not
+  mechanically hold the mark near the index.
+
+The perp is capped, devnet and labeled experimental. Its margin is a demo balance
+inside the wallet service, not USDC in the custodial wallet, and no token moves on
+chain. The tape is this market's index and only this market's: the signed daily
+epoch still settles every pulse and threshold market, and none of its sources
+changed. What is still demo is the ledger, which is a table rather than a
+program, and the tape, which is gameable at this size. On-chain margin is the
+next step if the market graduates.
 
 ## What we read, and with what
 
@@ -337,6 +375,14 @@ The program authenticates the writer by the transaction signature. It stores the
 epoch signature so a reader can verify the JSON at `uri`; it cannot verify that
 signature itself without the JSON bytes.
 
+The document anchored here is the trend epoch. Since 2026-12-07 each epoch also
+commits to its index day: `trends.index` holds that snapshot's day, payload hash
+and signer, and `api/trend-epoch/chain` repeats the hash as
+`indexPayloadSha256`. `verify-chain` compares the commitment with
+`snapshots/<day>.json` before the day can be anchored, so an index level is
+covered by the same onchain receipt as its day. Days signed before that date
+carry no commitment, and a day is signed once, so they cannot be filled later.
+
 Program ID: `7KFSESroBqWMJrC3rAkCeoGCBwxWWsUSjDtxEywWPHCf`. The local validator
 end-to-end test anchors every published day and verifies it. Deploying to devnet
 is the one-time step in [operations](docs/operations.md#deploying-the-registry);
@@ -477,6 +523,7 @@ packages/
   index-core/     canonical JSON, fingerprints, signatures, scoring, discovery,
                   pulse creation rules, and the client used to read a published day
   pm-amm-tx/      instruction encoders for vault and market transactions
+  perp-core/      mark, fill, funding, liquidation and close math for Ride or Fade
 index-service/    index computation, signed epochs, the public pages and JSON API
 wallet-service/   custodial devnet wallets, stakes, trades, claims, agent account
 app/              landing page and the markets dashboard
@@ -611,6 +658,11 @@ account's key server side.
 Vaults opened before the USDC switch stay pinned to the old test mint and are
 refused by the stake route; new vaults use Circle devnet USDC.
 
+Ride or Fade is in the repo and runs against the live tape: the tape watcher
+writes signed ticks, the wallet service verifies each one before it prices a
+fill, and the dashboard opens the ticket in its existing trade sheet. It is not
+on the deployed site yet, and its margin is a demo balance.
+
 Not in this build: a mainnet path, and signature checks in the browser. A wallet
 can send its devnet USDC to any Solana address its owner names; SOL stays behind
 to pay network fees. New wallets get SOL for fees only, not USDC: the Circle
@@ -624,7 +676,8 @@ Sign-in, hosting and key custody: [`docs/operations.md`](docs/operations.md).
 
 Index definition, sources, tie policy and the settlement contract in full:
 [`docs/resolution-rules.md`](docs/resolution-rules.md) and
-[`docs/trend-settlement.md`](docs/trend-settlement.md). Current state and known
+[`docs/trend-settlement.md`](docs/trend-settlement.md). Perp tape, market math and
+caps: [`docs/attention-perp.md`](docs/attention-perp.md). Current state and known
 gaps: [`docs/plan.md`](docs/plan.md). Live demo run sheet:
 [`docs/demo.md`](docs/demo.md).
 

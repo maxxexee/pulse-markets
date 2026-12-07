@@ -9,6 +9,7 @@ import { runAnchor, runRegistryInit, runVerifyAnchor } from './cli/registry-comm
 import { runServe } from './cli/serve-command.ts';
 import { defaultDay } from './cli/snapshots.ts';
 import { runSocial } from './cli/social-command.ts';
+import { runTape } from './cli/tape-command.ts';
 import { USAGE } from './cli/usage.ts';
 import { runVerify, runVerifyChain, runVerifyTrends } from './cli/verify-command.ts';
 
@@ -31,6 +32,7 @@ const COMMANDS: Readonly<Record<string, CommandHandler>> = {
   'verify-anchor': runVerifyAnchor,
   serve: runServe,
   social: runSocial,
+  tape: runTape,
   verify: async (values) => runVerify(await dayOrLatest(values)),
   'verify-trends': async (values) =>
     runVerifyTrends(typeof values.day === 'string' ? values.day : undefined),

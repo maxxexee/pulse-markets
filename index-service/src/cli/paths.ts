@@ -9,3 +9,8 @@ export const KEY_PATH = join(SERVICE_ROOT, '.keys', 'index-signer.pem');
 export const PUBLIC_DIR = join(SERVICE_ROOT, 'public');
 export const MARKETS_DIR = join(REPO_ROOT, 'markets');
 export const APP_DIR = join(REPO_ROOT, 'app');
+export const TAPE_PATH = join(SERVICE_ROOT, 'data', 'tape.jsonl');
+/** Hourly news counts, kept across restarts so the baseline survives one. */
+export const NEWS_PATH = join(SERVICE_ROOT, 'data', 'news-buckets.jsonl');
+/** Daily search-interest readings, kept across restarts to spare the quota. */
+export const TRENDS_PATH = join(SERVICE_ROOT, 'data', 'trends.jsonl');

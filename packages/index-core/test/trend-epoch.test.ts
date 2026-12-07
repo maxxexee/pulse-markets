@@ -81,3 +81,26 @@ test('a signature from another key verifies cryptographically but is not the sam
   assert.equal(verifySignedTrendEpoch(signed), true);
   assert.notEqual(signed.attestation.publicKey, signer().publicKey);
 });
+
+test('an epoch can commit to the index day it is about', () => {
+  const committed: TrendEpoch = {
+    ...epoch(),
+    index: { epochDay: '2026-11-18', payloadSha256: 'b'.repeat(64), signer: 'PublisherKey' },
+  };
+  const signed = signTrendEpoch(committed, signer());
+  assert.equal(verifySignedTrendEpoch(signed), true);
+  assert.equal(signed.trends.index?.payloadSha256, 'b'.repeat(64));
+});
+
+test('a malformed index commitment is refused even when the signature is real', () => {
+  const short = {
+    ...epoch(),
+    index: { epochDay: '2026-11-18', payloadSha256: 'short', signer: 'k' },
+  };
+  assert.equal(verifySignedTrendEpoch(signTrendEpoch(short, signer())), false);
+  const badDay = {
+    ...epoch(),
+    index: { epochDay: '18-11-2026', payloadSha256: 'c'.repeat(64), signer: 'k' },
+  };
+  assert.equal(verifySignedTrendEpoch(signTrendEpoch(badDay, signer())), false);
+});

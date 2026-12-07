@@ -1,6 +1,7 @@
 import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
-import type { Signer } from '@pulse/index-core/attestation.ts';
+import { verifyAttestation, type Attestation, type Signer } from '@pulse/index-core/attestation.ts';
+import { canonicalJson, type IndexSnapshot } from '@pulse/index-core/snapshot.ts';
 import {
   GENESIS_DIGEST,
   signTrendEpoch,
@@ -8,6 +9,7 @@ import {
   TREND_EPOCH_SCHEMA,
   trendDefinitionDigest,
   verifySignedTrendEpoch,
+  type IndexCommitment,
   type SignedTrendEpoch,
   type TrendEpoch,
 } from '@pulse/index-core/trend-epoch.ts';
@@ -25,10 +27,15 @@ export function trendsDir(snapshotsDir: string): string {
  * measurement the page shows, so a later change to discovery settings creates a
  * new epoch rather than silently editing this one.
  */
-export function trendEpochFor(record: DiscoveryRecord, now: Date): TrendEpoch {
+export function trendEpochFor(
+  record: DiscoveryRecord,
+  now: Date,
+  index?: IndexCommitment,
+): TrendEpoch {
   return {
     schema: TREND_EPOCH_SCHEMA,
     epochDay: record.day,
+    ...(index === undefined ? {} : { index }),
     generatedAt: now.toISOString(),
     method: record.method,
     definitionId: TREND_DEFINITION_ID,
@@ -62,6 +69,8 @@ export async function publishTrendEpoch(args: {
   readonly snapshotsDir: string;
   readonly signer: Signer;
   readonly now: Date;
+  /** The index day this epoch commits to, when the snapshot is readable. */
+  readonly index?: IndexCommitment;
 }): Promise<SignedTrendEpoch> {
   const dir = trendsDir(args.snapshotsDir);
   if ((await chainedDays(dir)).includes(args.record.day)) {
@@ -71,7 +80,7 @@ export async function publishTrendEpoch(args: {
     );
   }
   const epoch: TrendEpoch = {
-    ...trendEpochFor(args.record, args.now),
+    ...trendEpochFor(args.record, args.now, args.index),
     prevDigest: await previousDigest(dir, args.record.day),
   };
   const signed = signTrendEpoch(epoch, args.signer);
@@ -83,6 +92,34 @@ export async function publishTrendEpoch(args: {
   await writeFile(join(dir, `${epoch.epochDay}.json`), body);
   await writeFile(join(dir, 'latest.json'), body);
   return signed;
+}
+
+/**
+ * The digest an epoch can commit to for one published index day.
+ *
+ * Only a snapshot whose own attestation verifies is worth committing to: an
+ * unsigned or edited file would put a hash onchain that proves nothing. A
+ * missing day returns null so the caller decides what that means.
+ */
+export async function indexCommitmentFor(
+  snapshotsDir: string,
+  day: string,
+): Promise<IndexCommitment | null> {
+  let parsed: { snapshot?: IndexSnapshot; attestation?: Attestation };
+  try {
+    parsed = JSON.parse(await readFile(join(snapshotsDir, `${day}.json`), 'utf8')) as {
+      snapshot?: IndexSnapshot;
+      attestation?: Attestation;
+    };
+  } catch {
+    return null;
+  }
+  const snapshot = parsed.snapshot;
+  const attestation = parsed.attestation;
+  if (snapshot === undefined || attestation === undefined) return null;
+  if (snapshot.epochDay !== day) return null;
+  if (!verifyAttestation(Buffer.from(canonicalJson(snapshot), 'utf8'), attestation)) return null;
+  return { epochDay: day, payloadSha256: attestation.payloadSha256, signer: attestation.publicKey };
 }
 
 /** Published epochs in the directory, oldest first. */
@@ -128,6 +165,8 @@ export interface TrendChainDay {
   readonly entries: number;
   /** `legacy` for an epoch signed before chaining started. */
   readonly prevDigest: string | null;
+  /** Index snapshot the day commits to, when the epoch carries one. */
+  readonly indexPayloadSha256?: string;
   /** Onchain account for the day, present when the registry is configured. */
   readonly anchor?: string;
 }
@@ -168,6 +207,24 @@ export async function verifyTrendChain(snapshotsDir: string): Promise<TrendChain
       problems.push(`${day}: signature or definition digest does not verify`);
       continue;
     }
+    // A commitment is only worth something if the day it names is the day that
+    // verifies. Checked here so verify-chain catches a mismatch before anchor
+    // makes it permanent onchain.
+    const claimed = signed.trends.index;
+    if (claimed !== undefined) {
+      if (claimed.epochDay !== day) {
+        problems.push(`${day}: index commitment is for ${claimed.epochDay}`);
+      } else {
+        const published = await indexCommitmentFor(snapshotsDir, day);
+        if (published === null) {
+          problems.push(`${day}: index snapshot ${day} is missing or does not verify`);
+        } else if (published.payloadSha256 !== claimed.payloadSha256) {
+          problems.push(
+            `${day}: commits to index ${claimed.payloadSha256}, but ${day}.json is ${published.payloadSha256}`,
+          );
+        }
+      }
+    }
     const prevDigest = signed.trends.prevDigest ?? null;
     if (prevDigest === null) {
       if (chainStart !== null) {
@@ -192,6 +249,7 @@ export async function verifyTrendChain(snapshotsDir: string): Promise<TrendChain
       signer: signed.attestation.publicKey,
       entries: signed.trends.entries.length,
       prevDigest,
+      ...(claimed === undefined ? {} : { indexPayloadSha256: claimed.payloadSha256 }),
     };
     chain.push(current);
     previous = current;

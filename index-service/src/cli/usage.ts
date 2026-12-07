@@ -1,3 +1,4 @@
+import { TWEX_KEY_ENV } from '../adapters/twex.ts';
 import { SOCIAL_KEY_ENV } from '../adapters/twitter.ts';
 
 const DEFAULT_EPOCH_BASE_URL = 'https://pulsemarkets.tech/api/trend-epoch';
@@ -20,8 +21,11 @@ export const USAGE = `pulse index-service
   verify-anchor [--day YYYY-MM-DD] [--all]
                              compare local epochs with the onchain records
   social                     fetch the display-only social panel, if configured
-  serve [--port N] [--max-age-days N]
-                             serve the public index and the latest snapshot
+  tape [--entity ID] [--watch] [--interval SEC] [--out FILE] [--no-sign]
+                             score the live attention tape and print a signed tick
+  serve [--port N] [--max-age-days N] [--tape FILE]
+                             serve the public index, the latest snapshot and
+                             the live tape written by pulse tape --watch --out
   verify [--day YYYY-MM-DD]  recompute a published epoch from its sources and
                              compare it with the signed snapshot
   verify-trends [--day YYYY-MM-DD]
@@ -38,4 +42,7 @@ Days are UTC. build defaults to the previous UTC day. A day that is already
 published is left alone unless --force is given, so a rerun never replaces a
 signed epoch. --catch-up N publishes every day in the trailing N-day window that
 has no snapshot yet, which is what a scheduled run uses after a skipped day.
-social reads its key from ${SOCIAL_KEY_ENV} and never affects the index. `;
+social reads its key from ${SOCIAL_KEY_ENV} and never affects the index.
+tape reads X through ${TWEX_KEY_ENV}, paces the vendor and never affects the
+signed index. Without the key it runs on Bluesky and Wikipedia edits. --watch
+defaults to 45 seconds; --no-sign prints an unsigned tick. `;
