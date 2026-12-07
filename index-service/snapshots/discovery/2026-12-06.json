@@ -1,0 +1,450 @@
+{
+  "day": "2026-12-06",
+  "generatedAt": "2026-12-07T20:49:45.926Z",
+  "method": "wikipedia-top-v1",
+  "settings": {
+    "candidateLimit": 24,
+    "baselineWindowDays": 7,
+    "minBaselineDays": 3,
+    "minBaselineViews": 1000,
+    "minViews": 20000,
+    "minMomentum": 100,
+    "maxResults": 6,
+    "excludedTopicPrefixes": [
+      "List_of_",
+      "Lists_of_",
+      "Deaths_in_",
+      "Timeline_of_",
+      "Index_of_"
+    ]
+  },
+  "contextModel": "google/gemini-2.5-flash-lite",
+  "entries": [
+    {
+      "article": "Marlyne_Barrett",
+      "topic": "Marlyne Barrett",
+      "views": 283626,
+      "baseline": 14402,
+      "baselineDays": 7,
+      "momentum": 1869.4,
+      "history": [
+        {
+          "day": "2026-11-29",
+          "value": 165
+        },
+        {
+          "day": "2026-11-30",
+          "value": 191
+        },
+        {
+          "day": "2026-12-01",
+          "value": 174
+        },
+        {
+          "day": "2026-12-02",
+          "value": 162
+        },
+        {
+          "day": "2026-12-03",
+          "value": 180
+        },
+        {
+          "day": "2026-12-04",
+          "value": 166
+        },
+        {
+          "day": "2026-12-05",
+          "value": 99776
+        },
+        {
+          "day": "2026-12-06",
+          "value": 283626
+        }
+      ],
+      "link": "https://en.wikipedia.org/wiki/Marlyne_Barrett",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/en/e/eb/Marlyne_Barrett.jpg",
+      "sources": [
+        {
+          "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Marlyne_Barrett/daily/20261129/20261206",
+          "retrievedAt": "2026-12-07T20:49:45.926Z",
+          "payloadSha256": "28a4aca341a189f57b58bc118ffd3a7e851bae3bcbbe12e5771b199b85e44d26"
+        }
+      ],
+      "context": {
+        "text": "Marlyne Barrett was an American actress known for her role as Charge Nurse Maggie Lockwood on *Chicago Med*.",
+        "model": "google/gemini-2.5-flash-lite",
+        "promptVersion": "trend-context-v1",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Marlyne_Barrett"
+      }
+    },
+    {
+      "article": "UEFA_Euro_2028_qualifying",
+      "topic": "UEFA Euro 2028 qualifying",
+      "views": 70125,
+      "baseline": 4027,
+      "baselineDays": 7,
+      "momentum": 1641.5,
+      "history": [
+        {
+          "day": "2026-11-29",
+          "value": 3046
+        },
+        {
+          "day": "2026-11-30",
+          "value": 2994
+        },
+        {
+          "day": "2026-12-01",
+          "value": 3170
+        },
+        {
+          "day": "2026-12-02",
+          "value": 3159
+        },
+        {
+          "day": "2026-12-03",
+          "value": 3981
+        },
+        {
+          "day": "2026-12-04",
+          "value": 5711
+        },
+        {
+          "day": "2026-12-05",
+          "value": 6126
+        },
+        {
+          "day": "2026-12-06",
+          "value": 70125
+        }
+      ],
+      "link": "https://en.wikipedia.org/wiki/UEFA_Euro_2028_qualifying",
+      "imageUrl": null,
+      "sources": [
+        {
+          "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/UEFA_Euro_2028_qualifying/daily/20261129/20261206",
+          "retrievedAt": "2026-12-07T20:49:45.926Z",
+          "payloadSha256": "da99131cdfc4d153ab10fd24667372b135ae2ac9e3caf305a5f90401f08eb52e"
+        }
+      ],
+      "leadSummary": "The UEFA Euro 2028 qualifying tournament is an upcoming football competition that will determine the 24 UEFA member men's national teams in the UEFA Euro 2028 final tournament. The competition will be linked with the 2026–27 UEFA Nations League, giving countries a secondary route to qualify for the final tournament.",
+      "leadSource": "https://en.wikipedia.org/wiki/UEFA_Euro_2028_qualifying"
+    },
+    {
+      "article": "Tommy_DeVito_(American_football)",
+      "topic": "Tommy DeVito (American football)",
+      "views": 62342,
+      "baseline": 7982,
+      "baselineDays": 7,
+      "momentum": 681.1,
+      "history": [
+        {
+          "day": "2026-11-29",
+          "value": 26107
+        },
+        {
+          "day": "2026-11-30",
+          "value": 18510
+        },
+        {
+          "day": "2026-12-01",
+          "value": 4010
+        },
+        {
+          "day": "2026-12-02",
+          "value": 2298
+        },
+        {
+          "day": "2026-12-03",
+          "value": 1826
+        },
+        {
+          "day": "2026-12-04",
+          "value": 1820
+        },
+        {
+          "day": "2026-12-05",
+          "value": 1300
+        },
+        {
+          "day": "2026-12-06",
+          "value": 62342
+        }
+      ],
+      "link": "https://en.wikipedia.org/wiki/Tommy_DeVito_(American_football)",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Tommy_DeVito_Jun_2024.png/330px-Tommy_DeVito_Jun_2024.png",
+      "sources": [
+        {
+          "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Tommy_DeVito_(American_football)/daily/20261129/20261206",
+          "retrievedAt": "2026-12-07T20:49:45.926Z",
+          "payloadSha256": "c89729b1acda930ae5f2d2bedcabea8c532e37ee0c7c9797a12ea38a6b3707c8"
+        }
+      ],
+      "context": {
+        "text": "Tommy DeVito is an American professional football quarterback known for his Italian heritage and nicknames \"Tommy Cutlets\" and \"Tommy Two Chains.\"",
+        "model": "google/gemini-2.5-flash-lite",
+        "promptVersion": "trend-context-v1",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Tommy_DeVito_(American_football)"
+      }
+    },
+    {
+      "article": "Sharky_(internet_personality)",
+      "topic": "Sharky (internet personality)",
+      "views": 66513,
+      "baseline": 14053,
+      "baselineDays": 7,
+      "momentum": 373.3,
+      "history": [
+        {
+          "day": "2026-11-29",
+          "value": 5425
+        },
+        {
+          "day": "2026-11-30",
+          "value": 5827
+        },
+        {
+          "day": "2026-12-01",
+          "value": 25845
+        },
+        {
+          "day": "2026-12-02",
+          "value": 14712
+        },
+        {
+          "day": "2026-12-03",
+          "value": 7204
+        },
+        {
+          "day": "2026-12-04",
+          "value": 8056
+        },
+        {
+          "day": "2026-12-05",
+          "value": 31303
+        },
+        {
+          "day": "2026-12-06",
+          "value": 66513
+        }
+      ],
+      "link": "https://en.wikipedia.org/wiki/Sharky_(internet_personality)",
+      "imageUrl": null,
+      "sources": [
+        {
+          "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Sharky_(internet_personality)/daily/20261129/20261206",
+          "retrievedAt": "2026-12-07T20:49:45.926Z",
+          "payloadSha256": "d904bbc05d051ed875b7f43cc215355b22e8ad14278c2916cf24f72775079fc7"
+        }
+      ],
+      "context": {
+        "text": "Sharky is a social media personality known for his YouTube content and participation in the reality show *I'm a Celebrity...Get Me Out of Here!*.",
+        "model": "google/gemini-2.5-flash-lite",
+        "promptVersion": "trend-context-v1",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Sharky_(internet_personality)"
+      }
+    },
+    {
+      "article": "Israel_Adesanya",
+      "topic": "Israel Adesanya",
+      "views": 71599,
+      "baseline": 15834,
+      "baselineDays": 7,
+      "momentum": 352.2,
+      "history": [
+        {
+          "day": "2026-11-29",
+          "value": 5019
+        },
+        {
+          "day": "2026-11-30",
+          "value": 4915
+        },
+        {
+          "day": "2026-12-01",
+          "value": 6738
+        },
+        {
+          "day": "2026-12-02",
+          "value": 12693
+        },
+        {
+          "day": "2026-12-03",
+          "value": 10973
+        },
+        {
+          "day": "2026-12-04",
+          "value": 10482
+        },
+        {
+          "day": "2026-12-05",
+          "value": 60015
+        },
+        {
+          "day": "2026-12-06",
+          "value": 71599
+        }
+      ],
+      "link": "https://en.wikipedia.org/wiki/Israel_Adesanya",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Israel_Adesanya_at_UFC_230.jpg/330px-Israel_Adesanya_at_UFC_230.jpg",
+      "sources": [
+        {
+          "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Israel_Adesanya/daily/20261129/20261206",
+          "retrievedAt": "2026-12-07T20:49:45.926Z",
+          "payloadSha256": "596894e2ee244c843d9cdd7aa8d090a877b27e7de8ad8dfad05316ad5834e585"
+        }
+      ],
+      "context": {
+        "text": "Israel Adesanya is a Nigerian-New Zealander mixed martial artist known for his time as UFC Middleweight Champion.",
+        "model": "google/gemini-2.5-flash-lite",
+        "promptVersion": "trend-context-v1",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Israel_Adesanya"
+      }
+    },
+    {
+      "article": "2026_Formula_One_World_Championship",
+      "topic": "2026 Formula One World Championship",
+      "views": 78707,
+      "baseline": 18260,
+      "baselineDays": 7,
+      "momentum": 331,
+      "history": [
+        {
+          "day": "2026-11-29",
+          "value": 40093
+        },
+        {
+          "day": "2026-11-30",
+          "value": 25161
+        },
+        {
+          "day": "2026-12-01",
+          "value": 12427
+        },
+        {
+          "day": "2026-12-02",
+          "value": 10291
+        },
+        {
+          "day": "2026-12-03",
+          "value": 10085
+        },
+        {
+          "day": "2026-12-04",
+          "value": 11845
+        },
+        {
+          "day": "2026-12-05",
+          "value": 17917
+        },
+        {
+          "day": "2026-12-06",
+          "value": 78707
+        }
+      ],
+      "link": "https://en.wikipedia.org/wiki/2026_Formula_One_World_Championship",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/2026-08-23_Motorsport%2C_Formel_1%2C_Gro%C3%9Fer_Preis_der_Niederlande_2026_STP_3010_%28cropped2%29.jpg/330px-2026-08-23_Motorsport%2C_Formel_1%2C_Gro%C3%9Fer_Preis_der_Niederlande_2026_STP_3010_%28cropped2%29.jpg",
+      "sources": [
+        {
+          "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/2026_Formula_One_World_Championship/daily/20261129/20261206",
+          "retrievedAt": "2026-12-07T20:49:45.926Z",
+          "payloadSha256": "fcee6f042494516aaf56b0d885b5d737b0011e09a8c17f956f973b4a9684a781"
+        }
+      ],
+      "leadSummary": "The 2026 FIA Formula One World Championship was a motor racing championship for Formula One cars and the 77th running of the Formula One World Championship. It was recognised by the Fédération Internationale de l'Automobile (FIA), the governing body of international motorsport, as the highest class of competition for open-wheel racing cars. The championship was contested over twenty-three Grands…",
+      "leadSource": "https://en.wikipedia.org/wiki/2026_Formula_One_World_Championship"
+    }
+  ],
+  "rejected": [
+    {
+      "article": "Michael_Caine",
+      "topic": "Michael Caine",
+      "reason": "momentum-below-floor",
+      "views": 108787,
+      "baseline": 637303,
+      "baselineDays": 7,
+      "momentum": -82.9
+    },
+    {
+      "article": "Scene_(2026_film)",
+      "topic": "Scene (2026 film)",
+      "reason": "momentum-below-floor",
+      "views": 108142,
+      "baseline": 54241,
+      "baselineDays": 7,
+      "momentum": 99.4
+    },
+    {
+      "article": "Chuck_Schumer",
+      "topic": "Chuck Schumer",
+      "reason": "no-views",
+      "views": null,
+      "baseline": null,
+      "baselineDays": 0,
+      "momentum": null
+    },
+    {
+      "article": "Elizabeth_Holmes",
+      "topic": "Elizabeth Holmes",
+      "reason": "momentum-below-floor",
+      "views": 102226,
+      "baseline": 91148,
+      "baselineDays": 7,
+      "momentum": 12.2
+    },
+    {
+      "article": "Ansel_Adams",
+      "topic": "Ansel Adams",
+      "reason": "momentum-below-floor",
+      "views": 102136,
+      "baseline": 83718,
+      "baselineDays": 7,
+      "momentum": 22
+    },
+    {
+      "article": ".xxx",
+      "topic": ".xxx",
+      "reason": "momentum-below-floor",
+      "views": 101504,
+      "baseline": 190918,
+      "baselineDays": 7,
+      "momentum": -46.8
+    },
+    {
+      "article": "Warren_Buffett",
+      "topic": "Warren Buffett",
+      "reason": "momentum-below-floor",
+      "views": 93378,
+      "baseline": 437840,
+      "baselineDays": 7,
+      "momentum": -78.7
+    },
+    {
+      "article": "You_Can_See_Everything",
+      "topic": "You Can See Everything",
+      "reason": "momentum-below-floor",
+      "views": 83650,
+      "baseline": 82325,
+      "baselineDays": 7,
+      "momentum": 1.6
+    },
+    {
+      "article": "Killing_of_Jacky_Jie_Cai_Liang",
+      "topic": "Killing of Jacky Jie Cai Liang",
+      "reason": "too-few-baseline-days",
+      "views": 68987,
+      "baseline": null,
+      "baselineDays": 0,
+      "momentum": null
+    },
+    {
+      "article": "Bigg_Boss_(Hindi_TV_series)_season_20",
+      "topic": "Bigg Boss (Hindi TV series) season 20",
+      "reason": "momentum-below-floor",
+      "views": 66587,
+      "baseline": 35116,
+      "baselineDays": 7,
+      "momentum": 89.6
+    }
+  ]
+}
