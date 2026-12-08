@@ -461,7 +461,7 @@ const LGO={'nvidia':'e-nvidia.png'};
 // hand-picked portraits win; anything else falls back to the entity's Wikipedia lead image,
 // which refresh-data.sh downloads as images/e-<id>.jpg, so a new constituent is never blank.
 const DIMGS=window.PULSE_IMGS||{};
-const IMGS={'jensen-huang':'e-jensen-huang.jpg',nvidia:'e-nvidia.jpg',openai:'e-openai.jpg','sam-altman':'e-sam-altman.jpg',anthropic:'e-anthropic-photo.jpg','elon-musk':'elon.webp',solana:'solana.webp'};
+const IMGS={'jensen-huang':'e-jensen-huang.jpg',nvidia:'e-nvidia.jpg',openai:'e-openai.jpg','sam-altman':'e-sam-altman.jpg',anthropic:'e-anthropic-photo.jpg','elon-musk':'/app/elon.webp',solana:'/app/solana.webp'};
 const EH=id=>HIST.filter(h=>h.entities&&h.entities[id]).map(h=>({day:h.day,...h.entities[id]}));
 const TSTATUS={surging:'Surging',trending:'Trending',stable:'Stable',fading:'Fading'};
 const vk=n=>n>=1e6?(n/1e6).toFixed(1)+'M':n>=1e3?(n/1e3).toFixed(n>=1e4?0:1)+'K':String(n);
@@ -469,7 +469,7 @@ const nextEpoch=()=>{const d=new Date();return Date.UTC(d.getUTCFullYear(),d.get
 const M=((SIG&&SIG.entities)||[]).slice().sort((a,b)=>b.score-a.score).map((e,i)=>{
  const w=(WGT[e.entityId]||0)*100,n=NAMES[e.entityId]||e.entityId.toUpperCase();
  return {k:e.entityId,n,t:n,g:['PULSE 7',w.toFixed(1)+'% of index'],v:Math.round(e.value/1000),r:Math.round(e.score),
-  s:null,se:null,sd:null,rk:i+1,ts:Math.round(e.score),c:0,i:IMGS[e.entityId]||DIMGS[e.entityId]||'',
+  s:null,se:null,sd:null,rk:i+1,ts:Math.round(e.score),c:0,i:DIMGS[e.entityId]||IMGS[e.entityId]||'',
   d:`${e.value.toLocaleString('en-US')} Wikipedia pageviews on ${e.day}, ${e.level.toFixed(2)}× the ${e.baselineDays}-day median of ${Math.round(e.baseline).toLocaleString('en-US')}. Level score ${e.score.toFixed(2)}; this name carries ${w.toFixed(1)}% of the index.`,
   value:e.value,baseline:e.baseline,baselineDays:e.baselineDays,level:e.level,weight:w,day:e.day,perp:true}});
 const MK=Object.fromEntries(M.map(m=>(m.v0=m.v,[m.k,m])));
@@ -615,7 +615,7 @@ const amt=(n,d)=>units(n,d).toFixed(2);
 // the demo collateral's six. A published state always names its own.
 const vdec=s=>typeof s.decimals==='number'?s.decimals:6;
 
-const img=m=>m.i?`url(images/${m.i})`:'none';
+const img=m=>m.i?(m.i.startsWith('/')?`url(${m.i})`:`url(images/${m.i})`):'none';
 const ini=m=>m.n.split(' ').map(w=>w[0]).join('').slice(0,2);
 const ph=(m,cls='')=>{const lg=cls==='fc'&&LGO[m.k];return `class="${cls} ph ${m.i||lg?'':'n'}${lg?' lg':''}" style="--img:${lg?'url(images/'+LGO[m.k]+')':img(m)}"`};
 const clock=end=>{let s=Math.max(0,Math.round((end-Date.now())/1000));return`${s/3600|0}:${String(s/60%60|0).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`};
@@ -931,7 +931,7 @@ let QG='';
 // matches the initials of a topic's words.
 const acr=s=>s.toLowerCase().replace(/[^a-z0-9 ]+/g,' ').split(/\s+/).filter(Boolean).map(w=>w[0]).join('');
 const hit=(name,q)=>name.toLowerCase().includes(q)||(q.length>1&&acr(name).startsWith(q));
-function renderFeed(){const m=M[0];
+function renderFeed(){const m=M[0],hm=m.i?m:{...m,i:'/app/dashboard/images/hero-fallback.jpg'};
  if(QG){const t=QG.toLowerCase(),  hits=[...M,...WL].filter(x=>hit(x.n+' '+x.g.join(' '),t)),lh=GSEARCH.filter(e=>hit(e.n,t)),
   // Vaults and published specs are pulses too, so a search for GTA has to find
   // the one that is open, not only the topics a board happened to measure.
@@ -942,7 +942,7 @@ function renderFeed(){const m=M[0];
   ${vh.length?`<div class="sec" style="margin:18px 0 2px"><span class="lbl">Vaults</span></div>${vh.map(vRow).join('')}`:''}
   ${mh.length?`<div class="sec" style="margin:18px 0 2px"><span class="lbl">Markets</span></div>${mh.map(mktRow).join('')}`:''}
   ${hits.length?`<div class="rail">${hits.map(x=>card(x,`${vk(x.value)} views · ${x.sd||'7d n/a'}`)).join('')}</div>`:n?'':'<div class="add"><div class="mu">Nothing matches that. Try a person, topic or category.</div></div>'}</div>`;return}
- $('#feed').innerHTML=`<div ${ph(m,'hero')}>${m.i?'':`<b style="font-size:160px">${ini(m)}</b>`}<div class="hc"><div class="eyebrow"><i class="live"></i>PULSE Perps · top of the index · <span data-v="${m.k}">${vk(m.value)}</span> views · ${esc(m.day)}</div><h2 class="ht bb">${m.t}</h2>
+ $('#feed').innerHTML=`<div ${ph(hm,'hero')}>${hm.i?'':`<b style="font-size:160px">${ini(hm)}</b>`}<div class="hc"><div class="eyebrow"><i class="live"></i>PULSE Perps · top of the index · <span data-v="${m.k}">${vk(m.value)}</span> views · ${esc(m.day)}</div><h2 class="ht bb">${m.t}</h2>
   <div class="tags"><span class="tag ${m.s==='fading'?'cool':'surge'}">${esc(m.se||'7d n/a')}${m.sd?` · ${esc(m.sd)}`:''}</span>${m.g.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
   <div class="acts"><button class="btn ride" data-tx="ride" data-k="${m.k}">${ic('up')}RIDE</button><button class="btn fade" data-tx="fade" data-k="${m.k}">${ic('dn')}FADE</button><div class="pool"><span class="up">daily ${m.ts}</span>·<span class="mu" data-tape="${m.k}">live —</span>·<span class="mu" data-verified>daily —</span></div></div></div></div>
  <div class="wrap" style="padding-top:0">
