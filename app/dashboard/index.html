@@ -931,7 +931,7 @@ let QG='';
 // matches the initials of a topic's words.
 const acr=s=>s.toLowerCase().replace(/[^a-z0-9 ]+/g,' ').split(/\s+/).filter(Boolean).map(w=>w[0]).join('');
 const hit=(name,q)=>name.toLowerCase().includes(q)||(q.length>1&&acr(name).startsWith(q));
-function renderFeed(){const m=M[0],hm=m.i?m:{...m,i:'/app/dashboard/images/hero-fallback.jpg'};
+function renderFeed(){const m=M[0],hm=m.i?m:{...m,i:'/app/hero-fallback.jpg'};
  if(QG){const t=QG.toLowerCase(),  hits=[...M,...WL].filter(x=>hit(x.n+' '+x.g.join(' '),t)),lh=GSEARCH.filter(e=>hit(e.n,t)),
   // Vaults and published specs are pulses too, so a search for GTA has to find
   // the one that is open, not only the topics a board happened to measure.
