@@ -1,6 +1,6 @@
 {
   "schema": "pulse.social.panel/2",
-  "fetchedAt": "2026-12-08T17:42:56.466Z",
+  "fetchedAt": "2026-12-08T17:49:27.649Z",
   "query": "(\"Jensen Huang\" OR Nvidia OR OpenAI OR \"Sam Altman\" OR Anthropic OR \"Elon Musk\" OR Solana) lang:en",
   "settlementWeight": 0,
   "posts": [
@@ -453,16 +453,6 @@
           "source": "bluesky"
         },
         {
-          "id": "at://did:plc:4llrhdclvdlmmynkwsmg5tdc/app.bsky.feed.post/3n43ybakha42j",
-          "author": "atrupar.com",
-          "text": "JD Vance: \"What we told Jensen Huang is that he is not under investigation, because he's not. We just told the truth.\"",
-          "createdAt": "2026-12-07T18:40:13.466Z",
-          "likes": 910,
-          "views": null,
-          "url": "https://bsky.app/profile/atrupar.com/post/3n43ybakha42j",
-          "source": "bluesky"
-        },
-        {
           "id": "at://did:plc:iu4j537hox5huj4bwnwgub4z/app.bsky.feed.post/3n3zhznxcet2a",
           "author": "acyn.bsky.social",
           "text": "Senator Ruben Gallego on Jensen Huang: He is a traitor",
@@ -513,11 +503,21 @@
           "source": "bluesky"
         },
         {
+          "id": "at://did:plc:e4tqkvdjxqapupkv6rnb6agp/app.bsky.feed.post/3n45u53x5ck2x",
+          "author": "macfarlanenews.bsky.social",
+          "text": "Jensen Huang and Nvidia's top lawyer appear to be taking a page out of the Wile E Coyote playbook",
+          "createdAt": "2026-12-08T12:31:38.954Z",
+          "likes": 508,
+          "views": null,
+          "url": "https://bsky.app/profile/macfarlanenews.bsky.social/post/3n45u53x5ck2x",
+          "source": "bluesky"
+        },
+        {
           "id": "at://did:plc:anyesr57bwobytddoohv6ehe/app.bsky.feed.post/3n43j7ng7uk2m",
           "author": "vermontgmg.bsky.social",
           "text": "My look for @wired.com at the vast array of possible crimes & legal trouble facing Jensen Huang and Nvidia—and the *stunning* fact that Chinese intelligence currently knows more about the reality of Jensen & Alice than the US Congress (and maybe even Jensen himself)! www.wired.com/story/the-po...",
           "createdAt": "2026-12-07T14:10:53.746Z",
-          "likes": 420,
+          "likes": 421,
           "views": null,
           "url": "https://bsky.app/profile/vermontgmg.bsky.social/post/3n43j7ng7uk2m",
           "source": "bluesky"
@@ -547,7 +547,7 @@
           "author": "billkristolbulwark.bsky.social",
           "text": "“The entire financial regime Jensen Huang created is insanely risky. A house of cards based on a chip-backed version of subprime loans.” www.thebulwark.com/p/huangagedd...",
           "createdAt": "2026-12-08T13:53:38.232Z",
-          "likes": 221,
+          "likes": 224,
           "views": null,
           "url": "https://bsky.app/profile/billkristolbulwark.bsky.social/post/3n45yppdnok2n",
           "source": "bluesky"
@@ -565,7 +565,7 @@
       ],
       "totals": {
         "posts": 24,
-        "likes": 36452,
+        "likes": 36054,
         "views": 0
       }
     },
@@ -608,7 +608,7 @@
           "author": "carlquintanilla.bsky.social",
           "text": "(CBS News) - Nvidia made a \"secret agreement\" in 2020 with the Chinese government that helped state-controlled companies circumvent U.S. export controls and buy thousands of its chips, Chinese corporate and government filings show. @cbsnews.com $NVDA www.cbsnews.com/news/nvidia-...",
           "createdAt": "2026-12-07T16:46:17.194Z",
-          "likes": 4475,
+          "likes": 4476,
           "views": null,
           "url": "https://bsky.app/profile/carlquintanilla.bsky.social/post/3n43rvixcjs2t",
           "source": "bluesky"
@@ -638,7 +638,7 @@
           "author": "dkmunro.bsky.social",
           "text": "The Huang Rehire is my new favourite example of the “dead cat bounce.” NVIDIA down 7% today, erasing the remaining bump from Huang’s rehiring.",
           "createdAt": "2026-12-07T15:11:02.734Z",
-          "likes": 3504,
+          "likes": 3506,
           "views": null,
           "url": "https://bsky.app/profile/dkmunro.bsky.social/post/3n43ml77x3s2v",
           "source": "bluesky"
@@ -664,21 +664,11 @@
           "source": "bluesky"
         },
         {
-          "id": "at://did:plc:mfrcz3kv7bsth54bkyrridp5/app.bsky.feed.post/3n3xvgq5s6c26",
-          "author": "sundaedivine.lol",
-          "text": "Nothing says “welcome to Nvidia” like a sexual conduct policy with Jensen Huang’s name in bold.",
-          "createdAt": "2026-12-06T03:38:57.445Z",
-          "likes": 1494,
-          "views": null,
-          "url": "https://bsky.app/profile/sundaedivine.lol/post/3n3xvgq5s6c26",
-          "source": "bluesky"
-        },
-        {
           "id": "at://did:plc:xjc7mkotpenvhh6ffewkdpyn/app.bsky.feed.post/3n46cinrwnk24",
           "author": "meidastouch.com",
           "text": "🚨 BREAKING: Federal prosecutors now allege that Megaspeed, the company formerly led by the woman with whom Nvidia CEO Jensen Huang had an affair, facilitated the smuggling of advanced Nvidia chips into China, according to a newly unsealed indictment obtained by the AP.",
           "createdAt": "2026-12-08T16:48:39.140Z",
-          "likes": 1269,
+          "likes": 1353,
           "views": null,
           "url": "https://bsky.app/profile/meidastouch.com/post/3n46cinrwnk24",
           "source": "bluesky"
@@ -728,7 +718,7 @@
           "author": "nerdticker.com",
           "text": "Nvidia Board Sued by Investor for Rehiring Huang After Affairs (via @annmlipton.bsky.social) https://bloomberg.com/news/articles/2026-12-07/nvidia-board-sued-by-investor-for-rehiring-huang-after-affairs",
           "createdAt": "2026-12-07T22:20:50.254020Z",
-          "likes": 536,
+          "likes": 537,
           "views": null,
           "url": "https://bsky.app/profile/nerdticker.com/post/3n44elrydyz2f",
           "source": "bluesky"
@@ -741,6 +731,16 @@
           "likes": 499,
           "views": null,
           "url": "https://bsky.app/profile/stealthgirl21.bsky.social/post/3n3xtsv7y3c2n",
+          "source": "bluesky"
+        },
+        {
+          "id": "at://did:plc:xjc7mkotpenvhh6ffewkdpyn/app.bsky.feed.post/3n46dzmhf5s24",
+          "author": "meidastouch.com",
+          "text": "NEW: The Nvidia scandal is deepening. U.S. intelligence reportedly shows multiple Megaspeed executives were in contact with China’s spy agency, as a newly unsealed federal indictment alleges the company helped smuggle advanced Nvidia chips into China.",
+          "createdAt": "2026-12-08T17:16:01.915Z",
+          "likes": 473,
+          "views": null,
+          "url": "https://bsky.app/profile/meidastouch.com/post/3n46dzmhf5s24",
           "source": "bluesky"
         },
         {
@@ -758,7 +758,7 @@
           "author": "mckelvie.bsky.social",
           "text": "Nvidia more like Ndeepshit",
           "createdAt": "2026-12-07T17:04:14.426Z",
-          "likes": 246,
+          "likes": 247,
           "views": null,
           "url": "https://bsky.app/profile/mckelvie.bsky.social/post/3n43svmbqxc2t",
           "source": "bluesky"
@@ -796,7 +796,7 @@
       ],
       "totals": {
         "posts": 22,
-        "likes": 50186,
+        "likes": 49254,
         "views": 0
       }
     },
@@ -809,7 +809,7 @@
           "author": "angrystaffer.bsky.social",
           "text": "Let’s talk encryption. On social media you either get “there’s no threat to encryption, doomers!” Or “holy shit, we’re going back to the Stone Age!” Neither are true, but I do have some major concerns with the joint statement from OpenAI and Anthropic.",
           "createdAt": "2026-12-07T12:26:14.190Z",
-          "likes": 1612,
+          "likes": 1613,
           "views": null,
           "url": "https://bsky.app/profile/angrystaffer.bsky.social/post/3n43deirjts2d",
           "source": "bluesky"
@@ -879,7 +879,7 @@
           "author": "therealjackhopkins.bsky.social",
           "text": "A man who sits on the board of the OpenAI Foundation told a lecture hall how most of them will die. Then he went on CNN…and didn't take back a word. www.jackhopkinsnow.com",
           "createdAt": "2026-12-07T19:43:56.183Z",
-          "likes": 158,
+          "likes": 159,
           "views": null,
           "url": "https://bsky.app/profile/therealjackhopkins.bsky.social/post/3n443t65uhc2o",
           "source": "bluesky"
@@ -915,16 +915,6 @@
           "source": "bluesky"
         },
         {
-          "id": "at://did:plc:klhtmrnregub7we7h6jwiljm/app.bsky.feed.post/3n3xenrlbac26",
-          "author": "ed3d.net",
-          "text": "me providing product feedback to openai engineers",
-          "createdAt": "2026-12-05T22:38:40.205Z",
-          "likes": 69,
-          "views": null,
-          "url": "https://bsky.app/profile/ed3d.net/post/3n3xenrlbac26",
-          "source": "bluesky"
-        },
-        {
           "id": "at://did:plc:57vlzz2egy6eqr4nksacmbht/app.bsky.feed.post/3n44rivbf4s2p",
           "author": "carnage4life.bsky.social",
           "text": "NYT reports Anthropic’s AI found a weakness in elliptic curve cryptography in October & OpenAI largely replicated it in November, alarming the NSA. Google, OpenAI & Anthropic have since paused AI-powered cryptography research at the NSA’s request. The NSA is considering even further restrictions. 😬",
@@ -932,6 +922,16 @@
           "likes": 49,
           "views": null,
           "url": "https://bsky.app/profile/carnage4life.bsky.social/post/3n44rivbf4s2p",
+          "source": "bluesky"
+        },
+        {
+          "id": "at://did:plc:5mzcdrx7k6kh5yzqf4344auz/app.bsky.feed.post/3n3zrmjsuy226",
+          "author": "tyleraking.com",
+          "text": "Google, Anthropic, and OpenAI have all said they’re voluntarily pausing cryptographic research but also we’d be silly to believe them.",
+          "createdAt": "2026-12-06T21:35:56.629Z",
+          "likes": 43,
+          "views": null,
+          "url": "https://bsky.app/profile/tyleraking.com/post/3n3zrmjsuy226",
           "source": "bluesky"
         },
         {
@@ -1017,7 +1017,7 @@
       ],
       "totals": {
         "posts": 21,
-        "likes": 4076,
+        "likes": 4052,
         "views": 0
       }
     },
@@ -1241,7 +1241,7 @@
           "author": "leahmcelrath.bsky.social",
           "text": "The Joy of Cooking has posted its settlement check from Anthropic for use of the book in training AI models: $1,101.78",
           "createdAt": "2026-12-04T17:24:50.544Z",
-          "likes": 9288,
+          "likes": 9289,
           "views": null,
           "url": "https://bsky.app/profile/leahmcelrath.bsky.social/post/3n3ucnorc3k2r",
           "source": "bluesky"
@@ -1261,7 +1261,7 @@
           "author": "angrystaffer.bsky.social",
           "text": "Let’s talk encryption. On social media you either get “there’s no threat to encryption, doomers!” Or “holy shit, we’re going back to the Stone Age!” Neither are true, but I do have some major concerns with the joint statement from OpenAI and Anthropic.",
           "createdAt": "2026-12-07T12:26:14.190Z",
-          "likes": 1612,
+          "likes": 1613,
           "views": null,
           "url": "https://bsky.app/profile/angrystaffer.bsky.social/post/3n43deirjts2d",
           "source": "bluesky"
@@ -1469,7 +1469,7 @@
       ],
       "totals": {
         "posts": 23,
-        "likes": 17175,
+        "likes": 17177,
         "views": 0
       }
     },
@@ -1482,7 +1482,7 @@
           "author": "mrsbettybowers.bsky.social",
           "text": "I don't think people give Elon Musk credit for how surprisingly stupid he is.",
           "createdAt": "2026-12-07T18:04:43.297Z",
-          "likes": 5999,
+          "likes": 6010,
           "views": null,
           "url": "https://bsky.app/profile/mrsbettybowers.bsky.social/post/3n43wbr277s24",
           "source": "bluesky"
@@ -1502,7 +1502,7 @@
           "author": "hillaryclinton.bsky.social",
           "text": "USAID got good returns when it came to helping human beings and saving children's lives. But Elon Musk doesn't care about poor people.",
           "createdAt": "2026-12-07T22:08:50.852Z",
-          "likes": 3510,
+          "likes": 3520,
           "views": null,
           "url": "https://bsky.app/profile/hillaryclinton.bsky.social/post/3n44dwc236c2r",
           "source": "bluesky"
@@ -1542,7 +1542,7 @@
           "author": "cwebbonline.com",
           "text": "LMAO. So Elon Musk couldn’t come to an agreement with Elon Musk.",
           "createdAt": "2026-12-08T04:04:18.892Z",
-          "likes": 1314,
+          "likes": 1316,
           "views": null,
           "url": "https://bsky.app/profile/cwebbonline.com/post/3n44xrw2d5c2r",
           "source": "bluesky"
@@ -1555,16 +1555,6 @@
           "likes": 736,
           "views": null,
           "url": "https://bsky.app/profile/robertscotthorton.bsky.social/post/3n43iqjnst22x",
-          "source": "bluesky"
-        },
-        {
-          "id": "at://did:plc:6ma4ud7ovt2cpuj6bncaf6gw/app.bsky.feed.post/3n45xgdunb226",
-          "author": "jonathancohn.bsky.social",
-          "text": "No, a crypto supporter who loves Elon Musk is not a left-wing standard bearer just because he pretends to be a lefty every so often.",
-          "createdAt": "2026-12-08T13:30:30.475Z",
-          "likes": 594,
-          "views": null,
-          "url": "https://bsky.app/profile/jonathancohn.bsky.social/post/3n45xgdunb226",
           "source": "bluesky"
         },
         {
@@ -1612,7 +1602,7 @@
           "author": "deanobeidallah.bsky.social",
           "text": "DEPORT ELON MUSK!!",
           "createdAt": "2026-12-07T15:48:23.677Z",
-          "likes": 331,
+          "likes": 332,
           "views": null,
           "url": "https://bsky.app/profile/deanobeidallah.bsky.social/post/3n43onydx4c2d",
           "source": "bluesky"
@@ -1642,9 +1632,19 @@
           "author": "leighchevaux.bsky.social",
           "text": "Elon Musk is proof money cannot make you cool.",
           "createdAt": "2026-12-08T11:16:28.873Z",
-          "likes": 243,
+          "likes": 246,
           "views": null,
           "url": "https://bsky.app/profile/leighchevaux.bsky.social/post/3n45pwosfdc2l",
+          "source": "bluesky"
+        },
+        {
+          "id": "at://did:plc:4usmserhjqkvhldgedfjb3jw/app.bsky.feed.post/3n44g6wglwk22",
+          "author": "paleofuture.bsky.social",
+          "text": "Elon Musk: “If you had a really super confident king, it’d be awesome. That would be the best system.”",
+          "createdAt": "2026-12-07T22:49:28.154Z",
+          "likes": 154,
+          "views": null,
+          "url": "https://bsky.app/profile/paleofuture.bsky.social/post/3n44g6wglwk22",
           "source": "bluesky"
         },
         {
@@ -1700,7 +1700,7 @@
       ],
       "totals": {
         "posts": 22,
-        "likes": 24562,
+        "likes": 24149,
         "views": 0
       }
     },
@@ -2177,7 +2177,7 @@
           "author": "itspetergabriel.bsky.social",
           "text": "\"With the death of Kevin Godley we have lost one of the most original minds in British music and media. My dad used to say, ‘Always leave a place better than you found it.’ In the case of Kevin Godley – mission accomplished.\" - pg Read in full: petergabriel.com/news/kevin-g...",
           "createdAt": "2026-12-08T10:53:12.132Z",
-          "likes": 391,
+          "likes": 394,
           "views": null,
           "url": "https://bsky.app/profile/itspetergabriel.bsky.social/post/3n45on2rdes2m",
           "source": "bluesky"
@@ -2373,13 +2373,13 @@
           "source": "bluesky"
         },
         {
-          "id": "at://did:plc:7gdaydob7tiizjm5n7gs6qeo/app.bsky.feed.post/3n3zlbt5gfc2u",
-          "author": "lippykidmusic.bsky.social",
-          "text": "RIP Kevin Godley",
-          "createdAt": "2026-12-06T19:42:34.857Z",
-          "likes": 21,
+          "id": "at://did:plc:r5qqbgz6n5huvcsvzzm6fsit/app.bsky.feed.post/3n43mwh42ps2p",
+          "author": "stereogum.com",
+          "text": "Kevin Godley, of 10cc and Godley & Creme, has passed away at 81",
+          "createdAt": "2026-12-07T15:17:20.100Z",
+          "likes": 26,
           "views": null,
-          "url": "https://bsky.app/profile/lippykidmusic.bsky.social/post/3n3zlbt5gfc2u",
+          "url": "https://bsky.app/profile/stereogum.com/post/3n43mwh42ps2p",
           "source": "bluesky"
         },
         {
@@ -2395,7 +2395,7 @@
       ],
       "totals": {
         "posts": 25,
-        "likes": 4485,
+        "likes": 4493,
         "views": 0
       }
     },
