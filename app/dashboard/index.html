@@ -1324,8 +1324,11 @@ function txPerpPaint(){
  const t=$('#tx-tape'),v=$('#tx-verified'),pn=$('#tx-pnote');
  if(t)t.textContent=tapeLine(entry);
  if(v)v.textContent=anchor?`anchor ${anchor.score.toFixed(1)} · ${anchor.day}`:(IX&&IX.index?`daily ${IX.epochDay} · ${IX.index.score.toFixed(2)}`:'daily index unavailable');
- if(pn)pn.textContent=`Margin ${PERP?usd(PERP.balance):'—'} available in the devnet vault. ${PERP?PERP.config.maxLeverage:5}× max, $2,500 depth, 5% maintenance. ${anchor?`The signed anchor is ${anchor.score.toFixed(1)} on ${anchor.day}.`:'Live pricing is signed; the daily index is the verified product.'}`;
- const m=$('#tx-margin');if(m)m.textContent=PERP?usd(PERP.balance):'—';
+   if(pn)pn.textContent=PERP?`Margin ${usd(PERP.balance)} available in the devnet vault. ${PERP.config.maxLeverage}× max, $2,500 depth, 5% maintenance. ${anchor?`The signed anchor is ${anchor.score.toFixed(1)} on ${anchor.day}.`:'Live pricing is signed; the daily index is the verified product.'}`:`Perp margin is unavailable on this deploy${PERP_ERR?`: ${PERP_ERR}`:''}. The tape and the daily index above still work.`;
+  const m=$('#tx-margin');if(m)m.textContent=PERP?usd(PERP.balance):'—';
+  // Nothing can be deposited or withdrawn while the account cannot be read, so
+  // the buttons say that instead of sending a request the service will refuse.
+  $$('#tx-margin-add,#tx-margin-wd').forEach(b=>{b.disabled=!PERP});
  $$('#tx-lev button').forEach(b=>b.classList.toggle('on',+b.dataset.lev===T.leverage));
  const err=$('#tx-perr'),pq=$('#tx-pq');
  if(!entry){if(err){err.hidden=false;err.textContent='No signed tape tick for this name yet. The perp cannot price without it.'}if(pq)pq.hidden=true;return}
@@ -1346,9 +1349,9 @@ function tAmt(){ta.value=ta.value.replace(/[^\d.]/g,'');const a=parseFloat(ta.va
  const cap=perp?perpMax():(CASH===null?null:CASH),short=cap!==null&&a>cap+1e-9;
  $('#tx-ok').disabled=!(a>0)||short||(perp&&!tapeOf(T.k));
  const g=$('#tx-guard');
- if(g){g.hidden=!short;g.textContent=short?(perp?`The perp margin holds ${usd(perpMax())}. Lower the collateral or close a position.`:`This wallet holds ${usd(CASH)} in USDC. Lower the amount, or send USDC to the wallet.`):''}
+   if(g){g.hidden=!short;g.textContent=short?(perp?(PERP?`The perp margin holds ${usd(perpMax())}. Add margin below, or lower the collateral.`:`The perp account could not be read${PERP_ERR?`: ${PERP_ERR}`:''}, so nothing can open yet.`):`This wallet holds ${usd(CASH)} in USDC. Lower the amount, or send USDC to the wallet.`):''}
  const note=$('#tx-note');
- if(note){if(perp){note.hidden=false;note.textContent=`${T.leverage}× on ${MK[T.k].n}. Demo margin is separate from your devnet wallet.`}
+ if(note){if(perp){note.hidden=false;note.textContent=`${T.leverage}× on ${MK[T.k].n}. Margin is devnet USDC held by the escrow vault, separate from the USDC in your wallet.`}
   else{const staking=T.mode!=='market'&&T.mode!=='none';
    note.hidden=!staking;note.textContent=staking?(T.mode==='subject'?`Opens a market on ${MK[T.k].n} above ${T.threshold} for ${T.day}. It settles from that day's signed index snapshot.`:'A pulse that has not opened trading yet takes a stake, and that stake is held until it settles. Trading opens when the stake window closes.'):''}}
  if(perp){$('#tx-sum').hidden=true;T.quote=null;schedulePerpQuote()}
@@ -1641,7 +1644,7 @@ function renderPerpPos(){
   <details class="sig-wrap"><summary><span class="lbl">Signals</span><span class="mono mu">${esc(sigSummary)}</span></summary>
    ${sigRows.length?`<div class="sig">${sigRows.map(([k,v])=>`<div class="sig-r"><span class="lbl">${esc(k)}</span><span class="mono">${esc(v)}</span></div>`).join('')}</div>`:''}
    ${socStrip(p.entityId)}</details>
-  <div class="note" style="margin-top:10px">${s.entry&&s.entry.stale?'The live reading is paused, so closing is refused until a fresh signed tick arrives.':'Closing fills against the current vAMM mark. Demo margin is separate from your devnet wallet.'}</div>
+  <div class="note" style="margin-top:10px">${s.entry&&s.entry.stale?'The live reading is paused, so closing is refused until a fresh signed tick arrives.':'Closing fills against the current vAMM mark. Margin sits in the devnet escrow vault, not in your wallet.'}</div>
   <button class="btn ${long?'fade':'ride'} f" id="pos-perp-close" style="margin-top:12px" ${s.entry&&!s.entry.stale?'':'disabled'}>CLOSE POSITION</button>
   <p class="mu" id="pos-note" role="status" aria-live="polite" hidden style="margin-top:12px"></p>`;
  void paintPerpChart(p);
