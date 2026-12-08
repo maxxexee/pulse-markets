@@ -1,8 +1,13 @@
 {
   "trends": {
     "schema": "pulse-trends/1",
-    "epochDay": "2026-12-06",
-    "generatedAt": "2026-12-07T20:49:52.972Z",
+    "epochDay": "2026-12-07",
+    "index": {
+      "epochDay": "2026-12-07",
+      "payloadSha256": "6d20f3ca511a5876695352e17db5cdebe10a2c18785f2939b5d1f598b4d1bb64",
+      "signer": "BDFyypNLd5eGdxSjtCUGasgjZm1MFU6WBAbpt1c6ncmc"
+    },
+    "generatedAt": "2026-12-08T13:17:54.450Z",
     "method": "wikipedia-top-v1",
     "definitionId": "discovery-v1",
     "definitionSha256": "e250e2deca5505f8d4bdc2ca36a8cc567111e767c26c25283eb50f2579651fe0",
@@ -24,103 +29,103 @@
     },
     "entries": [
       {
-        "article": "Marlyne_Barrett",
-        "topic": "Marlyne Barrett",
-        "views": 283626,
-        "baseline": 14402,
+        "article": "Jontay_Porter",
+        "topic": "Jontay Porter",
+        "views": 79260,
+        "baseline": 2783,
         "baselineDays": 7,
-        "momentum": 1869.4,
+        "momentum": 2748.4,
         "sources": [
           {
-            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Marlyne_Barrett/daily/20261129/20261206",
-            "retrievedAt": "2026-12-07T20:49:45.926Z",
-            "payloadSha256": "28a4aca341a189f57b58bc118ffd3a7e851bae3bcbbe12e5771b199b85e44d26"
+            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Jontay_Porter/daily/20261130/20261207",
+            "retrievedAt": "2026-12-08T13:17:45.535Z",
+            "payloadSha256": "fcd7eac476179438c734bf5d83e77ace2a416161940f79a9df0a2cfb6e585e1a"
           }
         ]
       },
       {
-        "article": "UEFA_Euro_2028_qualifying",
-        "topic": "UEFA Euro 2028 qualifying",
-        "views": 70125,
-        "baseline": 4027,
+        "article": "Mason_Rudolph_(American_football)",
+        "topic": "Mason Rudolph (American football)",
+        "views": 74058,
+        "baseline": 3322,
         "baselineDays": 7,
-        "momentum": 1641.5,
+        "momentum": 2129.6,
         "sources": [
           {
-            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/UEFA_Euro_2028_qualifying/daily/20261129/20261206",
-            "retrievedAt": "2026-12-07T20:49:45.926Z",
-            "payloadSha256": "da99131cdfc4d153ab10fd24667372b135ae2ac9e3caf305a5f90401f08eb52e"
+            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Mason_Rudolph_(American_football)/daily/20261130/20261207",
+            "retrievedAt": "2026-12-08T13:17:45.535Z",
+            "payloadSha256": "bf7235292aa3a40bb7277ec6844af0d11c5bdbc63e30c14c5d526c9cb069537c"
+          }
+        ]
+      },
+      {
+        "article": "Missionary_position",
+        "topic": "Missionary position",
+        "views": 81041,
+        "baseline": 4268,
+        "baselineDays": 7,
+        "momentum": 1799,
+        "sources": [
+          {
+            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Missionary_position/daily/20261130/20261207",
+            "retrievedAt": "2026-12-08T13:17:45.535Z",
+            "payloadSha256": "598dacfde4988a3b849ba718bf09a72e5a0943493c24f81d699e33b6ada9a828"
+          }
+        ]
+      },
+      {
+        "article": "Kevin_Godley",
+        "topic": "Kevin Godley",
+        "views": 118389,
+        "baseline": 7734,
+        "baselineDays": 7,
+        "momentum": 1430.8,
+        "sources": [
+          {
+            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Kevin_Godley/daily/20261130/20261207",
+            "retrievedAt": "2026-12-08T13:17:45.535Z",
+            "payloadSha256": "07fdd17d9afd32dad325119500c9f43be8e531b3ae265033b8175443cb277582"
           }
         ]
       },
       {
         "article": "Tommy_DeVito_(American_football)",
         "topic": "Tommy DeVito (American football)",
-        "views": 62342,
-        "baseline": 7982,
+        "views": 134079,
+        "baseline": 13158,
         "baselineDays": 7,
-        "momentum": 681.1,
+        "momentum": 919,
         "sources": [
           {
-            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Tommy_DeVito_(American_football)/daily/20261129/20261206",
-            "retrievedAt": "2026-12-07T20:49:45.926Z",
-            "payloadSha256": "c89729b1acda930ae5f2d2bedcabea8c532e37ee0c7c9797a12ea38a6b3707c8"
+            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Tommy_DeVito_(American_football)/daily/20261130/20261207",
+            "retrievedAt": "2026-12-08T13:17:45.535Z",
+            "payloadSha256": "c097952d4675d81036629c82cdc54119df926591e2869ca5c96a2b3e0e714719"
           }
         ]
       },
       {
-        "article": "Sharky_(internet_personality)",
-        "topic": "Sharky (internet personality)",
-        "views": 66513,
-        "baseline": 14053,
+        "article": "Kedon_Slovis",
+        "topic": "Kedon Slovis",
+        "views": 69048,
+        "baseline": 12446,
         "baselineDays": 7,
-        "momentum": 373.3,
+        "momentum": 454.8,
         "sources": [
           {
-            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Sharky_(internet_personality)/daily/20261129/20261206",
-            "retrievedAt": "2026-12-07T20:49:45.926Z",
-            "payloadSha256": "d904bbc05d051ed875b7f43cc215355b22e8ad14278c2916cf24f72775079fc7"
-          }
-        ]
-      },
-      {
-        "article": "Israel_Adesanya",
-        "topic": "Israel Adesanya",
-        "views": 71599,
-        "baseline": 15834,
-        "baselineDays": 7,
-        "momentum": 352.2,
-        "sources": [
-          {
-            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Israel_Adesanya/daily/20261129/20261206",
-            "retrievedAt": "2026-12-07T20:49:45.926Z",
-            "payloadSha256": "596894e2ee244c843d9cdd7aa8d090a877b27e7de8ad8dfad05316ad5834e585"
-          }
-        ]
-      },
-      {
-        "article": "2026_Formula_One_World_Championship",
-        "topic": "2026 Formula One World Championship",
-        "views": 78707,
-        "baseline": 18260,
-        "baselineDays": 7,
-        "momentum": 331,
-        "sources": [
-          {
-            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/2026_Formula_One_World_Championship/daily/20261129/20261206",
-            "retrievedAt": "2026-12-07T20:49:45.926Z",
-            "payloadSha256": "fcee6f042494516aaf56b0d885b5d737b0011e09a8c17f956f973b4a9684a781"
+            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Kedon_Slovis/daily/20261130/20261207",
+            "retrievedAt": "2026-12-08T13:17:45.535Z",
+            "payloadSha256": "679e3752aecfb1c00c573215cdc768c5f503d49de9cddb39da23342e179502bc"
           }
         ]
       }
     ],
-    "prevDigest": "8668c7a4cb91f8f03cadd226feb70b4801ce302bedc611f38feb6961f91ddd26"
+    "prevDigest": "e60d09a26f172ecd3c3008e90288e11dfaf31bc8580c4a2c5354e0e85892d7ab"
   },
   "attestation": {
     "alg": "ed25519",
     "publicKey": "BDFyypNLd5eGdxSjtCUGasgjZm1MFU6WBAbpt1c6ncmc",
-    "signature": "f3nuL1FafGpO6/5StFBcarB3q3TxS3eCGvy1ENGKjOl4uenBCgPjsJNmok+gR/G6hrvv1Ftf+aQZk7A5zst6BQ==",
-    "payloadSha256": "e60d09a26f172ecd3c3008e90288e11dfaf31bc8580c4a2c5354e0e85892d7ab",
+    "signature": "rIpWysqu29TJvW2waPD4Q71etfO5mNqI+gh1vF8FroDyIcnhx/CiDA5W1dFvyJCyXFuowwG+WApL46WuQuLKCw==",
+    "payloadSha256": "bc87fe2ef9d1ffdd769a73902bb2443ffc63819cd85b057b2faee7dcef6a960e",
     "canonicalization": "json-sorted-keys-v1"
   }
 }

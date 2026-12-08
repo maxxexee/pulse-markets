@@ -1,0 +1,490 @@
+{
+  "day": "2026-12-07",
+  "generatedAt": "2026-12-08T13:17:45.535Z",
+  "method": "wikipedia-top-v1",
+  "settings": {
+    "candidateLimit": 24,
+    "baselineWindowDays": 7,
+    "minBaselineDays": 3,
+    "minBaselineViews": 1000,
+    "minViews": 20000,
+    "minMomentum": 100,
+    "maxResults": 6,
+    "excludedTopicPrefixes": [
+      "List_of_",
+      "Lists_of_",
+      "Deaths_in_",
+      "Timeline_of_",
+      "Index_of_"
+    ]
+  },
+  "contextModel": "google/gemini-2.5-flash-lite",
+  "entries": [
+    {
+      "article": "Jontay_Porter",
+      "topic": "Jontay Porter",
+      "views": 79260,
+      "baseline": 2783,
+      "baselineDays": 7,
+      "momentum": 2748.4,
+      "history": [
+        {
+          "day": "2026-11-30",
+          "value": 514
+        },
+        {
+          "day": "2026-12-01",
+          "value": 379
+        },
+        {
+          "day": "2026-12-02",
+          "value": 325
+        },
+        {
+          "day": "2026-12-03",
+          "value": 1142
+        },
+        {
+          "day": "2026-12-04",
+          "value": 4554
+        },
+        {
+          "day": "2026-12-05",
+          "value": 4034
+        },
+        {
+          "day": "2026-12-06",
+          "value": 8530
+        },
+        {
+          "day": "2026-12-07",
+          "value": 79260
+        }
+      ],
+      "link": "https://en.wikipedia.org/wiki/Jontay_Porter",
+      "imageUrl": null,
+      "sources": [
+        {
+          "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Jontay_Porter/daily/20261130/20261207",
+          "retrievedAt": "2026-12-08T13:17:45.535Z",
+          "payloadSha256": "fcd7eac476179438c734bf5d83e77ace2a416161940f79a9df0a2cfb6e585e1a"
+        }
+      ],
+      "context": {
+        "text": "Jontay Porter is an American professional basketball player known for playing for the Seattle Super Hawks.",
+        "model": "google/gemini-2.5-flash-lite",
+        "promptVersion": "trend-context-v1",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Jontay_Porter"
+      }
+    },
+    {
+      "article": "Mason_Rudolph_(American_football)",
+      "topic": "Mason Rudolph (American football)",
+      "views": 74058,
+      "baseline": 3322,
+      "baselineDays": 7,
+      "momentum": 2129.6,
+      "history": [
+        {
+          "day": "2026-11-30",
+          "value": 6925
+        },
+        {
+          "day": "2026-12-01",
+          "value": 3865
+        },
+        {
+          "day": "2026-12-02",
+          "value": 2702
+        },
+        {
+          "day": "2026-12-03",
+          "value": 2507
+        },
+        {
+          "day": "2026-12-04",
+          "value": 2338
+        },
+        {
+          "day": "2026-12-05",
+          "value": 1727
+        },
+        {
+          "day": "2026-12-06",
+          "value": 3187
+        },
+        {
+          "day": "2026-12-07",
+          "value": 74058
+        }
+      ],
+      "link": "https://en.wikipedia.org/wiki/Mason_Rudolph_(American_football)",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Mason_Rudolph_2025.jpg/330px-Mason_Rudolph_2025.jpg",
+      "sources": [
+        {
+          "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Mason_Rudolph_(American_football)/daily/20261130/20261207",
+          "retrievedAt": "2026-12-08T13:17:45.535Z",
+          "payloadSha256": "bf7235292aa3a40bb7277ec6844af0d11c5bdbc63e30c14c5d526c9cb069537c"
+        }
+      ],
+      "context": {
+        "text": "Mason Rudolph is an American professional football quarterback known for playing for the Pittsburgh Steelers.",
+        "model": "google/gemini-2.5-flash-lite",
+        "promptVersion": "trend-context-v1",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Mason_Rudolph_(American_football)"
+      }
+    },
+    {
+      "article": "Missionary_position",
+      "topic": "Missionary position",
+      "views": 81041,
+      "baseline": 4268,
+      "baselineDays": 7,
+      "momentum": 1799,
+      "history": [
+        {
+          "day": "2026-11-30",
+          "value": 4375
+        },
+        {
+          "day": "2026-12-01",
+          "value": 4292
+        },
+        {
+          "day": "2026-12-02",
+          "value": 4031
+        },
+        {
+          "day": "2026-12-03",
+          "value": 3998
+        },
+        {
+          "day": "2026-12-04",
+          "value": 4043
+        },
+        {
+          "day": "2026-12-05",
+          "value": 4396
+        },
+        {
+          "day": "2026-12-06",
+          "value": 4738
+        },
+        {
+          "day": "2026-12-07",
+          "value": 81041
+        }
+      ],
+      "link": "https://en.wikipedia.org/wiki/Missionary_position",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Wiki-missionary.png/330px-Wiki-missionary.png",
+      "sources": [
+        {
+          "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Missionary_position/daily/20261130/20261207",
+          "retrievedAt": "2026-12-08T13:17:45.535Z",
+          "payloadSha256": "598dacfde4988a3b849ba718bf09a72e5a0943493c24f81d699e33b6ada9a828"
+        }
+      ],
+      "context": {
+        "text": "The missionary position is a sex position where a person lies on their back with legs spread while another person lies on top, facing them for intercourse.",
+        "model": "google/gemini-2.5-flash-lite",
+        "promptVersion": "trend-context-v1",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Missionary_position"
+      }
+    },
+    {
+      "article": "Kevin_Godley",
+      "topic": "Kevin Godley",
+      "views": 118389,
+      "baseline": 7734,
+      "baselineDays": 7,
+      "momentum": 1430.8,
+      "history": [
+        {
+          "day": "2026-11-30",
+          "value": 205
+        },
+        {
+          "day": "2026-12-01",
+          "value": 215
+        },
+        {
+          "day": "2026-12-02",
+          "value": 194
+        },
+        {
+          "day": "2026-12-03",
+          "value": 212
+        },
+        {
+          "day": "2026-12-04",
+          "value": 186
+        },
+        {
+          "day": "2026-12-05",
+          "value": 484
+        },
+        {
+          "day": "2026-12-06",
+          "value": 52640
+        },
+        {
+          "day": "2026-12-07",
+          "value": 118389
+        }
+      ],
+      "link": "https://en.wikipedia.org/wiki/Kevin_Godley",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Kevin_Godley_%285%C3%976_cropped%29.jpg/330px-Kevin_Godley_%285%C3%976_cropped%29.jpg",
+      "sources": [
+        {
+          "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Kevin_Godley/daily/20261130/20261207",
+          "retrievedAt": "2026-12-08T13:17:45.535Z",
+          "payloadSha256": "07fdd17d9afd32dad325119500c9f43be8e531b3ae265033b8175443cb277582"
+        }
+      ],
+      "leadSummary": "Kevin Michael Godley was an English singer-songwriter, drummer and music video director. He was a singer and drummer of the art rock band 10cc and later was part of collaboration duo Godley & Creme with Lol Creme.",
+      "leadSource": "https://en.wikipedia.org/wiki/Kevin_Godley"
+    },
+    {
+      "article": "Tommy_DeVito_(American_football)",
+      "topic": "Tommy DeVito (American football)",
+      "views": 134079,
+      "baseline": 13158,
+      "baselineDays": 7,
+      "momentum": 919,
+      "history": [
+        {
+          "day": "2026-11-30",
+          "value": 18510
+        },
+        {
+          "day": "2026-12-01",
+          "value": 4010
+        },
+        {
+          "day": "2026-12-02",
+          "value": 2298
+        },
+        {
+          "day": "2026-12-03",
+          "value": 1826
+        },
+        {
+          "day": "2026-12-04",
+          "value": 1820
+        },
+        {
+          "day": "2026-12-05",
+          "value": 1300
+        },
+        {
+          "day": "2026-12-06",
+          "value": 62342
+        },
+        {
+          "day": "2026-12-07",
+          "value": 134079
+        }
+      ],
+      "link": "https://en.wikipedia.org/wiki/Tommy_DeVito_(American_football)",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Tommy_DeVito_Jun_2024.png/330px-Tommy_DeVito_Jun_2024.png",
+      "sources": [
+        {
+          "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Tommy_DeVito_(American_football)/daily/20261130/20261207",
+          "retrievedAt": "2026-12-08T13:17:45.535Z",
+          "payloadSha256": "c097952d4675d81036629c82cdc54119df926591e2869ca5c96a2b3e0e714719"
+        }
+      ],
+      "context": {
+        "text": "Tommy DeVito is an American professional football quarterback known for embracing his Italian heritage and his nicknames \"Tommy Cutlets\" and \"Tommy Two Chains.\"",
+        "model": "google/gemini-2.5-flash-lite",
+        "promptVersion": "trend-context-v1",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Tommy_DeVito_(American_football)"
+      }
+    },
+    {
+      "article": "Kedon_Slovis",
+      "topic": "Kedon Slovis",
+      "views": 69048,
+      "baseline": 12446,
+      "baselineDays": 7,
+      "momentum": 454.8,
+      "history": [
+        {
+          "day": "2026-11-30",
+          "value": 13752
+        },
+        {
+          "day": "2026-12-01",
+          "value": 2741
+        },
+        {
+          "day": "2026-12-02",
+          "value": 2467
+        },
+        {
+          "day": "2026-12-03",
+          "value": 3597
+        },
+        {
+          "day": "2026-12-04",
+          "value": 12724
+        },
+        {
+          "day": "2026-12-05",
+          "value": 7483
+        },
+        {
+          "day": "2026-12-06",
+          "value": 44360
+        },
+        {
+          "day": "2026-12-07",
+          "value": 69048
+        }
+      ],
+      "link": "https://en.wikipedia.org/wiki/Kedon_Slovis",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Kedon_Slovis.jpg/330px-Kedon_Slovis.jpg",
+      "sources": [
+        {
+          "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Kedon_Slovis/daily/20261130/20261207",
+          "retrievedAt": "2026-12-08T13:17:45.535Z",
+          "payloadSha256": "679e3752aecfb1c00c573215cdc768c5f503d49de9cddb39da23342e179502bc"
+        }
+      ],
+      "context": {
+        "text": "Kedon Slovis is an American professional football quarterback known for playing for the USC Trojans, Pittsburgh Panthers, and BYU Cougars.",
+        "model": "google/gemini-2.5-flash-lite",
+        "promptVersion": "trend-context-v1",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Kedon_Slovis"
+      }
+    }
+  ],
+  "rejected": [
+    {
+      "article": "Killing_of_Jacky_Jie_Cai_Liang",
+      "topic": "Killing of Jacky Jie Cai Liang",
+      "reason": "too-few-baseline-days",
+      "views": 164728,
+      "baseline": 68987,
+      "baselineDays": 1,
+      "momentum": null
+    },
+    {
+      "article": "Ramayana_(2026_film)",
+      "topic": "Ramayana (2026 film)",
+      "reason": "momentum-below-floor",
+      "views": 146048,
+      "baseline": 84328,
+      "baselineDays": 7,
+      "momentum": 73.2
+    },
+    {
+      "article": "Nidal_Hasan",
+      "topic": "Nidal Hasan",
+      "reason": "momentum-below-floor",
+      "views": 136427,
+      "baseline": 175721,
+      "baselineDays": 7,
+      "momentum": -22.4
+    },
+    {
+      "article": ".xxx",
+      "topic": ".xxx",
+      "reason": "momentum-below-floor",
+      "views": 135078,
+      "baseline": 168581,
+      "baselineDays": 7,
+      "momentum": -19.9
+    },
+    {
+      "article": "Michael_Caine",
+      "topic": "Michael Caine",
+      "reason": "momentum-below-floor",
+      "views": 85481,
+      "baseline": 651496,
+      "baselineDays": 7,
+      "momentum": -86.9
+    },
+    {
+      "article": "Marlyne_Barrett",
+      "topic": "Marlyne Barrett",
+      "reason": "momentum-below-floor",
+      "views": 85371,
+      "baseline": 54896,
+      "baselineDays": 7,
+      "momentum": 55.5
+    },
+    {
+      "article": "Jeff_Bezos",
+      "topic": "Jeff Bezos",
+      "reason": "momentum-below-floor",
+      "views": 78734,
+      "baseline": 58411,
+      "baselineDays": 7,
+      "momentum": 34.8
+    },
+    {
+      "article": "Elizabeth_Holmes",
+      "topic": "Elizabeth Holmes",
+      "reason": "momentum-below-floor",
+      "views": 75137,
+      "baseline": 84894,
+      "baselineDays": 7,
+      "momentum": -11.5
+    },
+    {
+      "article": "Scene_(2026_film)",
+      "topic": "Scene (2026 film)",
+      "reason": "momentum-below-floor",
+      "views": 74799,
+      "baseline": 63535,
+      "baselineDays": 7,
+      "momentum": 17.7
+    },
+    {
+      "article": "Amanda_Seyfried",
+      "topic": "Amanda Seyfried",
+      "reason": "momentum-below-floor",
+      "views": 72785,
+      "baseline": 53773,
+      "baselineDays": 7,
+      "momentum": 35.4
+    },
+    {
+      "article": "Warren_Buffett",
+      "topic": "Warren Buffett",
+      "reason": "momentum-below-floor",
+      "views": 71400,
+      "baseline": 450324,
+      "baselineDays": 7,
+      "momentum": -84.1
+    },
+    {
+      "article": "Ansel_Adams",
+      "topic": "Ansel Adams",
+      "reason": "momentum-below-floor",
+      "views": 70071,
+      "baseline": 81989,
+      "baselineDays": 7,
+      "momentum": -14.5
+    },
+    {
+      "article": "You_Can_See_Everything",
+      "topic": "You Can See Everything",
+      "reason": "momentum-below-floor",
+      "views": 69448,
+      "baseline": 77635,
+      "baselineDays": 7,
+      "momentum": -10.5
+    },
+    {
+      "article": "Emma_Corrin",
+      "topic": "Emma Corrin",
+      "reason": "momentum-below-floor",
+      "views": 63289,
+      "baseline": 47517,
+      "baselineDays": 7,
+      "momentum": 33.2
+    }
+  ]
+}
