@@ -447,6 +447,11 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const usd=n=>'$'+Math.abs(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
 const ic=n=>`<svg class="i"><use href="#i-${n}"/></svg>`;
 function PW(){if(!window.PulseWallet)throw new Error('Sign in to use your Pulse wallet.');return window.PulseWallet}
+// A tab can outlive a deploy and keep a wallet module from before the perp
+// existed. Naming that here turns an opaque TypeError into a reload that works.
+function perpClient(){const w=PW();
+ if(typeof w.perpAccount!=='function')throw new Error('This tab is running an old wallet client. Reload the page to load the perp desk.');
+ return w}
 
 // ── data: real PULSE index constituents (pulse-data.js); trading state below is demo
 const IX=((window.PULSE_INDEX||{}).snapshot||window.PULSE_INDEX||{}),HIST=window.PULSE_INDEX_HISTORY||[],MKTS=window.PULSE_MARKETS||[];
@@ -536,7 +541,7 @@ async function sweepPerp(){
  for(const p of PERP.positions){const e=tapeOf(p.entityId);if(e&&!e.stale)ticks.set(p.entityId,{entity:p.entityId,tape:e})}
  if(!ticks.size)return;
  SWEEPING=true;
- try{const r=await PW().perpSweep({ticks:[...ticks.values()]});
+ try{const r=await perpClient().perpSweep({ticks:[...ticks.values()]});
   const n=r&&r.liquidated?r.liquidated.length:0;
   if(n){toast(`${n} position${n===1?' was':'s were'} liquidated`);await loadPerp();renderPositions();if(POSP!==null)renderPerpPos()}
  }catch(e){/* a refused sweep changes nothing; the next tick retries */}
@@ -1066,6 +1071,9 @@ function stopWait(){clearInterval(txTimer);const el=$('#tx-status');if(el){el.hi
 const RULES=window.PulseRules||null;
 const TX=window.PulseTx||null;
 let WALLET=null;
+// Why the wallet read failed. The perp ticket needs the reason, because a
+// connected wallet and a refused service look identical from the outside.
+let WALLET_ERR='';
 // The USDC this wallet can spend. SOL pays fees and buys nothing.
 let CASH=null;
 // Wallet sign-in is self-custody; Google and email keep the demo wallet.
@@ -1194,6 +1202,7 @@ async function syncWallet(){
   WALLET=w.address;
   CASH=w.collateral;
   SELF=w.mode==='self';
+  WALLET_ERR='';
   LEGACY=w.legacy?.collateral||0;
   const faucet=$('#w-faucet');
   if(faucet){faucet.hidden=!w.faucetUrl;if(w.faucetUrl)faucet.href=w.faucetUrl}
@@ -1226,6 +1235,7 @@ async function syncWallet(){
   void openPending();
  }catch(e){
   CASH=null;SELF=false;LEGACY=0;PERP=null;PERP_ERR='';
+  WALLET_ERR=e.message||'The wallet service is unavailable';
   const faucet=$('#w-faucet');if(faucet)faucet.hidden=true;
   const legacyBtn=$('#w-legacy'),legacyNote=$('#w-legacy-note');
   if(legacyBtn)legacyBtn.hidden=true;
@@ -1319,7 +1329,7 @@ async function requestPerpQuote(){
  const entry=tapeOf(T.k),a=parseFloat(ta.value)||0;
  if(!window.PulseWallet||WALLET===null||!entry||entry.stale||!(a>0)){txPerpPaint();return}
  const seq=++T.quoteSeq;
- try{const r=await PW().perpQuote({entity:T.k,side:T.side==='ride'?'long':'short',collateral:a,leverage:T.leverage,tape:entry});
+ try{const r=await perpClient().perpQuote({entity:T.k,side:T.side==='ride'?'long':'short',collateral:a,leverage:T.leverage,tape:entry});
   if(seq!==T.quoteSeq||T.mode!=='perp')return;
   T.quote=r.quote;txPerpPaint()
  }catch(e){if(seq!==T.quoteSeq||T.mode!=='perp')return;
@@ -1331,7 +1341,7 @@ function txPerpPaint(){
  const t=$('#tx-tape'),v=$('#tx-verified'),pn=$('#tx-pnote');
  if(t)t.textContent=tapeLine(entry);
  if(v)v.textContent=anchor?`anchor ${anchor.score.toFixed(1)} · ${anchor.day}`:(IX&&IX.index?`daily ${IX.epochDay} · ${IX.index.score.toFixed(2)}`:'daily index unavailable');
-   if(pn)pn.textContent=PERP?`Margin ${usd(PERP.balance)} available in the devnet vault. ${PERP.config.maxLeverage}× max, $2,500 depth, 5% maintenance. ${anchor?`The signed anchor is ${anchor.score.toFixed(1)} on ${anchor.day}.`:'Live pricing is signed; the daily index is the verified product.'}`:`Perp margin is unavailable on this deploy${PERP_ERR?`: ${PERP_ERR}`:''}. The tape and the daily index above still work.`;
+   if(pn)pn.textContent=PERP?`Margin ${usd(PERP.balance)} available in the devnet vault. ${PERP.config.maxLeverage}× max, $2,500 depth, 5% maintenance. ${anchor?`The signed anchor is ${anchor.score.toFixed(1)} on ${anchor.day}.`:'Live pricing is signed; the daily index is the verified product.'}`:`Perp margin is unavailable on this deploy.${(PERP_ERR||WALLET_ERR)?' '+(PERP_ERR||WALLET_ERR):''} The tape and the daily index above still work.`;
   const m=$('#tx-margin');if(m)m.textContent=PERP?usd(PERP.balance):'—';
   // Nothing can be deposited or withdrawn while the account cannot be read, so
   // the buttons say that instead of sending a request the service will refuse.
@@ -1340,7 +1350,10 @@ function txPerpPaint(){
  const err=$('#tx-perr'),pq=$('#tx-pq');
  if(!entry){if(err){err.hidden=false;err.textContent='No signed tape tick for this name yet. The perp cannot price without it.'}if(pq)pq.hidden=true;return}
  if(entry.stale){if(err){err.hidden=false;err.textContent='The live reading is paused past the 180s window. Waiting for a fresh signed tick.'}if(pq)pq.hidden=true;return}
- if(!q){if(err){err.hidden=false;err.textContent=WALLET===null?'Sign in to price and open the perp.':'Pricing against the signed tick…'}if(pq)pq.hidden=true;return}
+ if(!q){if(err){err.hidden=false;err.textContent=WALLET_ERR
+  ?WALLET_ERR
+  :(!PERP&&PERP_ERR?`The perp desk is unavailable. ${PERP_ERR}`
+  :(WALLET===null?'Sign in to price and open the perp.':'Pricing against the signed tick…'))}if(pq)pq.hidden=true;return}
  if(err)err.hidden=true;
  if(pq)pq.hidden=false;
  const set=(id,text)=>{const e=$(id);if(e)e.textContent=text};
@@ -1356,7 +1369,7 @@ function tAmt(){ta.value=ta.value.replace(/[^\d.]/g,'');const a=parseFloat(ta.va
  const cap=perp?perpMax():(CASH===null?null:CASH),short=cap!==null&&a>cap+1e-9;
  $('#tx-ok').disabled=!(a>0)||short||(perp&&!tapeOf(T.k));
  const g=$('#tx-guard');
-   if(g){g.hidden=!short;g.textContent=short?(perp?(PERP?`The perp margin holds ${usd(perpMax())}. Add margin below, or lower the collateral.`:`The perp account could not be read${PERP_ERR?`: ${PERP_ERR}`:''}, so nothing can open yet.`):`This wallet holds ${usd(CASH)} in USDC. Lower the amount, or send USDC to the wallet.`):''}
+   if(g){g.hidden=!short;g.textContent=short?(perp?(PERP?`The perp margin holds ${usd(perpMax())}. Add margin below, or lower the collateral.`:`The perp account could not be read.${(PERP_ERR||WALLET_ERR)?' '+(PERP_ERR||WALLET_ERR):''} Nothing can open yet.`):`This wallet holds ${usd(CASH)} in USDC. Lower the amount, or send USDC to the wallet.`):''}
  const note=$('#tx-note');
  if(note){if(perp){note.hidden=false;note.textContent=`${T.leverage}× on ${MK[T.k].n}. Margin is devnet USDC held by the escrow vault, separate from the USDC in your wallet.`}
   else{const staking=T.mode!=='market'&&T.mode!=='none';
@@ -1552,7 +1565,7 @@ function openPerp(id){POSP=id;POSV='';openM('pos');renderPerpPos()}
 async function loadPerp(){
  if(!window.PulseWallet||WALLET===null){PERP=null;PERP_ERR='';renderPositions();return}
  const had=PERP!==null;
- try{PERP=await PW().perpAccount();PERP_ERR=''}
+ try{PERP=await perpClient().perpAccount();PERP_ERR=''}
  catch(e){PERP_ERR=e.message||'the perp account could not be read'}
  renderPositions();if(POSP!==null)renderPerpPos();
  // The account is the only side that knows what is open, so it triggers the
@@ -1662,7 +1675,7 @@ function renderPerpPos(){
   const entry=tapeOf(p.entityId);
   if(!entry||entry.stale){toast('The tape tick is stale; wait for the next signed reading.');return}
   btn.disabled=true;btn.textContent='CLOSING...';
-  try{const r=await PW().perpClose({positionId:p.id,entity:p.entityId,tape:entry});
+  try{const r=await perpClient().perpClose({positionId:p.id,entity:p.entityId,tape:entry});
    toast(`Closed for ${usd(r.credit)}`);
    await loadPerp();renderPositions();renderPerpPos();
    const n=$('#pos-note');if(n){n.hidden=false;n.textContent=`Closed at $${r.fillPrice.toFixed(2)}. ${r.credit>=p.collateral?'+':'-'}${usd(r.credit-p.collateral)} realised on ${usd(p.collateral)} margin.`}
@@ -1758,7 +1771,7 @@ $('#tx-ok').onclick=async()=>{
   if(!(amount>0)){toast('Enter collateral to open the perp.');return}
   if(!T.quote){toast('The quote is still loading; try again in a moment.');return}
   ok.disabled=true;ok.textContent='OPENING...';
-  try{const r=await PW().perpOpen({entity:T.k,side:T.side==='ride'?'long':'short',collateral:amount,leverage:T.leverage,tape:entry});
+  try{const r=await perpClient().perpOpen({entity:T.k,side:T.side==='ride'?'long':'short',collateral:amount,leverage:T.leverage,tape:entry});
    $('#tx-f').hidden=true;$('#tx-s').hidden=false;
    $('#tx-st').textContent=(T.side==='ride'?'LONG':'SHORT')+' OPENED';
    $('#tx-ss').textContent=`${usd(amount)} margin at ${T.leverage}× on ${n}. Entry $${r.quote.fillPrice.toFixed(2)}, liquidation $${r.quote.liquidationPrice.toFixed(2)}.`;
@@ -1832,7 +1845,7 @@ async function marginAction(kind){
  const label=btn?btn.textContent:'';
  if(btn){btn.disabled=true;btn.textContent=kind==='deposit'?'SENDING…':'SENDING…'}
  try{
-  if(kind==='deposit')await PW().perpDeposit(amount);else await PW().perpWithdraw(amount);
+  if(kind==='deposit')await perpClient().perpDeposit(amount);else await perpClient().perpWithdraw(amount);
   if(input)input.value='';
   toast(kind==='deposit'?'Margin added to the vault.':'Withdrawal sent to your wallet.');
   await loadPerp();void syncWallet();
