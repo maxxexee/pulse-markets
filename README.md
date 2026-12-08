@@ -534,8 +534,10 @@ Sign-in is either a Neon Auth account (email or Google) or a Solana wallet. A
 wallet sign-in is a signed message, not a transaction: the page asks the wallet
 service for a single-use challenge, the wallet signs it, and the service returns
 a 24 hour session that every other route accepts. The session names the account
-`solana:<address>`, and trading still runs through the custodial devnet wallet
-PULSE provisions for it, because the browser never signs a transaction.
+`solana:<address>`, and trading runs through the custodial devnet wallet PULSE
+provisions for that account, because the browser never signs a transaction. The
+key for that wallet is held by the wallet service, so an email, Google or wallet
+account is custodial in the same way.
 
 The browser never holds a key and never builds a transaction. It sends an intent
 (a vault, a side, an amount) to the wallet service, which builds and signs the
@@ -634,7 +636,8 @@ history publishes `null`, never a guess.
 
 ### Verify it yourself
 
-The verify page shows today's fingerprint:
+The verify page loads the signed day and checks the fingerprint and the Ed25519
+signature in your browser, with no command line:
 [pulsemarkets.tech/verify](https://pulsemarkets.tech/verify/).
 
 ![The verify page: one fingerprint for the day, the epoch it covers and the key that signed it](docs/screenshots/verify.png)
@@ -714,16 +717,19 @@ writes signed ticks for twenty-five names, the wallet service verifies each one
 before it prices a fill, and the dashboard opens the ticket in its existing trade
 sheet. Its margin is escrowed by `pulse-vault` on devnet, which is off unless a
 desk key is configured; the price and the result are still decided by the desk,
-as the section above says.
+as the section above says. The tape is read by the dev server and is not yet
+published into the static site, so the deployed dashboard has no live mark until
+it is.
 
-Not in this build: a mainnet path, and signature checks in the browser. A wallet
+Not in this build: a mainnet path. A wallet
 can send its devnet USDC to any Solana address its owner names; SOL stays behind
 to pay network fees. New wallets get SOL for fees only, not USDC: the Circle
 faucet gives 10 devnet USDC per address every 24 hours, and the Add funds tab
 links to it. A settled market's winning tokens are redeemed from the dashboard
-at one USDC each; a stake in the pot is claimed separately. The browser shows
-the published document and its fingerprint; the signature check happens in the
-library, the CLI and the settlement path.
+at one USDC each; a stake in the pot is claimed separately. The verify page
+checks the fingerprint and the Ed25519 signature in the browser itself and shows
+the latest day anchored on chain; the same checks also run in the library, the
+CLI and the settlement path.
 
 Sign-in, hosting and key custody: [`docs/operations.md`](docs/operations.md).
 
