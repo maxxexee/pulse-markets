@@ -257,8 +257,15 @@ jobs:
         if: inputs.site_only != true
         working-directory: index-service
         continue-on-error: true
-        timeout-minutes: 8
-        run: node src/cli.ts tape --out data/tape.jsonl
+        timeout-minutes: 10
+        # Three passes, not one: a fresh runner has an empty tape file, and the
+        # price chart needs more than one point to draw a line. Passes are paced
+        # by the X reader, so three is about two minutes.
+        run: |
+          for pass in 1 2 3; do
+            node src/cli.ts tape --out data/tape.jsonl
+            sleep 5
+          done
 
       - name: Export the site
         working-directory: index-service
