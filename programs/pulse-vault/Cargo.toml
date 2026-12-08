@@ -1,0 +1,40 @@
+[package]
+name = "pulse-vault"
+version = "0.1.0"
+description = "Custodies USDC margin for the PULSE attention perp"
+edition.workspace = true
+rust-version.workspace = true
+
+[lib]
+crate-type = ["cdylib", "lib"]
+name = "pulse_vault"
+
+[features]
+default = []
+cpi = ["no-entrypoint"]
+no-entrypoint = []
+no-log-ix-name = []
+idl-build = ["anchor-lang/idl-build", "anchor-spl/idl-build"]
+anchor-debug = []
+custom-heap = []
+custom-panic = []
+
+[dependencies]
+anchor-lang = "1.2.2"
+anchor-spl = "1.2.2"
+
+[dev-dependencies]
+litesvm = "0.15.0"
+solana-account = "4.3"
+solana-address = "2"
+solana-keypair = "3"
+solana-message = "4"
+solana-program-option = "3"
+solana-program-pack = "3"
+solana-signer = "3"
+solana-transaction = "4"
+spl-associated-token-account-interface = "2"
+spl-token-interface = "3"
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(target_os, values("solana"))'] }

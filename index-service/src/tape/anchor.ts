@@ -111,6 +111,35 @@ export function anchorFor(
   };
 }
 
+/**
+ * Merges two signed anchor sources into one reading for a mixed basket.
+ *
+ * The index snapshot and the perp snapshot publish different entity sets under
+ * the same pageview signal. Concatenating their series lets one `anchorFor`
+ * call price both, while the older epoch day keeps the freshness check honest.
+ * The entity sets are disjoint, so no entity is double counted.
+ */
+export function combineAnchorSnapshots(
+  primary: AnchorSnapshot | null,
+  secondary: AnchorSnapshot | null,
+): AnchorSnapshot | null {
+  if (primary === null) return secondary;
+  if (secondary === null) return primary;
+  const epochDay =
+    primary.snapshot.epochDay <= secondary.snapshot.epochDay
+      ? primary.snapshot.epochDay
+      : secondary.snapshot.epochDay;
+  return {
+    snapshot: {
+      ...primary.snapshot,
+      epochDay,
+      series: [...primary.snapshot.series, ...secondary.snapshot.series],
+    },
+    source: primary.source,
+    signer: primary.signer,
+  };
+}
+
 async function readLocal(dir: string): Promise<AnchorSnapshot | null> {
   let name = 'latest.json';
   try {

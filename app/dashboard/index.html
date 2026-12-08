@@ -67,7 +67,7 @@ a{color:inherit;text-decoration:none}
 .ch{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
 .cnt{font:12px 'DM Mono';color:var(--mu);background:var(--s2);border-radius:99px;padding:2px 10px}
 .big{font-size:64px;line-height:1;margin:8px 0 12px}.big small{font-size:.55em;color:var(--mu)}
-.cv{display:block;width:100%;height:150px;margin-top:8px}.cv.sm{height:110px}.spark{display:block;width:100%;height:30px;margin:0 0 6px}
+.cv{display:block;width:100%;height:150px;margin-top:8px}.cv.sm{height:110px}.cv.xs{height:84px}.spark{display:block;width:100%;height:30px;margin:0 0 6px}
 .axis{display:flex;justify-content:space-between;margin-top:6px}
 .row{display:flex;align-items:center;gap:12px;padding:12px;margin:0 -12px;border-radius:12px;transition:background .15s,transform .15s}
 .row:hover{background:var(--s2)}.row:active{transform:scale(.99)}
@@ -255,6 +255,27 @@ a{color:inherit;text-decoration:none}
 .pos-row:last-child{border:0}
 .pos-row dd{font-family:'DM Mono';color:#ccc;text-align:right;margin-left:auto;overflow-wrap:anywhere}
 .pos-chart{margin:16px 0 4px}
+.pos-chart canvas{margin-top:4px}
+.pos-chart .cv.sm{height:96px}
+.pos-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;margin:12px 0 4px;border:1px solid var(--ln);border-radius:10px;overflow:hidden;background:var(--ln)}
+.pos-grid>div{display:flex;flex-direction:column;gap:3px;padding:8px 10px;background:var(--s1);min-width:0}
+.pos-grid b{font:400 13px 'DM Mono',monospace;color:#ddd;overflow-wrap:anywhere}
+.sig-wrap{margin:12px 0 2px;border-top:1px solid var(--ln);padding-top:9px}
+.sig-wrap summary{display:flex;justify-content:space-between;align-items:baseline;gap:10px;cursor:pointer;list-style:none}
+.sig-wrap summary::-webkit-details-marker{display:none}
+.sig-wrap summary::after{content:'+';color:var(--mu);font-family:'DM Mono';font-size:12px}
+.sig-wrap[open] summary::after{content:'−'}
+.sig-wrap .sig{margin-top:10px}
+.sig-wrap .soc{margin-top:10px}
+.sig{display:grid;grid-template-columns:1fr 1fr;gap:7px 16px;margin:14px 0 4px;padding:11px 0;border-top:1px solid var(--ln);border-bottom:1px solid var(--ln)}
+.sig-r{display:flex;justify-content:space-between;gap:8px;font-size:11px;min-width:0}
+.sig-r .lbl{font-size:10px;flex:none}
+.sig-r .mono{color:#ccc;text-align:right;overflow-wrap:anywhere}
+.lean{margin:14px 0 4px}
+.lean-track{position:relative;height:6px;margin:8px 0 5px;border-radius:99px;background:var(--s2);overflow:hidden}
+.lean-track i{position:absolute;top:0;bottom:0;background:var(--up);border-radius:99px}
+.lean-track i.dn{background:var(--dn)}
+.lean-track b{position:absolute;left:50%;top:-2px;bottom:-2px;width:1px;background:var(--ln)}
 /* bottom nav + toast */
 .bn{display:none;position:relative;grid-template-columns:repeat(5,1fr);flex-shrink:0;border-top:1px solid var(--ln);background:rgba(7,7,7,.96);backdrop-filter:blur(16px);padding-bottom:env(safe-area-inset-bottom)}
 .bn a,.bn button{height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:10px;font-weight:500;color:var(--mu);transition:color .2s,transform .15s}
@@ -295,8 +316,8 @@ a{color:inherit;text-decoration:none}
     </header>
     <nav class="tnav" id="nav" aria-label="Main">
       <a href="#/" data-i="0">Portfolio</a>
-      <a href="#/trending" data-i="1">Trending</a>
-      <a href="#/markets" data-i="2">Live markets</a>
+      <a href="#/trending" data-i="1">Perps</a>
+      <a href="#/markets" data-i="2">Markets</a>
       <a href="#/archive" data-i="3">Archive</a>
       <a href="#/agent" data-i="4">Agent</a>
     </nav>
@@ -311,13 +332,17 @@ a{color:inherit;text-decoration:none}
           <div class="pos-hdr"><h2 class="lbl">Active positions</h2><span style="display:flex;align-items:center;gap:10px"><span class="cnt" id="pcount"></span><button class="btn glass sm" data-open="cr">Create pulse</button></span></div>
           <p class="mu" style="margin-bottom:2px">Your stake picks a side. The other side can join for one minute, then everyone's stakes set the price and the day's signed snapshot decides who wins.</p>
           <div id="plist"></div></div>
-        <div class="c g4"><div class="ch"><h2 class="lbl">Trending now</h2><a class="mu" href="#/trending">View all</a></div><div id="mini" class="list"></div></div>
+        <div class="c g4"><div class="ch"><h2 class="lbl">PULSE Perps</h2><a class="mu" href="#/trending">View all</a></div><div id="mini" class="list"></div></div>
       </div></div>
     </section>
     <section class="scr" id="markets">
       <div class="wrap"><div class="grid">
-        <div class="c g12"><div class="ch"><h2 class="lbl">Live markets</h2><span class="mu mono" id="mkcount"></span></div><div id="mlist" class="list"></div></div>
-        <div class="c g12"><div class="ch"><h2 class="lbl">Vaults on devnet</h2><span class="cnt" id="vcnt"></span></div><div id="vlist" class="list"></div>
+        <div class="g12"><div class="ch"><h2 class="lbl">Discovery board</h2><span class="mu mono" id="board-meta">latest signed board</span></div><div id="board-rail" class="rail"></div>
+          <div class="sec" style="margin-top:18px"><h2 class="lbl">Also measured</h2><span class="mu mono">below the board bar</span></div><div id="near-rail" class="rail"></div>
+          <div class="note">The latest signed Wikipedia attention board, not a live ranking. Views are compared with each topic's own 7-day average. 20K+ views and +100% makes the board; the top 6 are published each day. The four below were measured on the same day but missed a bar, so they stay off the board. <a href="#/archive">Topics that dropped off are in the archive.</a></div></div>
+        <div class="g12"><div class="ch"><h2 class="lbl">Daily markets</h2><span class="mu mono" id="mkcount"></span></div><div id="mlist" class="list"></div>
+          <div class="note">Binary markets that settle once on a signed daily snapshot. The outcome is a line, not a price.</div></div>
+        <div class="g12"><div class="ch"><h2 class="lbl">Vaults on devnet</h2><span class="cnt" id="vcnt"></span></div><div id="vlist" class="list"></div>
           <div class="note">Each vault is read from devnet. A pulse you just opened shows in your positions first.</div></div>
       </div></div>
     </section>
@@ -329,7 +354,7 @@ a{color:inherit;text-decoration:none}
     <section class="scr" id="agent"></section>
     <nav class="bn" id="bnav" aria-label="Main"><i class="bn-ind"></i>
       <a href="#/" data-i="0"><svg class="i"><use href="#i-grid"/></svg>Portfolio</a>
-      <a href="#/trending" data-i="1"><svg class="i"><use href="#i-trend"/></svg>Trending</a>
+      <a href="#/trending" data-i="1"><svg class="i"><use href="#i-trend"/></svg>Perps</a>
       <a href="#/markets" data-i="2"><svg class="i"><use href="#i-markets"/></svg>Markets</a>
       <a href="#/archive" data-i="3"><svg class="i"><use href="#i-trend"/></svg>Archive</a>
       <a href="#/agent" data-i="4"><svg class="i"><use href="#i-wallet"/></svg>Agent</a>
@@ -370,11 +395,13 @@ a{color:inherit;text-decoration:none}
     <p class="mu" id="tx-note" style="padding:0 24px 12px" hidden></p>
     <dl class="sum" id="tx-sum" hidden><div><dt class="mu">You buy</dt><dd id="tx-p">—</dd></div><div><dt class="mu">If your side wins</dt><dd id="tx-e">—</dd></div></dl>
     <div id="tx-perp" hidden>
-      <div class="perp-strip"><div><div class="lbl">Live tape</div><div class="mono" id="tx-tape">—</div></div><div class="perp-ver"><div class="lbl">Verified daily index</div><div class="mono" id="tx-verified">—</div></div></div>
+      <div class="perp-strip"><div><div class="lbl">Live attention</div><div class="mono" id="tx-tape">—</div></div><div class="perp-ver"><div class="lbl">Daily level</div><div class="mono" id="tx-verified">—</div></div></div>
+      <div class="c" style="margin:10px 0 2px"><div class="ch"><span class="lbl">Price · daily index</span><span class="mono mu" id="tx-chart-last">—</span></div><canvas class="cv xs" id="tx-perp-chart" role="img" aria-label="Live attention price and the daily index"></canvas><p class="mu" id="tx-perp-chart-note" hidden></p><div class="split" style="margin-top:4px"><span class="up">— price</span><span class="mu">– – daily index</span></div></div>
       <div class="perp-lev"><span class="lbl">Leverage</span><div class="lev-btns" id="tx-lev" role="group" aria-label="Leverage"><button type="button" data-lev="1">1×</button><button type="button" data-lev="2">2×</button><button type="button" data-lev="3">3×</button><button type="button" data-lev="5">5×</button></div></div>
       <dl class="sum" id="tx-pq" hidden><div><dt class="mu">Entry</dt><dd id="tx-p-entry">—</dd></div><div><dt class="mu">Liquidation</dt><dd id="tx-p-liq">—</dd></div><div><dt class="mu">Fee</dt><dd id="tx-p-fee">—</dd></div><div><dt class="mu">Mark after fill</dt><dd id="tx-p-mark">—</dd></div></dl>
+      <div class="perp-lev" style="align-items:flex-start"><span class="lbl">Margin</span><div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap"><b class="mono" id="tx-margin">—</b><input class="in" id="tx-margin-amt" inputmode="decimal" placeholder="25" aria-label="Margin amount in USDC" style="width:74px;height:32px;padding:0 8px"><button class="btn glass sm" id="tx-margin-add">ADD</button><button class="btn glass sm" id="tx-margin-wd">WITHDRAW</button></div></div>
       <p class="mu" id="tx-perr" role="status" aria-live="polite" style="padding:0 24px 12px;color:var(--dn)" hidden></p>
-      <p class="mu perp-note" id="tx-pnote">Demo margin, separate from your devnet wallet. 5× max, $2,500 depth, 5% maintenance. The tape is signed; the daily index badge is the verified product.</p>
+      <p class="mu perp-note" id="tx-pnote">Margin is held by the devnet escrow vault, not by this page. 5× max, $2,500 depth, 5% maintenance. Live pricing is signed; the daily index is the verified product.</p>
     </div>
     <div class="pad"><button class="btn f" id="tx-ok" disabled></button></div>
   </div>
@@ -411,6 +438,7 @@ a{color:inherit;text-decoration:none}
 <script src="pulse-tx.js"></script>
 <script src="wallet-sign.js"></script>
 <script src="pulse-data.js"></script>
+<script src="perp-anchors.js"></script>
 <script src="wallet-config.js"></script>
 <script type="module" src="wallet-client.js?v=20261206-self"></script>
 <script>
@@ -440,6 +468,38 @@ const M=((SIG&&SIG.entities)||[]).slice().sort((a,b)=>b.score-a.score).map((e,i)
   d:`${e.value.toLocaleString('en-US')} Wikipedia pageviews on ${e.day}, ${e.level.toFixed(2)}× the ${e.baselineDays}-day median of ${Math.round(e.baseline).toLocaleString('en-US')}. Level score ${e.score.toFixed(2)}; this name carries ${w.toFixed(1)}% of the index.`,
   value:e.value,baseline:e.baseline,baselineDays:e.baselineDays,level:e.level,weight:w,day:e.day,perp:true}});
 const MK=Object.fromEntries(M.map(m=>(m.v0=m.v,[m.k,m])));
+// Watchlist names are deliberately outside the index. They get a page and a
+// clear status, not an invented score: no signed daily anchor exists for them
+// yet, so they cannot be a constituent or a market.
+const watch=(k,n,article,cat,why,i='')=>({k,n,i,why,se:'Watchlist',s:'new',g:['Watchlist',cat],
+ d:`${why} Not tradeable yet: a perp needs a signed daily anchor, tape coverage and a reviewed image.`,
+ link:'https://en.wikipedia.org/wiki/'+article});
+const WL=[
+ watch('trump','DONALD TRUMP','Donald_Trump','politics','The most-covered political figure in the dataset.','e-trump.jpg'),
+ watch('taylor-swift','TAYLOR SWIFT','Taylor_Swift','music','Music and touring attention.','../../taylor.webp'),
+ watch('kendrick-lamar','KENDRICK LAMAR','Kendrick_Lamar','music','Music and culture attention.','../../kendrick.webp'),
+ watch('drake','DRAKE','Drake_(musician)','music','Music and culture attention.','../../drake.webp'),
+ watch('zuckerberg','MARK ZUCKERBERG','Mark_Zuckerberg','tech','AI and social platform attention.','e-zuckerberg.jpg'),
+ watch('bezos','JEFF BEZOS','Jeff_Bezos','tech','AI, space and commerce attention.','e-bezos.jpg'),
+ watch('dario-amodei','DARIO AMODEI','Dario_Amodei','tech','Frontier AI lab attention.','e-dario-amodei.jpg'),
+ watch('mira-murati','MIRA MURATI','Mira_Murati','tech','AI lab and product attention.','e-mira-murati.jpg'),
+ watch('beyonce','BEYONCÉ','Beyoncé','music','Music and touring attention.','e-beyonce.jpg'),
+ watch('bad-bunny','BAD BUNNY','Bad_Bunny','music','Latin music and touring attention.','e-bad-bunny.jpg'),
+ watch('mrbeast','MRBEAST','MrBeast','creator','Creator economy and video attention.','e-mrbeast.jpg'),
+ watch('zendaya','ZENDAYA','Zendaya','film','Film, fashion and press attention.','e-zendaya.jpg'),
+ watch('ronaldo','CRISTIANO RONALDO','Cristiano_Ronaldo','sports','Football and endorsement attention.','e-ronaldo.jpg'),
+ watch('messi','LIONEL MESSI','Lionel_Messi','sports','Football and endorsement attention.','e-messi.jpg'),
+ watch('lebron','LEBRON JAMES','LeBron_James','sports','Basketball and business attention.','e-lebron.jpg'),
+ watch('caitlin-clark','CAITLIN CLARK','Caitlin_Clark','sports','Basketball attention.','e-caitlin-clark.jpg'),
+ watch('vance','JD VANCE','JD_Vance','politics','Executive branch attention.','e-vance.jpg'),
+ watch('newsom','GAVIN NEWSOM','Gavin_Newsom','politics','California and national politics attention.','e-newsom.jpg')
+].map(w=>{const a=((window.PULSE_PERP_ANCHORS||{}).entities||{})[w.k]||null;
+ return {...w,t:w.n,watch:!a,perp:!!a,anchor:a,value:a?a.value:0,level:a?a.level:0,baseline:a?a.baseline:0,baselineDays:a?180:7,weight:0,
+  day:a?a.day:(IX&&IX.epochDay?IX.epochDay:''),ts:a?Math.round(a.score):0,rk:0,se:a?'Anchor':'Watchlist',
+  g:a?['Perp',w.g[1]]:w.g,
+  d:a?`${w.why} Anchored to its own signed 180-day reading. Trade on the live attention tape.`:w.d};
+});
+WL.forEach(w=>{MK[w.k]=w});
 // ── attention tape + perp
 // The tape is the fast, experimental index; the daily index above stays the
 // verified product. TAPE holds the last signed tick the server published.
@@ -479,16 +539,21 @@ async function sweepPerp(){
  }catch(e){/* a refused sweep changes nothing; the next tick retries */}
  finally{SWEEPING=false}
 }
+// Freshness is a state, not a counter. A number that ticks up in front of a
+// first-time reader reads as something expiring; the seconds stay in the
+// tooltip for anyone debugging the watcher.
+const tapeState=e=>e.stale?'PAUSED':e.ageSec>60?'DELAYED':'LIVE';
 function tapeLine(entry){
- if(!entry)return 'No signed tape tick for this name yet';
- const t=entry.tick,src=(t.sources||[]).map(s=>`${s.source} ${s.effectiveCount}`).join(' · ');
- return `${String(t.status).toUpperCase()} · score ${t.score.toFixed(1)} · $${t.indexPrice.toFixed(2)}${src?' · '+src:''} · ${entry.ageSec}s old${entry.stale?' · STALE':''}`
+ if(!entry)return 'No live attention for this name yet';
+ const t=entry.tick,src=[...new Set((t.sources||[]).filter(s=>s.status==='ok').map(s=>s.source))].join(' · ');
+ return `${tapeState(entry)} · score ${t.score.toFixed(1)} · ${t.indexPrice.toFixed(2)}${src?' · '+src:''}`
 }
 function paintTape(){
  $$('[data-tape]').forEach(e=>{const entry=tapeOf(e.dataset.tape);
-  e.textContent=entry?`tape ${entry.tick.score.toFixed(1)} · ${entry.tick.status}${entry.stale?' · stale':''}`:'tape —';
+  e.textContent=entry?`live ${entry.tick.score.toFixed(1)} · ${entry.tick.status}${entry.stale?' · paused':''}`:'live —';
+  e.title=entry?`updated ${entry.ageSec}s ago`:'no signed tick';
   e.classList.toggle('dn',!!entry&&entry.stale)});
- $$('[data-verified]').forEach(e=>{e.textContent=IX&&IX.index?`verified ${IX.epochDay} · ${IX.index.score.toFixed(2)}`:'daily index unavailable'})}
+ $$('[data-verified]').forEach(e=>{e.textContent=IX&&IX.index?`daily ${IX.epochDay} · ${IX.index.score.toFixed(2)}`:'daily index unavailable'})}
 async function loadTape(){
  try{const r=await fetch(window.PULSE_TAPE_URL||'/api/tape/latest',{cache:'no-store'});
   if(!r.ok)throw new Error('tape unavailable');
@@ -559,7 +624,7 @@ function recordBal(v){if(typeof v!=='number'||!isFinite(v))return;const h=balHis
 function drawBal(){const cv=$('#pc');if(!cv)return;const p=balHist().map(a=>a[1]);if(!p.length){cv._p=null;return}
  const series=p.length===1?[p[0],p[0]]:p;cv._p=series;chart(cv,series)}
 function drawSparks(){$$('#feed canvas.spark').forEach(cv=>{const g=GM[cv.dataset.g],p=g&&lineFor(g);if(!p||p.length<2)return;cv._p=p;chart(cv,p);ro.observe(cv)})}
-const ro=new ResizeObserver(es=>es.forEach(e=>e.target.id==='pc'?drawBal():e.target._p&&chart(e.target,e.target._p)));
+const ro=new ResizeObserver(es=>es.forEach(e=>{const q=e.target._perp;if(e.target.id==='pc')drawBal();else if(q&&e.target.id==='perp-chart')perpChart(e.target,q.points,q.anchor,q.entry,q.color);else if(e.target._p)chart(e.target,e.target._p)}));
 ro.observe($('#pc'));
 
 // ── renders
@@ -709,8 +774,8 @@ const perpRow=p=>{const s=perpState(p),m=MK[p.entityId]||{n:String(p.entityId).t
  flash=TAPE_FLASH?' flash':'';
  return `<button class="prow perp" data-perp="${p.id}" aria-label="${esc(m.n)}, ${side} perp">
   <div class="ph prow-th ${m.i?'':'n'}" style="--img:${m.i?'url(images/'+m.i+')':'none'}"><b style="font-size:13px">${esc(ini(m))}</b></div>
-  <div class="prow-inf"><div class="prow-nm">${esc(m.n)} <span class="pill ${long?'ride':'fade'}">${side} ${Number(p.leverage).toFixed(0)}×</span></div><div class="prow-tg">${usd(p.collateral)} margin · entry $${p.entryPrice.toFixed(2)} · liq ${liq===null?'—':'$'+liq.toFixed(2)}</div></div>
-  <div class="prow-rt"><div class="prow-v ${s.pnl===null?'':s.pnl>=0?'up':'dn'}${flash}">${s.pnl===null?'—':signedMoney(s.pnl)}</div><div class="prow-t">${s.mark===null?'no tape':'mark $'+s.mark.toFixed(2)} · ${s.entry?`${s.rate>=0?'+':''}${(s.rate*100).toFixed(2)}%/h`:'—'}</div></div>
+  <div class="prow-inf"><div class="prow-nm">${esc(m.n)} <span class="pill ${long?'ride':'fade'}">${side} ${Number(p.leverage).toFixed(0)}×</span></div><div class="prow-tg">${usd(p.collateral)} margin · entry ${p.entryPrice.toFixed(2)} · liq ${liq===null?'—':liq.toFixed(2)}</div></div>
+  <div class="prow-rt"><div class="prow-v ${s.pnl===null?'':s.pnl>=0?'up':'dn'}${flash}">${s.pnl===null?'—':signedMoney(s.pnl)}</div><div class="prow-t">${s.mark===null?'no live price':'mark '+s.mark.toFixed(2)} · ${s.entry?`${s.rate>=0?'+':''}${(s.rate*100).toFixed(2)}%/h`:'—'}</div></div>
  </button>`};
 function renderPositions(){const all=positions(),closed=all.filter(p=>['settled','voided'].includes(phaseOfDoc(p))&&!claimableOf(p)&&!redeemableOf(p)),open=all.filter(p=>!closed.includes(p)),
  perp=PERP&&PERP.positions?PERP.positions:[],rows=[...perp.map(perpRow),...open.map(posRow)];
@@ -746,6 +811,11 @@ async function refreshSettling(){
 const GD=window.PULSE_DISCOVERY||{},gslug=t=>t.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const TD=(window.PULSE_TREND_DAYS&&window.PULSE_TREND_DAYS.length)?window.PULSE_TREND_DAYS:[{day:GD.day,entries:GD.entries||[]}];
 const TODAY=TD[0]||{day:GD.day,entries:[]};
+// Topics measured on the same day that missed a board bar. Real numbers, shown
+// for context only, never as board members.
+const GR=(TODAY.rejected||[]).filter(r=>typeof r.momentum==='number'&&r.views>=20000).slice(0,4).map(r=>({
+ k:gslug(r.topic)+'--measured',n:r.topic,v:r.views,base:r.baseline,mom:r.momentum,day:TODAY.day,
+ live:false,h:null,img:null,noimg:true,measured:true,article:r.article||r.topic}));
 // A cached picture wins; otherwise use the published image URL, so a topic
 // published after the cache was warmed still gets a photo instead of a broken
 // card. Only a topic with neither falls back to its initials.
@@ -798,14 +868,17 @@ G.forEach(g=>{if(!g.img||!g.img.startsWith('http'))return;const probe=new Image(
  probe.src=g.img});
 // topics trade like constituents: same MK record, keyed with a g-- prefix
 const trendPrice=g=>Math.max(18,Math.min(92,Math.round(50+Math.log10(Math.max(1,g.mom))*14)));
-G.forEach(g=>{const k='g--'+g.k;
- MK[k]={k,n:g.n,t:g.n,g:['Trending',g.day],r:trendPrice(g),v:g.v,i:'',se:g.live?'Trending':'Dropped off',
+ G.forEach(g=>{const k='g--'+g.k;
+ MK[k]={k,n:g.n,t:g.n,g:['Slow index',g.day],r:trendPrice(g),v:g.v,i:'',se:g.live?'On the board':'Dropped off',
   s:g.live?'hot':'cool',rk:g.live?GT.indexOf(g)+1:0,ts:Math.round(g.mom),weight:0,level:g.v/g.base,
   baseline:g.base,baselineDays:7,value:g.v,day:g.day,end:nextEpoch(),href:'#/g/'+g.k}});
 const gini=g=>esc(g.n.split(' ').map(w=>w[0]).join('').slice(0,2));
 const gRow=g=>`<a class="row" href="#/g/${g.k}"><div class="ph th ${g.noimg?'n':''}" style="--img:${g.img?'url('+g.img+')':'none'}"><b style="font-size:14px">${gini(g)}</b></div><div class="ri"><div class="rn bb">${esc(g.n)}</div><div class="mu">${g.live?vk(g.v)+' views · '+vk(g.base)+' baseline':g.day+' · '+vk(g.v)+' views'}</div></div><span class="mono ${g.live?'up':'mu'}">+${Math.round(g.mom).toLocaleString('en-US')}%</span></a>`;
-const gCard=g=>`<a href="#/g/${g.k}" class="fc ph ${g.noimg?'n':''}" style="--img:${g.img?'url('+g.img+')':'none'}"><b style="font-size:48px">${gini(g)}</b><span class="bd ${g.mom>1000?'hot':'new'}">${g.mom>1000?'Hot':'Rising'}</span><div class="fb">${lineFor(g)?`<canvas class="spark" data-g="${esc(g.k)}" role="img" aria-label="Wikipedia views for ${esc(g.n)} over the last ${lineFor(g).length} published points"></canvas>`:''}<div class="rn bb">${esc(g.n)}</div><div class="mu">${vk(g.v)} views · +${Math.round(g.mom).toLocaleString('en-US')}%</div></div></a>`;
-function renderLive(){const p=$('#mini');if(!p)return;p.innerHTML=GT.length?GT.slice(0,3).map(gRow).join(''):'<div class="empty">No trend snapshot loaded.</div>'}
+const gDelta=g=>`${g.mom>=0?'+':''}${Math.round(g.mom).toLocaleString('en-US')}%`;
+const gCard=g=>`<a href="#/g/${g.k}" class="fc ph ${g.noimg?'n':''}" style="--img:${g.img?'url('+g.img+')':'none'}"><b style="font-size:48px">${gini(g)}</b><span class="bd ${g.mom>1000?'hot':'new'}">${g.mom>1000?'Hot':'Rising'}</span><div class="fb">${lineFor(g)?`<canvas class="spark" data-g="${esc(g.k)}" role="img" aria-label="Wikipedia views for ${esc(g.n)} over the last ${lineFor(g).length} published points"></canvas>`:''}<div class="rn bb">${esc(g.n)}</div><div class="mu">${vk(g.v)} views · ${gDelta(g)}</div></div></a>`;
+const gNearCard=g=>`<a href="https://en.wikipedia.org/wiki/${encodeURIComponent(g.article)}" target="_blank" rel="noopener" class="fc ph n"><b style="font-size:48px">${gini(g)}</b><span class="bd new">Measured</span><div class="fb"><div class="rn bb">${esc(g.n)}</div><div class="mu">${vk(g.v)} views · ${gDelta(g)}</div></div></a>`;
+const pRow=m=>`<a class="row" href="#/m/${m.k}"><div class="ph th ${m.i?'':'n'}" style="--img:${img(m)}"><b style="font-size:14px">${ini(m)}</b></div><div class="ri"><div class="rn bb">${esc(m.n)}</div><div class="mu">${vk(m.value)} views · ${esc(m.day)}</div></div><span class="mono ${m.s==='fading'?'dn':'up'}">${esc(m.sd||('score '+m.ts))}</span></a>`;
+function renderLive(){const p=$('#mini');if(!p)return;p.innerHTML=M.length?M.slice(0,3).map(pRow).join(''):'<div class="empty">The attention perps are offline.</div>'}
 
 // ── tweet support: two posts that mention this entity, shown beside the numbers.
 // Display only and weight zero; an unpublished or unreachable panel simply
@@ -843,7 +916,7 @@ let QG='';
 const acr=s=>s.toLowerCase().replace(/[^a-z0-9 ]+/g,' ').split(/\s+/).filter(Boolean).map(w=>w[0]).join('');
 const hit=(name,q)=>name.toLowerCase().includes(q)||(q.length>1&&acr(name).startsWith(q));
 function renderFeed(){const m=M[0];
- if(QG){const t=QG.toLowerCase(),hits=M.filter(x=>hit(x.n+' '+x.g.join(' '),t)),lh=GSEARCH.filter(e=>hit(e.n,t)),
+ if(QG){const t=QG.toLowerCase(),  hits=[...M,...WL].filter(x=>hit(x.n+' '+x.g.join(' '),t)),lh=GSEARCH.filter(e=>hit(e.n,t)),
   // Vaults and published specs are pulses too, so a search for GTA has to find
   // the one that is open, not only the topics a board happened to measure.
   vh=VS.filter(v=>hit(v.topic,t)),
@@ -853,13 +926,13 @@ function renderFeed(){const m=M[0];
   ${vh.length?`<div class="sec" style="margin:18px 0 2px"><span class="lbl">Vaults</span></div>${vh.map(vRow).join('')}`:''}
   ${mh.length?`<div class="sec" style="margin:18px 0 2px"><span class="lbl">Markets</span></div>${mh.map(mktRow).join('')}`:''}
   ${hits.length?`<div class="rail">${hits.map(x=>card(x,`${vk(x.value)} views · ${x.sd||'7d n/a'}`)).join('')}</div>`:n?'':'<div class="add"><div class="mu">Nothing matches that. Try a person, topic or category.</div></div>'}</div>`;return}
- $('#feed').innerHTML=`<div ${ph(m,'hero')}>${m.i?'':`<b style="font-size:160px">${ini(m)}</b>`}<div class="hc"><div class="eyebrow"><i class="live"></i>Top of the PULSE 7 · <span data-v="${m.k}">${vk(m.value)}</span> views · ${esc(m.day)}</div><h2 class="ht bb">${m.t}</h2>
+ $('#feed').innerHTML=`<div ${ph(m,'hero')}>${m.i?'':`<b style="font-size:160px">${ini(m)}</b>`}<div class="hc"><div class="eyebrow"><i class="live"></i>PULSE Perps · top of the index · <span data-v="${m.k}">${vk(m.value)}</span> views · ${esc(m.day)}</div><h2 class="ht bb">${m.t}</h2>
   <div class="tags"><span class="tag ${m.s==='fading'?'cool':'surge'}">${esc(m.se||'7d n/a')}${m.sd?` · ${esc(m.sd)}`:''}</span>${m.g.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
-  <div class="acts"><button class="btn ride" data-tx="ride" data-k="${m.k}">${ic('up')}RIDE</button><button class="btn fade" data-tx="fade" data-k="${m.k}">${ic('dn')}FADE</button><div class="pool"><span class="up">daily ${m.ts}</span>·<span class="mu" data-tape="${m.k}">tape —</span>·<span class="mu" data-verified>verified —</span></div></div></div></div>
+  <div class="acts"><button class="btn ride" data-tx="ride" data-k="${m.k}">${ic('up')}RIDE</button><button class="btn fade" data-tx="fade" data-k="${m.k}">${ic('dn')}FADE</button><div class="pool"><span class="up">daily ${m.ts}</span>·<span class="mu" data-tape="${m.k}">live —</span>·<span class="mu" data-verified>daily —</span></div></div></div></div>
  <div class="wrap" style="padding-top:0">
  <div class="sec"><h2 class="lbl">The PULSE 7</h2><span class="mu mono">${IX?'latest epoch '+IX.epochDay+' · 7 fixed names':'offline'}</span></div><div class="rail">${M.filter(x=>x.k!==m.k).map(x=>card(x,`${vk(x.value)} views · ${x.sd||'7d n/a'}`)).join('')}</div>
- <div class="sec"><h2 class="lbl">Latest discovery board</h2><span class="mu mono">${TODAY.day||'offline'}${GT.length?' · '+GT.length+' topics':' · signed snapshot'}</span></div>${GT.length?`<div class="rail">${GT.map(gCard).join('')}</div>`:'<div class="add"><div class="mu">No discovery snapshot loaded.</div></div>'}
- <div class="note">The latest signed board, not a live ranking. Wikipedia views compared with each topic's own 7-day average. 20K+ views and +100% makes the board; the top 6 are published each day. <a href="#/archive">Topics that dropped off are in the archive.</a></div>
+ <div class="sec"><h2 class="lbl">More perps</h2><span class="mu mono">signed anchors · live tape</span></div><div class="rail">${WL.map(w=>card(w,w.anchor?`anchor ${w.anchor.score.toFixed(1)} · ${esc(w.anchor.day)}`:'anchor pending · watchlist')).join('')}</div>
+ <div class="note">Each card is scored from its own 180-day English Wikipedia baseline with the index's pulse-level-v1 formula, signed by the index signer. The live tape and perp ledger are wired; open a card to RIDE or FADE.</div>
 </div>`}
 
 // ── threshold markets: real specs from pulse-markets, resolved against the epoch snapshot
@@ -890,16 +963,21 @@ function renderMarket(slug){const x=MKTS.find(y=>mktSlug(y.spec)===slug);
   <div class="timer"><div class="lbl">Closes in</div><div class="bb" data-end="${m.end}">${clock(m.end)}</div></div>
   <div class="note">RIDE stakes yes, FADE stakes no, from your devnet wallet.</div></div></div>`}
 
-function renderDetail(k){const m=MK[k],sc=m.level>=2?'up':m.level<1.1?'dn':'mu',eh=EH(k);
- $('#detail').innerHTML=`<div ${ph(m,'dh')}><b style="font-size:120px">${ini(m)}</b><button class="back" id="back" aria-label="Back">${ic('back')}</button><div class="hc"><div class="eyebrow"><i class="live"></i>PULSE 7 #${m.rk} · ${esc(m.day)}</div><h1 class="ht bb">${esc(m.t)}</h1>
+function renderWatch(m){const a=m.anchor;
+ $('#detail').innerHTML=`<div class="dh ph n" style="--img:none"><b style="font-size:120px">${ini(m)}</b><button class="back" id="back" aria-label="Back">${ic('back')}</button><div class="hc"><div class="eyebrow"><i class="live"></i>${a?'Signed perp anchor':'Watchlist · tracked name'}</div><h1 class="ht bb">${esc(m.n)}</h1>
+  <div class="tags"><span class="tag">${a?'Anchored':'Watchlist'}</span><span class="tag">${a?'Outside the PULSE 7':'Not in the PULSE 7'}</span></div><p class="dd">${esc(m.d)}</p></div></div>
+ <div class="dbody"><div class="dl"><div class="c"><div class="ch"><span class="lbl">${a?'Anchor reading':'Status'}</span><span class="mu mono">${a?esc(a.day):'no daily anchor'}</span></div><p class="dd">${a?`English Wikipedia attention scored ${a.score.toFixed(1)} on ${esc(a.day)}, ${a.level.toFixed(2)}× its 180-day median of ${Math.round(a.baseline).toLocaleString('en-US')}. The value was ${Math.round(a.value).toLocaleString('en-US')} views. The live tape is the next step before this can trade.`:'This page is a reading list entry. It carries no index weight, no score and no market. Trading opens only after a separate signed daily series is published and reviewed.'}</p></div>${a?`<div class="s3"><div class="c"><div class="v">${a.score.toFixed(1)}</div><div class="lbl">Anchor score</div></div><div class="c"><div class="v">${a.level.toFixed(2)}×</div><div class="lbl">Vs baseline</div></div><div class="c"><div class="v">${vk(a.value)}</div><div class="lbl">Views</div></div></div>`:''}</div>
+ <div class="dr c"><div class="c"><div class="lbl">Go deeper</div><p class="dd">${a?'The anchor is signed by the index signer. The source article is the record behind the number.':'The source article is the record for now. The PULSE 7 stays the fixed index.'}</p><a class="btn o f" style="margin-top:12px;display:inline-block;text-align:center" href="${esc(m.link)}" target="_blank" rel="noopener">READ THE SOURCE</a></div></div></div>`}
+function renderDetail(k){const m=MK[k];if(m.watch){renderWatch(m);return}const sc=m.level>=2?'up':m.level<1.1?'dn':'mu',eh=EH(k);
+ $('#detail').innerHTML=`<div ${ph(m,'dh')}><b style="font-size:120px">${ini(m)}</b><button class="back" id="back" aria-label="Back">${ic('back')}</button><div class="hc"><div class="eyebrow"><i class="live"></i>${m.rk?`PULSE 7 #${m.rk}`:'PERP'} · ${esc(m.day)}</div><h1 class="ht bb">${esc(m.t)}</h1>
   <div class="tags">${m.g.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}<span class="tag ${m.s==='fading'?'cool':'surge'}">${esc(m.se||'7d n/a')}${m.sd?` · ${esc(m.sd)}`:''}</span></div><p class="dd">${esc(m.d)}</p></div></div>
  <div class="dbody"><div class="dl"><div class="s3"><div class="c"><div class="v" data-v="${k}">${vk(m.value)}</div><div class="lbl">Wikipedia views</div></div><div class="c"><div class="v up">${m.ts}</div><div class="lbl">Level score</div></div><div class="c"><div class="v ${sc}">${m.level.toFixed(2)}×</div><div class="lbl">Vs baseline</div></div></div>
   <div class="c"><div class="ch"><span class="lbl">Wikipedia views · ${eh.length} epochs</span><span class="mu mono">${eh.length?vk(eh[eh.length-1].value):'—'}</span></div><canvas class="cv sm" id="dc" role="img" aria-label="Wikipedia pageviews for ${esc(m.t)} over the last ${eh.length} epochs"></canvas></div></div>
  <div class="dr c"><div><div class="ch" style="margin:0"><span class="lbl">Index weight</span><span class="mono mu">cap 25%</span></div><div class="track"><i style="width:${Math.min(100,m.weight*4)}%"></i></div><div class="split"><span class="up">${m.weight.toFixed(1)}% of index</span><span class="mu">${Math.round(m.baseline).toLocaleString('en-US')} median</span></div></div>
   <div class="hun"><div class="ava">${esc((SIG?SIG.label:'—')[0])}</div><div><div class="mono" style="font-size:13px">${esc(SIG?SIG.label:'signal')}</div><div class="mu">${esc(SIG?SIG.unit:'')} · ${m.baselineDays}-day median baseline</div></div><div class="mono up">${m.level.toFixed(2)}×</div></div>
   ${socStrip(k)}
-  <div class="ch" style="margin:14px 0 0"><span class="lbl">Live attention tape</span><span class="mono mu" data-tape="${k}">tape —</span></div>
-  <div class="note" style="margin:4px 0 0">RIDE and FADE open the perp priced by this signed tape. The daily index badge is the verified product: <span data-verified>—</span>.</div>
+  <div class="ch" style="margin:14px 0 0"><span class="lbl">Live attention</span><span class="mono mu" data-tape="${k}">live —</span></div>
+  <div class="note" style="margin:4px 0 0">RIDE and FADE open the perp priced by this signed live reading. ${m.rk?`The daily index is the verified product: <span data-verified>—</span>.`:`The signed anchor is the daily level: ${m.anchor.score.toFixed(1)} on ${esc(m.anchor.day)}.`}</div>
   <div class="pair"><button class="btn ride" data-tx="ride" data-k="${k}">${ic('up')}RIDE</button><button class="btn fade" data-tx="fade" data-k="${k}">${ic('dn')}FADE</button></div>
   <div class="timer"><div class="lbl">Closes in</div><div class="bb" data-end="${m.end}">${clock(m.end)}</div></div></div></div>`;
  const cv=$('#detail #dc');cv._p=eh.length>1?eh.map(x=>x.value):[m.value];ro.observe(cv);requestAnimationFrame(()=>chart(cv,cv._p))}
@@ -1204,7 +1282,7 @@ function tx(side,k){const view=G.find(x=>'g--'+x.k===k),perp=!view&&MK[k]&&MK[k]
  if(perp){
   T.view=null;T.vault=null;T.mode='perp';T.entity=k;T.day=null;T.threshold=0;
   $('#tx-t').textContent=r?'RIDE':'FADE';$('#tx-t').className='bb '+(r?'up':'dn');
-  $('#tx-m').textContent=`${MK[k].n} · attention perp · signed tape`;
+  $('#tx-m').textContent=`${MK[k].n} · attention perp · live pricing`;
   $('#tx-f').hidden=false;$('#tx-s').hidden=true;$('#tx-terms').hidden=true;$('#tx-agent').hidden=true;$('#tx-launch').hidden=true;
   $('#tx-perp').hidden=false;$('#tx-sum').hidden=true;$('#tx-pq').hidden=true;$('#tx-perr').hidden=true;$('#tx-perr').textContent='';
   $('#tx-note').hidden=true;$('#tx-guard').hidden=true;
@@ -1237,23 +1315,25 @@ async function requestPerpQuote(){
   T.quote=null;const err=$('#tx-perr');if(err){err.hidden=false;err.textContent=e.message||'The quote was refused.'};const pq=$('#tx-pq');if(pq)pq.hidden=true}}
 function txPerpPaint(){
  if(T.mode!=='perp')return;
- const entry=tapeOf(T.k),q=T.quote;
+ void paintTicketChart();
+ const entry=tapeOf(T.k),q=T.quote,anchor=MK[T.k]&&MK[T.k].anchor;
  const t=$('#tx-tape'),v=$('#tx-verified'),pn=$('#tx-pnote');
  if(t)t.textContent=tapeLine(entry);
- if(v)v.textContent=IX&&IX.index?`verified ${IX.epochDay} · ${IX.index.score.toFixed(2)}`:'daily index unavailable';
- if(pn)pn.textContent=`Demo margin ${PERP?usd(PERP.balance):'—'} available, separate from your devnet wallet. ${PERP?PERP.config.maxLeverage:5}× max, $2,500 depth, 5% maintenance. The tape is signed; the daily index badge is the verified product.`;
+ if(v)v.textContent=anchor?`anchor ${anchor.score.toFixed(1)} · ${anchor.day}`:(IX&&IX.index?`daily ${IX.epochDay} · ${IX.index.score.toFixed(2)}`:'daily index unavailable');
+ if(pn)pn.textContent=`Margin ${PERP?usd(PERP.balance):'—'} available in the devnet vault. ${PERP?PERP.config.maxLeverage:5}× max, $2,500 depth, 5% maintenance. ${anchor?`The signed anchor is ${anchor.score.toFixed(1)} on ${anchor.day}.`:'Live pricing is signed; the daily index is the verified product.'}`;
+ const m=$('#tx-margin');if(m)m.textContent=PERP?usd(PERP.balance):'—';
  $$('#tx-lev button').forEach(b=>b.classList.toggle('on',+b.dataset.lev===T.leverage));
  const err=$('#tx-perr'),pq=$('#tx-pq');
  if(!entry){if(err){err.hidden=false;err.textContent='No signed tape tick for this name yet. The perp cannot price without it.'}if(pq)pq.hidden=true;return}
- if(entry.stale){if(err){err.hidden=false;err.textContent=`The tape is ${entry.ageSec}s old, outside the 180s window. Waiting for a fresh signed reading.`}if(pq)pq.hidden=true;return}
+ if(entry.stale){if(err){err.hidden=false;err.textContent='The live reading is paused past the 180s window. Waiting for a fresh signed tick.'}if(pq)pq.hidden=true;return}
  if(!q){if(err){err.hidden=false;err.textContent=WALLET===null?'Sign in to price and open the perp.':'Pricing against the signed tick…'}if(pq)pq.hidden=true;return}
  if(err)err.hidden=true;
  if(pq)pq.hidden=false;
  const set=(id,text)=>{const e=$(id);if(e)e.textContent=text};
- set('#tx-p-entry',`$${q.fillPrice.toFixed(2)} · ${usd(q.notional)} notional`);
- set('#tx-p-liq',`$${q.liquidationPrice.toFixed(2)}`);
+ set('#tx-p-entry',`${q.fillPrice.toFixed(2)} · ${usd(q.notional)} notional`);
+ set('#tx-p-liq',q.liquidationPrice.toFixed(2));
  set('#tx-p-fee',usd(q.fee));
- set('#tx-p-mark',`$${q.markAfter.toFixed(2)} · ${(q.fundingRatePerHour*100).toFixed(3)}%/h funding`)
+ set('#tx-p-mark',`${q.markAfter.toFixed(2)} · ${(q.fundingRatePerHour*100).toFixed(3)}%/h funding`)
 }
 function tAmt(){ta.value=ta.value.replace(/[^\d.]/g,'');const a=parseFloat(ta.value)||0,perp=T.mode==='perp';
  ta.style.width=Math.max(1,ta.value.length)+'ch';$('#tx-d').className=a?T.side:'';
@@ -1468,26 +1548,99 @@ async function loadPerp(){
  // first quote. Later polls must not clear a quote the reader is looking at.
  if(!had&&T.mode==='perp'&&!$('#tx-f').hidden){txPerpPaint();tAmt()}
 }
+// ── live price history for the position sheet
+// One fetch per entity per eight seconds; the poll around it is much faster
+// than the tape, and the line only grows once per signed round.
+const THIST=new Map(),THIST_AT=new Map();
+async function tapeHistory(entity){
+ const now=Date.now();
+ if(THIST.has(entity)&&now-(THIST_AT.get(entity)||0)<8000)return THIST.get(entity);
+ THIST_AT.set(entity,now);
+ try{const r=await fetch('/api/tape/history/'+encodeURIComponent(entity),{cache:'no-store'});
+  if(r.ok){const j=await r.json();THIST.set(entity,Array.isArray(j.points)?j.points:[])}
+ }catch(e){/* keep the last line rather than blanking the chart */}
+ return THIST.get(entity)||[]
+}
+function perpChart(cv,points,anchor,entry,entryColor){
+ const d=devicePixelRatio||1,w=cv.clientWidth,h=cv.clientHeight;
+ if(!w||!points.length)return;
+ cv.width=w*d;cv.height=h*d;const x=cv.getContext('2d');x.setTransform(d,0,0,d,0,0);
+ const vals=points.map(p=>p.indexPrice).filter(v=>Number.isFinite(v));
+ for(const v of [anchor,entry])if(Number.isFinite(v))vals.push(v);
+ if(!vals.length)return;
+ let mx=Math.max(...vals),mn=Math.min(...vals);
+ if(mx===mn){mx+=1;mn-=1}
+ const pad=(mx-mn)*.18;mx+=pad;mn-=pad;
+ const sx=i=>i/((points.length-1)||1)*(w-8)+4,sy=v=>h-8-(v-mn)/(mx-mn)*(h-16);
+ x.strokeStyle='rgba(255,255,255,.055)';x.lineWidth=1;[.25,.5,.75].forEach(f=>{const y=sy(mn+(mx-mn)*f);x.beginPath();x.moveTo(0,y);x.lineTo(w,y);x.stroke()});
+ const flat=(v,color)=>{if(!Number.isFinite(v))return;const y=sy(v);x.save();x.setLineDash([4,4]);x.strokeStyle=color;x.lineWidth=1;x.beginPath();x.moveTo(0,y);x.lineTo(w,y);x.stroke();x.restore()};
+ flat(anchor,'rgba(255,255,255,.34)');
+ flat(entry,entryColor);
+ x.beginPath();points.forEach((p,i)=>i?x.lineTo(sx(i),sy(p.indexPrice)):x.moveTo(sx(i),sy(p.indexPrice)));
+ x.strokeStyle='#fff';x.lineWidth=1.8;x.lineJoin='round';x.stroke();
+ x.lineTo(w,h);x.lineTo(0,h);const g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,'rgba(255,255,255,.14)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fill();
+ const last=points[points.length-1];
+ if(last)x.beginPath(),x.arc(sx(points.length-1),sy(last.indexPrice),3.2,0,7),x.fillStyle='#fff',x.fill()
+}
+async function priceChartInto({cvId,noteId,labelId,entity,entry,color}){
+ const cv=$(cvId),note=$(noteId);
+ if(!cv)return;
+ const all=await tapeHistory(entity),points=all.slice(-90);
+ if(!cv.isConnected)return;
+ if(points.length<2){
+  cv.hidden=true;if(note){note.hidden=false;note.textContent=points.length?'Collecting signed ticks. The line appears after two rounds.':'No signed ticks are available for this name yet.'}
+  return
+ }
+ cv.hidden=false;if(note)note.hidden=true;
+ const last=points[points.length-1],anchor=last.anchor,live=tapeOf(entity),label=$(labelId);
+ if(label)label.textContent=`${last.indexPrice.toFixed(2)} · ${live?tapeState(live):'HISTORY'}`;
+ cv._perp={points,anchor,entry,color};
+ perpChart(cv,points,anchor,entry,color);ro.observe(cv)
+}
+const paintPerpChart=p=>priceChartInto({cvId:'#perp-chart',noteId:'#perp-chart-note',labelId:'#perp-chart-last',entity:p.entityId,entry:p.entryPrice,color:p.side==='long'?'#4ade80':'#f87171'});
+const paintTicketChart=()=>{if(T.mode==='perp')void priceChartInto({cvId:'#tx-perp-chart',noteId:'#tx-perp-chart-note',labelId:'#tx-chart-last',entity:T.k})};
 function renderPerpPos(){
  const p=PERP&&PERP.positions?PERP.positions.find(x=>x.id===POSP):null;
  if(!p){$('#pos-t').textContent='POSITION';$('#pos-m').textContent='attention perp';
   $('#pos-body').innerHTML='<div class="empty">That perp position is no longer open.</div>';return}
  const s=perpState(p),m=MK[p.entityId]||{n:String(p.entityId).toUpperCase()},long=p.side==='long',liq=perpLiq(p),
   flash=TAPE_FLASH?' flash':'',pnl=s.pnl,eq=s.equity;
+ const t=s.entry?s.entry.tick:null,
+  srcOf=n=>((t&&t.sources)||[]).find(x=>x.source===n),
+  bs=srcOf('bluesky'),wk=srcOf('wikipedia'),xs=srcOf('x'),
+  sigRows=t?[['Bluesky',bs?`${bs.rawCount} posts · ${bs.authors} authors`:'no reading'],
+   ['Wikipedia',wk?`${wk.rawCount} edits`:'no reading'],
+   ['News',t.news?`${t.news.count} articles · ${t.news.status}`:'not wired'],
+   ['X',xs&&xs.error?'unavailable':xs?`${xs.rawCount} posts`:'off'],
+   ...(t.trends?[['Search',t.trends.ratio===null?t.trends.status:`${t.trends.ratio.toFixed(2)}× baseline`]]:[])]:[],
+  frac=Math.max(-1,Math.min(1,(Number(p.skew)||0)/perpDepth())),leanW=Math.abs(frac)*50,
+  sigSummary=t?`${bs?bs.rawCount:0} posts · ${wk?wk.rawCount:0} edits · ${t.news?t.news.count:0} news`:'no reading';
  $('#pos-t').textContent=m.n;
  $('#pos-m').textContent=`${long?'LONG':'SHORT'} ${Number(p.leverage).toFixed(0)}× · attention perp · demo margin`;
  $('#pos-body').innerHTML=`
   <div class="pv"><div class="pv-big ${pnl===null?'':pnl>=0?'up':'dn'}${flash}">${pnl===null?'—':signedMoney(pnl)}</div><span class="pv-side ${long?'yes':'no'}">${long?'LONG':'SHORT'} ${Number(p.leverage).toFixed(0)}×</span></div>
-  <div class="mu" style="margin:6px 0 16px">${s.entry?`mark $${s.mark.toFixed(2)} · tape index $${s.index.toFixed(2)} · ${s.entry.ageSec}s old${s.entry.stale?' · STALE':''}`:'No signed tape tick is available for this name.'}</div>
-  <dl class="pos-row"><dt class="mu">Margin</dt><dd>${usd(p.collateral)}</dd></dl>
-  <dl class="pos-row"><dt class="mu">Entry</dt><dd>$${p.entryPrice.toFixed(2)}</dd></dl>
-  <dl class="pos-row"><dt class="mu">Size</dt><dd>${p.size.toFixed(4)} index units</dd></dl>
-  <dl class="pos-row"><dt class="mu">Liquidation</dt><dd>${liq===null?'—':'$'+liq.toFixed(2)}</dd></dl>
-  <dl class="pos-row"><dt class="mu">Funding</dt><dd>${s.entry?`${signedMoney(-s.funding)} · ${(s.rate*100).toFixed(3)}%/h`:'—'}</dd></dl>
-  <dl class="pos-row"><dt class="mu">Equity</dt><dd>${eq===null?'—':usd(eq)}</dd></dl>
-  <div class="note">${s.entry&&s.entry.stale?'The tape tick is stale, so closing is refused until a fresh signed tick arrives.':'Closing fills against the current vAMM mark. Demo margin is separate from your devnet wallet.'}</div>
+  <div class="mu" style="margin:6px 0 12px">${s.entry?`mark ${s.mark.toFixed(2)} · index ${s.index.toFixed(2)} · ${tapeState(s.entry)}`:'No signed live tick is available for this name.'}</div>
+  <div class="c pos-chart"><div class="ch"><span class="lbl">Live price · index level</span><span class="mono mu" id="perp-chart-last">—</span></div>
+   <canvas class="cv sm" id="perp-chart" role="img" aria-label="Live attention price for ${esc(m.n)}"></canvas>
+   <p class="mu" id="perp-chart-note" hidden></p>
+   <div class="split" style="margin-top:6px"><span class="up">— price</span><span class="mu">– – daily index</span><span class="mu">– – your entry</span></div></div>
+  <div class="pos-grid">
+   <div><span class="lbl">Margin</span><b>${usd(p.collateral)}</b></div>
+   <div><span class="lbl">Entry</span><b>${p.entryPrice.toFixed(2)}</b></div>
+   <div><span class="lbl">Size · units</span><b>${p.size.toFixed(4)}</b></div>
+   <div><span class="lbl">Liquidation</span><b>${liq===null?'—':liq.toFixed(2)}</b></div>
+   <div><span class="lbl">Funding${s.entry?` ${(s.rate*100).toFixed(3)}%/h`:''}</span><b>${s.entry?signedMoney(-s.funding):'—'}</b></div>
+   <div><span class="lbl">Equity</span><b>${eq===null?'—':usd(eq)}</b></div>
+  </div>
+  <div class="lean"><div class="ch" style="margin:0"><span class="lbl">Market lean</span><span class="mono mu">${frac>=0?'long':'short'} ${Math.abs(frac*100).toFixed(0)}% · centre is flat</span></div>
+   <div class="lean-track"><i class="${frac<0?'dn':''}" style="left:${frac<0?50-leanW:50}%;width:${leanW}%"></i><b style="left:50%"></b></div></div>
+  <details class="sig-wrap"><summary><span class="lbl">Signals</span><span class="mono mu">${esc(sigSummary)}</span></summary>
+   ${sigRows.length?`<div class="sig">${sigRows.map(([k,v])=>`<div class="sig-r"><span class="lbl">${esc(k)}</span><span class="mono">${esc(v)}</span></div>`).join('')}</div>`:''}
+   ${socStrip(p.entityId)}</details>
+  <div class="note" style="margin-top:10px">${s.entry&&s.entry.stale?'The live reading is paused, so closing is refused until a fresh signed tick arrives.':'Closing fills against the current vAMM mark. Demo margin is separate from your devnet wallet.'}</div>
   <button class="btn ${long?'fade':'ride'} f" id="pos-perp-close" style="margin-top:12px" ${s.entry&&!s.entry.stale?'':'disabled'}>CLOSE POSITION</button>
   <p class="mu" id="pos-note" role="status" aria-live="polite" hidden style="margin-top:12px"></p>`;
+ void paintPerpChart(p);
  const btn=$('#pos-perp-close');
  if(btn)btn.onclick=async()=>{
   const entry=tapeOf(p.entityId);
@@ -1655,8 +1808,28 @@ const onQuery=()=>{QG=qEl.value.trim();if(QG&&!location.hash.startsWith('#/trend
 qEl.addEventListener('input',onQuery);
 addEventListener('keydown',e=>{if(e.key==='/'&&e.target!==qEl&&!/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)){e.preventDefault();qEl.focus()}});
 try{const u=JSON.parse(sessionStorage.getItem('pulse_user')||'{}');if(u.name)$('#ini').textContent=u.name[0].toUpperCase()}catch(e){}
-$('#mkcount').textContent=MKTS.length+' specs · each settles on one signed daily snapshot';
+async function marginAction(kind){
+ if(!window.PulseWallet){toast('Sign in to move perp margin.');return}
+ const input=$('#tx-margin-amt'),amount=Number(input&&input.value);
+ if(!Number.isFinite(amount)||amount<=0){toast('Enter a USDC amount first.');return}
+ const btn=$(kind==='deposit'?'#tx-margin-add':'#tx-margin-wd');
+ const label=btn?btn.textContent:'';
+ if(btn){btn.disabled=true;btn.textContent=kind==='deposit'?'SENDING…':'SENDING…'}
+ try{
+  if(kind==='deposit')await PW().perpDeposit(amount);else await PW().perpWithdraw(amount);
+  if(input)input.value='';
+  toast(kind==='deposit'?'Margin added to the vault.':'Withdrawal sent to your wallet.');
+  await loadPerp();void syncWallet();
+ }catch(e){toast(e.message||'The margin transaction did not land.')}
+ finally{if(btn){btn.disabled=false;btn.textContent=label}}
+}
+$('#tx-margin-add')?.addEventListener('click',()=>void marginAction('deposit'));
+$('#tx-margin-wd')?.addEventListener('click',()=>void marginAction('withdraw'));
+$('#mkcount').textContent=MKTS.length+' markets · each settles on one signed daily snapshot';
 $('#mlist').innerHTML=MKTS.length?MKTS.map(mktRow).join(''):'<div class="empty">No market specs published.</div>';
+$('#board-rail').innerHTML=GT.length?GT.map(gCard).join(''):'<div class="empty">No discovery snapshot loaded.</div>';
+$('#near-rail').innerHTML=GR.length?GR.map(gNearCard).join(''):'<div class="empty">No additional measured topics.</div>';
+$('#board-meta').textContent=(TODAY.day||'offline')+(GT.length?' · '+GT.length+' topics':' · signed snapshot');
 renderLive();
 renderPositions();loadLocalStates();renderFeed();paint();route();loadSocial();loadTrendStatus();void loadTape();
 // The tape is the only number on this page that moves on its own. Poll it and
@@ -1667,7 +1840,7 @@ setInterval(()=>{if(document.visibilityState==='visible'&&WALLET)void loadPerp()
  document.addEventListener('click',e=>{if(!e.target.closest('#back'))return;
   if(history.length>1)return history.back();
   const a=location.hash.slice(2).split('/')[0];
-  history.replaceState(null,'',a==='t'?'#/markets':a==='g'?'#/trending':'#/');route();});
+  history.replaceState(null,'',a==='t'||a==='g'?'#/markets':'#/');route();});
  
 </script>
 </body>

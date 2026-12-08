@@ -20,9 +20,21 @@ import type { AnchorReading } from './anchor.ts';
 /** Share of the anchor a full tilt can move, up or down. */
 export const TAPE_TILT_BAND = 0.1;
 
+/**
+ * The band for perp-only names, where the tape is the market.
+ *
+ * The seven index names keep the narrow 10% band because their level is the
+ * product. The perps need intraday movement to trade at all, so the 45-second
+ * tape can move them by half the anchor in either direction and the signed
+ * daily level acts as the guardrail rather than the price.
+ */
+export const PERP_TILT_BAND = 0.5;
+
 const NEWS_WEIGHT = 0.5;
 const TRENDS_WEIGHT = 0.2;
 const TAPE_WEIGHT = 0.3;
+/** Slowest, paid and least verifiable, so it gets the smallest share. */
+const SOCIAL_WEIGHT = 0.15;
 
 function clamp(value: number, lower: number, upper: number): number {
   return Math.min(upper, Math.max(lower, value));
@@ -54,6 +66,7 @@ export function combineTilt(parts: {
   readonly news: number | null;
   readonly trends: number | null;
   readonly tape: number | null;
+  readonly social?: number | null;
 }): number {
   let weighted = 0;
   let total = 0;
@@ -69,12 +82,20 @@ export function combineTilt(parts: {
     weighted += parts.tape * TAPE_WEIGHT;
     total += TAPE_WEIGHT;
   }
+  if (parts.social !== null && parts.social !== undefined) {
+    weighted += parts.social * SOCIAL_WEIGHT;
+    total += SOCIAL_WEIGHT;
+  }
   if (total === 0) return 0;
   return round2(clamp(weighted / total, -1, 1));
 }
 
 /** The tick's price: the signed level moved by at most one band. */
-export function pricedScore(reading: AnchorReading, tilt: number): number {
+export function pricedScore(
+  reading: AnchorReading,
+  tilt: number,
+  band: number = TAPE_TILT_BAND,
+): number {
   const bounded = clamp(tilt, -1, 1);
-  return round2(clamp(reading.score * (1 + TAPE_TILT_BAND * bounded), 0, 100));
+  return round2(clamp(reading.score * (1 + band * bounded), 0, 100));
 }

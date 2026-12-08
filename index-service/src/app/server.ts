@@ -6,7 +6,7 @@ import { DEFAULT_MAX_AGE_DAYS, readSnapshotHealth } from '../adapters/health.ts'
 import { basketPayload, historyPayload, marketsPayload } from './payloads.ts';
 import { trendsPayload } from './trends.ts';
 import { rejectionsPayload } from './discovery.ts';
-import { readTapeTicks } from './tape.ts';
+import { readTapeHistory, readTapeTicks } from './tape.ts';
 import { ARTIFACT_TYPES, publishedArtifacts } from './published-artifacts.ts';
 import { rootPage } from './root-page.ts';
 import { isValidDay } from '@pulse/index-core/dates.ts';
@@ -201,6 +201,17 @@ async function route(
       return json(404, JSON.stringify({ error: 'entity-not-on-tape' }));
     }
     return json(200, JSON.stringify({ schema: view.schema, checkedAt: view.checkedAt, ticks: [tick] }));
+  }
+  if (pathname.startsWith('/api/tape/history/')) {
+    if (options.tapeFile === undefined) {
+      return json(503, JSON.stringify({ error: 'tape-not-configured' }));
+    }
+    const entity = decodeURIComponent(pathname.slice('/api/tape/history/'.length));
+    if (!/^[a-z0-9-]+$/.test(entity)) {
+      return json(400, JSON.stringify({ error: 'invalid-entity' }));
+    }
+    const history = await readTapeHistory(options.tapeFile, entity);
+    return json(200, JSON.stringify(history));
   }
   if (pathname === '/api/trends') {
     return json(200, await trendsPayload({ snapshotsDir: options.snapshotsDir, basket: options.basket }));

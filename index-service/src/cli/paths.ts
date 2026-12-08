@@ -14,3 +14,9 @@ export const TAPE_PATH = join(SERVICE_ROOT, 'data', 'tape.jsonl');
 export const NEWS_PATH = join(SERVICE_ROOT, 'data', 'news-buckets.jsonl');
 /** Daily search-interest readings, kept across restarts to spare the quota. */
 export const TRENDS_PATH = join(SERVICE_ROOT, 'data', 'trends.jsonl');
+/** Three-hour Monid social samples, kept across restarts to spare the quota. */
+export const SOCIAL_PATH = join(SERVICE_ROOT, 'data', 'social.jsonl');
+/** Signed-in X cookies from `scripts/x-login.mjs`. Gitignored, mode 0600. */
+export const X_SESSION_PATH = join(SERVICE_ROOT, '.x-session.json');
+/** Resolved X GraphQL operation id, refreshed daily. */
+export const X_QUERY_CACHE_PATH = join(SERVICE_ROOT, 'data', 'x-query.json');

@@ -6,12 +6,13 @@
  * and the position's own entity before it prices anything.
  */
 
+import { PublicKey } from '@solana/web3.js';
 import { json, readBody, RequestError } from './http.ts';
 import type { PerpDesk, PerpOpenInput, PerpSide, SweepTick } from './perp.ts';
 import type { HandlerDeps } from './routes.ts';
 
-/** One tick per entity the caller holds; the basket is seven, so this is slack. */
-const MAX_SWEEP_TICKS = 16;
+/** One tick per entity the caller holds; the tape now publishes 25 names. */
+const MAX_SWEEP_TICKS = 32;
 
 function desk(deps: HandlerDeps): PerpDesk {
   if (deps.perp === undefined) {
@@ -80,6 +81,18 @@ function sweepTicks(value: unknown): readonly SweepTick[] {
     const row = entry as Record<string, unknown>;
     return { entityId: entity(row['entity']), tick: row['tape'] };
   });
+}
+
+/** A perp deposit or withdraw is signed by the owner's wallet, never by us. */
+function selfAddress(userId: string): PublicKey {
+  if (!userId.startsWith('solana:') || userId.length <= 7) {
+    throw new RequestError(400, 'sign in with a wallet to fund or withdraw perp margin');
+  }
+  try {
+    return new PublicKey(userId.slice(7));
+  } catch {
+    throw new RequestError(400, 'the signed-in wallet address is invalid');
+  }
 }
 
 function refusal(error: unknown): never {
@@ -159,6 +172,42 @@ export async function perpClose(
  * decides what is liquidatable from them. An empty result is the normal answer
  * and means nothing crossed the line.
  */
+export async function perpDeposit(
+  deps: HandlerDeps,
+  request: Request,
+  userId: string,
+  cors: Record<string, string>,
+): Promise<Response> {
+  const vault = deps.vault;
+  if (vault === undefined) throw new RequestError(503, 'perp margin is not enabled on this deploy');
+  const owner = selfAddress(userId);
+  const body = await readBody(request);
+  const amount = numberIn(body['amount'], 'amount', 1, desk(deps).limits.maxCollateral, 2);
+  try {
+    return json(200, await vault.prepareDeposit(owner, amount), cors);
+  } catch (error) {
+    refusal(error);
+  }
+}
+
+export async function perpWithdraw(
+  deps: HandlerDeps,
+  request: Request,
+  userId: string,
+  cors: Record<string, string>,
+): Promise<Response> {
+  const vault = deps.vault;
+  if (vault === undefined) throw new RequestError(503, 'perp margin is not enabled on this deploy');
+  const owner = selfAddress(userId);
+  const body = await readBody(request);
+  const amount = numberIn(body['amount'], 'amount', 0.01, 100_000, 2);
+  try {
+    return json(200, await vault.prepareWithdraw(owner, amount), cors);
+  } catch (error) {
+    refusal(error);
+  }
+}
+
 export async function perpSweep(
   deps: HandlerDeps,
   request: Request,

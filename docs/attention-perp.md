@@ -1,14 +1,17 @@
 # Attention perp (Ride or Fade)
 
 Status: tape, vAMM, HTTP tape route, perp ledger with a cumulative funding index
-and a liquidation sweep, and the Ride/Fade sheet are implemented. Margin is an internal demo balance; devnet, experimental.
+and a liquidation sweep, and the Ride/Fade sheet are implemented. Margin is
+escrowed by `pulse-vault` on devnet; the desk still decides the mark and the
+result. Devnet, experimental.
 
 ## The call
 
-The perp's index is the live attention tape. It updates about every 45 seconds,
-paced by the X vendor, from public social and edit activity. The signed daily
-index stays the verified product, but it is not this market's settlement source.
-The perp is a separate experimental market, capped and labeled.
+The perp's index is the live attention tape. It updates about every fifty
+seconds, paced by the X session, from public social and edit activity across
+twenty-five names. The signed daily index stays the verified product, but it is
+not this market's settlement source. The perp is a separate experimental market,
+capped and labeled.
 
 This is the fast-first choice. The slow alternative was a perp anchored to the
 daily epoch. It was rejected because the market would not move between epochs.
@@ -28,10 +31,12 @@ the yes/no markets keep their admissible sources untouched.
 
 Sources:
 
-- X search through TwexAPI, `api.twexapi.io`, Bearer key in `TWEXAPI_KEY`. The
-  vendor allows one request every five seconds and returns twenty tweets per
-  page, so the basket run is paced from the response time, not the request
-  start. No logged-in session and no cookies.
+- X search, read with the operator's signed-in browser session: the cookies in
+  `.x-session.json` from `scripts/x-login.mjs`. One request every five seconds,
+  twenty posts per page, so the run is paced from the response time, not the
+  request start. The paced budget is seven names a pass, so the twenty-five are
+  read on a rotation and each carries the age of its last reading. The TwexAPI
+  adapter is kept as the fallback when no session exists.
 - Bluesky search, `api.bsky.app`, no account and no key. Count posts whose
   `record.createdAt` falls in the window. Deduplicate by `uri`, count distinct
   authors, and weight by likes and reposts.
@@ -217,8 +222,9 @@ market pages and trend topic pages. It has not been removed or repointed.
 - `pulse_perp_accounts`, `pulse_perp_markets`, `pulse_perp_positions` and
   `pulse_perp_fills` hold the ledger. Global skew is locked with
   `SELECT … FOR UPDATE` in the same transaction as the position and fill.
-- Margin is an internal demo balance, seeded once per account. It is separate
-  from the custodial devnet wallet. The perp does not move USDC on chain.
+- Margin is devnet USDC in `pulse-vault`. The owner signs deposit and withdraw;
+  the desk signs lock on open and settle on close, and the receipt is the
+  idempotency key. Positions and the mark stay in Postgres.
 
 ## Listing
 
@@ -260,7 +266,7 @@ published policy, not favoritism.
   reason. If the ledger refuses, the toast carries its message. The old markets
   remain reachable on their own pages.
 - Devnet. Caps: $250 collateral per trade, $5,000 open interest per side, 5x
-  leverage. Margin is an internal demo balance, not the devnet wallet's USDC.
+  leverage. Margin is devnet USDC escrowed by `pulse-vault`, not a demo column.
 - Disclose: "Experimental. The tape is this market's index, not the signed daily
   index. Caps apply."
 
@@ -269,8 +275,9 @@ published policy, not favoritism.
 - Deterministic tape scorer in `index-service/src/tape/score.ts`: cross-sectional
   and temporal robust z, effective counts, source floors, divergence penalty,
   smoothing and circuit breaker.
-- X adapter (`adapters/twex.ts`), Bluesky latest (`adapters/bluesky.ts`) and
-  Wikipedia recent changes (`adapters/wikipedia-recent-changes.ts`).
+- X adapter (`adapters/x-session.ts`, falling back to `adapters/twex.ts`),
+  Bluesky latest (`adapters/bluesky.ts`) and Wikipedia recent changes
+  (`adapters/wikipedia-recent-changes.ts`).
 - Signed tick builder (`tape/tick.ts`) and the `pulse tape` CLI.
 - `packages/perp-core` vAMM with tests for mark, fill, funding, liquidation,
   equity and close.
@@ -301,6 +308,7 @@ published policy, not favoritism.
   server-side with signed ticks and an internal demo margin; moving the margin
   on chain is the next step if the market graduates.
 - Depth per entity. The demo uses $2,500.
-- The X source is TwexAPI, a licensed third-party API, not the official X
-  firehose. It is fast enough for the experimental tape and not a settlement
-  oracle. Rotate the demo key after the hackathon.
+- The X source is a signed-in browser session, so it is bounded by one account
+  and can be expired by X at any time. It is fast enough for the experimental
+  tape and not a settlement oracle. Re-run `scripts/x-login.mjs` when the
+  session expires.

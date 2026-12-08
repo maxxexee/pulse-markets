@@ -71,3 +71,136 @@ export const ENTITY_BASKET: readonly EntityDefinition[] = [
     socialTerms: ['blockchain', 'crypto', 'defi', 'wallet', 'token', 'chain', 'web3'],
   },
 ];
+
+/**
+ * Perp-only names. They are not index constituents: each has its own signed
+ * English-pageview baseline and prices from the live attention tape.
+ */
+export const PERP_ENTITIES: readonly EntityDefinition[] = [
+  {
+    id: 'trump',
+    label: 'Donald Trump',
+    wikipediaArticle: 'Donald_Trump',
+    hackerNewsQuery: 'Donald Trump',
+    socialTerms: ['president', 'politics', 'white house', 'republican', 'administration'],
+  },
+  {
+    id: 'taylor-swift',
+    label: 'Taylor Swift',
+    wikipediaArticle: 'Taylor_Swift',
+    hackerNewsQuery: 'Taylor Swift',
+    socialTerms: ['music', 'album', 'song', 'tour', 'eras'],
+  },
+  {
+    id: 'kendrick-lamar',
+    label: 'Kendrick Lamar',
+    wikipediaArticle: 'Kendrick_Lamar',
+    hackerNewsQuery: 'Kendrick Lamar',
+    socialTerms: ['music', 'album', 'song', 'rapper', 'tour'],
+  },
+  {
+    id: 'drake',
+    label: 'Drake',
+    wikipediaArticle: 'Drake_(musician)',
+    hackerNewsQuery: 'Drake',
+    socialTerms: ['music', 'album', 'song', 'rapper', 'tour'],
+  },
+  {
+    id: 'zuckerberg',
+    label: 'Mark Zuckerberg',
+    wikipediaArticle: 'Mark_Zuckerberg',
+    hackerNewsQuery: 'Mark Zuckerberg',
+    socialTerms: ['meta', 'facebook', 'ai', 'tech', 'ceo'],
+  },
+  {
+    id: 'bezos',
+    label: 'Jeff Bezos',
+    wikipediaArticle: 'Jeff_Bezos',
+    hackerNewsQuery: 'Jeff Bezos',
+    socialTerms: ['amazon', 'blue origin', 'ai', 'tech', 'billionaire'],
+  },
+  {
+    id: 'dario-amodei',
+    label: 'Dario Amodei',
+    wikipediaArticle: 'Dario_Amodei',
+    hackerNewsQuery: 'Dario Amodei',
+    socialTerms: ['anthropic', 'ai', 'tech', 'ceo'],
+  },
+  {
+    id: 'mira-murati',
+    label: 'Mira Murati',
+    wikipediaArticle: 'Mira_Murati',
+    hackerNewsQuery: 'Mira Murati',
+    socialTerms: ['thinking machines', 'ai', 'tech', 'openai'],
+  },
+  {
+    id: 'beyonce',
+    label: 'Beyoncé',
+    wikipediaArticle: 'Beyoncé',
+    hackerNewsQuery: 'Beyoncé',
+    socialTerms: ['music', 'album', 'song', 'tour', 'cowboy'],
+  },
+  {
+    id: 'bad-bunny',
+    label: 'Bad Bunny',
+    wikipediaArticle: 'Bad_Bunny',
+    hackerNewsQuery: 'Bad Bunny',
+    socialTerms: ['music', 'album', 'song', 'tour', 'puerto rico'],
+  },
+  {
+    id: 'mrbeast',
+    label: 'MrBeast',
+    wikipediaArticle: 'MrBeast',
+    hackerNewsQuery: 'MrBeast',
+    socialTerms: ['youtube', 'video', 'creator', 'feastables'],
+  },
+  {
+    id: 'zendaya',
+    label: 'Zendaya',
+    wikipediaArticle: 'Zendaya',
+    hackerNewsQuery: 'Zendaya',
+    socialTerms: ['actress', 'film', 'fashion', 'euphoria', 'spider-man'],
+  },
+  {
+    id: 'ronaldo',
+    label: 'Cristiano Ronaldo',
+    wikipediaArticle: 'Cristiano_Ronaldo',
+    hackerNewsQuery: 'Cristiano Ronaldo',
+    socialTerms: ['football', 'soccer', 'al nassr', 'portugal'],
+  },
+  {
+    id: 'messi',
+    label: 'Lionel Messi',
+    wikipediaArticle: 'Lionel_Messi',
+    hackerNewsQuery: 'Lionel Messi',
+    socialTerms: ['football', 'soccer', 'inter miami', 'argentina'],
+  },
+  {
+    id: 'lebron',
+    label: 'LeBron James',
+    wikipediaArticle: 'LeBron_James',
+    hackerNewsQuery: 'LeBron James',
+    socialTerms: ['basketball', 'nba', 'lakers'],
+  },
+  {
+    id: 'caitlin-clark',
+    label: 'Caitlin Clark',
+    wikipediaArticle: 'Caitlin_Clark',
+    hackerNewsQuery: 'Caitlin Clark',
+    socialTerms: ['basketball', 'wnba', 'indiana', 'fever'],
+  },
+  {
+    id: 'vance',
+    label: 'JD Vance',
+    wikipediaArticle: 'JD_Vance',
+    hackerNewsQuery: 'JD Vance',
+    socialTerms: ['senator', 'vice president', 'politics', 'ohio', 'white house'],
+  },
+  {
+    id: 'newsom',
+    label: 'Gavin Newsom',
+    wikipediaArticle: 'Gavin_Newsom',
+    hackerNewsQuery: 'Gavin Newsom',
+    socialTerms: ['governor', 'california', 'politics', 'democrat'],
+  },
+];

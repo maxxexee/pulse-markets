@@ -90,6 +90,25 @@ async function readTail(path: string): Promise<string | null> {
 }
 
 /**
+ * One point in a price history. The price is the tick's index level, not a
+ * dollar amount; `anchor` is the signed daily level it was priced against.
+ */
+export interface TapeHistoryPoint {
+  readonly at: string;
+  readonly indexPrice: number;
+  readonly score: number;
+  readonly anchor: number | null;
+  readonly status: string;
+}
+
+export interface TapeHistory {
+  readonly schema: 'pulse.attention-tape-history/1';
+  readonly entityId: string;
+  readonly checkedAt: string;
+  readonly points: readonly TapeHistoryPoint[];
+}
+
+/**
  * The newest tick per entity, with its signature and freshness.
  *
  * A missing file is an empty view, not an error: the index is still valid
@@ -127,5 +146,45 @@ export async function readTapeTicks(
     schema: ATTENTION_TAPE_SCHEMA,
     checkedAt: now.toISOString(),
     ticks,
+  };
+}
+
+/**
+ * The recent ticks for one entity, oldest first, capped at `limit`.
+ *
+ * This is the series the position chart draws. Duplicate timestamps are
+ * collapsed so a retried round cannot zig-zag the line, and the tail read
+ * means a day-long tape is never loaded whole.
+ */
+export async function readTapeHistory(
+  path: string,
+  entityId: string,
+  limit = 240,
+  now: Date = new Date(),
+): Promise<TapeHistory> {
+  const text = await readTail(path);
+  const byTime = new Map<string, StoredTick>();
+  if (text !== null) {
+    for (const line of text.split('\n')) {
+      const stored = parseLine(line);
+      if (stored === null || stored.tick.entityId !== entityId) continue;
+      byTime.set(stored.tick.at, stored);
+    }
+  }
+  const points = [...byTime.values()]
+    .sort((a, b) => a.tick.at.localeCompare(b.tick.at))
+    .slice(-Math.max(1, limit))
+    .map((stored): TapeHistoryPoint => ({
+      at: stored.tick.at,
+      indexPrice: stored.tick.indexPrice,
+      score: stored.tick.score,
+      anchor: stored.tick.anchor === undefined ? null : stored.tick.anchor.score * 2,
+      status: stored.tick.status,
+    }));
+  return {
+    schema: 'pulse.attention-tape-history/1',
+    entityId,
+    checkedAt: now.toISOString(),
+    points,
   };
 }

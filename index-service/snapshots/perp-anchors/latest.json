@@ -1,0 +1,571 @@
+{
+  "snapshot": {
+    "schema": "pulse.index.snapshot/4",
+    "epochDay": "2026-12-06",
+    "generatedAt": "2026-12-07T23:30:04.120Z",
+    "definitionId": "pulse-perps-v1",
+    "definition": {
+      "schema": "pulse.index.definition/2",
+      "id": "pulse-perps-v1",
+      "baseDay": "2026-11-17",
+      "calibrationDays": 180,
+      "constituentWeightCap": 0.25,
+      "signals": [
+        {
+          "id": "wikipedia-pageviews",
+          "label": "Wikipedia pageviews, English",
+          "unit": "views",
+          "weight": 1,
+          "scoring": {
+            "name": "pulse-level-v1",
+            "baselineWindowDays": 180,
+            "minBaselineDays": 7,
+            "midpoint": 50,
+            "pointsPerDoubling": 12.5,
+            "baselineMethod": "median",
+            "baselinePrior": 0,
+            "minTargetValue": 0
+          },
+          "constituents": [
+            {
+              "entityId": "trump",
+              "anchor": 35581.5,
+              "weight": 0.147797
+            },
+            {
+              "entityId": "taylor-swift",
+              "anchor": 13018,
+              "weight": 0.054073
+            },
+            {
+              "entityId": "kendrick-lamar",
+              "anchor": 3581,
+              "weight": 0.014874
+            },
+            {
+              "entityId": "drake",
+              "anchor": 6083.5,
+              "weight": 0.025269
+            },
+            {
+              "entityId": "zuckerberg",
+              "anchor": 5861.5,
+              "weight": 0.024347
+            },
+            {
+              "entityId": "bezos",
+              "anchor": 32860,
+              "weight": 0.13649
+            },
+            {
+              "entityId": "dario-amodei",
+              "anchor": 8365.5,
+              "weight": 0.034748
+            },
+            {
+              "entityId": "mira-murati",
+              "anchor": 1213,
+              "weight": 0.005038
+            },
+            {
+              "entityId": "beyonce",
+              "anchor": 6254,
+              "weight": 0.025977
+            },
+            {
+              "entityId": "bad-bunny",
+              "anchor": 3917.5,
+              "weight": 0.016272
+            },
+            {
+              "entityId": "mrbeast",
+              "anchor": 7153.5,
+              "weight": 0.029713
+            },
+            {
+              "entityId": "zendaya",
+              "anchor": 26650.5,
+              "weight": 0.110698
+            },
+            {
+              "entityId": "ronaldo",
+              "anchor": 31987,
+              "weight": 0.132864
+            },
+            {
+              "entityId": "messi",
+              "anchor": 21876,
+              "weight": 0.090866
+            },
+            {
+              "entityId": "lebron",
+              "anchor": 14382,
+              "weight": 0.059738
+            },
+            {
+              "entityId": "caitlin-clark",
+              "anchor": 6807,
+              "weight": 0.028274
+            },
+            {
+              "entityId": "vance",
+              "anchor": 9997.5,
+              "weight": 0.041527
+            },
+            {
+              "entityId": "newsom",
+              "anchor": 5160.5,
+              "weight": 0.021435
+            }
+          ]
+        }
+      ]
+    },
+    "definitionSha256": "fe20745592007aaf6d4a284f0b61ca238b2cc7a454f4ce0d40f126b22d79cddf",
+    "index": {
+      "score": 45.06,
+      "scoredEntities": 18,
+      "totalEntities": 18
+    },
+    "momentum": null,
+    "coverage": {
+      "signalsScored": 1,
+      "signalsTotal": 1,
+      "seriesScored": 18,
+      "seriesExpected": 18,
+      "coverageRatio": 1,
+      "weightScored": 1,
+      "oldestSourceAt": "2026-12-07T23:30:04.637Z"
+    },
+    "series": [
+      {
+        "id": "wikipedia-pageviews",
+        "label": "Wikipedia pageviews, English",
+        "unit": "views",
+        "scoring": {
+          "name": "pulse-level-v1",
+          "baselineWindowDays": 180,
+          "minBaselineDays": 7,
+          "midpoint": 50,
+          "pointsPerDoubling": 12.5,
+          "baselineMethod": "median",
+          "baselinePrior": 0,
+          "minTargetValue": 0
+        },
+        "index": {
+          "score": 45.06,
+          "scoredEntities": 18,
+          "totalEntities": 18
+        },
+        "momentum": null,
+        "entities": [
+          {
+            "status": "scored",
+            "entityId": "trump",
+            "day": "2026-12-06",
+            "value": 22381,
+            "baseline": 35581.5,
+            "baselineDays": 180,
+            "level": 0.63,
+            "score": 41.64
+          },
+          {
+            "status": "scored",
+            "entityId": "taylor-swift",
+            "day": "2026-12-06",
+            "value": 14266,
+            "baseline": 13018,
+            "baselineDays": 180,
+            "level": 1.1,
+            "score": 51.65
+          },
+          {
+            "status": "scored",
+            "entityId": "kendrick-lamar",
+            "day": "2026-12-06",
+            "value": 3537,
+            "baseline": 3581,
+            "baselineDays": 180,
+            "level": 0.99,
+            "score": 49.78
+          },
+          {
+            "status": "scored",
+            "entityId": "drake",
+            "day": "2026-12-06",
+            "value": 8107,
+            "baseline": 6083.5,
+            "baselineDays": 180,
+            "level": 1.33,
+            "score": 55.18
+          },
+          {
+            "status": "scored",
+            "entityId": "zuckerberg",
+            "day": "2026-12-06",
+            "value": 4730,
+            "baseline": 5861.5,
+            "baselineDays": 180,
+            "level": 0.81,
+            "score": 46.13
+          },
+          {
+            "status": "scored",
+            "entityId": "bezos",
+            "day": "2026-12-06",
+            "value": 28527,
+            "baseline": 32860,
+            "baselineDays": 180,
+            "level": 0.87,
+            "score": 47.45
+          },
+          {
+            "status": "scored",
+            "entityId": "dario-amodei",
+            "day": "2026-12-06",
+            "value": 7262,
+            "baseline": 8365.5,
+            "baselineDays": 180,
+            "level": 0.87,
+            "score": 47.45
+          },
+          {
+            "status": "scored",
+            "entityId": "mira-murati",
+            "day": "2026-12-06",
+            "value": 1091,
+            "baseline": 1213,
+            "baselineDays": 180,
+            "level": 0.9,
+            "score": 48.09
+          },
+          {
+            "status": "scored",
+            "entityId": "beyonce",
+            "day": "2026-12-06",
+            "value": 5891,
+            "baseline": 6254,
+            "baselineDays": 180,
+            "level": 0.94,
+            "score": 48.92
+          },
+          {
+            "status": "scored",
+            "entityId": "bad-bunny",
+            "day": "2026-12-06",
+            "value": 4110,
+            "baseline": 3917.5,
+            "baselineDays": 180,
+            "level": 1.05,
+            "score": 50.87
+          },
+          {
+            "status": "scored",
+            "entityId": "mrbeast",
+            "day": "2026-12-06",
+            "value": 8050,
+            "baseline": 7153.5,
+            "baselineDays": 180,
+            "level": 1.13,
+            "score": 52.13
+          },
+          {
+            "status": "scored",
+            "entityId": "zendaya",
+            "day": "2026-12-06",
+            "value": 36605,
+            "baseline": 26650.5,
+            "baselineDays": 180,
+            "level": 1.37,
+            "score": 55.72
+          },
+          {
+            "status": "scored",
+            "entityId": "ronaldo",
+            "day": "2026-12-06",
+            "value": 17559,
+            "baseline": 31987,
+            "baselineDays": 180,
+            "level": 0.55,
+            "score": 39.18
+          },
+          {
+            "status": "scored",
+            "entityId": "messi",
+            "day": "2026-12-06",
+            "value": 9396,
+            "baseline": 21876,
+            "baselineDays": 180,
+            "level": 0.43,
+            "score": 34.76
+          },
+          {
+            "status": "scored",
+            "entityId": "lebron",
+            "day": "2026-12-06",
+            "value": 9537,
+            "baseline": 14382,
+            "baselineDays": 180,
+            "level": 0.66,
+            "score": 42.59
+          },
+          {
+            "status": "scored",
+            "entityId": "caitlin-clark",
+            "day": "2026-12-06",
+            "value": 4083,
+            "baseline": 6807,
+            "baselineDays": 180,
+            "level": 0.6,
+            "score": 40.78
+          },
+          {
+            "status": "scored",
+            "entityId": "vance",
+            "day": "2026-12-06",
+            "value": 5692,
+            "baseline": 9997.5,
+            "baselineDays": 180,
+            "level": 0.57,
+            "score": 39.84
+          },
+          {
+            "status": "scored",
+            "entityId": "newsom",
+            "day": "2026-12-06",
+            "value": 3873,
+            "baseline": 5160.5,
+            "baselineDays": 180,
+            "level": 0.75,
+            "score": 44.82
+          }
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "entityId": "trump",
+        "signal": "wikipedia-pageviews",
+        "urls": [
+          "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Donald_Trump/daily/20261206/20261206"
+        ],
+        "retrievedAt": "2026-12-07T23:30:04.637Z",
+        "payloadSha256": "eeacdcf44b1db0267a5aaf20bd401bb71e5663c9294c02f54705844cba2fd526",
+        "observations": 1,
+        "firstDay": "2026-12-06",
+        "lastDay": "2026-12-06"
+      },
+      {
+        "entityId": "taylor-swift",
+        "signal": "wikipedia-pageviews",
+        "urls": [
+          "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Taylor_Swift/daily/20261206/20261206"
+        ],
+        "retrievedAt": "2026-12-07T23:30:04.795Z",
+        "payloadSha256": "32053cfefce06242001db68145db54033fa7a353e85cb4f236ba0afa5754b4a9",
+        "observations": 1,
+        "firstDay": "2026-12-06",
+        "lastDay": "2026-12-06"
+      },
+      {
+        "entityId": "kendrick-lamar",
+        "signal": "wikipedia-pageviews",
+        "urls": [
+          "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Kendrick_Lamar/daily/20261206/20261206"
+        ],
+        "retrievedAt": "2026-12-07T23:30:04.952Z",
+        "payloadSha256": "a0d1141fcbbb4ba3e356fa086bbf49511f5ef02babd7046efb4111e45590248a",
+        "observations": 1,
+        "firstDay": "2026-12-06",
+        "lastDay": "2026-12-06"
+      },
+      {
+        "entityId": "drake",
+        "signal": "wikipedia-pageviews",
+        "urls": [
+          "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Drake_(musician)/daily/20261206/20261206"
+        ],
+        "retrievedAt": "2026-12-07T23:30:05.101Z",
+        "payloadSha256": "7b8e66f43dfb580e13e129382bce138df731238919ff19426987428f44beb703",
+        "observations": 1,
+        "firstDay": "2026-12-06",
+        "lastDay": "2026-12-06"
+      },
+      {
+        "entityId": "zuckerberg",
+        "signal": "wikipedia-pageviews",
+        "urls": [
+          "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Mark_Zuckerberg/daily/20261206/20261206"
+        ],
+        "retrievedAt": "2026-12-07T23:30:05.245Z",
+        "payloadSha256": "f30f1080e1184c2a75b2e4bcb70025d7b0ddc3dc24f07596a94d6ac17b3d9200",
+        "observations": 1,
+        "firstDay": "2026-12-06",
+        "lastDay": "2026-12-06"
+      },
+      {
+        "entityId": "bezos",
+        "signal": "wikipedia-pageviews",
+        "urls": [
+          "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Jeff_Bezos/daily/20261206/20261206"
+        ],
+        "retrievedAt": "2026-12-07T23:30:05.387Z",
+        "payloadSha256": "ce1f8d808c92aae3ae45a0d3c213bbcc0a3b6086408cb4d56cda179470628ab5",
+        "observations": 1,
+        "firstDay": "2026-12-06",
+        "lastDay": "2026-12-06"
+      },
+      {
+        "entityId": "dario-amodei",
+        "signal": "wikipedia-pageviews",
+        "urls": [
+          "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Dario_Amodei/daily/20261206/20261206"
+        ],
+        "retrievedAt": "2026-12-07T23:30:05.576Z",
+        "payloadSha256": "891799a6ae57fb5bf6236714561b18d02700d5ce905ca3416e77a5592b7d74d2",
+        "observations": 1,
+        "firstDay": "2026-12-06",
+        "lastDay": "2026-12-06"
+      },
+      {
+        "entityId": "mira-murati",
+        "signal": "wikipedia-pageviews",
+        "urls": [
+          "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Mira_Murati/daily/20261206/20261206"
+        ],
+        "retrievedAt": "2026-12-07T23:30:05.697Z",
+        "payloadSha256": "e257bfa7783fba4194be1a88e2c2c7fd082c00d9a33677cecb76b147a6883057",
+        "observations": 1,
+        "firstDay": "2026-12-06",
+        "lastDay": "2026-12-06"
+      },
+      {
+        "entityId": "beyonce",
+        "signal": "wikipedia-pageviews",
+        "urls": [
+          "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Beyonc%C3%A9/daily/20261206/20261206"
+        ],
+        "retrievedAt": "2026-12-07T23:30:05.963Z",
+        "payloadSha256": "b5449029762f73363bd1394b59e098991c6b516e711d3f34d3f32198ca1c8810",
+        "observations": 1,
+        "firstDay": "2026-12-06",
+        "lastDay": "2026-12-06"
+      },
+      {
+        "entityId": "bad-bunny",
+        "signal": "wikipedia-pageviews",
+        "urls": [
+          "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Bad_Bunny/daily/20261206/20261206"
+        ],
+        "retrievedAt": "2026-12-07T23:30:06.113Z",
+        "payloadSha256": "819ee31b1b03ace50e4918556c029d53de240254491290b34016f46e6da54ace",
+        "observations": 1,
+        "firstDay": "2026-12-06",
+        "lastDay": "2026-12-06"
+      },
+      {
+        "entityId": "mrbeast",
+        "signal": "wikipedia-pageviews",
+        "urls": [
+          "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/MrBeast/daily/20261206/20261206"
+        ],
+        "retrievedAt": "2026-12-07T23:30:06.258Z",
+        "payloadSha256": "2859e493b89ee96ea770483eed0b695eed9a24ea50759bf04b05f1e2feaafe15",
+        "observations": 1,
+        "firstDay": "2026-12-06",
+        "lastDay": "2026-12-06"
+      },
+      {
+        "entityId": "zendaya",
+        "signal": "wikipedia-pageviews",
+        "urls": [
+          "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Zendaya/daily/20261206/20261206"
+        ],
+        "retrievedAt": "2026-12-07T23:30:06.410Z",
+        "payloadSha256": "5df6a65834348eb5c2c240bcb2343b260b985e1c2484ff2c81cdade71c2719aa",
+        "observations": 1,
+        "firstDay": "2026-12-06",
+        "lastDay": "2026-12-06"
+      },
+      {
+        "entityId": "ronaldo",
+        "signal": "wikipedia-pageviews",
+        "urls": [
+          "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Cristiano_Ronaldo/daily/20261206/20261206"
+        ],
+        "retrievedAt": "2026-12-07T23:30:06.627Z",
+        "payloadSha256": "69a189dfff06ddf49d7b21186236b96a87b63600527aa0396785d6f134436241",
+        "observations": 1,
+        "firstDay": "2026-12-06",
+        "lastDay": "2026-12-06"
+      },
+      {
+        "entityId": "messi",
+        "signal": "wikipedia-pageviews",
+        "urls": [
+          "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Lionel_Messi/daily/20261206/20261206"
+        ],
+        "retrievedAt": "2026-12-07T23:30:06.733Z",
+        "payloadSha256": "ebd76d2461a87836518b3efab467d6d9b208a36743b9042039e1453d2fd22d81",
+        "observations": 1,
+        "firstDay": "2026-12-06",
+        "lastDay": "2026-12-06"
+      },
+      {
+        "entityId": "lebron",
+        "signal": "wikipedia-pageviews",
+        "urls": [
+          "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/LeBron_James/daily/20261206/20261206"
+        ],
+        "retrievedAt": "2026-12-07T23:30:06.899Z",
+        "payloadSha256": "3671cfc21014806d390e14f9df4aab05b61d1169e1a7c94d5ce15eddc2339d36",
+        "observations": 1,
+        "firstDay": "2026-12-06",
+        "lastDay": "2026-12-06"
+      },
+      {
+        "entityId": "caitlin-clark",
+        "signal": "wikipedia-pageviews",
+        "urls": [
+          "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Caitlin_Clark/daily/20261206/20261206"
+        ],
+        "retrievedAt": "2026-12-07T23:30:07.054Z",
+        "payloadSha256": "8ca87f4eda6e06a15e77221f53e2b9145a32384e1e83690914c43d2267edacf1",
+        "observations": 1,
+        "firstDay": "2026-12-06",
+        "lastDay": "2026-12-06"
+      },
+      {
+        "entityId": "vance",
+        "signal": "wikipedia-pageviews",
+        "urls": [
+          "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/JD_Vance/daily/20261206/20261206"
+        ],
+        "retrievedAt": "2026-12-07T23:30:07.219Z",
+        "payloadSha256": "13ebdddfd56125de97e27f6a349c96ce8a6e2e1e1b3a71ba37659fa2a53d74b1",
+        "observations": 1,
+        "firstDay": "2026-12-06",
+        "lastDay": "2026-12-06"
+      },
+      {
+        "entityId": "newsom",
+        "signal": "wikipedia-pageviews",
+        "urls": [
+          "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Gavin_Newsom/daily/20261206/20261206"
+        ],
+        "retrievedAt": "2026-12-07T23:30:07.363Z",
+        "payloadSha256": "4022e723c3311f369850330fc912dad1a1d7f74d325b2deaf5ffba603f58cd7d",
+        "observations": 1,
+        "firstDay": "2026-12-06",
+        "lastDay": "2026-12-06"
+      }
+    ]
+  },
+  "attestation": {
+    "alg": "ed25519",
+    "publicKey": "BDFyypNLd5eGdxSjtCUGasgjZm1MFU6WBAbpt1c6ncmc",
+    "signature": "g6EIZeTMLaKoa8cA47NbE0Pi5Jb9bqEyqNPMbaDX1zXK7B/SNUWdiqPxQbhwUmttAn9xJ+ETFsIodTl15zLxCg==",
+    "payloadSha256": "949d78a2c888f55b2c5d3dbc974969de64b644752bfc6475117611364c769bdc",
+    "canonicalization": "json-sorted-keys-v1"
+  }
+}

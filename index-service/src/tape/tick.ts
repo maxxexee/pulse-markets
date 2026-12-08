@@ -43,6 +43,19 @@ export interface TickNews {
   readonly error: string | null;
 }
 
+/** The slow Monid social reading behind a tick, with its own baseline. */
+export interface TickSocial {
+  readonly count: number;
+  readonly baseline: number;
+  readonly ratio: number | null;
+  readonly tilt: number | null;
+  readonly status: string;
+  readonly fetchedAt: string | null;
+  readonly ageHours: number;
+  readonly points: number;
+  readonly error: string | null;
+}
+
 /** The weekly search-interest reading behind a tick, with its own baseline. */
 export interface TickTrends {
   /** Mean relative interest over the last day of the series. */
@@ -72,6 +85,8 @@ export interface AttentionTick {
   readonly news?: TickNews;
   /** Weekly search interest, absent when the trends tape is not wired in. */
   readonly trends?: TickTrends;
+  /** Slow Monid social reading, absent when the key is not set. */
+  readonly social?: TickSocial;
   readonly rawScore: number;
   readonly previousScore: number | null;
   readonly delta: number;
@@ -106,6 +121,7 @@ export function buildTick(input: {
   readonly anchor?: TickAnchor;
   readonly news?: TickNews;
   readonly trends?: TickTrends;
+  readonly social?: TickSocial;
 }): SignedAttentionTick {
   const config = input.config ?? TAPE_CONFIG;
   const score = input.priced ?? input.score.score;
@@ -120,6 +136,7 @@ export function buildTick(input: {
     ...(input.anchor === undefined ? {} : { anchor: input.anchor }),
     ...(input.news === undefined ? {} : { news: input.news }),
     ...(input.trends === undefined ? {} : { trends: input.trends }),
+    ...(input.social === undefined ? {} : { social: input.social }),
     rawScore: input.score.rawScore,
     previousScore: input.score.previousScore,
     delta: input.score.delta,

@@ -7,9 +7,11 @@
  * changed under a row lock inside the same transaction as the fill, so two
  * requests cannot fill against the same market state.
  *
- * Margin is an internal demo balance. It is deliberately separate from the
- * devnet wallet: the perp is experimental and capped, and a demo grant that can
- * be lost without touching the wallet's USDC keeps the two products honest.
+ * Margin is held by pulse-vault when a MarginBinder is supplied: the service
+ * locks a position's collateral on open and settles it on close. The Postgres
+ * balance path below remains only for the stub-database tests. The service
+ * does not start a desk without a vault, so there is no demo fallback in a
+ * deploy.
  *
  * Funding accrues through a per-market index, so a position pays for the hours
  * it actually held. A position that falls through maintenance margin is closed
@@ -41,6 +43,7 @@ export interface PerpConfig {
   readonly maintenanceBps: number;
   readonly maxLeverage: number;
   readonly fundingCapPerHour: number;
+  /** Test-only seed for the stub database; a vault desk ignores it. */
   readonly demoBalance: number;
   readonly maxCollateral: number;
   /** Cap on open notional per side, per entity. USDC. */
@@ -65,6 +68,7 @@ interface PositionRow {
   readonly entry_price: string;
   readonly collateral: string;
   readonly leverage: string;
+  readonly open_fee: string;
   readonly funding_paid: string;
   readonly funding_index: string;
   readonly opened_at: Date;
@@ -172,6 +176,15 @@ export interface PerpSweepResult {
   readonly balance: number;
 }
 
+/// The perp calls these when margin is escrowed instead of a database balance.
+/// `key` is the position id, which is also the on-chain receipt key.
+export interface MarginBinder {
+  free(userId: string): Promise<number>;
+  lock(userId: string, key: number, amount: number): Promise<void>;
+  /** Returns the net result stored on the receipt, which a retry must reuse. */
+  settle(userId: string, key: number, pnl: number): Promise<number>;
+}
+
 export interface PerpDesk {
   readonly limits: PerpLimits;
   verifyTick(value: unknown, entityId: string): TapeTick;
@@ -189,7 +202,7 @@ export interface PerpDesk {
 
 /**
  * Settings are read once at module load. The depth and caps are not market
- * inputs; they are the demo market's fixed terms and every quote uses them.
+ * inputs; they are the market's fixed terms and every quote uses them.
  */
 export function perpConfigFromEnv(env: NodeJS.ProcessEnv): PerpConfig {
   const number = (name: string, fallback: number, min: number, max: number): number => {
@@ -319,10 +332,12 @@ function toNumber(value: string): number {
 export class PerpLedger implements PerpDesk {
   private readonly pool: Pool;
   private readonly config: PerpConfig;
+  private readonly margin: MarginBinder | undefined;
 
-  constructor(pool: Pool, config: PerpConfig) {
+  constructor(pool: Pool, config: PerpConfig, margin?: MarginBinder) {
     this.pool = pool;
     this.config = config;
+    this.margin = margin;
   }
 
   get limits(): PerpLimits {
@@ -344,7 +359,7 @@ export class PerpLedger implements PerpDesk {
       const balance = await this.ensureAccount(client, userId);
       const result = await client.query<AccountPositionRow>(
         `SELECT p.id, p.entity_id, p.side, p.size, p.entry_price, p.collateral,
-                p.leverage, p.funding_paid, p.funding_index, p.opened_at, m.skew,
+                p.leverage, p.open_fee, p.funding_paid, p.funding_index, p.opened_at, m.skew,
                 m.funding_index AS market_funding_index
            FROM pulse_perp_positions p
            JOIN pulse_perp_markets m ON m.entity_id = p.entity_id
@@ -457,8 +472,8 @@ export class PerpLedger implements PerpDesk {
       const opened = await client.query<{ id: string }>(
         `INSERT INTO pulse_perp_positions
            (user_id, entity_id, side, size, entry_price, collateral, leverage,
-            funding_paid, funding_index)
-         VALUES ($1, $2, $3, $4, $5, $6, $7, 0, $8)
+            open_fee, funding_paid, funding_index)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, 0, $9)
          RETURNING id`,
         [
           userId,
@@ -468,6 +483,7 @@ export class PerpLedger implements PerpDesk {
           quote.fillPrice,
           input.collateral,
           input.leverage,
+          quote.fee,
           market.fundingIndex,
         ],
       );
@@ -483,10 +499,18 @@ export class PerpLedger implements PerpDesk {
         'UPDATE pulse_perp_markets SET skew = $2, updated_at = now() WHERE entity_id = $1',
         [input.entityId, quote.newSkew],
       );
-      await client.query('UPDATE pulse_perp_accounts SET balance = balance - $2 WHERE user_id = $1', [
-        userId,
-        cost,
-      ]);
+      if (this.margin !== undefined) {
+        // The receipt covers the collateral and the open fee, so a close can
+        // charge both without a second transfer. The insert is not committed
+        // yet: a crash here leaves an orphan receipt with this id, which the
+        // reconciliation pass settles back to free.
+        await this.margin.lock(userId, Number(id), cost);
+      } else {
+        await client.query('UPDATE pulse_perp_accounts SET balance = balance - $2 WHERE user_id = $1', [
+          userId,
+          cost,
+        ]);
+      }
       await client.query('COMMIT');
       return {
         positionId: Number(id),
@@ -622,6 +646,7 @@ export class PerpLedger implements PerpDesk {
   }
 
   private async ensureAccount(client: PoolClient, userId: string): Promise<number> {
+    if (this.margin !== undefined) return this.margin.free(userId);
     await client.query(
       `INSERT INTO pulse_perp_accounts (user_id, balance)
        VALUES ($1, $2)
@@ -713,7 +738,7 @@ export class PerpLedger implements PerpDesk {
   ): Promise<PositionRow | null> {
     const result = await client.query<PositionRow>(
       `SELECT id, user_id, entity_id, side, size, entry_price, collateral, leverage,
-              funding_paid, funding_index, opened_at
+              open_fee, funding_paid, funding_index, opened_at
          FROM pulse_perp_positions
         WHERE id = $1 AND user_id = $2 AND entity_id = $3 AND closed_at IS NULL
         FOR UPDATE`,
@@ -729,7 +754,7 @@ export class PerpLedger implements PerpDesk {
   ): Promise<readonly PositionRow[]> {
     const result = await client.query<PositionRow>(
       `SELECT id, user_id, entity_id, side, size, entry_price, collateral, leverage,
-              funding_paid, funding_index, opened_at
+              open_fee, funding_paid, funding_index, opened_at
          FROM pulse_perp_positions
         WHERE user_id = $1 AND entity_id = $2 AND closed_at IS NULL
         ORDER BY id
@@ -799,7 +824,18 @@ export class PerpLedger implements PerpDesk {
       feeBps: this.config.feeBps,
     });
     const collateral = toNumber(position.collateral);
-    const credit = Math.max(0, collateral + quote.net);
+    const openFee = toNumber(position.open_fee);
+    const receiptNet = this.margin === undefined ? null : await this.margin.settle(
+      userId,
+      Number(position.id),
+      quote.net - openFee,
+    );
+    // The receipt holds collateral plus the open fee, so the credit basis is
+    // that sum when the vault settles. In database mode the open fee was
+    // already debited at open, and the basis is the collateral alone.
+    const basis = this.margin === undefined ? collateral : collateral + openFee;
+    const net = receiptNet ?? quote.net;
+    const credit = Math.max(0, basis + net);
     await client.query(
       `UPDATE pulse_perp_positions
           SET closed_at = now(), exit_price = $2, realized = $3,
@@ -828,10 +864,12 @@ export class PerpLedger implements PerpDesk {
       'UPDATE pulse_perp_markets SET skew = $2, updated_at = now() WHERE entity_id = $1',
       [position.entity_id, quote.newSkew],
     );
-    await client.query('UPDATE pulse_perp_accounts SET balance = balance + $2 WHERE user_id = $1', [
-      userId,
-      credit,
-    ]);
+    if (this.margin === undefined) {
+      await client.query('UPDATE pulse_perp_accounts SET balance = balance + $2 WHERE user_id = $1', [
+        userId,
+        credit,
+      ]);
+    }
     // The next settle in the same sweep must price against the skew this one
     // left behind, not the one the market had when the sweep started.
     market.skew = quote.newSkew;
@@ -840,7 +878,7 @@ export class PerpLedger implements PerpDesk {
       pnl: quote.pnl,
       fee: quote.fee,
       funding: quote.funding,
-      net: quote.net,
+      net,
       credit,
     };
   }

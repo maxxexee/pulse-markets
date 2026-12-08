@@ -91,6 +91,8 @@ window.PulseWallet = {
   perpQuote: (input) => call('/perp/quote', input),
   perpOpen: (input) => call('/perp/open', input),
   perpClose: (input) => call('/perp/close', input),
+  perpDeposit: async (amount) => sendPrepared(await call('/perp/deposit', { amount })),
+  perpWithdraw: async (amount) => sendPrepared(await call('/perp/withdraw', { amount })),
   perpSweep: (input) => call('/perp/sweep', input),
   swap: async (market, direction, amount, minOutput) =>
     sendPrepared(

@@ -14,7 +14,7 @@ import { test } from 'node:test';
 import type { Pool, PoolClient } from 'pg';
 import { signPayload, signerFromKey } from '@pulse/index-core/attestation.ts';
 import { canonicalJson } from '@pulse/index-core/snapshot.ts';
-import { PerpLedger, type PerpConfig, type TapeTick } from '../src/perp.ts';
+import { PerpLedger, type MarginBinder, type PerpConfig, type TapeTick } from '../src/perp.ts';
 
 const CONFIG: PerpConfig = {
   tapePublicKey: 'test-key',
@@ -99,6 +99,7 @@ function position(overrides: Row = {}): Row {
     entry_price: '100',
     collateral: '100',
     leverage: '2',
+    open_fee: '0',
     funding_paid: '0',
     funding_index: '0',
     opened_at: new Date(),
@@ -120,7 +121,56 @@ test('a fill stores the funding index the market is at, after the hours accrue',
 
   const insert = db.find('INSERT INTO pulse_perp_positions')[0];
   assert.ok(insert, 'the position should have been written');
-  near(Number(insert.values[7]), 0.01, 1e-9);
+  near(Number(insert.values[8]), 0.01, 1e-9);
+});
+
+test('with a vault binder, open locks the receipt and writes no demo balance', async () => {
+  const db = new FakeDb();
+  const calls: { kind: string; key: number; amount: number }[] = [];
+  const binder: MarginBinder = {
+    free: async () => 1000,
+    lock: async (_user, key, amount) => {
+      calls.push({ kind: 'lock', key, amount });
+    },
+    settle: async (_user, key, pnl) => {
+      calls.push({ kind: 'settle', key, amount: pnl });
+      return pnl;
+    },
+  };
+  const ledger = new PerpLedger(db.pool(), CONFIG, binder);
+
+  await ledger.open('user', { entityId: 'nvidia', side: 'long', collateral: 100, leverage: 2 }, 100);
+
+  assert.equal(calls.length, 1);
+  assert.equal(calls[0]?.kind, 'lock');
+  assert.equal(calls[0]?.key, 1);
+  // Collateral plus the 10 bps open fee on the 200 notional.
+  near(calls[0]?.amount ?? 0, 100.2, 1e-9);
+  assert.equal(db.find('UPDATE pulse_perp_accounts').length, 0);
+});
+
+test('with a vault binder, close settles the net and writes no demo balance', async () => {
+  const db = new FakeDb();
+  db.market = { skew: '0', funding_index: '0', hours: '0' };
+  db.locked = position({ id: '5', collateral: '100', open_fee: '0.5' });
+  const calls: { kind: string; key: number; amount: number }[] = [];
+  const binder: MarginBinder = {
+    free: async () => 1000,
+    lock: async () => undefined,
+    settle: async (_user, key, pnl) => {
+      calls.push({ kind: 'settle', key, amount: pnl });
+      return pnl;
+    },
+  };
+  const ledger = new PerpLedger(db.pool(), CONFIG, binder);
+
+  const result = await ledger.close('user', 5, 'nvidia', 100);
+
+  assert.equal(calls.length, 1);
+  assert.equal(calls[0]?.key, 5);
+  // The result the receipt holds is the one the ledger reports.
+  near(calls[0]?.amount ?? 0, result.net, 1e-9);
+  assert.equal(db.find('UPDATE pulse_perp_accounts').length, 0);
 });
 
 test('a market with no elapsed hours writes no funding update', async () => {

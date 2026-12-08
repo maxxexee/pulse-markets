@@ -73,6 +73,7 @@ CREATE TABLE IF NOT EXISTS pulse_perp_positions (
   entry_price numeric(20, 8) NOT NULL,
   collateral numeric(20, 6) NOT NULL,
   leverage numeric(10, 4) NOT NULL,
+  open_fee numeric(20, 6) NOT NULL DEFAULT 0,
   funding_paid numeric(20, 6) NOT NULL DEFAULT 0,
   -- The market's funding index when this position opened.
   funding_index numeric(24, 12) NOT NULL DEFAULT 0,

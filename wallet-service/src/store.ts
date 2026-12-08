@@ -120,6 +120,7 @@ export async function ensureSchema(pool: Pool): Promise<void> {
       entry_price numeric(20, 8) NOT NULL,
       collateral numeric(20, 6) NOT NULL,
       leverage numeric(10, 4) NOT NULL,
+      open_fee numeric(20, 6) NOT NULL DEFAULT 0,
       funding_paid numeric(20, 6) NOT NULL DEFAULT 0,
       funding_index numeric(24, 12) NOT NULL DEFAULT 0,
       opened_at timestamptz NOT NULL DEFAULT now(),
@@ -143,6 +144,9 @@ export async function ensureSchema(pool: Pool): Promise<void> {
   );
   await pool.query(
     'ALTER TABLE pulse_perp_positions ADD COLUMN IF NOT EXISTS funding_index numeric(24, 12) NOT NULL DEFAULT 0',
+  );
+  await pool.query(
+    'ALTER TABLE pulse_perp_positions ADD COLUMN IF NOT EXISTS open_fee numeric(20, 6) NOT NULL DEFAULT 0',
   );
   await pool.query(`
     CREATE TABLE IF NOT EXISTS pulse_perp_fills (

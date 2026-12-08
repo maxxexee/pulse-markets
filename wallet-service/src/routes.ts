@@ -45,6 +45,8 @@ export interface HandlerDeps {
   readonly sessions: WalletSessions;
   /** Absent on deploys that have not enabled the attention perp. */
   readonly perp?: PerpDesk;
+  /** Absent when no desk key is configured; margin is then not available. */
+  readonly vault?: import('./vault.ts').SolanaVault;
 }
 
 const MIN_COMMIT_SECS = 60;

@@ -8,9 +8,11 @@ skip-lint = false
 
 [programs.localnet]
 pulse_registry = "7KFSESroBqWMJrC3rAkCeoGCBwxWWsUSjDtxEywWPHCf"
+pulse_vault = "7jvFxZZrSctxbJuk8keUmNe8KDiPGGkeS8CpGeR2dChQ"
 
 [programs.devnet]
 pulse_registry = "7KFSESroBqWMJrC3rAkCeoGCBwxWWsUSjDtxEywWPHCf"
+pulse_vault = "7jvFxZZrSctxbJuk8keUmNe8KDiPGGkeS8CpGeR2dChQ"
 
 [provider]
 cluster = "localnet"

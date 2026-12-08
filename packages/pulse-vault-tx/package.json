@@ -1,0 +1,16 @@
+{
+  "name": "@pulse/vault-tx",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "pulse-vault instruction encoders, PDA derivation and account decoding shared by the page and the wallet service.",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "test": "node --test 'test/*.test.ts'"
+  },
+  "dependencies": {
+    "@solana/web3.js": "^1.99.0"
+  }
+}

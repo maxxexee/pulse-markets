@@ -44,7 +44,7 @@ separating.
 | Board | The topics that trended on a given day | Rebuilt from that day's ranking, never hand edited |
 | Pulse | One topic, one day, one number to beat | Terms fixed at creation and pinned before money moves |
 | Market | The price of the two sides | Live for as long as trading is open |
-| Ride or Fade | A live price on one of the seven, no expiry | Mark moves with the tape and with open interest, every tick |
+| Ride or Fade | A live price on one of the seven, or on one of the eighteen perp names, no expiry | Mark moves with the tape and with open interest, every tick |
 | Settlement | Which side takes the pot | Decided once, from the signed record |
 
 The index is fixed on purpose. If the basket could be reshuffled after the fact,
@@ -105,26 +105,31 @@ Today the index exists as a published daily number and as threshold markets the
 resolver settles from it, on the basket or on one constituent. A constituent
 market settles on that entity's own level score in the signed snapshot for the
 day it names, so a position on Musk alone uses the same mechanism as a position
-on the index. The perp below is the fast instrument on the same seven names; the
-longer windows on the index itself are still ahead.
+on the index. The perp below is the fast instrument on the same seven names, and
+it also lists eighteen names the index does not measure; the longer windows on
+the index itself are still ahead.
 
 ### Ride or Fade: the attention perp
 
-The perp is the fast market. Same seven names, no expiry, and instead of a bar to
-clear you hold a position on how loud the internet is about one name right now.
-RIDE is long attention, FADE is short.
+The perp is the fast market. It runs on twenty-five names: the seven index
+constituents and eighteen names that trade on attention alone, from Trump and
+Taylor Swift to Messi and Beyonce. No expiry, and instead of a bar to clear you
+hold a position on how loud the internet is about one name right now. RIDE is
+long attention, FADE is short.
 
 It is not the index and it settles nothing. It is marked by the tape: X posts
-through TwexAPI, Bluesky posts with no account or key, and Wikipedia edits, read
-over a five minute window. A basket run takes about 45 seconds and publishes one
-signed tick per name, so the price a position is measured against keeps moving
-between daily epochs.
+through a signed-in browser session, Bluesky posts with no account or key, and
+Wikipedia recent changes, read over a five minute window. X is the paced source,
+so one pass reads the name you asked for and a rotating six more; the rest carry
+their last reading and the tick says how old it is. A pass takes about fifty
+seconds and publishes one signed tick per name, so every one of the twenty-five
+has a current reading within four passes.
 
 Turning counts into a score:
 
 - Every name is read in the same window, so the first comparison is against the
-  other six: `zCross = (effective - median) / max(1.4826 * MAD, 1)`. That makes
-  the very first tick usable, before any history exists.
+  rest of the board: `zCross = (effective - median) / max(1.4826 * MAD, 1)`. That
+  makes the very first tick usable, before any history exists.
 - After six windows a name is also compared with its own last hour, using the
   same robust scale, and the two are blended in proportion to how much history
   there is.
@@ -141,6 +146,10 @@ a name sits against that normal and against its own last hour.
 
 How that becomes a price:
 
+- The tape's score is a tilt, not a level. It moves the signed daily anchor by at
+  most its band: 10 percent for the seven index names, 50 percent for the
+  eighteen perp-only names, whose anchor is a guardrail rather than the price.
+  A tick names the anchor, the tilt and the band, so anyone can recompute it.
 - `indexPrice = 2 * score`, so 50 is $100 and 78.5 is $157.
 - `mark = indexPrice * (1 + clamp(skew / depth, -0.5, 0.5))`, with `skew` the long
   minus short open interest and `depth` $2,500 per name. Net open interest is
@@ -158,13 +167,43 @@ How that becomes a price:
   the other, which is the incentive to take the other side. It does not
   mechanically hold the mark near the index.
 
-The perp is capped, devnet and labeled experimental. Its margin is a demo balance
-inside the wallet service, not USDC in the custodial wallet, and no token moves on
-chain. The tape is this market's index and only this market's: the signed daily
-epoch still settles every pulse and threshold market, and none of its sources
-changed. What is still demo is the ledger, which is a table rather than a
-program, and the tape, which is gameable at this size. On-chain margin is the
-next step if the market graduates.
+The perp is capped, devnet and labeled experimental. Margin is devnet USDC held
+by `pulse-vault`, the escrow program: the trader's wallet signs deposits and
+withdrawals, the desk locks a position's collateral on open and settles it on
+close, and the program refuses a lock or settle of a position it has already
+seen. Positions and the mark still live in the wallet service's ledger; the vault
+holds the money and enforces the custody rules.
+
+The tape is this market's index and only this market's: the signed daily epoch
+still settles every pulse and threshold market, and none of its sources changed.
+
+### What you are trusting
+
+The perp is escrowed, not trustless, and no other section should read as if it
+were. What holds today:
+
+- The vault cannot be drained to anyone but a margin account's own owner, cannot
+  lock more than that account holds free, cannot pay a profit the vault does not
+  have above all credited balances, and cannot settle a loss larger than the
+  position's own receipt.
+- The mark comes from a tick signed by the publisher key, and the wallet service
+  re-verifies that signature and the anchor's age before it prices a fill.
+
+What still depends on the operator:
+
+- The desk supplies the position's result in the settle call. The program bounds
+  it and makes it idempotent, but it cannot derive it from a price, because the
+  position, the market and the funding live off chain. A desk key that is stolen
+  can settle a winning position as a loss and take that collateral, up to what
+  the vault holds.
+- The desk key sits in the wallet service's environment, so a host compromise is
+  that key.
+
+Closing the first gap means moving the position and the market onto the vault
+program, verifying the publisher tick on chain and computing the payout there.
+That is a new program, not a patch, and it is the next step only after the tape
+is worth trusting at size. See `programs/pulse-vault/README.md` for the exact
+boundary the program enforces today.
 
 ## What we read, and with what
 
@@ -180,15 +219,16 @@ do.
 | X trends | `api.twitterapi.io`, worldwide and US lists (a third party API, not X's own) | Nominates up to 12 candidates; never supplies a number |
 | Wikipedia search | `en.wikipedia.org/w/api.php` | Turns a trend phrase into an article |
 | Wikidata | `wikidata.org/w/api.php` | Resolves the non-English titles once, at calibration |
-| X posts | `api.twitterapi.io` | Social strip on the page; display only |
-| Bluesky posts | `api.bsky.app` AppView search | Social strip on the page; display only, likes only |
+| X posts | x.com latest search, read with the operator's signed-in browser session | Tape signal behind the perp mark; social strip on the page |
+| Wikipedia recent changes | `en.wikipedia.org/w/api.php` recent changes, non-bot edits only | Tape signal behind the perp mark |
+| Bluesky posts | `api.bsky.app` AppView search | Tape signal behind the perp mark; social strip on the page |
 | Lead image | Serper image search, Wikimedia Commons | Display only |
 | One-line context | A model completion, falling back to Wikipedia's own lead | Display only |
 
 A topic pulse settles on English pageviews alone. An index market settles on the
 index score, which is 60 percent English pageviews, 15 percent the six non-English
 editions and 25 percent Hacker News stories. Nothing else in that table can move
-a payout.
+a pulse or index payout; the perp mark is the exception and is described below.
 
 The pageview count is the tape, not the product. It is used because it is public,
 keyless and expensive to inflate: there is no account to register and no
@@ -197,13 +237,20 @@ settles ships with its provenance in the signed epoch: the public URL it was rea
 from, when it was read, and a SHA-256 of the response. Refetch the URL and you get
 the same number, or you have found a lie.
 
-X and Bluesky are excluded from settlement on purpose. Their counts sit behind an
-authenticated API, they change after publication and they can be bought, and a
-source that can be bought is not a settlement source. They still earn their place
-on the page: X trends are how a story Wikipedia has not ranked yet gets nominated
-at all, and the social strips show what people are posting beside the number. The
+X, Bluesky and Wikipedia edits are excluded from pulse and index settlement on
+purpose. Their counts sit behind an authenticated API, they change after
+publication and they can be bought, and a source that can be bought is not a
+settlement source for a market that resolves once. They still earn their place on
+the page: X trends are how a story Wikipedia has not ranked yet gets nominated at
+all, and the social strips show what people are posting beside the number. The
 panel is published with `settlementWeight: 0` so nothing downstream can mistake
 it for an input.
+
+The perp is the exception, and it is the reason it is labeled experimental. A
+perp is marked continuously rather than settled once, so its mark uses X,
+Bluesky and Wikipedia edits, and a slower Monid social reading when that key is
+set. That signal is cheap at this size. The index and every pulse still settle on
+pageviews, which is the number this project is willing to stand behind.
 
 ## The oracle problem
 
@@ -481,6 +528,7 @@ no number.
 | Publisher key | The publish job, from a secret | Sign index snapshots and trend epochs | Move funds, resolve a vault, or change a signed day after the fact |
 | Resolver key `HtKksj7hpYiHRcUt2ET21JD8V47B16ztYcs84HUv6dLP` | The resolver environment only | Record the winning side and settle a vault it opened | Claim other people's positions or change a market's terms |
 | Per-account wallet key | The wallet service, server side | Build and sign a user's stakes, trades, claims and withdrawals | Touch another account's wallet, or send more than its own balance |
+| Vault desk key | The wallet service environment | Lock a position's margin and settle it at a result it supplies, and pause new locks | Withdraw anyone's free balance, or credit a profit the vault does not hold |
 
 Sign-in is either a Neon Auth account (email or Google) or a Solana wallet. A
 wallet sign-in is a signed message, not a transaction: the page asks the wallet
@@ -519,10 +567,12 @@ The rule ids are stable (`basket-member`, `not-published`, `duplicate-pulse`,
 ```
 programs/
   pulse-registry/ onchain registry: one account per signed trend day
+  pulse-vault/    escrow for perp margin: margin ledgers and position receipts
 packages/
   index-core/     canonical JSON, fingerprints, signatures, scoring, discovery,
                   pulse creation rules, and the client used to read a published day
   pm-amm-tx/      instruction encoders for vault and market transactions
+  vault-tx/       instruction encoders for pulse-vault margin and receipts
   perp-core/      mark, fill, funding, liquidation and close math for Ride or Fade
 index-service/    index computation, signed epochs, the public pages and JSON API
 wallet-service/   custodial devnet wallets, stakes, trades, claims, agent account
@@ -642,6 +692,7 @@ failure handling are in [`docs/operations.md`](docs/operations.md).
 ### Addresses
 
 - pm-AMM program: `GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y`
+- pulse-vault program: `7jvFxZZrSctxbJuk8keUmNe8KDiPGGkeS8CpGeR2dChQ`
 - Collateral mint on devnet: `4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU`
   (Circle devnet USDC, 6 decimals; test money, not real USDC)
 - Publisher key: `BDFyypNLd5eGdxSjtCUGasgjZm1MFU6WBAbpt1c6ncmc`
@@ -659,9 +710,11 @@ Vaults opened before the USDC switch stay pinned to the old test mint and are
 refused by the stake route; new vaults use Circle devnet USDC.
 
 Ride or Fade is in the repo and runs against the live tape: the tape watcher
-writes signed ticks, the wallet service verifies each one before it prices a
-fill, and the dashboard opens the ticket in its existing trade sheet. It is not
-on the deployed site yet, and its margin is a demo balance.
+writes signed ticks for twenty-five names, the wallet service verifies each one
+before it prices a fill, and the dashboard opens the ticket in its existing trade
+sheet. Its margin is escrowed by `pulse-vault` on devnet, which is off unless a
+desk key is configured; the price and the result are still decided by the desk,
+as the section above says.
 
 Not in this build: a mainnet path, and signature checks in the browser. A wallet
 can send its devnet USDC to any Solana address its owner names; SOL stays behind
