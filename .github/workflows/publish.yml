@@ -10,14 +10,15 @@ name: Publish index
 
 on:
   schedule:
-    # 07:17 UTC is the first attempt: Wikipedia finishes the previous UTC day's
-    # pageviews a few hours after midnight, so an earlier run would usually miss
-    # them and trip the coverage floor. The repeats cover the two ways one daily
-    # run leaves the site a day behind: GitHub starts cron runs hours late and
-    # sometimes skips them, and a run that starts before the day's pageviews
-    # exist fails on a source 404. A day is signed once, so every attempt after
-    # the day is published finds nothing to sign and stops at the export.
-    - cron: '17 7,10,13,16,19 * * *'
+    # Hourly, because the schedule is the only thing that stops the site aging.
+    # Five runs a day was not enough: GitHub starts cron runs hours late and
+    # quietly drops most of them, and on 2026-12-07 it ran one of five, at 20:49
+    # instead of 19:17, so the 12-06 epoch was signed 20 hours after its
+    # pageviews existed. A day is signed once, so an extra attempt costs a cache
+    # restore and an export; a missed attempt costs a day of freshness. The
+    # build waits out a source 404 for up to 30 minutes, and --catch-up repairs
+    # any day a skipped run left behind.
+    - cron: '17 * * * *'
   workflow_dispatch:
     inputs:
       catch_up:

@@ -462,14 +462,16 @@ function epochAge(epochDay) {
 }
 
 /**
- * Names the epoch by its age, not just its date: a page that prints only the day
- * reads as current whether it was built this morning or last week.
+ * Names the epoch by its day and says what kind of number it is. An epoch covers
+ * a whole UTC day and is signed the next morning, so "N days ago" reads as
+ * neglect even when the pipeline is on time; the date and the word close do not.
+ * A record three or more days behind is still called stale, because that is a
+ * broken pipeline, not the normal daily close.
  */
 function epochMeta(epochDay) {
   const days = epochAge(epochDay);
   if (days === null) return `Epoch ${epochDay}`;
-  const when = days === 0 ? 'today' : days === 1 ? 'yesterday' : `${days} days ago`;
-  return `${epochDay} \u00b7 as of ${when}${days >= 3 ? ' \u00b7 stale' : ''}`;
+  return `${epochDay} \u00b7 daily close${days >= 3 ? ' \u00b7 stale' : ''}`;
 }
 
 async function loadTrends() {

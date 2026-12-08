@@ -101,8 +101,8 @@ the outcome mapping.
 
 The bet vault path has been run end to end on devnet: open, stake both sides,
 launch, resolve, settle and claim, with the 5 on the winning side paid 25 of a 25
-pot and the 20 on the losing side paid nothing. Signatures are in
-[`plan.md`](plan.md).
+pot and the 20 on the losing side paid nothing. The transactions are on devnet
+under the vault, so a reader can replay them.
 
 Still unexercised on a chain: the binary `create --on-chain` and
 `resolve --on-chain` market path, and `vault-resolve` with `--spec` and

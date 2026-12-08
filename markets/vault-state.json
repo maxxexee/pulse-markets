@@ -11,7 +11,7 @@
       "epochDay": "2026-12-01",
       "threshold": 300,
       "comparison": "above",
-      "note": "devnet end-to-end run recorded in docs/plan.md: 5 yes against 20 no, opened at 0.20, resolved yes, 25 pot claimed",
+      "note": "devnet end-to-end run: 5 yes against 20 no, opened at 0.20, resolved yes, 25 pot claimed",
       "state": {
         "vault": "7q1FnvySyY1mDGQQD2Kpqx2YwS6MtVaNEhxTWqiKHKx",
         "authority": "AQ3T2eBduTxP4efJEJ6dASnFj3REBVyZEKLdT58xCatr",

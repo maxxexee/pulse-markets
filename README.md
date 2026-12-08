@@ -513,8 +513,8 @@ the frozen pot by share of the winning side, so the pot is never paid twice and 
 payout can never exceed what it holds.
 
 Measured on devnet, 2026-11-29: 5 yes against 20 no opened at 0.20, resolved yes,
-the 5 claimed the full 25 pot, and the 20 claimed nothing. The transaction
-signatures are in [`docs/plan.md`](docs/plan.md).
+the 5 claimed the full 25 pot, and the 20 claimed nothing. The transactions are
+on devnet under the vault, so any reader can replay them.
 
 Once trading is open, the vault is a regular pm-AMM market: you buy and sell
 tokens against reserves. pm-AMM stores reserves, not a price, so the app does not
@@ -730,9 +730,9 @@ Sign-in, hosting and key custody: [`docs/operations.md`](docs/operations.md).
 Index definition, sources, tie policy and the settlement contract in full:
 [`docs/resolution-rules.md`](docs/resolution-rules.md) and
 [`docs/trend-settlement.md`](docs/trend-settlement.md). Perp tape, market math and
-caps: [`docs/attention-perp.md`](docs/attention-perp.md). Current state and known
-gaps: [`docs/plan.md`](docs/plan.md). Live demo run sheet:
-[`docs/demo.md`](docs/demo.md).
+caps: [`docs/attention-perp.md`](docs/attention-perp.md). Running the desk and
+the deployment: [`docs/operations.md`](docs/operations.md) and
+[`programs/pulse-vault/README.md`](programs/pulse-vault/README.md).
 
 ---
 

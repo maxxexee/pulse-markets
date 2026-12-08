@@ -12,5 +12,5 @@ Most specs committed here are examples created while there was no chain layer:
 they name this index's signer and real epoch days, but nothing mints them, so no
 funds are involved and the page can only preview an outcome.
 `trend-michael-caine-above-20000-2026-12-01.json` is the exception: its terms
-opened a devnet vault that settled from the signed epoch, recorded in
-[`docs/plan.md`](../docs/plan.md).
+opened a devnet vault that settled from the signed epoch, and the transactions
+are on devnet.
