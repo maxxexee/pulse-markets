@@ -7,7 +7,7 @@
  * because the service's own refusals carry the reason.
  */
 
-import { getToken, getWalletProvider } from '../auth-client.bundle.js?v=20261206-self';
+import { getToken, getWalletProvider } from '../auth-client.bundle.js';
 
 // The published value is an origin, which may carry a trailing slash. Joining
 // `...tech//wallet` is a different path to the function, and it answers 404.
