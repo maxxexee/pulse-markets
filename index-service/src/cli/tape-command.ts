@@ -40,9 +40,9 @@ import {
   type TapeSourceSample,
 } from '../tape/score.ts';
 import { buildTick } from '../tape/tick.ts';
+import { readTapeTicks } from '../app/tape.ts';
 import {
   anchorFor,
-  combineAnchorSnapshots,
   readAnchorSnapshot,
   type AnchorSnapshot,
 } from '../tape/anchor.ts';
@@ -490,6 +490,12 @@ export async function runTape(values: CliValues): Promise<void> {
   }
   const history: History = {};
   const previous: Record<string, number | null> = {};
+  // A watcher restart must not replay the cold-start 50s. The file already
+  // holds the last signed score per name, so seed the smoother from it.
+  if (out !== null) {
+    const last = await readTapeTicks(out, new Date());
+    for (const view of last.ticks) previous[view.tick.entityId] = view.tick.score;
+  }
   let lastBaselineAt: Date | null = null;
   const xCache = new Map<string, XReading>();
   // Reads the requested name every cycle and six more from the full list, so a
@@ -573,8 +579,10 @@ export async function runTape(values: CliValues): Promise<void> {
     const perpAnchor = await readAnchorSnapshot({
       snapshotsDir: join(SNAPSHOTS_DIR, 'perp-anchors'),
       now: at,
+      // The perp edition is a day older than the index by design. Never swap
+      // it for the live index snapshot, which only carries the seven.
+      indexUrl: null,
     });
-    const anchorSource = combineAnchorSnapshots(indexAnchor, perpAnchor);
     for (const raw of raws) {
       const samples = samplesByEntity.get(raw.entity.id);
       if (samples === undefined) {
@@ -611,6 +619,11 @@ export async function runTape(values: CliValues): Promise<void> {
         socialTape === null
           ? null
           : await socialTape.read(raw.entity.id, raw.entity.label, at, { wait: false });
+      // The two editions publish on different days, so each name anchors to
+      // its own snapshot instead of one merged day.
+      const anchorSource = ENTITY_BASKET.some((entry) => entry.id === raw.entity.id)
+        ? indexAnchor
+        : perpAnchor;
       signedById.set(
         raw.entity.id,
         tickFor({

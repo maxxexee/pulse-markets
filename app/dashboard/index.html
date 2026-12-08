@@ -480,24 +480,24 @@ const watch=(k,n,article,cat,why,i='')=>({k,n,i,why,se:'Watchlist',s:'new',g:['W
  d:`${why} Not tradeable yet: a perp needs a signed daily anchor, tape coverage and a reviewed image.`,
  link:'https://en.wikipedia.org/wiki/'+article});
 const WL=[
- watch('trump','DONALD TRUMP','Donald_Trump','politics','The most-covered political figure in the dataset.','e-trump.jpg'),
- watch('taylor-swift','TAYLOR SWIFT','Taylor_Swift','music','Music and touring attention.','../../taylor.webp'),
- watch('kendrick-lamar','KENDRICK LAMAR','Kendrick_Lamar','music','Music and culture attention.','../../kendrick.webp'),
- watch('drake','DRAKE','Drake_(musician)','music','Music and culture attention.','../../drake.webp'),
- watch('zuckerberg','MARK ZUCKERBERG','Mark_Zuckerberg','tech','AI and social platform attention.','e-zuckerberg.jpg'),
- watch('bezos','JEFF BEZOS','Jeff_Bezos','tech','AI, space and commerce attention.','e-bezos.jpg'),
- watch('dario-amodei','DARIO AMODEI','Dario_Amodei','tech','Frontier AI lab attention.','e-dario-amodei.jpg'),
- watch('mira-murati','MIRA MURATI','Mira_Murati','tech','AI lab and product attention.','e-mira-murati.jpg'),
- watch('beyonce','BEYONCÉ','Beyoncé','music','Music and touring attention.','e-beyonce.jpg'),
- watch('bad-bunny','BAD BUNNY','Bad_Bunny','music','Latin music and touring attention.','e-bad-bunny.jpg'),
- watch('mrbeast','MRBEAST','MrBeast','creator','Creator economy and video attention.','e-mrbeast.jpg'),
- watch('zendaya','ZENDAYA','Zendaya','film','Film, fashion and press attention.','e-zendaya.jpg'),
- watch('ronaldo','CRISTIANO RONALDO','Cristiano_Ronaldo','sports','Football and endorsement attention.','e-ronaldo.jpg'),
- watch('messi','LIONEL MESSI','Lionel_Messi','sports','Football and endorsement attention.','e-messi.jpg'),
- watch('lebron','LEBRON JAMES','LeBron_James','sports','Basketball and business attention.','e-lebron.jpg'),
- watch('caitlin-clark','CAITLIN CLARK','Caitlin_Clark','sports','Basketball attention.','e-caitlin-clark.jpg'),
- watch('vance','JD VANCE','JD_Vance','politics','Executive branch attention.','e-vance.jpg'),
- watch('newsom','GAVIN NEWSOM','Gavin_Newsom','politics','California and national politics attention.','e-newsom.jpg')
+ watch('trump','DONALD TRUMP','Donald_Trump','politics','The most-covered political figure in the dataset.','/app/dashboard/images/e-trump.jpg'),
+ watch('taylor-swift','TAYLOR SWIFT','Taylor_Swift','music','Music and touring attention.','/app/taylor.webp'),
+ watch('kendrick-lamar','KENDRICK LAMAR','Kendrick_Lamar','music','Music and culture attention.','/app/kendrick.webp'),
+ watch('drake','DRAKE','Drake_(musician)','music','Music and culture attention.','/app/drake.webp'),
+ watch('zuckerberg','MARK ZUCKERBERG','Mark_Zuckerberg','tech','AI and social platform attention.','/app/dashboard/images/e-zuckerberg.jpg'),
+ watch('bezos','JEFF BEZOS','Jeff_Bezos','tech','AI, space and commerce attention.','/app/dashboard/images/e-bezos.jpg'),
+ watch('dario-amodei','DARIO AMODEI','Dario_Amodei','tech','Frontier AI lab attention.','/app/dashboard/images/e-dario-amodei.jpg'),
+ watch('mira-murati','MIRA MURATI','Mira_Murati','tech','AI lab and product attention.','/app/dashboard/images/e-mira-murati.jpg'),
+ watch('beyonce','BEYONCÉ','Beyoncé','music','Music and touring attention.','/app/dashboard/images/e-beyonce.jpg'),
+ watch('bad-bunny','BAD BUNNY','Bad_Bunny','music','Latin music and touring attention.','/app/dashboard/images/e-bad-bunny.jpg'),
+ watch('mrbeast','MRBEAST','MrBeast','creator','Creator economy and video attention.','/app/dashboard/images/e-mrbeast.jpg'),
+ watch('zendaya','ZENDAYA','Zendaya','film','Film, fashion and press attention.','/app/dashboard/images/e-zendaya.jpg'),
+ watch('ronaldo','CRISTIANO RONALDO','Cristiano_Ronaldo','sports','Football and endorsement attention.','/app/dashboard/images/e-ronaldo.jpg'),
+ watch('messi','LIONEL MESSI','Lionel_Messi','sports','Football and endorsement attention.','/app/dashboard/images/e-messi.jpg'),
+ watch('lebron','LEBRON JAMES','LeBron_James','sports','Basketball and business attention.','/app/dashboard/images/e-lebron.jpg'),
+ watch('caitlin-clark','CAITLIN CLARK','Caitlin_Clark','sports','Basketball attention.','/app/dashboard/images/e-caitlin-clark.jpg'),
+ watch('vance','JD VANCE','JD_Vance','politics','Executive branch attention.','/app/dashboard/images/e-vance.jpg'),
+ watch('newsom','GAVIN NEWSOM','Gavin_Newsom','politics','California and national politics attention.','/app/dashboard/images/e-newsom.jpg')
 ].map(w=>{const a=((window.PULSE_PERP_ANCHORS||{}).entities||{})[w.k]||null;
  return {...w,t:w.n,watch:!a,perp:!!a,anchor:a,value:a?a.value:0,level:a?a.level:0,baseline:a?a.baseline:0,baselineDays:a?180:7,weight:0,
   day:a?a.day:(IX&&IX.epochDay?IX.epochDay:''),ts:a?Math.round(a.score):0,rk:0,se:a?'':'Watchlist',
@@ -947,7 +947,7 @@ function renderFeed(){const m=M[0];
   <div class="acts"><button class="btn ride" data-tx="ride" data-k="${m.k}">${ic('up')}RIDE</button><button class="btn fade" data-tx="fade" data-k="${m.k}">${ic('dn')}FADE</button><div class="pool"><span class="up">daily ${m.ts}</span>·<span class="mu" data-tape="${m.k}">live —</span>·<span class="mu" data-verified>daily —</span></div></div></div></div>
  <div class="wrap" style="padding-top:0">
  <div class="sec"><h2 class="lbl">The PULSE 7</h2><span class="mu mono">${IX?'latest epoch '+IX.epochDay+' · 7 fixed names':'offline'}</span></div><div class="rail">${M.filter(x=>x.k!==m.k).map(x=>card(x,`${vk(x.value)} views · ${x.sd||'7d n/a'}`)).join('')}</div>
- <div class="sec"><h2 class="lbl">More perps</h2><span class="mu mono">signed anchors · live tape</span></div><div class="rail">${WL.map(w=>card(w,w.anchor?`180-day score ${w.anchor.score.toFixed(1)}`:'watchlist')).join('')}</div>
+ <div class="sec"><h2 class="lbl">More perps</h2><span class="mu mono">signed anchors · live tape</span></div><div class="rail">${WL.map(w=>card(w,w.anchor?`180-day score ${w.anchor.score.toFixed(1)} · <span data-tape="${w.k}">live —</span>`:'watchlist')).join('')}</div>
  <div class="note">Each card is scored from its own 180-day English Wikipedia baseline with the index's pulse-level-v1 formula, signed by the index signer. The live tape and perp ledger are wired; open a card to RIDE or FADE.</div>
 </div>`}
 

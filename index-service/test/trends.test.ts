@@ -253,7 +253,7 @@ test('every basket entity in this test carries an image', () => {
     series('wikipedia-pageviews', [score('openai', 2), score('nvidia', 2), score('solana', 2)]),
   ]);
   const byId = new Map(buildTrends(now, null, basket).map((trend) => [trend.id, trend]));
-  assert.equal(byId.get('openai')?.imageUrl, 'dashboard/images/e-openai.jpg');
-  assert.equal(byId.get('solana')?.imageUrl, 'solana.webp');
+  assert.equal(byId.get('openai')?.imageUrl, '/app/dashboard/images/e-openai.jpg');
+  assert.equal(byId.get('solana')?.imageUrl, '/app/solana.webp');
   assert.match(byId.get('nvidia')?.imageUrl ?? '', /wikimedia\.org/);
 });
