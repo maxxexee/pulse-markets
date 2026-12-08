@@ -131,6 +131,7 @@ test('with a vault binder, open locks the receipt and writes no demo balance', a
     free: async () => 1000,
     lock: async (_user, key, amount) => {
       calls.push({ kind: 'lock', key, amount });
+      return 'lock-signature';
     },
     settle: async (_user, key, pnl) => {
       calls.push({ kind: 'settle', key, amount: pnl });
@@ -139,8 +140,13 @@ test('with a vault binder, open locks the receipt and writes no demo balance', a
   };
   const ledger = new PerpLedger(db.pool(), CONFIG, binder);
 
-  await ledger.open('user', { entityId: 'nvidia', side: 'long', collateral: 100, leverage: 2 }, 100);
+  const opened = await ledger.open(
+    'user',
+    { entityId: 'nvidia', side: 'long', collateral: 100, leverage: 2 },
+    100,
+  );
 
+  assert.equal(opened.lockSignature, 'lock-signature');
   assert.equal(calls.length, 1);
   assert.equal(calls[0]?.kind, 'lock');
   assert.equal(calls[0]?.key, 1);
@@ -156,7 +162,7 @@ test('with a vault binder, close settles the net and writes no demo balance', as
   const calls: { kind: string; key: number; amount: number }[] = [];
   const binder: MarginBinder = {
     free: async () => 1000,
-    lock: async () => undefined,
+    lock: async () => '',
     settle: async (_user, key, pnl) => {
       calls.push({ kind: 'settle', key, amount: pnl });
       return pnl;

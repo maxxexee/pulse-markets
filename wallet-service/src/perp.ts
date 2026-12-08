@@ -137,6 +137,8 @@ export interface PerpQuoteResult {
 
 export interface PerpOpenResult extends PerpQuoteResult {
   readonly positionId: number;
+  /** The escrow lock transaction, absent when the open wrote no new receipt. */
+  readonly lockSignature?: string;
 }
 
 export interface PerpCloseResult {
@@ -180,7 +182,8 @@ export interface PerpSweepResult {
 /// `key` is the position id, which is also the on-chain receipt key.
 export interface MarginBinder {
   free(userId: string): Promise<number>;
-  lock(userId: string, key: number, amount: number): Promise<void>;
+  /** Returns the lock transaction signature, empty if the receipt already existed. */
+  lock(userId: string, key: number, amount: number): Promise<string>;
   /** Returns the net result stored on the receipt, which a retry must reuse. */
   settle(userId: string, key: number, pnl: number): Promise<number>;
 }
@@ -499,12 +502,13 @@ export class PerpLedger implements PerpDesk {
         'UPDATE pulse_perp_markets SET skew = $2, updated_at = now() WHERE entity_id = $1',
         [input.entityId, quote.newSkew],
       );
+      let lockSignature: string | undefined;
       if (this.margin !== undefined) {
         // The receipt covers the collateral and the open fee, so a close can
         // charge both without a second transfer. The insert is not committed
         // yet: a crash here leaves an orphan receipt with this id, which the
         // reconciliation pass settles back to free.
-        await this.margin.lock(userId, Number(id), cost);
+        lockSignature = await this.margin.lock(userId, Number(id), cost);
       } else {
         await client.query('UPDATE pulse_perp_accounts SET balance = balance - $2 WHERE user_id = $1', [
           userId,
@@ -514,6 +518,7 @@ export class PerpLedger implements PerpDesk {
       await client.query('COMMIT');
       return {
         positionId: Number(id),
+        ...(lockSignature ? { lockSignature } : {}),
         quote: {
           side: quote.side,
           collateral: quote.collateral,

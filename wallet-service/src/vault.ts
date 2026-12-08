@@ -97,8 +97,13 @@ export class SolanaVault {
     return (await this.margin(owner)).free;
   }
 
-  /** The desk escrows a position's collateral. */
-  async lock(owner: PublicKey, key: number, amount: number): Promise<void> {
+  /**
+   * The desk escrows a position's collateral.
+   *
+   * Returns the transaction signature, or an empty string when the receipt
+   * already existed and this call sent nothing.
+   */
+  async lock(owner: PublicKey, key: number, amount: number): Promise<string> {
     const instruction = lockIx({
       authority: this.settings.authority.publicKey,
       owner,
@@ -107,9 +112,10 @@ export class SolanaVault {
       programId: this.settings.programId,
     });
     try {
-      await this.send([instruction], this.settings.authority);
+      return await this.send([instruction], this.settings.authority);
     } catch (error) {
       if (!alreadyDone(error, 'lock')) throw error;
+      return '';
     }
   }
 

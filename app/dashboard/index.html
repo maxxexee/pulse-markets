@@ -396,12 +396,12 @@ a{color:inherit;text-decoration:none}
     <dl class="sum" id="tx-sum" hidden><div><dt class="mu">You buy</dt><dd id="tx-p">—</dd></div><div><dt class="mu">If your side wins</dt><dd id="tx-e">—</dd></div></dl>
     <div id="tx-perp" hidden>
       <div class="perp-strip"><div><div class="lbl">Live attention</div><div class="mono" id="tx-tape">—</div></div><div class="perp-ver"><div class="lbl">Daily level</div><div class="mono" id="tx-verified">—</div></div></div>
-      <div class="c" style="margin:10px 0 2px"><div class="ch"><span class="lbl">Price · daily index</span><span class="mono mu" id="tx-chart-last">—</span></div><canvas class="cv xs" id="tx-perp-chart" role="img" aria-label="Live attention price and the daily index"></canvas><p class="mu" id="tx-perp-chart-note" hidden></p><div class="split" style="margin-top:4px"><span class="up">— price</span><span class="mu">– – daily index</span></div></div>
+      <div class="c" style="margin:10px 0 2px"><div class="ch"><span class="lbl">Price · daily index</span></div><canvas class="cv xs" id="tx-perp-chart" role="img" aria-label="Live attention price and the daily index"></canvas><p class="mu" id="tx-perp-chart-note" hidden></p><div class="split" style="margin-top:4px"><span class="up">— price</span><span class="mu">– – daily index</span></div></div>
       <div class="perp-lev"><span class="lbl">Leverage</span><div class="lev-btns" id="tx-lev" role="group" aria-label="Leverage"><button type="button" data-lev="1">1×</button><button type="button" data-lev="2">2×</button><button type="button" data-lev="3">3×</button><button type="button" data-lev="5">5×</button></div></div>
       <dl class="sum" id="tx-pq" hidden><div><dt class="mu">Entry</dt><dd id="tx-p-entry">—</dd></div><div><dt class="mu">Liquidation</dt><dd id="tx-p-liq">—</dd></div><div><dt class="mu">Fee</dt><dd id="tx-p-fee">—</dd></div><div><dt class="mu">Mark after fill</dt><dd id="tx-p-mark">—</dd></div></dl>
       <div class="perp-lev" style="align-items:flex-start"><span class="lbl">Margin</span><div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap"><b class="mono" id="tx-margin">—</b><input class="in" id="tx-margin-amt" inputmode="decimal" placeholder="25" aria-label="Margin amount in USDC" style="width:74px;height:32px;padding:0 8px"><button class="btn glass sm" id="tx-margin-add">ADD</button><button class="btn glass sm" id="tx-margin-wd">WITHDRAW</button></div></div>
       <p class="mu" id="tx-perr" role="status" aria-live="polite" style="padding:0 24px 12px;color:var(--dn)" hidden></p>
-      <p class="mu perp-note" id="tx-pnote">Margin is held by the devnet escrow vault, not by this page. 5× max, $2,500 depth, 5% maintenance. Live pricing is signed; the daily index is the verified product.</p>
+      <p class="mu perp-note" id="tx-pnote">Margin is held by the devnet escrow vault. 5× max, $2,500 depth, 5% maintenance.</p>
     </div>
     <div class="pad"><button class="btn f" id="tx-ok" disabled></button></div>
   </div>
@@ -1341,7 +1341,7 @@ function txPerpPaint(){
  const t=$('#tx-tape'),v=$('#tx-verified'),pn=$('#tx-pnote');
  if(t)t.textContent=tapeLine(entry);
  if(v)v.textContent=anchor?`anchor ${anchor.score.toFixed(1)} · ${anchor.day}`:(IX&&IX.index?`daily ${IX.epochDay} · ${IX.index.score.toFixed(2)}`:'daily index unavailable');
-   if(pn)pn.textContent=PERP?`Margin ${usd(PERP.balance)} available in the devnet vault. ${PERP.config.maxLeverage}× max, $2,500 depth, 5% maintenance. ${anchor?`The signed anchor is ${anchor.score.toFixed(1)} on ${anchor.day}.`:'Live pricing is signed; the daily index is the verified product.'}`:`Perp margin is unavailable on this deploy.${(PERP_ERR||WALLET_ERR)?' '+(PERP_ERR||WALLET_ERR):''} The tape and the daily index above still work.`;
+   if(pn)pn.textContent=PERP?`Margin is held by the devnet escrow vault. ${PERP.config.maxLeverage}× max, $${PERP.config.depth.toLocaleString('en-US')} depth, ${PERP.config.maintenanceBps/100}% maintenance.`:`Perp margin is unavailable on this deploy.${(PERP_ERR||WALLET_ERR)?' '+(PERP_ERR||WALLET_ERR):''} The tape and the daily index above still work.`;
   const m=$('#tx-margin');if(m)m.textContent=PERP?usd(PERP.balance):'—';
   // Nothing can be deposited or withdrawn while the account cannot be read, so
   // the buttons say that instead of sending a request the service will refuse.
@@ -1371,7 +1371,7 @@ function tAmt(){ta.value=ta.value.replace(/[^\d.]/g,'');const a=parseFloat(ta.va
  const g=$('#tx-guard');
    if(g){g.hidden=!short;g.textContent=short?(perp?(PERP?`The perp margin holds ${usd(perpMax())}. Add margin below, or lower the collateral.`:`The perp account could not be read.${(PERP_ERR||WALLET_ERR)?' '+(PERP_ERR||WALLET_ERR):''} Nothing can open yet.`):`This wallet holds ${usd(CASH)} in USDC. Lower the amount, or send USDC to the wallet.`):''}
  const note=$('#tx-note');
- if(note){if(perp){note.hidden=false;note.textContent=`${T.leverage}× on ${MK[T.k].n}. Margin is devnet USDC held by the escrow vault, separate from the USDC in your wallet.`}
+ if(note){if(perp){note.hidden=true;note.textContent=''}
   else{const staking=T.mode!=='market'&&T.mode!=='none';
    note.hidden=!staking;note.textContent=staking?(T.mode==='subject'?`Opens a market on ${MK[T.k].n} above ${T.threshold} for ${T.day}. It settles from that day's signed index snapshot.`:'A pulse that has not opened trading yet takes a stake, and that stake is held until it settles. Trading opens when the stake window closes.'):''}}
  if(perp){$('#tx-sum').hidden=true;T.quote=null;schedulePerpQuote()}
@@ -1621,13 +1621,13 @@ async function priceChartInto({cvId,noteId,labelId,entity,entry,color}){
   return
  }
  cv.hidden=false;if(note)note.hidden=true;
- const last=points[points.length-1],anchor=last.anchor,live=tapeOf(entity),label=$(labelId);
+ const last=points[points.length-1],anchor=last.anchor,live=tapeOf(entity),label=labelId?$(labelId):null;
  if(label)label.textContent=`${last.indexPrice.toFixed(2)} · ${live?tapeState(live):'HISTORY'}`;
  cv._perp={points,anchor,entry,color};
  perpChart(cv,points,anchor,entry,color);ro.observe(cv)
 }
 const paintPerpChart=p=>priceChartInto({cvId:'#perp-chart',noteId:'#perp-chart-note',labelId:'#perp-chart-last',entity:p.entityId,entry:p.entryPrice,color:p.side==='long'?'#4ade80':'#f87171'});
-const paintTicketChart=()=>{if(T.mode==='perp')void priceChartInto({cvId:'#tx-perp-chart',noteId:'#tx-perp-chart-note',labelId:'#tx-chart-last',entity:T.k})};
+const paintTicketChart=()=>{if(T.mode==='perp')void priceChartInto({cvId:'#tx-perp-chart',noteId:'#tx-perp-chart-note',entity:T.k})};
 function renderPerpPos(){
  const p=PERP&&PERP.positions?PERP.positions.find(x=>x.id===POSP):null;
  if(!p){$('#pos-t').textContent='POSITION';$('#pos-m').textContent='attention perp';
@@ -1775,7 +1775,7 @@ $('#tx-ok').onclick=async()=>{
    $('#tx-f').hidden=true;$('#tx-s').hidden=false;
    $('#tx-st').textContent=(T.side==='ride'?'LONG':'SHORT')+' OPENED';
    $('#tx-ss').textContent=`${usd(amount)} margin at ${T.leverage}× on ${n}. Entry $${r.quote.fillPrice.toFixed(2)}, liquidation $${r.quote.liquidationPrice.toFixed(2)}.`;
-   $('#tx-sa').innerHTML=`<dl class="sum" style="padding:0;border:0;text-align:left"><div><dt class="mu">Position</dt><dd>#${r.positionId}</dd></div><div><dt class="mu">Perp margin left</dt><dd>${usd(r.balance)}</dd></div><div><dt class="mu">Tape</dt><dd>${esc(entry.tick.at)}</dd></div></dl>`;
+   $('#tx-sa').innerHTML=`<dl class="sum" style="padding:0;border:0;text-align:left"><div><dt class="mu">Position</dt><dd>#${r.positionId}</dd></div><div><dt class="mu">Perp margin left</dt><dd>${usd(r.balance)}</dd></div><div><dt class="mu">Tape</dt><dd>${esc(entry.tick.at)}</dd></div>${r.lockSignature?`<div><dt class="mu">Escrow lock</dt><dd><a class="up" href="https://explorer.solana.com/tx/${r.lockSignature}?cluster=devnet" target="_blank" rel="noopener">${esc(r.lockSignature.slice(0,8))}...${esc(r.lockSignature.slice(-8))}</a></dd></div>`:''}</dl>`;
    $('#tx-terms').hidden=true;$('#tx-agent').hidden=true;$('#tx-wait').hidden=true;$('#tx-launch').hidden=true;
    await loadPerp();renderPositions()
   }catch(e){toast(e.message||'The perp did not open; nothing changed')}
