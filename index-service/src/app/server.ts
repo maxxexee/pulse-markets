@@ -33,6 +33,8 @@ interface RouteResult {
   readonly status: number;
   readonly body: string | Uint8Array;
   readonly contentType: string;
+  /** Extra response headers, used by the tape routes when they are served cross-origin. */
+  readonly headers?: Readonly<Record<string, string>>;
 }
 
 /** Types the landing page ships. Anything else is served as HTML, never guessed. */
@@ -85,9 +87,22 @@ const PAGES: Readonly<Record<string, string>> = {
 const JSON_TYPE = 'application/json; charset=utf-8';
 const JSON_HEADERS = { 'content-type': JSON_TYPE, 'cache-control': 'no-store' };
 
-function json(status: number, body: string): RouteResult {
-  return { status, body, contentType: JSON_TYPE };
+function json(
+  status: number,
+  body: string,
+  headers?: Readonly<Record<string, string>>,
+): RouteResult {
+  return { status, body, contentType: JSON_TYPE, ...(headers === undefined ? {} : { headers }) };
 }
+
+/**
+ * The tape is the one feed a published page may read from another origin.
+ *
+ * The static site carries the ticks from its last publish, which is far older
+ * than the wallet's freshness window. A live tape therefore has to be fetched
+ * from wherever it runs, and that is a cross-origin read for every visitor.
+ */
+const TAPE_CORS = { 'access-control-allow-origin': '*' } as const;
 
 async function readPublished(path: string): Promise<RouteResult> {
   try {
@@ -183,35 +198,39 @@ async function route(
   }
   if (pathname === '/api/tape/latest' || pathname.startsWith('/api/tape/latest/')) {
     if (options.tapeFile === undefined) {
-      return json(503, JSON.stringify({ error: 'tape-not-configured' }));
+      return json(503, JSON.stringify({ error: 'tape-not-configured' }), TAPE_CORS);
     }
     const view = await readTapeTicks(options.tapeFile);
     if (view.ticks.length === 0) {
-      return json(503, JSON.stringify({ error: 'tape-unavailable', checkedAt: view.checkedAt }));
+      return json(503, JSON.stringify({ error: 'tape-unavailable', checkedAt: view.checkedAt }), TAPE_CORS);
     }
     if (pathname === '/api/tape/latest') {
-      return json(200, JSON.stringify(view));
+      return json(200, JSON.stringify(view), TAPE_CORS);
     }
     const entity = decodeURIComponent(pathname.slice('/api/tape/latest/'.length));
     if (!/^[a-z0-9-]+$/.test(entity)) {
-      return json(400, JSON.stringify({ error: 'invalid-entity' }));
+      return json(400, JSON.stringify({ error: 'invalid-entity' }), TAPE_CORS);
     }
     const tick = view.ticks.find((entry) => entry.tick.entityId === entity);
     if (tick === undefined) {
-      return json(404, JSON.stringify({ error: 'entity-not-on-tape' }));
+      return json(404, JSON.stringify({ error: 'entity-not-on-tape' }), TAPE_CORS);
     }
-    return json(200, JSON.stringify({ schema: view.schema, checkedAt: view.checkedAt, ticks: [tick] }));
+    return json(
+      200,
+      JSON.stringify({ schema: view.schema, checkedAt: view.checkedAt, ticks: [tick] }),
+      TAPE_CORS,
+    );
   }
   if (pathname.startsWith('/api/tape/history/')) {
     if (options.tapeFile === undefined) {
-      return json(503, JSON.stringify({ error: 'tape-not-configured' }));
+      return json(503, JSON.stringify({ error: 'tape-not-configured' }), TAPE_CORS);
     }
     const entity = decodeURIComponent(pathname.slice('/api/tape/history/'.length));
     if (!/^[a-z0-9-]+$/.test(entity)) {
-      return json(400, JSON.stringify({ error: 'invalid-entity' }));
+      return json(400, JSON.stringify({ error: 'invalid-entity' }), TAPE_CORS);
     }
     const history = await readTapeHistory(options.tapeFile, entity);
-    return json(200, JSON.stringify(history));
+    return json(200, JSON.stringify(history), TAPE_CORS);
   }
   if (pathname === '/api/trends') {
     return json(200, await trendsPayload({ snapshotsDir: options.snapshotsDir, basket: options.basket }));
@@ -257,7 +276,11 @@ export async function startServer(options: ServerOptions): Promise<Server> {
 
     const result = await route(url.pathname, options, basket);
     response
-      .writeHead(result.status, { 'content-type': result.contentType, 'cache-control': 'no-store' })
+      .writeHead(result.status, {
+        'content-type': result.contentType,
+        'cache-control': 'no-store',
+        ...(result.headers ?? {}),
+      })
       .end(result.body);
   });
 

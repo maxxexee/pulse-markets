@@ -504,6 +504,9 @@ WL.forEach(w=>{MK[w.k]=w});
 // The tape is the fast, experimental index; the daily index above stays the
 // verified product. TAPE holds the last signed tick the server published.
 const TAPE=new Map();
+// The page reads live ticks from a running tape when one is configured, and from
+// its own published files otherwise. TBASE is that origin without the route.
+const TBASE=(window.PULSE_TAPE_URL||'/api/tape/latest').replace(/\/latest\/?$/,'');
 let TAPE_FLASH=false,PERP=null,PERP_ERR='';
 const tapeOf=k=>TAPE.get(k)||null;
 const perpDepth=()=>PERP&&PERP.config?PERP.config.depth:2500;
@@ -555,8 +558,12 @@ function paintTape(){
   e.classList.toggle('dn',!!entry&&entry.stale)});
  $$('[data-verified]').forEach(e=>{e.textContent=IX&&IX.index?`daily ${IX.epochDay} · ${IX.index.score.toFixed(2)}`:'daily index unavailable'})}
 async function loadTape(){
- try{const r=await fetch(window.PULSE_TAPE_URL||'/api/tape/latest',{cache:'no-store'});
-  if(!r.ok)throw new Error('tape unavailable');
+  try{let r=null;
+   try{r=await fetch(window.PULSE_TAPE_URL||'/api/tape/latest',{cache:'no-store'})}catch(e){r=null}
+   // A live tape that stops answering must not blank the board: the published
+   // files are older, and older is better than nothing.
+   if((!r||!r.ok)&&TBASE!=='/api/tape')r=await fetch('/api/tape/latest',{cache:'no-store'});
+   if(!r||!r.ok)throw new Error('tape unavailable');
   const body=await r.json(),next=new Map();let changed=false;
      for(const entry of body.ticks||[]){if(!entry||!entry.tick)continue;
     // A published file freezes the age it had at export, so freshness is
@@ -1563,8 +1570,10 @@ async function tapeHistory(entity){
  const now=Date.now();
  if(THIST.has(entity)&&now-(THIST_AT.get(entity)||0)<8000)return THIST.get(entity);
  THIST_AT.set(entity,now);
- try{const r=await fetch('/api/tape/history/'+encodeURIComponent(entity),{cache:'no-store'});
-  if(r.ok){const j=await r.json();THIST.set(entity,Array.isArray(j.points)?j.points:[])}
+  try{let r=null;
+   try{r=await fetch(TBASE+'/history/'+encodeURIComponent(entity),{cache:'no-store'})}catch(e){r=null}
+   if((!r||!r.ok)&&TBASE!=='/api/tape')r=await fetch('/api/tape/history/'+encodeURIComponent(entity),{cache:'no-store'});
+   if(r&&r.ok){const j=await r.json();THIST.set(entity,Array.isArray(j.points)?j.points:[])}
  }catch(e){/* keep the last line rather than blanking the chart */}
  return THIST.get(entity)||[]
 }

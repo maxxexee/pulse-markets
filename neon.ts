@@ -29,6 +29,13 @@ export default defineConfig({
         // Fees only. New wallets are not gifted collateral; users bring devnet
         // USDC from the Circle faucet, and a mainnet deploy sets this to zero.
         PULSE_DEMO_TOKENS: "0",
+        // The perp desk. Without this key the vault is off and every margin
+        // route answers 503, so the perp cannot open at all. 64 bytes of
+        // base64, the same value the local ops scripts use.
+        PULSE_VAULT_AUTHORITY_KEY: {
+          value: process.env.PULSE_VAULT_AUTHORITY_KEY,
+          required: true,
+        },
         PULSE_FAUCET_URL: "https://faucet.circle.com",
         PULSE_MAX_STAKE: "1000000000",
         PULSE_AGENT_STAKE: "5000000",

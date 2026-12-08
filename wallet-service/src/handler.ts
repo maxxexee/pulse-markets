@@ -51,7 +51,10 @@ async function route(
     return json(405, { error: 'method' }, cors);
   }
   if (request.method === 'GET' && path === '/health') {
-    return json(200, { ok: true }, cors);
+    // `perp` is reported because the desk is off unless a vault key is set, and
+    // a deploy that lost it refuses every margin route. A monitor should see
+    // that from outside without a session.
+    return json(200, { ok: true, perp: deps.vault !== undefined }, cors);
   }
   if (request.method === 'POST' && path === '/wallet/auth/challenge') {
     return await signInChallenge(deps, request, cors);

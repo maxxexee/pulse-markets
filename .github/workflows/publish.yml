@@ -65,6 +65,8 @@ env:
   # Public: the export writes it into the page's wallet config. Unset is not
   # fatal; the index still publishes and the page reports the wallet missing.
   PULSE_WALLET_URL: ${{ vars.PULSE_WALLET_URL }}
+  # Where the page reads live ticks. Unset falls back to the published files.
+  PULSE_TAPE_URL: ${{ vars.PULSE_TAPE_URL }}
 
 jobs:
   publish:
