@@ -89,6 +89,15 @@ function ensureStarted(): Promise<void> {
   return started;
 }
 
+/** Percent-decodes a path segment, or '' when the escape is malformed. */
+function decodeSegment(value: string): string {
+  try {
+    return decodeURIComponent(value);
+  } catch {
+    return '';
+  }
+}
+
 export default {
   async fetch(request: Request): Promise<Response> {
     if (request.method === 'OPTIONS') {
@@ -96,8 +105,12 @@ export default {
     }
     await ensureStarted();
     const url = new URL(request.url);
-    if (url.pathname.endsWith('/history')) {
-      const entityId = url.searchParams.get('entity') ?? 'trump';
+    // The dashboard asks for /history/<entity>; a direct call can use
+    // /history?entity=<entity>. Accept both so the price chart reads live ticks.
+    const historyPath = /\/history(?:\/(.*))?$/.exec(url.pathname);
+    if (historyPath !== null) {
+      const fromPath = decodeSegment(historyPath[1] ?? '');
+      const entityId = fromPath || (url.searchParams.get('entity') ?? 'trump');
       const requested = Number(url.searchParams.get('limit') ?? '240');
       const limit = Number.isFinite(requested) ? Math.min(500, Math.max(1, requested)) : 240;
       const history = await readTapeHistory(OUT, entityId, limit);
