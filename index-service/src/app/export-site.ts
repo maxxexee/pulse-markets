@@ -8,6 +8,7 @@ import { rejectionsPayload } from './discovery.ts';
 import { basketPayload, historyPayload, marketsPayload } from './payloads.ts';
 import { publishedArtifacts } from './published-artifacts.ts';
 import { rootPage } from './root-page.ts';
+import { readTapeHistory, readTapeTicks } from './tape.ts';
 import { trendsPayload } from './trends.ts';
 
 export interface ExportOptions {
@@ -18,6 +19,8 @@ export interface ExportOptions {
   readonly marketsDir: string;
   readonly docsDir: string;
   readonly basket: readonly EntityDefinition[];
+  /** JSONL written by `pulse tape`; absent means the tape is not published. */
+  readonly tapeFile?: string;
 }
 
 /** Signed snapshots already on disk, oldest first. */
@@ -255,6 +258,20 @@ export async function exportStatic(options: ExportOptions): Promise<number> {
       files.set(target, await readFile(join(snapshotsDir, name), 'utf8'));
     } catch {
       // No signed epoch or panel yet: the route stays absent rather than empty.
+    }
+  }
+
+  // The tape is a live process, so its ticks travel as files: the dashboard asks
+  // the same two routes from the dev server and from the host. A missing tape is
+  // not an error, because the signed index is valid without it.
+  if (options.tapeFile !== undefined) {
+    const view = await readTapeTicks(options.tapeFile);
+    if (view.ticks.length > 0) {
+      files.set('api/tape/latest', JSON.stringify(view));
+      for (const entry of view.ticks) {
+        const history = await readTapeHistory(options.tapeFile, entry.tick.entityId);
+        files.set(`api/tape/history/${entry.tick.entityId}`, JSON.stringify(history));
+      }
     }
   }
 

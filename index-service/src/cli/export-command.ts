@@ -4,7 +4,7 @@ import { exportStatic } from '../app/export-site.ts';
 import { ENTITY_BASKET } from '../config/entities.ts';
 import { buildAppBundles } from './app-bundles.ts';
 import type { CliValues } from './args.ts';
-import { APP_DIR, MARKETS_DIR, PUBLIC_DIR, REPO_ROOT, SNAPSHOTS_DIR } from './paths.ts';
+import { APP_DIR, MARKETS_DIR, PUBLIC_DIR, REPO_ROOT, SNAPSHOTS_DIR, TAPE_PATH } from './paths.ts';
 
 /**
  * Writes the identity of this export. A commit alone cannot tell two deploys of
@@ -49,6 +49,7 @@ export async function runExport(values: CliValues): Promise<void> {
     marketsDir: MARKETS_DIR,
     docsDir: join(REPO_ROOT, 'docs'),
     basket: ENTITY_BASKET,
+    tapeFile: TAPE_PATH,
   });
   await writeBuildMarker(outDir);
   console.log(`exported ${written} files and the build marker to ${outDir}`);

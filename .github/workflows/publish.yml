@@ -247,6 +247,19 @@ jobs:
         working-directory: index-service
         run: node src/cli.ts health --max-age-days 2
 
+      # The dashboard's perp marks come from the tape, which is a process rather
+      # than a snapshot. One pass signs a tick for every name, and the export
+      # publishes them as files. CI has no signed-in X session, so X drops and
+      # the score renormalises over Bluesky and Wikipedia edits. Not fatal: a
+      # failed pass leaves the previous ticks in place instead of stopping the
+      # index from publishing.
+      - name: Read the tape
+        if: inputs.site_only != true
+        working-directory: index-service
+        continue-on-error: true
+        timeout-minutes: 8
+        run: node src/cli.ts tape --out data/tape.jsonl
+
       - name: Export the site
         working-directory: index-service
         env:

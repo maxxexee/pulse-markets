@@ -717,9 +717,10 @@ writes signed ticks for twenty-five names, the wallet service verifies each one
 before it prices a fill, and the dashboard opens the ticket in its existing trade
 sheet. Its margin is escrowed by `pulse-vault` on devnet, which is off unless a
 desk key is configured; the price and the result are still decided by the desk,
-as the section above says. The tape is read by the dev server and is not yet
-published into the static site, so the deployed dashboard has no live mark until
-it is.
+as the section above says. The tape is read during publish and its ticks are
+exported into the site as files, so the deployed board carries the marks from the
+last run with their true age: up to an hour old between runs, and the ticket
+refuses a reading older than three minutes.
 
 Not in this build: a mainnet path. A wallet
 can send its devnet USDC to any Solana address its owner names; SOL stays behind
