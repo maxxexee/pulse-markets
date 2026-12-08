@@ -1,6 +1,6 @@
 {
   "schema": "pulse.social.panel/2",
-  "fetchedAt": "2026-12-08T18:58:44.034Z",
+  "fetchedAt": "2026-12-08T19:03:41.490Z",
   "query": "(\"Jensen Huang\" OR Nvidia OR OpenAI OR \"Sam Altman\" OR Anthropic OR \"Elon Musk\" OR Solana) lang:en",
   "settlementWeight": 0,
   "posts": [
@@ -397,7 +397,7 @@
           "author": "atrupar.com",
           "text": "Pam Bondi wanted no part of a question about Jensen Huang",
           "createdAt": "2026-12-07T23:24:08.039Z",
-          "likes": 1789,
+          "likes": 1790,
           "views": null,
           "url": "https://bsky.app/profile/atrupar.com/post/3n44i4vygrf2p",
           "source": "bluesky"
@@ -507,7 +507,7 @@
           "author": "macfarlanenews.bsky.social",
           "text": "Jensen Huang and Nvidia's top lawyer appear to be taking a page out of the Wile E Coyote playbook",
           "createdAt": "2026-12-08T12:31:38.954Z",
-          "likes": 557,
+          "likes": 559,
           "views": null,
           "url": "https://bsky.app/profile/macfarlanenews.bsky.social/post/3n45u53x5ck2x",
           "source": "bluesky"
@@ -565,7 +565,7 @@
       ],
       "totals": {
         "posts": 24,
-        "likes": 36136,
+        "likes": 36139,
         "views": 0
       }
     },
@@ -608,7 +608,7 @@
           "author": "carlquintanilla.bsky.social",
           "text": "(CBS News) - Nvidia made a \"secret agreement\" in 2020 with the Chinese government that helped state-controlled companies circumvent U.S. export controls and buy thousands of its chips, Chinese corporate and government filings show. @cbsnews.com $NVDA www.cbsnews.com/news/nvidia-...",
           "createdAt": "2026-12-07T16:46:17.194Z",
-          "likes": 4483,
+          "likes": 4485,
           "views": null,
           "url": "https://bsky.app/profile/carlquintanilla.bsky.social/post/3n43rvixcjs2t",
           "source": "bluesky"
@@ -638,7 +638,7 @@
           "author": "dkmunro.bsky.social",
           "text": "The Huang Rehire is my new favourite example of the “dead cat bounce.” NVIDIA down 7% today, erasing the remaining bump from Huang’s rehiring.",
           "createdAt": "2026-12-07T15:11:02.734Z",
-          "likes": 3517,
+          "likes": 3518,
           "views": null,
           "url": "https://bsky.app/profile/dkmunro.bsky.social/post/3n43ml77x3s2v",
           "source": "bluesky"
@@ -668,9 +668,19 @@
           "author": "meidastouch.com",
           "text": "🚨 BREAKING: Federal prosecutors now allege that Megaspeed, the company formerly led by the woman with whom Nvidia CEO Jensen Huang had an affair, facilitated the smuggling of advanced Nvidia chips into China, according to a newly unsealed indictment obtained by the AP.",
           "createdAt": "2026-12-08T16:48:39.140Z",
-          "likes": 2149,
+          "likes": 2187,
           "views": null,
           "url": "https://bsky.app/profile/meidastouch.com/post/3n46cinrwnk24",
+          "source": "bluesky"
+        },
+        {
+          "id": "at://did:plc:mfrcz3kv7bsth54bkyrridp5/app.bsky.feed.post/3n3xvgq5s6c26",
+          "author": "sundaedivine.lol",
+          "text": "Nothing says “welcome to Nvidia” like a sexual conduct policy with Jensen Huang’s name in bold.",
+          "createdAt": "2026-12-06T03:38:57.445Z",
+          "likes": 1495,
+          "views": null,
+          "url": "https://bsky.app/profile/sundaedivine.lol/post/3n3xvgq5s6c26",
           "source": "bluesky"
         },
         {
@@ -681,16 +691,6 @@
           "likes": 1256,
           "views": null,
           "url": "https://bsky.app/profile/covie93.bsky.social/post/3n3zf3mehkk2l",
-          "source": "bluesky"
-        },
-        {
-          "id": "at://did:plc:jdjwmydknwnaljoxntmrt5lu/app.bsky.feed.post/3n3zv3ijqmk2x",
-          "author": "barbmcquade.bsky.social",
-          "text": "Yes, but as we learned at the Senate hearing this week, no one at DOJ has questioned Jensen Huang or anyone at Nvidia, or reviewed any documents. You’ll never have any evidence if you don’t bother to look for it. ￼ abcnews.com/Politics/bla...",
-          "createdAt": "2026-12-06T22:37:59.821Z",
-          "likes": 1235,
-          "views": null,
-          "url": "https://bsky.app/profile/barbmcquade.bsky.social/post/3n3zv3ijqmk2x",
           "source": "bluesky"
         },
         {
@@ -728,7 +728,7 @@
           "author": "meidastouch.com",
           "text": "NEW: The Nvidia scandal is deepening. U.S. intelligence reportedly shows multiple Megaspeed executives were in contact with China’s spy agency, as a newly unsealed federal indictment alleges the company helped smuggle advanced Nvidia chips into China.",
           "createdAt": "2026-12-08T17:16:01.915Z",
-          "likes": 880,
+          "likes": 899,
           "views": null,
           "url": "https://bsky.app/profile/meidastouch.com/post/3n46dzmhf5s24",
           "source": "bluesky"
@@ -751,6 +751,16 @@
           "likes": 499,
           "views": null,
           "url": "https://bsky.app/profile/stealthgirl21.bsky.social/post/3n3xtsv7y3c2n",
+          "source": "bluesky"
+        },
+        {
+          "id": "at://did:plc:dpd3zceca4duri35vkph2pk2/app.bsky.feed.post/3n3xtrupbds2t",
+          "author": "gratefulmass.bsky.social",
+          "text": "Will this Nvidia thing actually take anyone down?",
+          "createdAt": "2026-12-06T03:09:23.819Z",
+          "likes": 366,
+          "views": null,
+          "url": "https://bsky.app/profile/gratefulmass.bsky.social/post/3n3xtrupbds2t",
           "source": "bluesky"
         },
         {
@@ -792,21 +802,11 @@
           "views": null,
           "url": "https://bsky.app/profile/heymrwilson1.bsky.social/post/3n45rad32h22g",
           "source": "bluesky"
-        },
-        {
-          "id": "at://did:plc:7igkthfscmolwhaexyywmzqd/app.bsky.feed.post/3n46dmscurs2t",
-          "author": "sykescharlie.bsky.social",
-          "text": "Nvidia is a Cancer on Trump’s Presidency charliesykes.substack.com/p/nvidia-is-...",
-          "createdAt": "2026-12-08T17:08:51.851Z",
-          "likes": 57,
-          "views": null,
-          "url": "https://bsky.app/profile/sykescharlie.bsky.social/post/3n46dmscurs2t",
-          "source": "bluesky"
         }
       ],
       "totals": {
         "posts": 23,
-        "likes": 51424,
+        "likes": 52053,
         "views": 0
       }
     },
@@ -1301,7 +1301,7 @@
           "author": "jtp.bsky.social",
           "text": "anthropic",
           "createdAt": "2026-12-06T01:38:27.724Z",
-          "likes": 1193,
+          "likes": 1192,
           "views": null,
           "url": "https://bsky.app/profile/jtp.bsky.social/post/3n3xopbe7r22h",
           "source": "bluesky"
@@ -1489,7 +1489,7 @@
       ],
       "totals": {
         "posts": 23,
-        "likes": 17201,
+        "likes": 17200,
         "views": 0
       }
     },
@@ -1502,7 +1502,7 @@
           "author": "mrsbettybowers.bsky.social",
           "text": "I don't think people give Elon Musk credit for how surprisingly stupid he is.",
           "createdAt": "2026-12-07T18:04:43.297Z",
-          "likes": 6081,
+          "likes": 6088,
           "views": null,
           "url": "https://bsky.app/profile/mrsbettybowers.bsky.social/post/3n43wbr277s24",
           "source": "bluesky"
@@ -1522,7 +1522,7 @@
           "author": "hillaryclinton.bsky.social",
           "text": "USAID got good returns when it came to helping human beings and saving children's lives. But Elon Musk doesn't care about poor people.",
           "createdAt": "2026-12-07T22:08:50.852Z",
-          "likes": 3608,
+          "likes": 3617,
           "views": null,
           "url": "https://bsky.app/profile/hillaryclinton.bsky.social/post/3n44dwc236c2r",
           "source": "bluesky"
@@ -1562,7 +1562,7 @@
           "author": "cwebbonline.com",
           "text": "LMAO. So Elon Musk couldn’t come to an agreement with Elon Musk.",
           "createdAt": "2026-12-08T04:04:18.892Z",
-          "likes": 1361,
+          "likes": 1364,
           "views": null,
           "url": "https://bsky.app/profile/cwebbonline.com/post/3n44xrw2d5c2r",
           "source": "bluesky"
@@ -1582,7 +1582,7 @@
           "author": "jonathancohn.bsky.social",
           "text": "No, a crypto supporter who loves Elon Musk is not a left-wing standard bearer just because he pretends to be a lefty every so often.",
           "createdAt": "2026-12-08T13:30:30.475Z",
-          "likes": 731,
+          "likes": 737,
           "views": null,
           "url": "https://bsky.app/profile/jonathancohn.bsky.social/post/3n45xgdunb226",
           "source": "bluesky"
@@ -1638,16 +1638,6 @@
           "source": "bluesky"
         },
         {
-          "id": "at://did:plc:cuowqu3bimpxo4plxd4pg3eh/app.bsky.feed.post/3n44bwvvjs22b",
-          "author": "ryanmarino.bsky.social",
-          "text": "If I said what one thing Elon Musk could do to prevent societal collapse my account would get banned",
-          "createdAt": "2026-12-07T21:33:24.192Z",
-          "likes": 259,
-          "views": null,
-          "url": "https://bsky.app/profile/ryanmarino.bsky.social/post/3n44bwvvjs22b",
-          "source": "bluesky"
-        },
-        {
           "id": "at://did:plc:6wih7vlkt3ktlz4r2tpmhz73/app.bsky.feed.post/3n45pwosfdc2l",
           "author": "leighchevaux.bsky.social",
           "text": "Elon Musk is proof money cannot make you cool.",
@@ -1655,6 +1645,16 @@
           "likes": 258,
           "views": null,
           "url": "https://bsky.app/profile/leighchevaux.bsky.social/post/3n45pwosfdc2l",
+          "source": "bluesky"
+        },
+        {
+          "id": "at://did:plc:hmisej7lnhocwlnhs3vrb3da/app.bsky.feed.post/3n43qmbhzys2n",
+          "author": "conzoop.bsky.social",
+          "text": "\"intentionally crowd sourcing hate against me\" is incredible cope fer being a mouthpiece for Elon musk CP generation",
+          "createdAt": "2026-12-07T16:23:13.617Z",
+          "likes": 252,
+          "views": null,
+          "url": "https://bsky.app/profile/conzoop.bsky.social/post/3n43qmbhzys2n",
           "source": "bluesky"
         },
         {
@@ -1720,7 +1720,7 @@
       ],
       "totals": {
         "posts": 22,
-        "likes": 24718,
+        "likes": 24736,
         "views": 0
       }
     },
@@ -1920,16 +1920,6 @@
           "source": "bluesky"
         },
         {
-          "id": "at://did:plc:yxapxhsxxcfsg2dvhrakxipc/app.bsky.feed.post/3n4466cqek22j",
-          "author": "carpenter22.bsky.social",
-          "text": "www.theguardian.com/sport/2026/d... Banned NBA player Jontay Porter said he bet $500m and league knew about his problem",
-          "createdAt": "2026-12-07T20:25:57.569Z",
-          "likes": 1,
-          "views": null,
-          "url": "https://bsky.app/profile/carpenter22.bsky.social/post/3n4466cqek22j",
-          "source": "bluesky"
-        },
-        {
           "id": "at://did:plc:orfcngmpwuc7vueeqltkgpfs/app.bsky.feed.post/3n45gk4huf22d",
           "author": "internalalchemy.bsky.social",
           "text": "After that Jontay Porter interview, I think we might have a problem! #RipCity",
@@ -1937,6 +1927,16 @@
           "likes": 1,
           "views": null,
           "url": "https://bsky.app/profile/internalalchemy.bsky.social/post/3n45gk4huf22d",
+          "source": "bluesky"
+        },
+        {
+          "id": "at://did:plc:yxapxhsxxcfsg2dvhrakxipc/app.bsky.feed.post/3n4466cqek22j",
+          "author": "carpenter22.bsky.social",
+          "text": "www.theguardian.com/sport/2026/d... Banned NBA player Jontay Porter said he bet $500m and league knew about his problem",
+          "createdAt": "2026-12-07T20:25:57.569Z",
+          "likes": 1,
+          "views": null,
+          "url": "https://bsky.app/profile/carpenter22.bsky.social/post/3n4466cqek22j",
           "source": "bluesky"
         },
         {
@@ -1970,16 +1970,6 @@
           "source": "bluesky"
         },
         {
-          "id": "at://did:plc:sa7e4savh7fsz6wc7ggyr62w/app.bsky.feed.post/3n426kbd4tk24",
-          "author": "antonio442.bsky.social",
-          "text": "This Jontay Porter interview is kinda goofy lol",
-          "createdAt": "2026-12-07T01:27:19.257Z",
-          "likes": 0,
-          "views": null,
-          "url": "https://bsky.app/profile/antonio442.bsky.social/post/3n426kbd4tk24",
-          "source": "bluesky"
-        },
-        {
           "id": "at://did:plc:hnpbtpikavvjzmd4plz5jxi4/app.bsky.feed.post/3n4244ji53c26",
           "author": "tacos4eva.bsky.social",
           "text": "Jontay Porter story tonight on 60 minutes. #MIZ",
@@ -1987,6 +1977,16 @@
           "likes": 0,
           "views": null,
           "url": "https://bsky.app/profile/tacos4eva.bsky.social/post/3n4244ji53c26",
+          "source": "bluesky"
+        },
+        {
+          "id": "at://did:plc:sa7e4savh7fsz6wc7ggyr62w/app.bsky.feed.post/3n426kbd4tk24",
+          "author": "antonio442.bsky.social",
+          "text": "This Jontay Porter interview is kinda goofy lol",
+          "createdAt": "2026-12-07T01:27:19.257Z",
+          "likes": 0,
+          "views": null,
+          "url": "https://bsky.app/profile/antonio442.bsky.social/post/3n426kbd4tk24",
           "source": "bluesky"
         },
         {
@@ -2393,13 +2393,13 @@
           "source": "bluesky"
         },
         {
-          "id": "at://did:plc:7gdaydob7tiizjm5n7gs6qeo/app.bsky.feed.post/3n3zlbt5gfc2u",
-          "author": "lippykidmusic.bsky.social",
-          "text": "RIP Kevin Godley",
-          "createdAt": "2026-12-06T19:42:34.857Z",
-          "likes": 21,
+          "id": "at://did:plc:r5qqbgz6n5huvcsvzzm6fsit/app.bsky.feed.post/3n43mwh42ps2p",
+          "author": "stereogum.com",
+          "text": "Kevin Godley, of 10cc and Godley & Creme, has passed away at 81",
+          "createdAt": "2026-12-07T15:17:20.100Z",
+          "likes": 26,
           "views": null,
-          "url": "https://bsky.app/profile/lippykidmusic.bsky.social/post/3n3zlbt5gfc2u",
+          "url": "https://bsky.app/profile/stereogum.com/post/3n43mwh42ps2p",
           "source": "bluesky"
         },
         {
@@ -2415,7 +2415,7 @@
       ],
       "totals": {
         "posts": 25,
-        "likes": 4505,
+        "likes": 4510,
         "views": 0
       }
     },
@@ -2459,7 +2459,7 @@
           "author": "rodger.bsky.social",
           "text": "Sports! The Newsletter NFL stat of the week —Kurt Warner threw for 309 yards and 3 TDs in his first NFL start —after retirement, he took a gig as a QB coach at a random HS in Scottsdale, Arizona, where he coached Kedon Slovis —in Kedon Slovis' first NFL start, he threw for ... 309 yards and 3 TDs!",
           "createdAt": "2026-12-08T18:17:11.728Z",
-          "likes": 57,
+          "likes": 59,
           "views": null,
           "url": "https://bsky.app/profile/rodger.bsky.social/post/3n46hgyb6w22t",
           "source": "bluesky"
@@ -2697,7 +2697,7 @@
       ],
       "totals": {
         "posts": 25,
-        "likes": 651,
+        "likes": 653,
         "views": 0
       }
     }
