@@ -45,6 +45,40 @@ export default defineConfig({
         PULSE_AGENT_STAKE: "5000000",
       },
     },
+    /**
+     * The live tape, independent of the Mac.
+     *
+     * The watcher runs in the isolate and writes signed ticks to /tmp; the
+     * handler serves /api/tape/latest and /api/tape/history. The signer and
+     * the perp anchor snapshot are secrets, and the paths keep the writable
+     * state out of the read-only function bundle.
+     */
+    tape: {
+      name: "pulse attention tape",
+      source: "index-service/src/function/tape.ts",
+      env: {
+        PULSE_INDEX_SIGNER_PEM: {
+          value: process.env.PULSE_INDEX_SIGNER_PEM,
+          required: true,
+        },
+        PULSE_PERP_ANCHOR_JSON: {
+          value: process.env.PULSE_PERP_ANCHOR_JSON,
+          required: true,
+        },
+        PULSE_X_SESSION: { value: process.env.PULSE_X_SESSION, required: false },
+        PULSE_SNAPSHOTS_DIR: "/tmp/pulse-tape/snapshots",
+        PULSE_KEY_PATH: "/tmp/pulse-tape/index-signer.pem",
+        PULSE_X_SESSION_PATH: "/tmp/pulse-tape/x-session.json",
+        PULSE_NEWS_PATH: "/tmp/pulse-tape/data/news-buckets.jsonl",
+        PULSE_TRENDS_PATH: "/tmp/pulse-tape/data/trends.jsonl",
+        PULSE_SOCIAL_PATH: "/tmp/pulse-tape/data/social.jsonl",
+        PULSE_X_QUERY_PATH: "/tmp/pulse-tape/data/x-query.json",
+        TWEX_KEY: process.env.TWEX_KEY || "",
+        MONID_API_KEY: process.env.MONID_API_KEY || "",
+        MONID_PROVIDER: process.env.MONID_PROVIDER || "",
+        MONID_ENDPOINT: process.env.MONID_ENDPOINT || "",
+      },
+    },
   },
   // Branch policy: per-branch tuning
   branch: (branch) => {
