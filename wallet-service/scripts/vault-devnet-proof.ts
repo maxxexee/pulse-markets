@@ -49,10 +49,12 @@ import {
 
 const DEFAULT_RPC = 'https://api.devnet.solana.com';
 const USDC = 1_000_000n;
-const DEPOSIT = 100n * USDC;
-const LOCK = 60n * USDC;
-const LOSS = 10n * USDC;
-const WITHDRAW = 90n * USDC;
+// The Circle devnet faucet dispenses 10 USDC per address per day, so the proof
+// uses the full amount rather than asking for 100 it cannot fund.
+const DEPOSIT = 10n * USDC;
+const LOCK = 6n * USDC;
+const LOSS = 1n * USDC;
+const WITHDRAW = 9n * USDC;
 
 interface ProofContext {
   readonly connection: Connection;

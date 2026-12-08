@@ -33,6 +33,59 @@ reader takes a position on it.
 
 Devnet only. Nothing here handles real money.
 
+## Built during this hackathon
+
+The repository predates the hackathon. This is the baseline and the delta, so a
+judge can score the work done in the window instead of the whole product:
+
+- Baseline: commit `3ec5e45`, 2026-11-30 20:17 UTC. The index pipeline, the
+  resolver and the first version of the markets app existed before it.
+- Delta: every commit after that baseline, 2026-12-01 to 2026-12-08:
+  <https://github.com/maxxexee/pulse-markets/compare/3ec5e45...main>
+
+Built in the window:
+
+- **Attention tape.** Signed ticks for 25 names, with a daily anchor, news,
+  Google Trends and social tilts, source reweighting, staleness and divergence
+  rules. X is read through a signed-in browser session, paced so the whole board
+  is refreshed within four passes.
+- **Ride or Fade perp.** vAMM mark and average fill, funding index, per-side
+  open interest caps, liquidation sweep, 5x leverage and 10 bps fee. The ticket
+  carries a price chart and the live anchor. The 18 names outside the index have
+  their own signed 180-day anchors, so each one trades on a number a stranger
+  can recompute.
+- **`pulse-vault`.** An Anchor escrow program with one margin account per
+  trader, one lock receipt per position and one idempotent settle. Loss is
+  capped at the receipt, profit is capped by house equity, and pause stops new
+  locks while withdraw and settle stay open. The LiteSVM suite covers double
+  lock, double settle, both caps, pause and exit. Deployed and initialized on
+  devnet.
+- **Wallet and settlement.** Solana wallet sign-in, Circle devnet USDC
+  settlement, constituent markets opened from a card, and redeemable settled
+  wins.
+- **Public book and FADE.** A market book readable without an account, and the
+  FADE side wired through the same settlement path.
+- **Onchain record.** The `pulse-registry` anchor chain and the verify page,
+  which checks the payload hash and the Ed25519 signature in the browser.
+- **Deploy integrity.** Hourly publishing, a build identity at
+  `/api/build.json` checked on both hosts, and a required-day gate so a pending
+  Wikipedia day cannot pass as a published epoch.
+- **Dashboard.** Perps separated from the discovery board, signed perp anchors,
+  positions, tape history, charts and the escrow lock in the ticket.
+
+External components, not hackathon work:
+
+- The binary market layer is **PREDICT's open-source pm-AMM**
+  (`GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y`, `@pm-amm/sdk`), used
+  unchanged under its own license.
+- Infrastructure and data: Neon Postgres and Auth, Brimble hosting, Wikimedia,
+  Hacker News, Bluesky, X and SerpApi as described below.
+
+Not in this submission: the perp is escrowed, not trustless. The desk still
+supplies the position result to the vault and prices the fill. Positions and the
+mark move on chain in Phase 1, which is designed but not built. See "What you
+are trusting".
+
 ## What is fixed, and what moves
 
 Questions about this project usually start here, so the two halves are worth
