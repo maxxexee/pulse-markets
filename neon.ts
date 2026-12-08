@@ -36,6 +36,10 @@ export default defineConfig({
           value: process.env.PULSE_VAULT_AUTHORITY_KEY,
           required: true,
         },
+        // Baked in at deploy time: PULSE_BUILD_COMMIT=$(git rev-parse --short HEAD)
+        // npx neon deploy. /health reports it, so a deploy can be proved from
+        // outside without a session.
+        PULSE_BUILD_COMMIT: process.env.PULSE_BUILD_COMMIT || "unknown",
         PULSE_FAUCET_URL: "https://faucet.circle.com",
         PULSE_MAX_STAKE: "1000000000",
         PULSE_AGENT_STAKE: "5000000",

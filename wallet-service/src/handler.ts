@@ -54,7 +54,11 @@ async function route(
     // `perp` is reported because the desk is off unless a vault key is set, and
     // a deploy that lost it refuses every margin route. A monitor should see
     // that from outside without a session.
-    return json(200, { ok: true, perp: deps.vault !== undefined }, cors);
+    return json(
+      200,
+      { ok: true, perp: deps.vault !== undefined, commit: process.env.PULSE_BUILD_COMMIT || null },
+      cors,
+    );
   }
   if (request.method === 'POST' && path === '/wallet/auth/challenge') {
     return await signInChallenge(deps, request, cors);

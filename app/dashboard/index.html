@@ -202,8 +202,8 @@ a{color:inherit;text-decoration:none}
 .agent-head{display:flex;align-items:center;gap:14px;margin-bottom:14px}
 .agent-head .ava{width:46px;height:46px;font-size:20px;border-color:#3a3a3a}
 .hr{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--ln);font:13px 'DM Mono'}.hr:last-child{border:0}
-.amt{padding:28px 24px 20px;text-align:center;border-bottom:1px solid var(--ln)}
-.amt label{display:flex;justify-content:center;align-items:center;margin:8px 0;font:56px/1 'Bebas Neue';cursor:text}
+.amt{padding:20px 24px 14px;text-align:center;border-bottom:1px solid var(--ln)}
+.amt label{display:flex;justify-content:center;align-items:center;margin:6px 0;font:48px/1 'Bebas Neue';cursor:text}
 .amt label span{color:#555;transition:color .2s}.amt label span.ride{color:var(--up)}.amt label span.fade{color:var(--dn)}
 .amt input{font:inherit;background:none;border:0;outline:0;color:var(--tx);width:1ch;min-width:1ch;max-width:8ch;caret-color:#888}
 .amt input::placeholder{color:#333}
@@ -224,7 +224,7 @@ a{color:inherit;text-decoration:none}
 .lev-btns button:hover{border-color:#666;color:#fff}
 .lev-btns button.on{border-color:var(--upb);background:var(--upd);color:var(--up)}
 .perp-note{font-size:11px;line-height:1.6;padding:0 24px 14px;color:var(--mu)}
-#tx-perp .sum{border-bottom:0}
+#tx-perp .sum{border-bottom:0;padding:12px 24px;gap:6px}
 @keyframes tapeflash{0%{text-shadow:0 0 12px currentColor}100%{text-shadow:none}}
 .prow-v.flash{animation:tapeflash .9s var(--ease)}
 .ok{display:grid;justify-items:center;gap:8px;padding:40px 24px 28px;text-align:center}
@@ -396,12 +396,11 @@ a{color:inherit;text-decoration:none}
     <dl class="sum" id="tx-sum" hidden><div><dt class="mu">You buy</dt><dd id="tx-p">—</dd></div><div><dt class="mu">If your side wins</dt><dd id="tx-e">—</dd></div></dl>
     <div id="tx-perp" hidden>
       <div class="perp-strip"><div><div class="lbl">Live attention</div><div class="mono" id="tx-tape">—</div></div><div class="perp-ver"><div class="lbl">Daily level</div><div class="mono" id="tx-verified">—</div></div></div>
-      <div class="c" style="margin:10px 0 2px"><div class="ch"><span class="lbl">Price · daily index</span></div><canvas class="cv xs" id="tx-perp-chart" role="img" aria-label="Live attention price and the daily index"></canvas><p class="mu" id="tx-perp-chart-note" hidden></p><div class="split" style="margin-top:4px"><span class="up">— price</span><span class="mu">– – daily index</span></div></div>
       <div class="perp-lev"><span class="lbl">Leverage</span><div class="lev-btns" id="tx-lev" role="group" aria-label="Leverage"><button type="button" data-lev="1">1×</button><button type="button" data-lev="2">2×</button><button type="button" data-lev="3">3×</button><button type="button" data-lev="5">5×</button></div></div>
       <dl class="sum" id="tx-pq" hidden><div><dt class="mu">Entry</dt><dd id="tx-p-entry">—</dd></div><div><dt class="mu">Liquidation</dt><dd id="tx-p-liq">—</dd></div><div><dt class="mu">Fee</dt><dd id="tx-p-fee">—</dd></div><div><dt class="mu">Mark after fill</dt><dd id="tx-p-mark">—</dd></div></dl>
       <div class="perp-lev" style="align-items:flex-start"><span class="lbl">Margin</span><div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap"><b class="mono" id="tx-margin">—</b><input class="in" id="tx-margin-amt" inputmode="decimal" placeholder="25" aria-label="Margin amount in USDC" style="width:74px;height:32px;padding:0 8px"><button class="btn glass sm" id="tx-margin-add">ADD</button><button class="btn glass sm" id="tx-margin-wd">WITHDRAW</button></div></div>
       <p class="mu" id="tx-perr" role="status" aria-live="polite" style="padding:0 24px 12px;color:var(--dn)" hidden></p>
-      <p class="mu perp-note" id="tx-pnote">Margin is held by the devnet escrow vault. 5× max, $2,500 depth, 5% maintenance.</p>
+      <p class="mu perp-note" id="tx-pnote">Devnet escrow · 5× max · $2,500 depth · 5% maintenance</p>
     </div>
     <div class="pad"><button class="btn f" id="tx-ok" disabled></button></div>
   </div>
@@ -500,9 +499,9 @@ const WL=[
  watch('newsom','GAVIN NEWSOM','Gavin_Newsom','politics','California and national politics attention.','e-newsom.jpg')
 ].map(w=>{const a=((window.PULSE_PERP_ANCHORS||{}).entities||{})[w.k]||null;
  return {...w,t:w.n,watch:!a,perp:!!a,anchor:a,value:a?a.value:0,level:a?a.level:0,baseline:a?a.baseline:0,baselineDays:a?180:7,weight:0,
-  day:a?a.day:(IX&&IX.epochDay?IX.epochDay:''),ts:a?Math.round(a.score):0,rk:0,se:a?'Anchor':'Watchlist',
+  day:a?a.day:(IX&&IX.epochDay?IX.epochDay:''),ts:a?Math.round(a.score):0,rk:0,se:a?'':'Watchlist',
   g:a?['Perp',w.g[1]]:w.g,
-  d:a?`${w.why} Anchored to its own signed 180-day reading. Trade on the live attention tape.`:w.d};
+  d:w.d};
 });
 WL.forEach(w=>{MK[w.k]=w});
 // ── attention tape + perp
@@ -925,7 +924,7 @@ function loadSocial(){
   .then(p=>{STOPICS=(p&&p.topics)||{}})
   // The strip only exists on rendered pages, so repaint the one on screen.
   .then(()=>{if(/^#\/(m|g)\//.test(location.hash))route()})}
-const card=(m,meta)=>`<a ${ph(m,'fc')} href="#/m/${m.k}"><b style="font-size:48px">${ini(m)}</b><span class="bd ${m.s||''}">${esc(m.se||'7d n/a')}</span><div class="fb"><div class="rn bb">${esc(m.n)}</div><div class="mu">${meta}</div></div></a>`;
+const card=(m,meta)=>`<a ${ph(m,'fc')} href="#/m/${m.k}"><b style="font-size:48px">${ini(m)}</b>${m.se?`<span class="bd ${m.s||''}">${esc(m.se)}</span>`:''}<div class="fb"><div class="rn bb">${esc(m.n)}</div><div class="mu">${meta}</div></div></a>`;
 let QG='';
 // "gta" is how the Grand Theft Auto VI vault gets named out loud, so a query also
 // matches the initials of a topic's words.
@@ -947,7 +946,7 @@ function renderFeed(){const m=M[0];
   <div class="acts"><button class="btn ride" data-tx="ride" data-k="${m.k}">${ic('up')}RIDE</button><button class="btn fade" data-tx="fade" data-k="${m.k}">${ic('dn')}FADE</button><div class="pool"><span class="up">daily ${m.ts}</span>·<span class="mu" data-tape="${m.k}">live —</span>·<span class="mu" data-verified>daily —</span></div></div></div></div>
  <div class="wrap" style="padding-top:0">
  <div class="sec"><h2 class="lbl">The PULSE 7</h2><span class="mu mono">${IX?'latest epoch '+IX.epochDay+' · 7 fixed names':'offline'}</span></div><div class="rail">${M.filter(x=>x.k!==m.k).map(x=>card(x,`${vk(x.value)} views · ${x.sd||'7d n/a'}`)).join('')}</div>
- <div class="sec"><h2 class="lbl">More perps</h2><span class="mu mono">signed anchors · live tape</span></div><div class="rail">${WL.map(w=>card(w,w.anchor?`anchor ${w.anchor.score.toFixed(1)} · ${esc(w.anchor.day)}`:'anchor pending · watchlist')).join('')}</div>
+ <div class="sec"><h2 class="lbl">More perps</h2><span class="mu mono">signed anchors · live tape</span></div><div class="rail">${WL.map(w=>card(w,w.anchor?`180-day score ${w.anchor.score.toFixed(1)}`:'watchlist')).join('')}</div>
  <div class="note">Each card is scored from its own 180-day English Wikipedia baseline with the index's pulse-level-v1 formula, signed by the index signer. The live tape and perp ledger are wired; open a card to RIDE or FADE.</div>
 </div>`}
 
@@ -1336,12 +1335,12 @@ async function requestPerpQuote(){
   T.quote=null;const err=$('#tx-perr');if(err){err.hidden=false;err.textContent=e.message||'The quote was refused.'};const pq=$('#tx-pq');if(pq)pq.hidden=true}}
 function txPerpPaint(){
  if(T.mode!=='perp')return;
- void paintTicketChart();
+
  const entry=tapeOf(T.k),q=T.quote,anchor=MK[T.k]&&MK[T.k].anchor;
  const t=$('#tx-tape'),v=$('#tx-verified'),pn=$('#tx-pnote');
  if(t)t.textContent=tapeLine(entry);
  if(v)v.textContent=anchor?`anchor ${anchor.score.toFixed(1)} · ${anchor.day}`:(IX&&IX.index?`daily ${IX.epochDay} · ${IX.index.score.toFixed(2)}`:'daily index unavailable');
-   if(pn)pn.textContent=PERP?`Margin is held by the devnet escrow vault. ${PERP.config.maxLeverage}× max, $${PERP.config.depth.toLocaleString('en-US')} depth, ${PERP.config.maintenanceBps/100}% maintenance.`:`Perp margin is unavailable on this deploy.${(PERP_ERR||WALLET_ERR)?' '+(PERP_ERR||WALLET_ERR):''} The tape and the daily index above still work.`;
+   if(pn)pn.textContent=PERP?`Devnet escrow · ${PERP.config.maxLeverage}× max · $${PERP.config.depth.toLocaleString('en-US')} depth · ${PERP.config.maintenanceBps/100}% maintenance`:`Perp margin is unavailable on this deploy.${(PERP_ERR||WALLET_ERR)?' '+(PERP_ERR||WALLET_ERR):''} The tape and the daily index above still work.`;
   const m=$('#tx-margin');if(m)m.textContent=PERP?usd(PERP.balance):'—';
   // Nothing can be deposited or withdrawn while the account cannot be read, so
   // the buttons say that instead of sending a request the service will refuse.
@@ -1627,7 +1626,6 @@ async function priceChartInto({cvId,noteId,labelId,entity,entry,color}){
  perpChart(cv,points,anchor,entry,color);ro.observe(cv)
 }
 const paintPerpChart=p=>priceChartInto({cvId:'#perp-chart',noteId:'#perp-chart-note',labelId:'#perp-chart-last',entity:p.entityId,entry:p.entryPrice,color:p.side==='long'?'#4ade80':'#f87171'});
-const paintTicketChart=()=>{if(T.mode==='perp')void priceChartInto({cvId:'#tx-perp-chart',noteId:'#tx-perp-chart-note',entity:T.k})};
 function renderPerpPos(){
  const p=PERP&&PERP.positions?PERP.positions.find(x=>x.id===POSP):null;
  if(!p){$('#pos-t').textContent='POSITION';$('#pos-m').textContent='attention perp';
