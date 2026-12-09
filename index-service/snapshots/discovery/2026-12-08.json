@@ -1,0 +1,430 @@
+{
+  "day": "2026-12-08",
+  "generatedAt": "2026-12-09T12:50:20.553Z",
+  "method": "wikipedia-top-v1",
+  "settings": {
+    "candidateLimit": 24,
+    "baselineWindowDays": 7,
+    "minBaselineDays": 3,
+    "minBaselineViews": 1000,
+    "minViews": 20000,
+    "minMomentum": 100,
+    "maxResults": 6,
+    "excludedTopicPrefixes": [
+      "List_of_",
+      "Lists_of_",
+      "Deaths_in_",
+      "Timeline_of_",
+      "Index_of_"
+    ]
+  },
+  "contextModel": "google/gemini-2.5-flash-lite",
+  "entries": [
+    {
+      "article": "Ruby_Franke",
+      "topic": "Ruby Franke",
+      "views": 67611,
+      "baseline": 3486,
+      "baselineDays": 7,
+      "momentum": 1839.4,
+      "history": [
+        {
+          "day": "2026-12-01",
+          "value": 1434
+        },
+        {
+          "day": "2026-12-02",
+          "value": 1299
+        },
+        {
+          "day": "2026-12-03",
+          "value": 1325
+        },
+        {
+          "day": "2026-12-04",
+          "value": 1205
+        },
+        {
+          "day": "2026-12-05",
+          "value": 1282
+        },
+        {
+          "day": "2026-12-06",
+          "value": 2728
+        },
+        {
+          "day": "2026-12-07",
+          "value": 15130
+        },
+        {
+          "day": "2026-12-08",
+          "value": 67611
+        }
+      ],
+      "link": "https://en.wikipedia.org/wiki/Ruby_Franke",
+      "imageUrl": null,
+      "sources": [
+        {
+          "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Ruby_Franke/daily/20261201/20261208",
+          "retrievedAt": "2026-12-09T12:50:20.553Z",
+          "payloadSha256": "cef3ef793ddfcd0fb1f05e6edf1ac29670ae91476d0b63922235fe5dfdeccab7"
+        }
+      ],
+      "context": {
+        "text": "Ruby Franke is a former family vlogger convicted of child abuse.",
+        "model": "google/gemini-2.5-flash-lite",
+        "promptVersion": "trend-context-v1",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Ruby_Franke"
+      }
+    },
+    {
+      "article": "Nancy_Grace_Roman_Space_Telescope",
+      "topic": "Nancy Grace Roman Space Telescope",
+      "views": 49950,
+      "baseline": 2753,
+      "baselineDays": 7,
+      "momentum": 1714.2,
+      "history": [
+        {
+          "day": "2026-12-01",
+          "value": 618
+        },
+        {
+          "day": "2026-12-02",
+          "value": 616
+        },
+        {
+          "day": "2026-12-03",
+          "value": 755
+        },
+        {
+          "day": "2026-12-04",
+          "value": 673
+        },
+        {
+          "day": "2026-12-05",
+          "value": 737
+        },
+        {
+          "day": "2026-12-06",
+          "value": 872
+        },
+        {
+          "day": "2026-12-07",
+          "value": 15002
+        },
+        {
+          "day": "2026-12-08",
+          "value": 49950
+        }
+      ],
+      "link": "https://en.wikipedia.org/wiki/Nancy_Grace_Roman_Space_Telescope",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/ROMANNewModelV8RomanStill00049.png/330px-ROMANNewModelV8RomanStill00049.png",
+      "sources": [
+        {
+          "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Nancy_Grace_Roman_Space_Telescope/daily/20261201/20261208",
+          "retrievedAt": "2026-12-09T12:50:20.553Z",
+          "payloadSha256": "f7ada2ef1504067253b556c1cb56ec03a34a7fa48c5cc3ab2ebc283411b1f170"
+        }
+      ],
+      "leadSummary": "The Nancy Grace Roman Space Telescope is a NASA infrared space telescope that was launched on a trajectory toward a Sun–Earth L2 orbit on 30 August 2026. It is named after NASA's first female executive and first Chief of Astronomy, Nancy Grace Roman.",
+      "leadSource": "https://en.wikipedia.org/wiki/Nancy_Grace_Roman_Space_Telescope"
+    },
+    {
+      "article": "Presley_Gerber",
+      "topic": "Presley Gerber",
+      "views": 83732,
+      "baseline": 4769,
+      "baselineDays": 7,
+      "momentum": 1655.9,
+      "history": [
+        {
+          "day": "2026-12-01",
+          "value": 1660
+        },
+        {
+          "day": "2026-12-02",
+          "value": 1483
+        },
+        {
+          "day": "2026-12-03",
+          "value": 1382
+        },
+        {
+          "day": "2026-12-04",
+          "value": 1266
+        },
+        {
+          "day": "2026-12-05",
+          "value": 1327
+        },
+        {
+          "day": "2026-12-06",
+          "value": 1683
+        },
+        {
+          "day": "2026-12-07",
+          "value": 24579
+        },
+        {
+          "day": "2026-12-08",
+          "value": 83732
+        }
+      ],
+      "link": "https://en.wikipedia.org/wiki/Presley_Gerber",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/en/b/b7/Presley_Walker_Gerber.jpg",
+      "sources": [
+        {
+          "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Presley_Gerber/daily/20261201/20261208",
+          "retrievedAt": "2026-12-09T12:50:20.553Z",
+          "payloadSha256": "814937d0e08fe4d604f1eda71094525c1b461832d80c7e2a9e6b44aba0cb54be"
+        }
+      ],
+      "context": {
+        "text": "Presley Gerber is an American model known as the elder child of Cindy Crawford and Rande Gerber.",
+        "model": "google/gemini-2.5-flash-lite",
+        "promptVersion": "trend-context-v1",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Presley_Gerber"
+      }
+    },
+    {
+      "article": "Alexandria_Ocasio-Cortez",
+      "topic": "Alexandria Ocasio-Cortez",
+      "views": 182299,
+      "baseline": 11910,
+      "baselineDays": 7,
+      "momentum": 1430.6,
+      "history": [
+        {
+          "day": "2026-12-01",
+          "value": 6188
+        },
+        {
+          "day": "2026-12-02",
+          "value": 7917
+        },
+        {
+          "day": "2026-12-03",
+          "value": 6157
+        },
+        {
+          "day": "2026-12-04",
+          "value": 5839
+        },
+        {
+          "day": "2026-12-05",
+          "value": 5681
+        },
+        {
+          "day": "2026-12-06",
+          "value": 18507
+        },
+        {
+          "day": "2026-12-07",
+          "value": 33082
+        },
+        {
+          "day": "2026-12-08",
+          "value": 182299
+        }
+      ],
+      "link": "https://en.wikipedia.org/wiki/Alexandria_Ocasio-Cortez",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Alexandria_Ocasio-Cortez_Official_Portrait.jpg/330px-Alexandria_Ocasio-Cortez_Official_Portrait.jpg",
+      "sources": [
+        {
+          "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Alexandria_Ocasio-Cortez/daily/20261201/20261208",
+          "retrievedAt": "2026-12-09T12:50:20.553Z",
+          "payloadSha256": "365c124b5ca81709b5f4b0aec750a0012a8686b7584e2c1f07c506539aa9fdd2"
+        }
+      ],
+      "context": {
+        "text": "Alexandria Ocasio-Cortez is an American politician and activist serving as the U.S. representative from New York.",
+        "model": "google/gemini-2.5-flash-lite",
+        "promptVersion": "trend-context-v1",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Alexandria_Ocasio-Cortez"
+      }
+    }
+  ],
+  "rejected": [
+    {
+      "article": "Primitive_accumulation",
+      "topic": "Primitive accumulation",
+      "reason": "baseline-below-floor",
+      "views": 329428,
+      "baseline": 80,
+      "baselineDays": 7,
+      "momentum": 413902.9
+    },
+    {
+      "article": "Frank_Miller",
+      "topic": "Frank Miller",
+      "reason": "baseline-below-floor",
+      "views": 233380,
+      "baseline": 786,
+      "baselineDays": 7,
+      "momentum": 29581.3
+    },
+    {
+      "article": "Killing_of_Jacky_Jie_Cai_Liang",
+      "topic": "Killing of Jacky Jie Cai Liang",
+      "reason": "too-few-baseline-days",
+      "views": 185803,
+      "baseline": 116858,
+      "baselineDays": 2,
+      "momentum": null
+    },
+    {
+      "article": ".xxx",
+      "topic": ".xxx",
+      "reason": "momentum-below-floor",
+      "views": 174320,
+      "baseline": 150206,
+      "baselineDays": 7,
+      "momentum": 16.1
+    },
+    {
+      "article": "Ramayana_(2026_film)",
+      "topic": "Ramayana (2026 film)",
+      "reason": "momentum-below-floor",
+      "views": 125585,
+      "baseline": 103724,
+      "baselineDays": 7,
+      "momentum": 21.1
+    },
+    {
+      "article": "Eetha",
+      "topic": "Eetha",
+      "reason": "momentum-below-floor",
+      "views": 119595,
+      "baseline": 89197,
+      "baselineDays": 7,
+      "momentum": 34.1
+    },
+    {
+      "article": "Jeff_Bezos",
+      "topic": "Jeff Bezos",
+      "reason": "momentum-below-floor",
+      "views": 86166,
+      "baseline": 63764,
+      "baselineDays": 7,
+      "momentum": 35.1
+    },
+    {
+      "article": "Ulrich_Siegmund",
+      "topic": "Ulrich Siegmund",
+      "reason": "baseline-below-floor",
+      "views": 74056,
+      "baseline": 500,
+      "baselineDays": 7,
+      "momentum": 14698.5
+    },
+    {
+      "article": ".xyz",
+      "topic": ".xyz",
+      "reason": "momentum-below-floor",
+      "views": 70221,
+      "baseline": 36697,
+      "baselineDays": 7,
+      "momentum": 91.4
+    },
+    {
+      "article": "Michael_Caine",
+      "topic": "Michael Caine",
+      "reason": "momentum-below-floor",
+      "views": 69508,
+      "baseline": 662749,
+      "baselineDays": 7,
+      "momentum": -89.5
+    },
+    {
+      "article": "Ansel_Adams",
+      "topic": "Ansel Adams",
+      "reason": "momentum-below-floor",
+      "views": 68964,
+      "baseline": 81230,
+      "baselineDays": 7,
+      "momentum": -15.1
+    },
+    {
+      "article": "Jun_Maeda",
+      "topic": "Jun Maeda",
+      "reason": "baseline-below-floor",
+      "views": 67962,
+      "baseline": 187,
+      "baselineDays": 7,
+      "momentum": 36271.1
+    },
+    {
+      "article": "Elizabeth_Holmes",
+      "topic": "Elizabeth Holmes",
+      "reason": "momentum-below-floor",
+      "views": 60839,
+      "baseline": 80817,
+      "baselineDays": 7,
+      "momentum": -24.7
+    },
+    {
+      "article": "You_Can_See_Everything",
+      "topic": "You Can See Everything",
+      "reason": "momentum-below-floor",
+      "views": 55182,
+      "baseline": 74163,
+      "baselineDays": 7,
+      "momentum": -25.6
+    },
+    {
+      "article": "Hilda_Dajč",
+      "topic": "Hilda Dajč",
+      "reason": "baseline-below-floor",
+      "views": 54149,
+      "baseline": 140,
+      "baselineDays": 7,
+      "momentum": 38538.4
+    },
+    {
+      "article": "Emma_Corrin",
+      "topic": "Emma Corrin",
+      "reason": "momentum-below-floor",
+      "views": 53455,
+      "baseline": 55503,
+      "baselineDays": 7,
+      "momentum": -3.7
+    },
+    {
+      "article": "Saxony-Anhalt",
+      "topic": "Saxony-Anhalt",
+      "reason": "baseline-below-floor",
+      "views": 52784,
+      "baseline": 862,
+      "baselineDays": 7,
+      "momentum": 6024.4
+    },
+    {
+      "article": "Nidal_Hasan",
+      "topic": "Nidal Hasan",
+      "reason": "momentum-below-floor",
+      "views": 52434,
+      "baseline": 192288,
+      "baselineDays": 7,
+      "momentum": -72.7
+    },
+    {
+      "article": "Scene_(2026_film)",
+      "topic": "Scene (2026 film)",
+      "reason": "momentum-below-floor",
+      "views": 52063,
+      "baseline": 68634,
+      "baselineDays": 7,
+      "momentum": -24.1
+    },
+    {
+      "article": "Grand_Theft_Auto_VI",
+      "topic": "Grand Theft Auto VI",
+      "reason": "momentum-below-floor",
+      "views": 49811,
+      "baseline": 63187,
+      "baselineDays": 7,
+      "momentum": -21.2
+    }
+  ]
+}

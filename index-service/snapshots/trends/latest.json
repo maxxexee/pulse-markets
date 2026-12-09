@@ -1,13 +1,13 @@
 {
   "trends": {
     "schema": "pulse-trends/1",
-    "epochDay": "2026-12-07",
+    "epochDay": "2026-12-08",
     "index": {
-      "epochDay": "2026-12-07",
-      "payloadSha256": "6d20f3ca511a5876695352e17db5cdebe10a2c18785f2939b5d1f598b4d1bb64",
+      "epochDay": "2026-12-08",
+      "payloadSha256": "ae5ab0bfd3de0f60043209863575eaffee12734fe8b4c4eb5ebf2dfe85c7d189",
       "signer": "BDFyypNLd5eGdxSjtCUGasgjZm1MFU6WBAbpt1c6ncmc"
     },
-    "generatedAt": "2026-12-08T13:17:54.450Z",
+    "generatedAt": "2026-12-09T12:50:26.365Z",
     "method": "wikipedia-top-v1",
     "definitionId": "discovery-v1",
     "definitionSha256": "e250e2deca5505f8d4bdc2ca36a8cc567111e767c26c25283eb50f2579651fe0",
@@ -29,103 +29,73 @@
     },
     "entries": [
       {
-        "article": "Jontay_Porter",
-        "topic": "Jontay Porter",
-        "views": 79260,
-        "baseline": 2783,
+        "article": "Ruby_Franke",
+        "topic": "Ruby Franke",
+        "views": 67611,
+        "baseline": 3486,
         "baselineDays": 7,
-        "momentum": 2748.4,
+        "momentum": 1839.4,
         "sources": [
           {
-            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Jontay_Porter/daily/20261130/20261207",
-            "retrievedAt": "2026-12-08T13:17:45.535Z",
-            "payloadSha256": "fcd7eac476179438c734bf5d83e77ace2a416161940f79a9df0a2cfb6e585e1a"
+            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Ruby_Franke/daily/20261201/20261208",
+            "retrievedAt": "2026-12-09T12:50:20.553Z",
+            "payloadSha256": "cef3ef793ddfcd0fb1f05e6edf1ac29670ae91476d0b63922235fe5dfdeccab7"
           }
         ]
       },
       {
-        "article": "Mason_Rudolph_(American_football)",
-        "topic": "Mason Rudolph (American football)",
-        "views": 74058,
-        "baseline": 3322,
+        "article": "Nancy_Grace_Roman_Space_Telescope",
+        "topic": "Nancy Grace Roman Space Telescope",
+        "views": 49950,
+        "baseline": 2753,
         "baselineDays": 7,
-        "momentum": 2129.6,
+        "momentum": 1714.2,
         "sources": [
           {
-            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Mason_Rudolph_(American_football)/daily/20261130/20261207",
-            "retrievedAt": "2026-12-08T13:17:45.535Z",
-            "payloadSha256": "bf7235292aa3a40bb7277ec6844af0d11c5bdbc63e30c14c5d526c9cb069537c"
+            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Nancy_Grace_Roman_Space_Telescope/daily/20261201/20261208",
+            "retrievedAt": "2026-12-09T12:50:20.553Z",
+            "payloadSha256": "f7ada2ef1504067253b556c1cb56ec03a34a7fa48c5cc3ab2ebc283411b1f170"
           }
         ]
       },
       {
-        "article": "Missionary_position",
-        "topic": "Missionary position",
-        "views": 81041,
-        "baseline": 4268,
+        "article": "Presley_Gerber",
+        "topic": "Presley Gerber",
+        "views": 83732,
+        "baseline": 4769,
         "baselineDays": 7,
-        "momentum": 1799,
+        "momentum": 1655.9,
         "sources": [
           {
-            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Missionary_position/daily/20261130/20261207",
-            "retrievedAt": "2026-12-08T13:17:45.535Z",
-            "payloadSha256": "598dacfde4988a3b849ba718bf09a72e5a0943493c24f81d699e33b6ada9a828"
+            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Presley_Gerber/daily/20261201/20261208",
+            "retrievedAt": "2026-12-09T12:50:20.553Z",
+            "payloadSha256": "814937d0e08fe4d604f1eda71094525c1b461832d80c7e2a9e6b44aba0cb54be"
           }
         ]
       },
       {
-        "article": "Kevin_Godley",
-        "topic": "Kevin Godley",
-        "views": 118389,
-        "baseline": 7734,
+        "article": "Alexandria_Ocasio-Cortez",
+        "topic": "Alexandria Ocasio-Cortez",
+        "views": 182299,
+        "baseline": 11910,
         "baselineDays": 7,
-        "momentum": 1430.8,
+        "momentum": 1430.6,
         "sources": [
           {
-            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Kevin_Godley/daily/20261130/20261207",
-            "retrievedAt": "2026-12-08T13:17:45.535Z",
-            "payloadSha256": "07fdd17d9afd32dad325119500c9f43be8e531b3ae265033b8175443cb277582"
-          }
-        ]
-      },
-      {
-        "article": "Tommy_DeVito_(American_football)",
-        "topic": "Tommy DeVito (American football)",
-        "views": 134079,
-        "baseline": 13158,
-        "baselineDays": 7,
-        "momentum": 919,
-        "sources": [
-          {
-            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Tommy_DeVito_(American_football)/daily/20261130/20261207",
-            "retrievedAt": "2026-12-08T13:17:45.535Z",
-            "payloadSha256": "c097952d4675d81036629c82cdc54119df926591e2869ca5c96a2b3e0e714719"
-          }
-        ]
-      },
-      {
-        "article": "Kedon_Slovis",
-        "topic": "Kedon Slovis",
-        "views": 69048,
-        "baseline": 12446,
-        "baselineDays": 7,
-        "momentum": 454.8,
-        "sources": [
-          {
-            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Kedon_Slovis/daily/20261130/20261207",
-            "retrievedAt": "2026-12-08T13:17:45.535Z",
-            "payloadSha256": "679e3752aecfb1c00c573215cdc768c5f503d49de9cddb39da23342e179502bc"
+            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Alexandria_Ocasio-Cortez/daily/20261201/20261208",
+            "retrievedAt": "2026-12-09T12:50:20.553Z",
+            "payloadSha256": "365c124b5ca81709b5f4b0aec750a0012a8686b7584e2c1f07c506539aa9fdd2"
           }
         ]
       }
     ],
-    "prevDigest": "e60d09a26f172ecd3c3008e90288e11dfaf31bc8580c4a2c5354e0e85892d7ab"
+    "prevDigest": "bc87fe2ef9d1ffdd769a73902bb2443ffc63819cd85b057b2faee7dcef6a960e"
   },
   "attestation": {
     "alg": "ed25519",
     "publicKey": "BDFyypNLd5eGdxSjtCUGasgjZm1MFU6WBAbpt1c6ncmc",
-    "signature": "rIpWysqu29TJvW2waPD4Q71etfO5mNqI+gh1vF8FroDyIcnhx/CiDA5W1dFvyJCyXFuowwG+WApL46WuQuLKCw==",
-    "payloadSha256": "bc87fe2ef9d1ffdd769a73902bb2443ffc63819cd85b057b2faee7dcef6a960e",
+    "signature": "u63Nlj58A5+aAaeFqba5IdtbDqTYnB7/X8ZKic5P2w0uYRZEr42XfSe73oppza8dDlgzIayeCE8iTnaKm9gVCg==",
+    "payloadSha256": "5c71da3c350539d00be59942e535df7f7a714fed8e51b0d733feeb36c56c0e3e",
     "canonicalization": "json-sorted-keys-v1"
   }
 }

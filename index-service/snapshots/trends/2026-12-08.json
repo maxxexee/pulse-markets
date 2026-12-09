@@ -1,0 +1,101 @@
+{
+  "trends": {
+    "schema": "pulse-trends/1",
+    "epochDay": "2026-12-08",
+    "index": {
+      "epochDay": "2026-12-08",
+      "payloadSha256": "ae5ab0bfd3de0f60043209863575eaffee12734fe8b4c4eb5ebf2dfe85c7d189",
+      "signer": "BDFyypNLd5eGdxSjtCUGasgjZm1MFU6WBAbpt1c6ncmc"
+    },
+    "generatedAt": "2026-12-09T12:50:26.365Z",
+    "method": "wikipedia-top-v1",
+    "definitionId": "discovery-v1",
+    "definitionSha256": "e250e2deca5505f8d4bdc2ca36a8cc567111e767c26c25283eb50f2579651fe0",
+    "settings": {
+      "candidateLimit": 24,
+      "baselineWindowDays": 7,
+      "minBaselineDays": 3,
+      "minBaselineViews": 1000,
+      "minViews": 20000,
+      "minMomentum": 100,
+      "maxResults": 6,
+      "excludedTopicPrefixes": [
+        "List_of_",
+        "Lists_of_",
+        "Deaths_in_",
+        "Timeline_of_",
+        "Index_of_"
+      ]
+    },
+    "entries": [
+      {
+        "article": "Ruby_Franke",
+        "topic": "Ruby Franke",
+        "views": 67611,
+        "baseline": 3486,
+        "baselineDays": 7,
+        "momentum": 1839.4,
+        "sources": [
+          {
+            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Ruby_Franke/daily/20261201/20261208",
+            "retrievedAt": "2026-12-09T12:50:20.553Z",
+            "payloadSha256": "cef3ef793ddfcd0fb1f05e6edf1ac29670ae91476d0b63922235fe5dfdeccab7"
+          }
+        ]
+      },
+      {
+        "article": "Nancy_Grace_Roman_Space_Telescope",
+        "topic": "Nancy Grace Roman Space Telescope",
+        "views": 49950,
+        "baseline": 2753,
+        "baselineDays": 7,
+        "momentum": 1714.2,
+        "sources": [
+          {
+            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Nancy_Grace_Roman_Space_Telescope/daily/20261201/20261208",
+            "retrievedAt": "2026-12-09T12:50:20.553Z",
+            "payloadSha256": "f7ada2ef1504067253b556c1cb56ec03a34a7fa48c5cc3ab2ebc283411b1f170"
+          }
+        ]
+      },
+      {
+        "article": "Presley_Gerber",
+        "topic": "Presley Gerber",
+        "views": 83732,
+        "baseline": 4769,
+        "baselineDays": 7,
+        "momentum": 1655.9,
+        "sources": [
+          {
+            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Presley_Gerber/daily/20261201/20261208",
+            "retrievedAt": "2026-12-09T12:50:20.553Z",
+            "payloadSha256": "814937d0e08fe4d604f1eda71094525c1b461832d80c7e2a9e6b44aba0cb54be"
+          }
+        ]
+      },
+      {
+        "article": "Alexandria_Ocasio-Cortez",
+        "topic": "Alexandria Ocasio-Cortez",
+        "views": 182299,
+        "baseline": 11910,
+        "baselineDays": 7,
+        "momentum": 1430.6,
+        "sources": [
+          {
+            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Alexandria_Ocasio-Cortez/daily/20261201/20261208",
+            "retrievedAt": "2026-12-09T12:50:20.553Z",
+            "payloadSha256": "365c124b5ca81709b5f4b0aec750a0012a8686b7584e2c1f07c506539aa9fdd2"
+          }
+        ]
+      }
+    ],
+    "prevDigest": "bc87fe2ef9d1ffdd769a73902bb2443ffc63819cd85b057b2faee7dcef6a960e"
+  },
+  "attestation": {
+    "alg": "ed25519",
+    "publicKey": "BDFyypNLd5eGdxSjtCUGasgjZm1MFU6WBAbpt1c6ncmc",
+    "signature": "u63Nlj58A5+aAaeFqba5IdtbDqTYnB7/X8ZKic5P2w0uYRZEr42XfSe73oppza8dDlgzIayeCE8iTnaKm9gVCg==",
+    "payloadSha256": "5c71da3c350539d00be59942e535df7f7a714fed8e51b0d733feeb36c56c0e3e",
+    "canonicalization": "json-sorted-keys-v1"
+  }
+}
