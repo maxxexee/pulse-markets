@@ -1,13 +1,13 @@
 {
   "trends": {
     "schema": "pulse-trends/1",
-    "epochDay": "2026-12-08",
+    "epochDay": "2026-12-09",
     "index": {
-      "epochDay": "2026-12-08",
-      "payloadSha256": "ae5ab0bfd3de0f60043209863575eaffee12734fe8b4c4eb5ebf2dfe85c7d189",
+      "epochDay": "2026-12-09",
+      "payloadSha256": "3bcef28789a00c91d853ef9b4bb204fc44bf5e0239c45b112e4ff8cb8c6b48cf",
       "signer": "BDFyypNLd5eGdxSjtCUGasgjZm1MFU6WBAbpt1c6ncmc"
     },
-    "generatedAt": "2026-12-09T12:50:26.365Z",
+    "generatedAt": "2026-12-10T19:45:32.128Z",
     "method": "wikipedia-top-v1",
     "definitionId": "discovery-v1",
     "definitionSha256": "e250e2deca5505f8d4bdc2ca36a8cc567111e767c26c25283eb50f2579651fe0",
@@ -29,73 +29,103 @@
     },
     "entries": [
       {
-        "article": "Ruby_Franke",
-        "topic": "Ruby Franke",
-        "views": 67611,
-        "baseline": 3486,
+        "article": "Alan_Jackson",
+        "topic": "Alan Jackson",
+        "views": 262426,
+        "baseline": 3476,
         "baselineDays": 7,
-        "momentum": 1839.4,
+        "momentum": 7450,
         "sources": [
           {
-            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Ruby_Franke/daily/20261201/20261208",
-            "retrievedAt": "2026-12-09T12:50:20.553Z",
-            "payloadSha256": "cef3ef793ddfcd0fb1f05e6edf1ac29670ae91476d0b63922235fe5dfdeccab7"
+            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Alan_Jackson/daily/20261202/20261209",
+            "retrievedAt": "2026-12-10T19:45:25.129Z",
+            "payloadSha256": "7711363f678ef9999609e004582ad06ee378b025324844c18d1f0860c120f620"
           }
         ]
       },
       {
-        "article": "Nancy_Grace_Roman_Space_Telescope",
-        "topic": "Nancy Grace Roman Space Telescope",
-        "views": 49950,
-        "baseline": 2753,
+        "article": "Jack_Clayton_(cricketer)",
+        "topic": "Jack Clayton (cricketer)",
+        "views": 84157,
+        "baseline": 1155,
         "baselineDays": 7,
-        "momentum": 1714.2,
+        "momentum": 7183.6,
         "sources": [
           {
-            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Nancy_Grace_Roman_Space_Telescope/daily/20261201/20261208",
-            "retrievedAt": "2026-12-09T12:50:20.553Z",
-            "payloadSha256": "f7ada2ef1504067253b556c1cb56ec03a34a7fa48c5cc3ab2ebc283411b1f170"
+            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Jack_Clayton_(cricketer)/daily/20261202/20261209",
+            "retrievedAt": "2026-12-10T19:45:25.129Z",
+            "payloadSha256": "83aca52b9d9e2b787f6dcb510ca39d3484bcdb0f1c43de058e18a10914dcf78e"
           }
         ]
       },
       {
-        "article": "Presley_Gerber",
-        "topic": "Presley Gerber",
-        "views": 83732,
-        "baseline": 4769,
+        "article": "Charcot–Marie–Tooth_disease",
+        "topic": "Charcot–Marie–Tooth disease",
+        "views": 69739,
+        "baseline": 1280,
         "baselineDays": 7,
-        "momentum": 1655.9,
+        "momentum": 5348.4,
         "sources": [
           {
-            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Presley_Gerber/daily/20261201/20261208",
-            "retrievedAt": "2026-12-09T12:50:20.553Z",
-            "payloadSha256": "814937d0e08fe4d604f1eda71094525c1b461832d80c7e2a9e6b44aba0cb54be"
+            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Charcot%E2%80%93Marie%E2%80%93Tooth_disease/daily/20261202/20261209",
+            "retrievedAt": "2026-12-10T19:45:25.129Z",
+            "payloadSha256": "f96f06a836550d63f82da6e065bfb4bdc7d08f50e6262c986b20d5a4eb41f400"
           }
         ]
       },
       {
-        "article": "Alexandria_Ocasio-Cortez",
-        "topic": "Alexandria Ocasio-Cortez",
-        "views": 182299,
-        "baseline": 11910,
+        "article": "TamilRockers",
+        "topic": "TamilRockers",
+        "views": 68866,
+        "baseline": 1884,
         "baselineDays": 7,
-        "momentum": 1430.6,
+        "momentum": 3554.5,
         "sources": [
           {
-            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Alexandria_Ocasio-Cortez/daily/20261201/20261208",
-            "retrievedAt": "2026-12-09T12:50:20.553Z",
-            "payloadSha256": "365c124b5ca81709b5f4b0aec750a0012a8686b7584e2c1f07c506539aa9fdd2"
+            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/TamilRockers/daily/20261202/20261209",
+            "retrievedAt": "2026-12-10T19:45:25.129Z",
+            "payloadSha256": "84f604b2745e5ad36f29c62e7513209a3549ba978fe84f8a3755d779a3864d34"
+          }
+        ]
+      },
+      {
+        "article": "2026_Tumbler_Ridge_shooting",
+        "topic": "2026 Tumbler Ridge shooting",
+        "views": 68216,
+        "baseline": 2245,
+        "baselineDays": 7,
+        "momentum": 2938.6,
+        "sources": [
+          {
+            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/2026_Tumbler_Ridge_shooting/daily/20261202/20261209",
+            "retrievedAt": "2026-12-10T19:45:25.129Z",
+            "payloadSha256": "dcb2077ac92eaccd2231422f7a6dc59b0f613eb4b6641f90c749335a533aaeba"
+          }
+        ]
+      },
+      {
+        "article": "Sade_(singer)",
+        "topic": "Sade (singer)",
+        "views": 67313,
+        "baseline": 4610,
+        "baselineDays": 7,
+        "momentum": 1360.2,
+        "sources": [
+          {
+            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Sade_(singer)/daily/20261202/20261209",
+            "retrievedAt": "2026-12-10T19:45:25.129Z",
+            "payloadSha256": "2c1800342fe68c67fc99da7e75cc74cb0157283756962eac3b2c4c2a127cb677"
           }
         ]
       }
     ],
-    "prevDigest": "bc87fe2ef9d1ffdd769a73902bb2443ffc63819cd85b057b2faee7dcef6a960e"
+    "prevDigest": "5c71da3c350539d00be59942e535df7f7a714fed8e51b0d733feeb36c56c0e3e"
   },
   "attestation": {
     "alg": "ed25519",
     "publicKey": "BDFyypNLd5eGdxSjtCUGasgjZm1MFU6WBAbpt1c6ncmc",
-    "signature": "u63Nlj58A5+aAaeFqba5IdtbDqTYnB7/X8ZKic5P2w0uYRZEr42XfSe73oppza8dDlgzIayeCE8iTnaKm9gVCg==",
-    "payloadSha256": "5c71da3c350539d00be59942e535df7f7a714fed8e51b0d733feeb36c56c0e3e",
+    "signature": "wQj+x+Ck4c8PCuwHEfkTsF8/HU/zTehvx3U/kEX2rJMTZl2pqBJ4v0yuafBTrpd5Hujp2uceHocUZcAL+oRYCQ==",
+    "payloadSha256": "ddaef9a565d83ace3ced49789f24f13193b6d2059fa0dde1d7b972a1aac4a28d",
     "canonicalization": "json-sorted-keys-v1"
   }
 }

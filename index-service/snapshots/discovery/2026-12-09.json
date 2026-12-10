@@ -1,0 +1,459 @@
+{
+  "day": "2026-12-09",
+  "generatedAt": "2026-12-10T19:45:25.129Z",
+  "method": "wikipedia-top-v1",
+  "settings": {
+    "candidateLimit": 24,
+    "baselineWindowDays": 7,
+    "minBaselineDays": 3,
+    "minBaselineViews": 1000,
+    "minViews": 20000,
+    "minMomentum": 100,
+    "maxResults": 6,
+    "excludedTopicPrefixes": [
+      "List_of_",
+      "Lists_of_",
+      "Deaths_in_",
+      "Timeline_of_",
+      "Index_of_"
+    ]
+  },
+  "contextModel": "google/gemini-2.5-flash-lite",
+  "entries": [
+    {
+      "article": "Alan_Jackson",
+      "topic": "Alan Jackson",
+      "views": 262426,
+      "baseline": 3476,
+      "baselineDays": 7,
+      "momentum": 7450,
+      "history": [
+        {
+          "day": "2026-12-02",
+          "value": 1557
+        },
+        {
+          "day": "2026-12-03",
+          "value": 2842
+        },
+        {
+          "day": "2026-12-04",
+          "value": 2191
+        },
+        {
+          "day": "2026-12-05",
+          "value": 4200
+        },
+        {
+          "day": "2026-12-06",
+          "value": 2465
+        },
+        {
+          "day": "2026-12-07",
+          "value": 2421
+        },
+        {
+          "day": "2026-12-08",
+          "value": 8655
+        },
+        {
+          "day": "2026-12-09",
+          "value": 262426
+        }
+      ],
+      "link": "https://en.wikipedia.org/wiki/Alan_Jackson",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/AlanJacksonApr10.jpg/330px-AlanJacksonApr10.jpg",
+      "sources": [
+        {
+          "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Alan_Jackson/daily/20261202/20261209",
+          "retrievedAt": "2026-12-10T19:45:25.129Z",
+          "payloadSha256": "7711363f678ef9999609e004582ad06ee378b025324844c18d1f0860c120f620"
+        }
+      ],
+      "leadSummary": "Alan Eugene Jackson is an American retired country singer-songwriter. He is known for performing a style widely regarded as \"neotraditional country\", as well as writing many of his own songs. Jackson has recorded twenty-one studio albums, including two Christmas albums and two gospel albums, and has released three greatest-hits albums. Jackson is one of the best-selling music artists of all time,…",
+      "leadSource": "https://en.wikipedia.org/wiki/Alan_Jackson"
+    },
+    {
+      "article": "Jack_Clayton_(cricketer)",
+      "topic": "Jack Clayton (cricketer)",
+      "views": 84157,
+      "baseline": 1155,
+      "baselineDays": 7,
+      "momentum": 7183.6,
+      "history": [
+        {
+          "day": "2026-12-02",
+          "value": 403
+        },
+        {
+          "day": "2026-12-03",
+          "value": 337
+        },
+        {
+          "day": "2026-12-04",
+          "value": 352
+        },
+        {
+          "day": "2026-12-05",
+          "value": 927
+        },
+        {
+          "day": "2026-12-06",
+          "value": 774
+        },
+        {
+          "day": "2026-12-07",
+          "value": 913
+        },
+        {
+          "day": "2026-12-08",
+          "value": 4382
+        },
+        {
+          "day": "2026-12-09",
+          "value": 84157
+        }
+      ],
+      "link": "https://en.wikipedia.org/wiki/Jack_Clayton_(cricketer)",
+      "imageUrl": null,
+      "sources": [
+        {
+          "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Jack_Clayton_(cricketer)/daily/20261202/20261209",
+          "retrievedAt": "2026-12-10T19:45:25.129Z",
+          "payloadSha256": "83aca52b9d9e2b787f6dcb510ca39d3484bcdb0f1c43de058e18a10914dcf78e"
+        }
+      ],
+      "context": {
+        "text": "Jack Clayton is an Australian cricketer known for playing as a batter for Queensland and the national team.",
+        "model": "google/gemini-2.5-flash-lite",
+        "promptVersion": "trend-context-v1",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Jack_Clayton_(cricketer)"
+      }
+    },
+    {
+      "article": "Charcot–Marie–Tooth_disease",
+      "topic": "Charcot–Marie–Tooth disease",
+      "views": 69739,
+      "baseline": 1280,
+      "baselineDays": 7,
+      "momentum": 5348.4,
+      "history": [
+        {
+          "day": "2026-12-02",
+          "value": 733
+        },
+        {
+          "day": "2026-12-03",
+          "value": 1079
+        },
+        {
+          "day": "2026-12-04",
+          "value": 903
+        },
+        {
+          "day": "2026-12-05",
+          "value": 1535
+        },
+        {
+          "day": "2026-12-06",
+          "value": 987
+        },
+        {
+          "day": "2026-12-07",
+          "value": 909
+        },
+        {
+          "day": "2026-12-08",
+          "value": 2814
+        },
+        {
+          "day": "2026-12-09",
+          "value": 69739
+        }
+      ],
+      "link": "https://en.wikipedia.org/wiki/Charcot%E2%80%93Marie%E2%80%93Tooth_disease",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Charcot-marie-tooth_foot.jpg/330px-Charcot-marie-tooth_foot.jpg",
+      "sources": [
+        {
+          "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Charcot%E2%80%93Marie%E2%80%93Tooth_disease/daily/20261202/20261209",
+          "retrievedAt": "2026-12-10T19:45:25.129Z",
+          "payloadSha256": "f96f06a836550d63f82da6e065bfb4bdc7d08f50e6262c986b20d5a4eb41f400"
+        }
+      ],
+      "context": {
+        "text": "Charcot–Marie–Tooth disease is an inherited neurological disorder affecting peripheral nerves.",
+        "model": "google/gemini-2.5-flash-lite",
+        "promptVersion": "trend-context-v1",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Charcot%E2%80%93Marie%E2%80%93Tooth_disease"
+      }
+    },
+    {
+      "article": "TamilRockers",
+      "topic": "TamilRockers",
+      "views": 68866,
+      "baseline": 1884,
+      "baselineDays": 7,
+      "momentum": 3554.5,
+      "history": [
+        {
+          "day": "2026-12-02",
+          "value": 1573
+        },
+        {
+          "day": "2026-12-03",
+          "value": 1608
+        },
+        {
+          "day": "2026-12-04",
+          "value": 2028
+        },
+        {
+          "day": "2026-12-05",
+          "value": 2407
+        },
+        {
+          "day": "2026-12-06",
+          "value": 2459
+        },
+        {
+          "day": "2026-12-07",
+          "value": 1591
+        },
+        {
+          "day": "2026-12-08",
+          "value": 1525
+        },
+        {
+          "day": "2026-12-09",
+          "value": 68866
+        }
+      ],
+      "link": "https://en.wikipedia.org/wiki/TamilRockers",
+      "imageUrl": null,
+      "sources": [
+        {
+          "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/TamilRockers/daily/20261202/20261209",
+          "retrievedAt": "2026-12-10T19:45:25.129Z",
+          "payloadSha256": "84f604b2745e5ad36f29c62e7513209a3549ba978fe84f8a3755d779a3864d34"
+        }
+      ],
+      "context": {
+        "text": "TamilRockers is an Indian website known for facilitating the unauthorized distribution of copyrighted movies, music, and television shows.",
+        "model": "google/gemini-2.5-flash-lite",
+        "promptVersion": "trend-context-v1",
+        "sourceUrl": "https://en.wikipedia.org/wiki/TamilRockers"
+      }
+    },
+    {
+      "article": "2026_Tumbler_Ridge_shooting",
+      "topic": "2026 Tumbler Ridge shooting",
+      "views": 68216,
+      "baseline": 2245,
+      "baselineDays": 7,
+      "momentum": 2938.6,
+      "history": [
+        {
+          "day": "2026-12-02",
+          "value": 815
+        },
+        {
+          "day": "2026-12-03",
+          "value": 797
+        },
+        {
+          "day": "2026-12-04",
+          "value": 615
+        },
+        {
+          "day": "2026-12-05",
+          "value": 1005
+        },
+        {
+          "day": "2026-12-06",
+          "value": 1232
+        },
+        {
+          "day": "2026-12-07",
+          "value": 1016
+        },
+        {
+          "day": "2026-12-08",
+          "value": 10235
+        },
+        {
+          "day": "2026-12-09",
+          "value": 68216
+        }
+      ],
+      "link": "https://en.wikipedia.org/wiki/2026_Tumbler_Ridge_shooting",
+      "imageUrl": null,
+      "sources": [
+        {
+          "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/2026_Tumbler_Ridge_shooting/daily/20261202/20261209",
+          "retrievedAt": "2026-12-10T19:45:25.129Z",
+          "payloadSha256": "dcb2077ac92eaccd2231422f7a6dc59b0f613eb4b6641f90c749335a533aaeba"
+        }
+      ],
+      "leadSummary": "On February 10, 2026, a mass shooting occurred in Tumbler Ridge, British Columbia, Canada. On that afternoon, Jesse Van Rootselaar killed her mother and half-brother at their home before going to Tumbler Ridge Secondary School, where she killed six people and injured 27 others before killing herself. Van Rootselaar was a former student of the school.",
+      "leadSource": "https://en.wikipedia.org/wiki/2026_Tumbler_Ridge_shooting"
+    },
+    {
+      "article": "Sade_(singer)",
+      "topic": "Sade (singer)",
+      "views": 67313,
+      "baseline": 4610,
+      "baselineDays": 7,
+      "momentum": 1360.2,
+      "history": [
+        {
+          "day": "2026-12-02",
+          "value": 4887
+        },
+        {
+          "day": "2026-12-03",
+          "value": 4668
+        },
+        {
+          "day": "2026-12-04",
+          "value": 4359
+        },
+        {
+          "day": "2026-12-05",
+          "value": 4741
+        },
+        {
+          "day": "2026-12-06",
+          "value": 5113
+        },
+        {
+          "day": "2026-12-07",
+          "value": 4450
+        },
+        {
+          "day": "2026-12-08",
+          "value": 4051
+        },
+        {
+          "day": "2026-12-09",
+          "value": 67313
+        }
+      ],
+      "link": "https://en.wikipedia.org/wiki/Sade_(singer)",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Sade_Adu_1_%28cropped%29.jpg/330px-Sade_Adu_1_%28cropped%29.jpg",
+      "sources": [
+        {
+          "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Sade_(singer)/daily/20261202/20261209",
+          "retrievedAt": "2026-12-10T19:45:25.129Z",
+          "payloadSha256": "2c1800342fe68c67fc99da7e75cc74cb0157283756962eac3b2c4c2a127cb677"
+        }
+      ],
+      "context": {
+        "text": "Sade Adu is a Nigerian British singer-songwriter known for her influence on contemporary music.",
+        "model": "google/gemini-2.5-flash-lite",
+        "promptVersion": "trend-context-v1",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Sade_(singer)"
+      }
+    }
+  ],
+  "rejected": [
+    {
+      "article": "Killing_of_Jacky_Jie_Cai_Liang",
+      "topic": "Killing of Jacky Jie Cai Liang",
+      "reason": "momentum-below-floor",
+      "views": 229483,
+      "baseline": 139839,
+      "baselineDays": 3,
+      "momentum": 64.1
+    },
+    {
+      "article": ".xxx",
+      "topic": ".xxx",
+      "reason": "momentum-below-floor",
+      "views": 169217,
+      "baseline": 146571,
+      "baselineDays": 7,
+      "momentum": 15.5
+    },
+    {
+      "article": "Ramayana_(2026_film)",
+      "topic": "Ramayana (2026 film)",
+      "reason": "momentum-below-floor",
+      "views": 110644,
+      "baseline": 113327,
+      "baselineDays": 7,
+      "momentum": -2.4
+    },
+    {
+      "article": "Eetha",
+      "topic": "Eetha",
+      "reason": "momentum-below-floor",
+      "views": 98589,
+      "baseline": 104285,
+      "baselineDays": 7,
+      "momentum": -5.5
+    },
+    {
+      "article": "Jeff_Bezos",
+      "topic": "Jeff Bezos",
+      "reason": "momentum-below-floor",
+      "views": 91287,
+      "baseline": 67898,
+      "baselineDays": 7,
+      "momentum": 34.4
+    },
+    {
+      "article": "Ben_Cleveland",
+      "topic": "Ben Cleveland",
+      "reason": "baseline-below-floor",
+      "views": 78533,
+      "baseline": 127,
+      "baselineDays": 7,
+      "momentum": 61737
+    },
+    {
+      "article": "Ansel_Adams",
+      "topic": "Ansel Adams",
+      "reason": "momentum-below-floor",
+      "views": 67781,
+      "baseline": 81171,
+      "baselineDays": 7,
+      "momentum": -16.5
+    },
+    {
+      "article": "Elizabeth_Holmes",
+      "topic": "Elizabeth Holmes",
+      "reason": "momentum-below-floor",
+      "views": 55190,
+      "baseline": 77748,
+      "baselineDays": 7,
+      "momentum": -29
+    },
+    {
+      "article": ".xyz",
+      "topic": ".xyz",
+      "reason": "momentum-below-floor",
+      "views": 53351,
+      "baseline": 44099,
+      "baselineDays": 7,
+      "momentum": 21
+    },
+    {
+      "article": "Anna's_Archive",
+      "topic": "Anna's Archive",
+      "reason": "momentum-below-floor",
+      "views": 51869,
+      "baseline": 41545,
+      "baselineDays": 7,
+      "momentum": 24.9
+    },
+    {
+      "article": "Michael_Caine",
+      "topic": "Michael Caine",
+      "reason": "momentum-below-floor",
+      "views": 51501,
+      "baseline": 365741,
+      "baselineDays": 7,
+      "momentum": -85.9
+    }
+  ]
+}
