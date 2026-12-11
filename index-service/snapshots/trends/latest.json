@@ -1,13 +1,13 @@
 {
   "trends": {
     "schema": "pulse-trends/1",
-    "epochDay": "2026-12-09",
+    "epochDay": "2026-12-10",
     "index": {
-      "epochDay": "2026-12-09",
-      "payloadSha256": "3bcef28789a00c91d853ef9b4bb204fc44bf5e0239c45b112e4ff8cb8c6b48cf",
+      "epochDay": "2026-12-10",
+      "payloadSha256": "bc86214cd29f715fb18ae8e1d266ef19eb5710a5b053c6e33ec18ad16f10a686",
       "signer": "BDFyypNLd5eGdxSjtCUGasgjZm1MFU6WBAbpt1c6ncmc"
     },
-    "generatedAt": "2026-12-10T19:45:32.128Z",
+    "generatedAt": "2026-12-11T10:18:19.116Z",
     "method": "wikipedia-top-v1",
     "definitionId": "discovery-v1",
     "definitionSha256": "e250e2deca5505f8d4bdc2ca36a8cc567111e767c26c25283eb50f2579651fe0",
@@ -29,103 +29,103 @@
     },
     "entries": [
       {
-        "article": "Alan_Jackson",
-        "topic": "Alan Jackson",
-        "views": 262426,
-        "baseline": 3476,
+        "article": "Time_Person_of_the_Year",
+        "topic": "Time Person of the Year",
+        "views": 85064,
+        "baseline": 3150,
         "baselineDays": 7,
-        "momentum": 7450,
+        "momentum": 2600.3,
         "sources": [
           {
-            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Alan_Jackson/daily/20261202/20261209",
-            "retrievedAt": "2026-12-10T19:45:25.129Z",
-            "payloadSha256": "7711363f678ef9999609e004582ad06ee378b025324844c18d1f0860c120f620"
+            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Time_Person_of_the_Year/daily/20261203/20261210",
+            "retrievedAt": "2026-12-11T10:18:12.336Z",
+            "payloadSha256": "c7547ad71e1ba72a3f8e3680bf346a42420459e5eebbf8d7c96edee4b9c584f7"
           }
         ]
       },
       {
-        "article": "Jack_Clayton_(cricketer)",
-        "topic": "Jack Clayton (cricketer)",
-        "views": 84157,
-        "baseline": 1155,
+        "article": "Killing_of_JonBenét_Ramsey",
+        "topic": "Killing of JonBenét Ramsey",
+        "views": 139972,
+        "baseline": 11913,
         "baselineDays": 7,
-        "momentum": 7183.6,
+        "momentum": 1075,
         "sources": [
           {
-            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Jack_Clayton_(cricketer)/daily/20261202/20261209",
-            "retrievedAt": "2026-12-10T19:45:25.129Z",
-            "payloadSha256": "83aca52b9d9e2b787f6dcb510ca39d3484bcdb0f1c43de058e18a10914dcf78e"
+            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Killing_of_JonBen%C3%A9t_Ramsey/daily/20261203/20261210",
+            "retrievedAt": "2026-12-11T10:18:12.336Z",
+            "payloadSha256": "2ec40e8f3621af0ab7ac2b82d9ef5f9f0d7f25670e8f78e31eeaf2485aed4837"
           }
         ]
       },
       {
-        "article": "Charcot–Marie–Tooth_disease",
-        "topic": "Charcot–Marie–Tooth disease",
-        "views": 69739,
-        "baseline": 1280,
+        "article": "The_Game_Awards_2026",
+        "topic": "The Game Awards 2026",
+        "views": 66047,
+        "baseline": 6944,
         "baselineDays": 7,
-        "momentum": 5348.4,
+        "momentum": 851.1,
         "sources": [
           {
-            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Charcot%E2%80%93Marie%E2%80%93Tooth_disease/daily/20261202/20261209",
-            "retrievedAt": "2026-12-10T19:45:25.129Z",
-            "payloadSha256": "f96f06a836550d63f82da6e065bfb4bdc7d08f50e6262c986b20d5a4eb41f400"
+            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/The_Game_Awards_2026/daily/20261203/20261210",
+            "retrievedAt": "2026-12-11T10:18:12.336Z",
+            "payloadSha256": "f81223d3c274cb7bf5e60d4f480da71f3efacca01ecf125b987605e35bb06ec6"
           }
         ]
       },
       {
-        "article": "TamilRockers",
-        "topic": "TamilRockers",
-        "views": 68866,
-        "baseline": 1884,
+        "article": "Gadi_Eisenkot",
+        "topic": "Gadi Eisenkot",
+        "views": 263558,
+        "baseline": 30912,
         "baselineDays": 7,
-        "momentum": 3554.5,
+        "momentum": 752.6,
         "sources": [
           {
-            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/TamilRockers/daily/20261202/20261209",
-            "retrievedAt": "2026-12-10T19:45:25.129Z",
-            "payloadSha256": "84f604b2745e5ad36f29c62e7513209a3549ba978fe84f8a3755d779a3864d34"
+            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Gadi_Eisenkot/daily/20261203/20261210",
+            "retrievedAt": "2026-12-11T10:18:12.336Z",
+            "payloadSha256": "da8918f12fcde2a9a3207292f75a90036185d1041c7a69a2038ee9106c69876b"
           }
         ]
       },
       {
-        "article": "2026_Tumbler_Ridge_shooting",
-        "topic": "2026 Tumbler Ridge shooting",
-        "views": 68216,
-        "baseline": 2245,
+        "article": "Dario_Amodei",
+        "topic": "Dario Amodei",
+        "views": 70818,
+        "baseline": 8533,
         "baselineDays": 7,
-        "momentum": 2938.6,
+        "momentum": 730,
         "sources": [
           {
-            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/2026_Tumbler_Ridge_shooting/daily/20261202/20261209",
-            "retrievedAt": "2026-12-10T19:45:25.129Z",
-            "payloadSha256": "dcb2077ac92eaccd2231422f7a6dc59b0f613eb4b6641f90c749335a533aaeba"
+            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Dario_Amodei/daily/20261203/20261210",
+            "retrievedAt": "2026-12-11T10:18:12.336Z",
+            "payloadSha256": "8acb9835f54999127e52f8520371e243e78edf9511835ac117d1e7584e197355"
           }
         ]
       },
       {
-        "article": "Sade_(singer)",
-        "topic": "Sade (singer)",
-        "views": 67313,
-        "baseline": 4610,
+        "article": "Benjamin_Netanyahu",
+        "topic": "Benjamin Netanyahu",
+        "views": 158409,
+        "baseline": 19909,
         "baselineDays": 7,
-        "momentum": 1360.2,
+        "momentum": 695.7,
         "sources": [
           {
-            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Sade_(singer)/daily/20261202/20261209",
-            "retrievedAt": "2026-12-10T19:45:25.129Z",
-            "payloadSha256": "2c1800342fe68c67fc99da7e75cc74cb0157283756962eac3b2c4c2a127cb677"
+            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Benjamin_Netanyahu/daily/20261203/20261210",
+            "retrievedAt": "2026-12-11T10:18:12.336Z",
+            "payloadSha256": "3a1aee9ee16cfe51f051059192e892ba488f2093acf94d6db5f0e371b8c5ed69"
           }
         ]
       }
     ],
-    "prevDigest": "5c71da3c350539d00be59942e535df7f7a714fed8e51b0d733feeb36c56c0e3e"
+    "prevDigest": "ddaef9a565d83ace3ced49789f24f13193b6d2059fa0dde1d7b972a1aac4a28d"
   },
   "attestation": {
     "alg": "ed25519",
     "publicKey": "BDFyypNLd5eGdxSjtCUGasgjZm1MFU6WBAbpt1c6ncmc",
-    "signature": "wQj+x+Ck4c8PCuwHEfkTsF8/HU/zTehvx3U/kEX2rJMTZl2pqBJ4v0yuafBTrpd5Hujp2uceHocUZcAL+oRYCQ==",
-    "payloadSha256": "ddaef9a565d83ace3ced49789f24f13193b6d2059fa0dde1d7b972a1aac4a28d",
+    "signature": "TT1sLhfvCW/U9gSplQdSDg1oFegwdXgqWaJv8uLfilZPujrpxFGT2ju0UhaIFiKGGwMFg1oaey/gjs4KEW/ABA==",
+    "payloadSha256": "373bf8ef1a0f77a8e77c7532f658047a2a19913150065ea8ce841f66154568c8",
     "canonicalization": "json-sorted-keys-v1"
   }
 }

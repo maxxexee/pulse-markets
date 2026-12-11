@@ -1,0 +1,472 @@
+{
+  "day": "2026-12-10",
+  "generatedAt": "2026-12-11T10:18:12.336Z",
+  "method": "wikipedia-top-v1",
+  "settings": {
+    "candidateLimit": 24,
+    "baselineWindowDays": 7,
+    "minBaselineDays": 3,
+    "minBaselineViews": 1000,
+    "minViews": 20000,
+    "minMomentum": 100,
+    "maxResults": 6,
+    "excludedTopicPrefixes": [
+      "List_of_",
+      "Lists_of_",
+      "Deaths_in_",
+      "Timeline_of_",
+      "Index_of_"
+    ]
+  },
+  "contextModel": "google/gemini-2.5-flash-lite",
+  "entries": [
+    {
+      "article": "Time_Person_of_the_Year",
+      "topic": "Time Person of the Year",
+      "views": 85064,
+      "baseline": 3150,
+      "baselineDays": 7,
+      "momentum": 2600.3,
+      "history": [
+        {
+          "day": "2026-12-03",
+          "value": 2923
+        },
+        {
+          "day": "2026-12-04",
+          "value": 2394
+        },
+        {
+          "day": "2026-12-05",
+          "value": 1878
+        },
+        {
+          "day": "2026-12-06",
+          "value": 2074
+        },
+        {
+          "day": "2026-12-07",
+          "value": 3529
+        },
+        {
+          "day": "2026-12-08",
+          "value": 3954
+        },
+        {
+          "day": "2026-12-09",
+          "value": 5299
+        },
+        {
+          "day": "2026-12-10",
+          "value": 85064
+        }
+      ],
+      "link": "https://en.wikipedia.org/wiki/Time_Person_of_the_Year",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Charles_Lindbergh_Time_cover_1928.jpg/330px-Charles_Lindbergh_Time_cover_1928.jpg",
+      "sources": [
+        {
+          "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Time_Person_of_the_Year/daily/20261203/20261210",
+          "retrievedAt": "2026-12-11T10:18:12.336Z",
+          "payloadSha256": "c7547ad71e1ba72a3f8e3680bf346a42420459e5eebbf8d7c96edee4b9c584f7"
+        }
+      ],
+      "context": {
+        "text": "Time Person of the Year is an annual issue of Time magazine featuring the person or group that most influenced the year's events.",
+        "model": "google/gemini-2.5-flash-lite",
+        "promptVersion": "trend-context-v1",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Time_Person_of_the_Year"
+      }
+    },
+    {
+      "article": "Killing_of_JonBenét_Ramsey",
+      "topic": "Killing of JonBenét Ramsey",
+      "views": 139972,
+      "baseline": 11913,
+      "baselineDays": 7,
+      "momentum": 1075,
+      "history": [
+        {
+          "day": "2026-12-03",
+          "value": 9372
+        },
+        {
+          "day": "2026-12-04",
+          "value": 8782
+        },
+        {
+          "day": "2026-12-05",
+          "value": 9287
+        },
+        {
+          "day": "2026-12-06",
+          "value": 9187
+        },
+        {
+          "day": "2026-12-07",
+          "value": 11219
+        },
+        {
+          "day": "2026-12-08",
+          "value": 16001
+        },
+        {
+          "day": "2026-12-09",
+          "value": 19543
+        },
+        {
+          "day": "2026-12-10",
+          "value": 139972
+        }
+      ],
+      "link": "https://en.wikipedia.org/wiki/Killing_of_JonBen%C3%A9t_Ramsey",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/en/8/88/Jonbenet-ramsey.jpg",
+      "sources": [
+        {
+          "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Killing_of_JonBen%C3%A9t_Ramsey/daily/20261203/20261210",
+          "retrievedAt": "2026-12-11T10:18:12.336Z",
+          "payloadSha256": "2ec40e8f3621af0ab7ac2b82d9ef5f9f0d7f25670e8f78e31eeaf2485aed4837"
+        }
+      ],
+      "context": {
+        "text": "JonBenét Ramsey was a six-year-old girl who was murdered in her family's home in Boulder, Colorado.",
+        "model": "google/gemini-2.5-flash-lite",
+        "promptVersion": "trend-context-v1",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Killing_of_JonBen%C3%A9t_Ramsey"
+      }
+    },
+    {
+      "article": "The_Game_Awards_2026",
+      "topic": "The Game Awards 2026",
+      "views": 66047,
+      "baseline": 6944,
+      "baselineDays": 7,
+      "momentum": 851.1,
+      "history": [
+        {
+          "day": "2026-12-03",
+          "value": 5601
+        },
+        {
+          "day": "2026-12-04",
+          "value": 5189
+        },
+        {
+          "day": "2026-12-05",
+          "value": 5070
+        },
+        {
+          "day": "2026-12-06",
+          "value": 5619
+        },
+        {
+          "day": "2026-12-07",
+          "value": 7409
+        },
+        {
+          "day": "2026-12-08",
+          "value": 8259
+        },
+        {
+          "day": "2026-12-09",
+          "value": 11461
+        },
+        {
+          "day": "2026-12-10",
+          "value": 66047
+        }
+      ],
+      "link": "https://en.wikipedia.org/wiki/The_Game_Awards_2026",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/4/4a/The_Game_Awards_2026_poster.jpg/330px-The_Game_Awards_2026_poster.jpg",
+      "sources": [
+        {
+          "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/The_Game_Awards_2026/daily/20261203/20261210",
+          "retrievedAt": "2026-12-11T10:18:12.336Z",
+          "payloadSha256": "f81223d3c274cb7bf5e60d4f480da71f3efacca01ecf125b987605e35bb06ec6"
+        }
+      ],
+      "leadSummary": "The Game Awards 2026 was an award show honoring the best video games of 2026. It was the thirteenth show hosted by Geoff Keighley, creator and producer of the Game Awards, and held with a live audience at the Peacock Theater in Los Angeles, California, and live streamed across online platforms globally on December 10, 2026. It featured presentations from celebrity guests including Giancarlo…",
+      "leadSource": "https://en.wikipedia.org/wiki/The_Game_Awards_2026"
+    },
+    {
+      "article": "Gadi_Eisenkot",
+      "topic": "Gadi Eisenkot",
+      "views": 263558,
+      "baseline": 30912,
+      "baselineDays": 7,
+      "momentum": 752.6,
+      "history": [
+        {
+          "day": "2026-12-03",
+          "value": 10004
+        },
+        {
+          "day": "2026-12-04",
+          "value": 8150
+        },
+        {
+          "day": "2026-12-05",
+          "value": 5949
+        },
+        {
+          "day": "2026-12-06",
+          "value": 52859
+        },
+        {
+          "day": "2026-12-07",
+          "value": 86775
+        },
+        {
+          "day": "2026-12-08",
+          "value": 27477
+        },
+        {
+          "day": "2026-12-09",
+          "value": 25170
+        },
+        {
+          "day": "2026-12-10",
+          "value": 263558
+        }
+      ],
+      "link": "https://en.wikipedia.org/wiki/Gadi_Eisenkot",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Gadi_Eisenkot_2_%28cropped%29.jpg/330px-Gadi_Eisenkot_2_%28cropped%29.jpg",
+      "sources": [
+        {
+          "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Gadi_Eisenkot/daily/20261203/20261210",
+          "retrievedAt": "2026-12-11T10:18:12.336Z",
+          "payloadSha256": "da8918f12fcde2a9a3207292f75a90036185d1041c7a69a2038ee9106c69876b"
+        }
+      ],
+      "context": {
+        "text": "Gadi Eisenkot is an Israeli politician and former military officer who has served as prime minister of Israel.",
+        "model": "google/gemini-2.5-flash-lite",
+        "promptVersion": "trend-context-v1",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Gadi_Eisenkot"
+      }
+    },
+    {
+      "article": "Dario_Amodei",
+      "topic": "Dario Amodei",
+      "views": 70818,
+      "baseline": 8533,
+      "baselineDays": 7,
+      "momentum": 730,
+      "history": [
+        {
+          "day": "2026-12-03",
+          "value": 9814
+        },
+        {
+          "day": "2026-12-04",
+          "value": 9001
+        },
+        {
+          "day": "2026-12-05",
+          "value": 7623
+        },
+        {
+          "day": "2026-12-06",
+          "value": 7262
+        },
+        {
+          "day": "2026-12-07",
+          "value": 8906
+        },
+        {
+          "day": "2026-12-08",
+          "value": 8370
+        },
+        {
+          "day": "2026-12-09",
+          "value": 8753
+        },
+        {
+          "day": "2026-12-10",
+          "value": 70818
+        }
+      ],
+      "link": "https://en.wikipedia.org/wiki/Dario_Amodei",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Dario_Amodei_at_TechCrunch_Disrupt_2023_01_%28cropped%29.jpg/330px-Dario_Amodei_at_TechCrunch_Disrupt_2023_01_%28cropped%29.jpg",
+      "sources": [
+        {
+          "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Dario_Amodei/daily/20261203/20261210",
+          "retrievedAt": "2026-12-11T10:18:12.336Z",
+          "payloadSha256": "8acb9835f54999127e52f8520371e243e78edf9511835ac117d1e7584e197355"
+        }
+      ],
+      "context": {
+        "text": "Dario Amodei is the co-founder and CEO of Anthropic, a company known for its large language model Claude.",
+        "model": "google/gemini-2.5-flash-lite",
+        "promptVersion": "trend-context-v1",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Dario_Amodei"
+      }
+    },
+    {
+      "article": "Benjamin_Netanyahu",
+      "topic": "Benjamin Netanyahu",
+      "views": 158409,
+      "baseline": 19909,
+      "baselineDays": 7,
+      "momentum": 695.7,
+      "history": [
+        {
+          "day": "2026-12-03",
+          "value": 11749
+        },
+        {
+          "day": "2026-12-04",
+          "value": 10916
+        },
+        {
+          "day": "2026-12-05",
+          "value": 9430
+        },
+        {
+          "day": "2026-12-06",
+          "value": 25066
+        },
+        {
+          "day": "2026-12-07",
+          "value": 40921
+        },
+        {
+          "day": "2026-12-08",
+          "value": 20710
+        },
+        {
+          "day": "2026-12-09",
+          "value": 20573
+        },
+        {
+          "day": "2026-12-10",
+          "value": 158409
+        }
+      ],
+      "link": "https://en.wikipedia.org/wiki/Benjamin_Netanyahu",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Benjamin_Netanyahu%2C_February_2023_%28cropped%29%28b%29.jpg/330px-Benjamin_Netanyahu%2C_February_2023_%28cropped%29%28b%29.jpg",
+      "sources": [
+        {
+          "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Benjamin_Netanyahu/daily/20261203/20261210",
+          "retrievedAt": "2026-12-11T10:18:12.336Z",
+          "payloadSha256": "3a1aee9ee16cfe51f051059192e892ba488f2093acf94d6db5f0e371b8c5ed69"
+        }
+      ],
+      "context": {
+        "text": "Benjamin Netanyahu is an Israeli politician known for being the country's longest-serving prime minister.",
+        "model": "google/gemini-2.5-flash-lite",
+        "promptVersion": "trend-context-v1",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Benjamin_Netanyahu"
+      }
+    }
+  ],
+  "rejected": [
+    {
+      "article": "Eamonn_Holmes",
+      "topic": "Eamonn Holmes",
+      "reason": "baseline-below-floor",
+      "views": 490657,
+      "baseline": 764,
+      "baselineDays": 7,
+      "momentum": 64122.1
+    },
+    {
+      "article": "Don_McLean",
+      "topic": "Don McLean",
+      "reason": "baseline-below-floor",
+      "views": 192046,
+      "baseline": 977,
+      "baselineDays": 7,
+      "momentum": 19562.5
+    },
+    {
+      "article": "Killing_of_Jacky_Jie_Cai_Liang",
+      "topic": "Killing of Jacky Jie Cai Liang",
+      "reason": "momentum-below-floor",
+      "views": 175043,
+      "baseline": 162250,
+      "baselineDays": 4,
+      "momentum": 7.9
+    },
+    {
+      "article": ".xxx",
+      "topic": ".xxx",
+      "reason": "momentum-below-floor",
+      "views": 148961,
+      "baseline": 134378,
+      "baselineDays": 7,
+      "momentum": 10.9
+    },
+    {
+      "article": "Ramayana_(2026_film)",
+      "topic": "Ramayana (2026 film)",
+      "reason": "momentum-below-floor",
+      "views": 103101,
+      "baseline": 120845,
+      "baselineDays": 7,
+      "momentum": -14.7
+    },
+    {
+      "article": "Ruth_Langsford",
+      "topic": "Ruth Langsford",
+      "reason": "baseline-below-floor",
+      "views": 96010,
+      "baseline": 377,
+      "baselineDays": 7,
+      "momentum": 25337.9
+    },
+    {
+      "article": "Eetha",
+      "topic": "Eetha",
+      "reason": "momentum-below-floor",
+      "views": 90783,
+      "baseline": 116174,
+      "baselineDays": 7,
+      "momentum": -21.9
+    },
+    {
+      "article": "Clear_and_Present_Danger",
+      "topic": "Clear and Present Danger",
+      "reason": "baseline-below-floor",
+      "views": 83503,
+      "baseline": 115,
+      "baselineDays": 7,
+      "momentum": 72601.6
+    },
+    {
+      "article": "Louis_Slotin",
+      "topic": "Louis Slotin",
+      "reason": "baseline-below-floor",
+      "views": 75680,
+      "baseline": 683,
+      "baselineDays": 7,
+      "momentum": 10982.8
+    },
+    {
+      "article": "Ansel_Adams",
+      "topic": "Ansel Adams",
+      "reason": "momentum-below-floor",
+      "views": 69336,
+      "baseline": 81005,
+      "baselineDays": 7,
+      "momentum": -14.4
+    },
+    {
+      "article": "Frank_Miller",
+      "topic": "Frank Miller",
+      "reason": "momentum-below-floor",
+      "views": 65607,
+      "baseline": 54547,
+      "baselineDays": 7,
+      "momentum": 20.3
+    },
+    {
+      "article": "Alexandria_Ocasio-Cortez",
+      "topic": "Alexandria Ocasio-Cortez",
+      "reason": "momentum-below-floor",
+      "views": 61411,
+      "baseline": 59044,
+      "baselineDays": 7,
+      "momentum": 4
+    }
+  ]
+}
