@@ -1,13 +1,13 @@
 {
   "trends": {
     "schema": "pulse-trends/1",
-    "epochDay": "2026-12-10",
+    "epochDay": "2026-12-11",
     "index": {
-      "epochDay": "2026-12-10",
-      "payloadSha256": "bc86214cd29f715fb18ae8e1d266ef19eb5710a5b053c6e33ec18ad16f10a686",
+      "epochDay": "2026-12-11",
+      "payloadSha256": "7113ed836e4fd757fde23bcbd2dc2db4398452dd0602ac7f4beabff5af4835fa",
       "signer": "BDFyypNLd5eGdxSjtCUGasgjZm1MFU6WBAbpt1c6ncmc"
     },
-    "generatedAt": "2026-12-11T10:18:19.116Z",
+    "generatedAt": "2026-12-12T04:14:48.708Z",
     "method": "wikipedia-top-v1",
     "definitionId": "discovery-v1",
     "definitionSha256": "e250e2deca5505f8d4bdc2ca36a8cc567111e767c26c25283eb50f2579651fe0",
@@ -29,103 +29,103 @@
     },
     "entries": [
       {
-        "article": "Time_Person_of_the_Year",
-        "topic": "Time Person of the Year",
-        "views": 85064,
-        "baseline": 3150,
+        "article": "The_Game_Awards",
+        "topic": "The Game Awards",
+        "views": 89739,
+        "baseline": 4820,
         "baselineDays": 7,
-        "momentum": 2600.3,
+        "momentum": 1761.7,
         "sources": [
           {
-            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Time_Person_of_the_Year/daily/20261203/20261210",
-            "retrievedAt": "2026-12-11T10:18:12.336Z",
-            "payloadSha256": "c7547ad71e1ba72a3f8e3680bf346a42420459e5eebbf8d7c96edee4b9c584f7"
+            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/The_Game_Awards/daily/20261204/20261211",
+            "retrievedAt": "2026-12-12T04:14:42.126Z",
+            "payloadSha256": "86b04290ae0f19e8fcd33a3e1fd92bb6c294ce5acdb05ef11b8106a9e63e9b9f"
+          }
+        ]
+      },
+      {
+        "article": "American_Pie_(song)",
+        "topic": "American Pie (song)",
+        "views": 79558,
+        "baseline": 5627,
+        "baselineDays": 7,
+        "momentum": 1313.9,
+        "sources": [
+          {
+            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/American_Pie_(song)/daily/20261204/20261211",
+            "retrievedAt": "2026-12-12T04:14:42.126Z",
+            "payloadSha256": "2fb5cfe3f867168383ba8478d9a78cb3153f93fe6456a026f4d14c22b39c6881"
+          }
+        ]
+      },
+      {
+        "article": "Don_McLean",
+        "topic": "Don McLean",
+        "views": 393476,
+        "baseline": 28269,
+        "baselineDays": 7,
+        "momentum": 1291.9,
+        "sources": [
+          {
+            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Don_McLean/daily/20261204/20261211",
+            "retrievedAt": "2026-12-12T04:14:42.126Z",
+            "payloadSha256": "0b76f5980110d1c2a75f90e3b452437e86b690ea5d1186c56c706696bca3a442"
+          }
+        ]
+      },
+      {
+        "article": "Manni_L._Perez",
+        "topic": "Manni L. Perez",
+        "views": 155217,
+        "baseline": 15689,
+        "baselineDays": 7,
+        "momentum": 889.4,
+        "sources": [
+          {
+            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Manni_L._Perez/daily/20261204/20261211",
+            "retrievedAt": "2026-12-12T04:14:42.126Z",
+            "payloadSha256": "47657a457841abc9e25142109e17514ea0cfe37a443b562c03e1e20c52366d61"
+          }
+        ]
+      },
+      {
+        "article": "Patsy_Ramsey",
+        "topic": "Patsy Ramsey",
+        "views": 72214,
+        "baseline": 7543,
+        "baselineDays": 7,
+        "momentum": 857.4,
+        "sources": [
+          {
+            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Patsy_Ramsey/daily/20261204/20261211",
+            "retrievedAt": "2026-12-12T04:14:42.126Z",
+            "payloadSha256": "8d97c7d7a74fa50b0222730526225f281ac5608036814c4930a7515d142622ac"
           }
         ]
       },
       {
         "article": "Killing_of_JonBenét_Ramsey",
         "topic": "Killing of JonBenét Ramsey",
-        "views": 139972,
-        "baseline": 11913,
+        "views": 226294,
+        "baseline": 30570,
         "baselineDays": 7,
-        "momentum": 1075,
+        "momentum": 640.2,
         "sources": [
           {
-            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Killing_of_JonBen%C3%A9t_Ramsey/daily/20261203/20261210",
-            "retrievedAt": "2026-12-11T10:18:12.336Z",
-            "payloadSha256": "2ec40e8f3621af0ab7ac2b82d9ef5f9f0d7f25670e8f78e31eeaf2485aed4837"
-          }
-        ]
-      },
-      {
-        "article": "The_Game_Awards_2026",
-        "topic": "The Game Awards 2026",
-        "views": 66047,
-        "baseline": 6944,
-        "baselineDays": 7,
-        "momentum": 851.1,
-        "sources": [
-          {
-            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/The_Game_Awards_2026/daily/20261203/20261210",
-            "retrievedAt": "2026-12-11T10:18:12.336Z",
-            "payloadSha256": "f81223d3c274cb7bf5e60d4f480da71f3efacca01ecf125b987605e35bb06ec6"
-          }
-        ]
-      },
-      {
-        "article": "Gadi_Eisenkot",
-        "topic": "Gadi Eisenkot",
-        "views": 263558,
-        "baseline": 30912,
-        "baselineDays": 7,
-        "momentum": 752.6,
-        "sources": [
-          {
-            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Gadi_Eisenkot/daily/20261203/20261210",
-            "retrievedAt": "2026-12-11T10:18:12.336Z",
-            "payloadSha256": "da8918f12fcde2a9a3207292f75a90036185d1041c7a69a2038ee9106c69876b"
-          }
-        ]
-      },
-      {
-        "article": "Dario_Amodei",
-        "topic": "Dario Amodei",
-        "views": 70818,
-        "baseline": 8533,
-        "baselineDays": 7,
-        "momentum": 730,
-        "sources": [
-          {
-            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Dario_Amodei/daily/20261203/20261210",
-            "retrievedAt": "2026-12-11T10:18:12.336Z",
-            "payloadSha256": "8acb9835f54999127e52f8520371e243e78edf9511835ac117d1e7584e197355"
-          }
-        ]
-      },
-      {
-        "article": "Benjamin_Netanyahu",
-        "topic": "Benjamin Netanyahu",
-        "views": 158409,
-        "baseline": 19909,
-        "baselineDays": 7,
-        "momentum": 695.7,
-        "sources": [
-          {
-            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Benjamin_Netanyahu/daily/20261203/20261210",
-            "retrievedAt": "2026-12-11T10:18:12.336Z",
-            "payloadSha256": "3a1aee9ee16cfe51f051059192e892ba488f2093acf94d6db5f0e371b8c5ed69"
+            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Killing_of_JonBen%C3%A9t_Ramsey/daily/20261204/20261211",
+            "retrievedAt": "2026-12-12T04:14:42.126Z",
+            "payloadSha256": "655f88462c0107af1410c4ad0b82cfbb1798895dbaf1133c7778df7cfdf8df5d"
           }
         ]
       }
     ],
-    "prevDigest": "ddaef9a565d83ace3ced49789f24f13193b6d2059fa0dde1d7b972a1aac4a28d"
+    "prevDigest": "373bf8ef1a0f77a8e77c7532f658047a2a19913150065ea8ce841f66154568c8"
   },
   "attestation": {
     "alg": "ed25519",
     "publicKey": "BDFyypNLd5eGdxSjtCUGasgjZm1MFU6WBAbpt1c6ncmc",
-    "signature": "TT1sLhfvCW/U9gSplQdSDg1oFegwdXgqWaJv8uLfilZPujrpxFGT2ju0UhaIFiKGGwMFg1oaey/gjs4KEW/ABA==",
-    "payloadSha256": "373bf8ef1a0f77a8e77c7532f658047a2a19913150065ea8ce841f66154568c8",
+    "signature": "iUaknS0F1HkCOJ1GbzamK3xZEtFN/0v2j8nm7Tk3MCGrLYrCcfLDnm1BPJ9H4GQ0+9h0h9jUUKLVWb3DZyCNDw==",
+    "payloadSha256": "11ce4450e028e6b1cc50338415db44eadc7df54b4ec709dd457d831e2d1967a6",
     "canonicalization": "json-sorted-keys-v1"
   }
 }

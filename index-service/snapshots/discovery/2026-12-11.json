@@ -1,0 +1,437 @@
+{
+  "day": "2026-12-11",
+  "generatedAt": "2026-12-12T04:14:42.126Z",
+  "method": "wikipedia-top-v1",
+  "settings": {
+    "candidateLimit": 24,
+    "baselineWindowDays": 7,
+    "minBaselineDays": 3,
+    "minBaselineViews": 1000,
+    "minViews": 20000,
+    "minMomentum": 100,
+    "maxResults": 6,
+    "excludedTopicPrefixes": [
+      "List_of_",
+      "Lists_of_",
+      "Deaths_in_",
+      "Timeline_of_",
+      "Index_of_"
+    ]
+  },
+  "contextModel": "google/gemini-2.5-flash-lite",
+  "entries": [
+    {
+      "article": "The_Game_Awards",
+      "topic": "The Game Awards",
+      "views": 89739,
+      "baseline": 4820,
+      "baselineDays": 7,
+      "momentum": 1761.7,
+      "history": [
+        {
+          "day": "2026-12-04",
+          "value": 2485
+        },
+        {
+          "day": "2026-12-05",
+          "value": 2208
+        },
+        {
+          "day": "2026-12-06",
+          "value": 2230
+        },
+        {
+          "day": "2026-12-07",
+          "value": 3184
+        },
+        {
+          "day": "2026-12-08",
+          "value": 3444
+        },
+        {
+          "day": "2026-12-09",
+          "value": 4495
+        },
+        {
+          "day": "2026-12-10",
+          "value": 15696
+        },
+        {
+          "day": "2026-12-11",
+          "value": 89739
+        }
+      ],
+      "link": "https://en.wikipedia.org/wiki/The_Game_Awards",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/The_Game_Awards_Logo_2024.svg/330px-The_Game_Awards_Logo_2024.svg.png",
+      "sources": [
+        {
+          "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/The_Game_Awards/daily/20261204/20261211",
+          "retrievedAt": "2026-12-12T04:14:42.126Z",
+          "payloadSha256": "86b04290ae0f19e8fcd33a3e1fd92bb6c294ce5acdb05ef11b8106a9e63e9b9f"
+        }
+      ],
+      "context": {
+        "text": "The Game Awards is an annual ceremony that honors achievements in the video game industry and features premieres of upcoming games.",
+        "model": "google/gemini-2.5-flash-lite",
+        "promptVersion": "trend-context-v1",
+        "sourceUrl": "https://en.wikipedia.org/wiki/The_Game_Awards"
+      }
+    },
+    {
+      "article": "American_Pie_(song)",
+      "topic": "American Pie (song)",
+      "views": 79558,
+      "baseline": 5627,
+      "baselineDays": 7,
+      "momentum": 1313.9,
+      "history": [
+        {
+          "day": "2026-12-04",
+          "value": 1204
+        },
+        {
+          "day": "2026-12-05",
+          "value": 1262
+        },
+        {
+          "day": "2026-12-06",
+          "value": 1225
+        },
+        {
+          "day": "2026-12-07",
+          "value": 987
+        },
+        {
+          "day": "2026-12-08",
+          "value": 1009
+        },
+        {
+          "day": "2026-12-09",
+          "value": 975
+        },
+        {
+          "day": "2026-12-10",
+          "value": 32725
+        },
+        {
+          "day": "2026-12-11",
+          "value": 79558
+        }
+      ],
+      "link": "https://en.wikipedia.org/wiki/American_Pie_(song)",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/en/b/b9/American_Pie_by_Don_McLean.png",
+      "sources": [
+        {
+          "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/American_Pie_(song)/daily/20261204/20261211",
+          "retrievedAt": "2026-12-12T04:14:42.126Z",
+          "payloadSha256": "2fb5cfe3f867168383ba8478d9a78cb3153f93fe6456a026f4d14c22b39c6881"
+        }
+      ],
+      "context": {
+        "text": "\"American Pie\" is a song by Don McLean known for its ambiguous lyrics about America's changing society.",
+        "model": "google/gemini-2.5-flash-lite",
+        "promptVersion": "trend-context-v1",
+        "sourceUrl": "https://en.wikipedia.org/wiki/American_Pie_(song)"
+      }
+    },
+    {
+      "article": "Don_McLean",
+      "topic": "Don McLean",
+      "views": 393476,
+      "baseline": 28269,
+      "baselineDays": 7,
+      "momentum": 1291.9,
+      "history": [
+        {
+          "day": "2026-12-04",
+          "value": 1041
+        },
+        {
+          "day": "2026-12-05",
+          "value": 1063
+        },
+        {
+          "day": "2026-12-06",
+          "value": 1046
+        },
+        {
+          "day": "2026-12-07",
+          "value": 876
+        },
+        {
+          "day": "2026-12-08",
+          "value": 862
+        },
+        {
+          "day": "2026-12-09",
+          "value": 948
+        },
+        {
+          "day": "2026-12-10",
+          "value": 192046
+        },
+        {
+          "day": "2026-12-11",
+          "value": 393476
+        }
+      ],
+      "link": "https://en.wikipedia.org/wiki/Don_McLean",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Don_McLean_1976.JPG/330px-Don_McLean_1976.JPG",
+      "sources": [
+        {
+          "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Don_McLean/daily/20261204/20261211",
+          "retrievedAt": "2026-12-12T04:14:42.126Z",
+          "payloadSha256": "0b76f5980110d1c2a75f90e3b452437e86b690ea5d1186c56c706696bca3a442"
+        }
+      ],
+      "leadSummary": "Donald McLean was an American musician. Known as the \"American Troubadour\" or \"King of the Trail\", he was best known for his 1971 hit \"American Pie\", an eight-and-a-half-minute folk rock song that has been called a \"cultural touchstone\". His other hits include \"Vincent\", \"Dreidel\", \"Castles in the Air\", and \"Wonderful Baby\", as well as covers of Roy Orbison's \"Crying\" and the Skyliners' \"Since I…",
+      "leadSource": "https://en.wikipedia.org/wiki/Don_McLean"
+    },
+    {
+      "article": "Manni_L._Perez",
+      "topic": "Manni L. Perez",
+      "views": 155217,
+      "baseline": 15689,
+      "baselineDays": 7,
+      "momentum": 889.4,
+      "history": [
+        {
+          "day": "2026-12-04",
+          "value": 16324
+        },
+        {
+          "day": "2026-12-05",
+          "value": 14678
+        },
+        {
+          "day": "2026-12-06",
+          "value": 15342
+        },
+        {
+          "day": "2026-12-07",
+          "value": 14820
+        },
+        {
+          "day": "2026-12-08",
+          "value": 14180
+        },
+        {
+          "day": "2026-12-09",
+          "value": 15653
+        },
+        {
+          "day": "2026-12-10",
+          "value": 18824
+        },
+        {
+          "day": "2026-12-11",
+          "value": 155217
+        }
+      ],
+      "link": "https://en.wikipedia.org/wiki/Manni_L._Perez",
+      "imageUrl": null,
+      "sources": [
+        {
+          "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Manni_L._Perez/daily/20261204/20261211",
+          "retrievedAt": "2026-12-12T04:14:42.126Z",
+          "payloadSha256": "47657a457841abc9e25142109e17514ea0cfe37a443b562c03e1e20c52366d61"
+        }
+      ],
+      "context": {
+        "text": "Manni L. Perez is an American actress known for her role as Lucia Caminos in Grand Theft Auto VI.",
+        "model": "google/gemini-2.5-flash-lite",
+        "promptVersion": "trend-context-v1",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Manni_L._Perez"
+      }
+    },
+    {
+      "article": "Patsy_Ramsey",
+      "topic": "Patsy Ramsey",
+      "views": 72214,
+      "baseline": 7543,
+      "baselineDays": 7,
+      "momentum": 857.4,
+      "history": [
+        {
+          "day": "2026-12-04",
+          "value": 1549
+        },
+        {
+          "day": "2026-12-05",
+          "value": 1886
+        },
+        {
+          "day": "2026-12-06",
+          "value": 1934
+        },
+        {
+          "day": "2026-12-07",
+          "value": 2216
+        },
+        {
+          "day": "2026-12-08",
+          "value": 3384
+        },
+        {
+          "day": "2026-12-09",
+          "value": 4328
+        },
+        {
+          "day": "2026-12-10",
+          "value": 37502
+        },
+        {
+          "day": "2026-12-11",
+          "value": 72214
+        }
+      ],
+      "link": "https://en.wikipedia.org/wiki/Patsy_Ramsey",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/en/a/a7/Patsy_Ramsey.jpeg",
+      "sources": [
+        {
+          "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Patsy_Ramsey/daily/20261204/20261211",
+          "retrievedAt": "2026-12-12T04:14:42.126Z",
+          "payloadSha256": "8d97c7d7a74fa50b0222730526225f281ac5608036814c4930a7515d142622ac"
+        }
+      ],
+      "leadSummary": "Patricia Ann Ramsey was an American beauty pageant winner and the mother of JonBenét Ramsey, a six-year-old child beauty pageant contestant who was found murdered in the Ramsey family home in Boulder, Colorado, on December 26, 1996.",
+      "leadSource": "https://en.wikipedia.org/wiki/Patsy_Ramsey"
+    },
+    {
+      "article": "Killing_of_JonBenét_Ramsey",
+      "topic": "Killing of JonBenét Ramsey",
+      "views": 226294,
+      "baseline": 30570,
+      "baselineDays": 7,
+      "momentum": 640.2,
+      "history": [
+        {
+          "day": "2026-12-04",
+          "value": 8782
+        },
+        {
+          "day": "2026-12-05",
+          "value": 9287
+        },
+        {
+          "day": "2026-12-06",
+          "value": 9187
+        },
+        {
+          "day": "2026-12-07",
+          "value": 11219
+        },
+        {
+          "day": "2026-12-08",
+          "value": 16001
+        },
+        {
+          "day": "2026-12-09",
+          "value": 19543
+        },
+        {
+          "day": "2026-12-10",
+          "value": 139972
+        },
+        {
+          "day": "2026-12-11",
+          "value": 226294
+        }
+      ],
+      "link": "https://en.wikipedia.org/wiki/Killing_of_JonBen%C3%A9t_Ramsey",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/en/8/88/Jonbenet-ramsey.jpg",
+      "sources": [
+        {
+          "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Killing_of_JonBen%C3%A9t_Ramsey/daily/20261204/20261211",
+          "retrievedAt": "2026-12-12T04:14:42.126Z",
+          "payloadSha256": "655f88462c0107af1410c4ad0b82cfbb1798895dbaf1133c7778df7cfdf8df5d"
+        }
+      ],
+      "leadSummary": "Late on the night of December 25 or during the early morning hours of December 26, 1996, six‑year‑old JonBenét Patricia Ramsey was murdered in her family's home at 755 15th Street in Boulder, Colorado. She was reported missing early on December 26, and her body was found about seven hours later in the basement of the house. Her skull had an 8.5 inch fracture on the right side of her head, and a…",
+      "leadSource": "https://en.wikipedia.org/wiki/Killing_of_JonBen%C3%A9t_Ramsey"
+    }
+  ],
+  "rejected": [
+    {
+      "article": "The_Game_Awards_2026",
+      "topic": "The Game Awards 2026",
+      "reason": "no-views",
+      "views": null,
+      "baseline": null,
+      "baselineDays": 0,
+      "momentum": null
+    },
+    {
+      "article": "Punch_(monkey)",
+      "topic": "Punch (monkey)",
+      "reason": "baseline-below-floor",
+      "views": 164041,
+      "baseline": 569,
+      "baselineDays": 7,
+      "momentum": 28715.2
+    },
+    {
+      "article": ".xxx",
+      "topic": ".xxx",
+      "reason": "momentum-below-floor",
+      "views": 139573,
+      "baseline": 131991,
+      "baselineDays": 7,
+      "momentum": 5.7
+    },
+    {
+      "article": "Killing_of_Jacky_Jie_Cai_Liang",
+      "topic": "Killing of Jacky Jie Cai Liang",
+      "reason": "momentum-below-floor",
+      "views": 125990,
+      "baseline": 164809,
+      "baselineDays": 5,
+      "momentum": -23.6
+    },
+    {
+      "article": "Ramayana_(2026_film)",
+      "topic": "Ramayana (2026 film)",
+      "reason": "momentum-below-floor",
+      "views": 108871,
+      "baseline": 127671,
+      "baselineDays": 7,
+      "momentum": -14.7
+    },
+    {
+      "article": "Jeff_Bezos",
+      "topic": "Jeff Bezos",
+      "reason": "momentum-below-floor",
+      "views": 84113,
+      "baseline": 64989,
+      "baselineDays": 7,
+      "momentum": 29.4
+    },
+    {
+      "article": "Eetha",
+      "topic": "Eetha",
+      "reason": "momentum-below-floor",
+      "views": 80271,
+      "baseline": 126093,
+      "baselineDays": 7,
+      "momentum": -36.3
+    },
+    {
+      "article": "Ansel_Adams",
+      "topic": "Ansel Adams",
+      "reason": "momentum-below-floor",
+      "views": 76483,
+      "baseline": 81004,
+      "baselineDays": 7,
+      "momentum": -5.6
+    },
+    {
+      "article": "Zaire_Wade",
+      "topic": "Zaire Wade",
+      "reason": "baseline-below-floor",
+      "views": 76133,
+      "baseline": 808,
+      "baselineDays": 7,
+      "momentum": 9324.1
+    }
+  ]
+}
