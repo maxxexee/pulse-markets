@@ -1,0 +1,445 @@
+{
+  "day": "2026-12-12",
+  "generatedAt": "2026-12-13T08:37:45.275Z",
+  "method": "wikipedia-top-v1",
+  "settings": {
+    "candidateLimit": 24,
+    "baselineWindowDays": 7,
+    "minBaselineDays": 3,
+    "minBaselineViews": 1000,
+    "minViews": 20000,
+    "minMomentum": 100,
+    "maxResults": 6,
+    "excludedTopicPrefixes": [
+      "List_of_",
+      "Lists_of_",
+      "Deaths_in_",
+      "Timeline_of_",
+      "Index_of_"
+    ]
+  },
+  "contextModel": "google/gemini-2.5-flash-lite",
+  "entries": [
+    {
+      "article": "Martin_Bakole",
+      "topic": "Martin Bakole",
+      "views": 231750,
+      "baseline": 7702,
+      "baselineDays": 7,
+      "momentum": 2909.1,
+      "history": [
+        {
+          "day": "2026-12-05",
+          "value": 1028
+        },
+        {
+          "day": "2026-12-06",
+          "value": 1348
+        },
+        {
+          "day": "2026-12-07",
+          "value": 1890
+        },
+        {
+          "day": "2026-12-08",
+          "value": 3285
+        },
+        {
+          "day": "2026-12-09",
+          "value": 6832
+        },
+        {
+          "day": "2026-12-10",
+          "value": 10035
+        },
+        {
+          "day": "2026-12-11",
+          "value": 29493
+        },
+        {
+          "day": "2026-12-12",
+          "value": 231750
+        }
+      ],
+      "link": "https://en.wikipedia.org/wiki/Martin_Bakole",
+      "imageUrl": null,
+      "sources": [
+        {
+          "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Martin_Bakole/daily/20261205/20261212",
+          "retrievedAt": "2026-12-13T08:37:45.275Z",
+          "payloadSha256": "e05a6e21567fa04943d5c9021680df64be26c27231e676d58df16efc4c9e589e"
+        }
+      ],
+      "context": {
+        "text": "Martin Bakole is a Congolese professional boxer known for challenging for the WBO interim heavyweight world title.",
+        "model": "google/gemini-2.5-flash-lite",
+        "promptVersion": "trend-context-v1",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Martin_Bakole"
+      }
+    },
+    {
+      "article": "Deontay_Wilder",
+      "topic": "Deontay Wilder",
+      "views": 215453,
+      "baseline": 10447,
+      "baselineDays": 7,
+      "momentum": 1962.4,
+      "history": [
+        {
+          "day": "2026-12-05",
+          "value": 3756
+        },
+        {
+          "day": "2026-12-06",
+          "value": 4891
+        },
+        {
+          "day": "2026-12-07",
+          "value": 4401
+        },
+        {
+          "day": "2026-12-08",
+          "value": 5682
+        },
+        {
+          "day": "2026-12-09",
+          "value": 8908
+        },
+        {
+          "day": "2026-12-10",
+          "value": 13885
+        },
+        {
+          "day": "2026-12-11",
+          "value": 31604
+        },
+        {
+          "day": "2026-12-12",
+          "value": 215453
+        }
+      ],
+      "link": "https://en.wikipedia.org/wiki/Deontay_Wilder",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Deontay_Wilder_2018_%28cropped%29.jpg/330px-Deontay_Wilder_2018_%28cropped%29.jpg",
+      "sources": [
+        {
+          "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Deontay_Wilder/daily/20261205/20261212",
+          "retrievedAt": "2026-12-13T08:37:45.275Z",
+          "payloadSha256": "0bd2f0303aad5be3e30b388e779bac75b70f9f6927d694146b882a714e0aacff"
+        }
+      ],
+      "leadSummary": "Deontay Leshun Wilder is an American professional boxer. He held the World Boxing Council (WBC) heavyweight title from 2015 to 2020. By winning the title, Wilder became the first American world heavyweight champion since 2007, which was the longest period of time in boxing history without an American heavyweight champion.",
+      "leadSource": "https://en.wikipedia.org/wiki/Deontay_Wilder"
+    },
+    {
+      "article": "John_Nellis",
+      "topic": "John Nellis",
+      "views": 85612,
+      "baseline": 5015,
+      "baselineDays": 7,
+      "momentum": 1607,
+      "history": [
+        {
+          "day": "2026-12-05",
+          "value": 11354
+        },
+        {
+          "day": "2026-12-06",
+          "value": 7071
+        },
+        {
+          "day": "2026-12-07",
+          "value": 10665
+        },
+        {
+          "day": "2026-12-08",
+          "value": 1586
+        },
+        {
+          "day": "2026-12-09",
+          "value": 2395
+        },
+        {
+          "day": "2026-12-10",
+          "value": 1250
+        },
+        {
+          "day": "2026-12-11",
+          "value": 787
+        },
+        {
+          "day": "2026-12-12",
+          "value": 85612
+        }
+      ],
+      "link": "https://en.wikipedia.org/wiki/John_Nellis",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/John_Nellis_in_2024.jpg/330px-John_Nellis_in_2024.jpg",
+      "sources": [
+        {
+          "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/John_Nellis/daily/20261205/20261212",
+          "retrievedAt": "2026-12-13T08:37:45.275Z",
+          "payloadSha256": "d3a126f6eb781d195a14bc73e35cf035f447964bac551d55f70e464004aa0b51"
+        }
+      ],
+      "context": {
+        "text": "John Nellis is a Northern Irish social media personality known for his football-related content on TikTok and YouTube.",
+        "model": "google/gemini-2.5-flash-lite",
+        "promptVersion": "trend-context-v1",
+        "sourceUrl": "https://en.wikipedia.org/wiki/John_Nellis"
+      }
+    },
+    {
+      "article": "Anthony_Joshua",
+      "topic": "Anthony Joshua",
+      "views": 440358,
+      "baseline": 38024,
+      "baselineDays": 7,
+      "momentum": 1058.1,
+      "history": [
+        {
+          "day": "2026-12-05",
+          "value": 7728
+        },
+        {
+          "day": "2026-12-06",
+          "value": 8958
+        },
+        {
+          "day": "2026-12-07",
+          "value": 11852
+        },
+        {
+          "day": "2026-12-08",
+          "value": 22833
+        },
+        {
+          "day": "2026-12-09",
+          "value": 43064
+        },
+        {
+          "day": "2026-12-10",
+          "value": 61975
+        },
+        {
+          "day": "2026-12-11",
+          "value": 109759
+        },
+        {
+          "day": "2026-12-12",
+          "value": 440358
+        }
+      ],
+      "link": "https://en.wikipedia.org/wiki/Anthony_Joshua",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Anthony_Joshua_Press_Conference_%28cropped%29.jpg/330px-Anthony_Joshua_Press_Conference_%28cropped%29.jpg",
+      "sources": [
+        {
+          "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Anthony_Joshua/daily/20261205/20261212",
+          "retrievedAt": "2026-12-13T08:37:45.275Z",
+          "payloadSha256": "ad97670daed41d8850ba368417f6abae071f8b9c1b53b5babe00dd5a16241e45"
+        }
+      ],
+      "context": {
+        "text": "Anthony Joshua is a British professional boxer known for being a three-time heavyweight champion.",
+        "model": "google/gemini-2.5-flash-lite",
+        "promptVersion": "trend-context-v1",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Anthony_Joshua"
+      }
+    },
+    {
+      "article": "Daniel_Dubois",
+      "topic": "Daniel Dubois",
+      "views": 75893,
+      "baseline": 6974,
+      "baselineDays": 7,
+      "momentum": 988.2,
+      "history": [
+        {
+          "day": "2026-12-05",
+          "value": 2485
+        },
+        {
+          "day": "2026-12-06",
+          "value": 2794
+        },
+        {
+          "day": "2026-12-07",
+          "value": 3007
+        },
+        {
+          "day": "2026-12-08",
+          "value": 4326
+        },
+        {
+          "day": "2026-12-09",
+          "value": 7363
+        },
+        {
+          "day": "2026-12-10",
+          "value": 11355
+        },
+        {
+          "day": "2026-12-11",
+          "value": 17491
+        },
+        {
+          "day": "2026-12-12",
+          "value": 75893
+        }
+      ],
+      "link": "https://en.wikipedia.org/wiki/Daniel_Dubois",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Daniel_Dubois_walkout_%28cropped%29.jpg/330px-Daniel_Dubois_walkout_%28cropped%29.jpg",
+      "sources": [
+        {
+          "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Daniel_Dubois/daily/20261205/20261212",
+          "retrievedAt": "2026-12-13T08:37:45.275Z",
+          "payloadSha256": "40602d412eee7d72324d00ef9a05a5255966bdc44f6964520627abfd493fb561"
+        }
+      ],
+      "context": {
+        "text": "Daniel Dubois is a British professional boxer known for being a two-time heavyweight world champion.",
+        "model": "google/gemini-2.5-flash-lite",
+        "promptVersion": "trend-context-v1",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Daniel_Dubois"
+      }
+    },
+    {
+      "article": "Oleksandr_Usyk",
+      "topic": "Oleksandr Usyk",
+      "views": 171394,
+      "baseline": 17268,
+      "baselineDays": 7,
+      "momentum": 892.6,
+      "history": [
+        {
+          "day": "2026-12-05",
+          "value": 6055
+        },
+        {
+          "day": "2026-12-06",
+          "value": 7791
+        },
+        {
+          "day": "2026-12-07",
+          "value": 7536
+        },
+        {
+          "day": "2026-12-08",
+          "value": 10243
+        },
+        {
+          "day": "2026-12-09",
+          "value": 16617
+        },
+        {
+          "day": "2026-12-10",
+          "value": 28443
+        },
+        {
+          "day": "2026-12-11",
+          "value": 44190
+        },
+        {
+          "day": "2026-12-12",
+          "value": 171394
+        }
+      ],
+      "link": "https://en.wikipedia.org/wiki/Oleksandr_Usyk",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/2022_-_Centre_Stage_EN1_4500_%2852471602047%29_%28cropped%29.jpg/330px-2022_-_Centre_Stage_EN1_4500_%2852471602047%29_%28cropped%29.jpg",
+      "sources": [
+        {
+          "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Oleksandr_Usyk/daily/20261205/20261212",
+          "retrievedAt": "2026-12-13T08:37:45.275Z",
+          "payloadSha256": "6648f933b60bb78665be95fd898928a937472722bf468f465b1ba34fd5cc7daa"
+        }
+      ],
+      "context": {
+        "text": "Oleksandr Usyk is a Ukrainian professional boxer known for being the undisputed world heavyweight champion twice.",
+        "model": "google/gemini-2.5-flash-lite",
+        "promptVersion": "trend-context-v1",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Oleksandr_Usyk"
+      }
+    }
+  ],
+  "rejected": [
+    {
+      "article": ".xxx",
+      "topic": ".xxx",
+      "reason": "momentum-below-floor",
+      "views": 150672,
+      "baseline": 137604,
+      "baselineDays": 7,
+      "momentum": 9.5
+    },
+    {
+      "article": "Killing_of_Jacky_Jie_Cai_Liang",
+      "topic": "Killing of Jacky Jie Cai Liang",
+      "reason": "momentum-below-floor",
+      "views": 120297,
+      "baseline": 158339,
+      "baselineDays": 6,
+      "momentum": -24
+    },
+    {
+      "article": "Gadi_Eisenkot",
+      "topic": "Gadi Eisenkot",
+      "reason": "momentum-below-floor",
+      "views": 113072,
+      "baseline": 119030,
+      "baselineDays": 7,
+      "momentum": -5
+    },
+    {
+      "article": "Ansel_Adams",
+      "topic": "Ansel Adams",
+      "reason": "momentum-below-floor",
+      "views": 110812,
+      "baseline": 80827,
+      "baselineDays": 7,
+      "momentum": 37.1
+    },
+    {
+      "article": "Don_McLean",
+      "topic": "Don McLean",
+      "reason": "momentum-below-floor",
+      "views": 101258,
+      "baseline": 84331,
+      "baselineDays": 7,
+      "momentum": 20.1
+    },
+    {
+      "article": "Ramayana_(2026_film)",
+      "topic": "Ramayana (2026 film)",
+      "reason": "momentum-below-floor",
+      "views": 97483,
+      "baseline": 127897,
+      "baselineDays": 7,
+      "momentum": -23.8
+    },
+    {
+      "article": "Eetha",
+      "topic": "Eetha",
+      "reason": "momentum-below-floor",
+      "views": 87381,
+      "baseline": 124659,
+      "baselineDays": 7,
+      "momentum": -29.9
+    },
+    {
+      "article": "2026_Milwaukee_Islamic_Dawa_Center_shooting",
+      "topic": "2026 Milwaukee Islamic Dawa Center shooting",
+      "reason": "too-few-baseline-days",
+      "views": 79982,
+      "baseline": 2589,
+      "baselineDays": 1,
+      "momentum": null
+    },
+    {
+      "article": "Benjamin_Netanyahu",
+      "topic": "Benjamin Netanyahu",
+      "reason": "momentum-below-floor",
+      "views": 65164,
+      "baseline": 68752,
+      "baselineDays": 7,
+      "momentum": -5.2
+    }
+  ]
+}

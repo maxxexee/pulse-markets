@@ -1,0 +1,131 @@
+{
+  "trends": {
+    "schema": "pulse-trends/1",
+    "epochDay": "2026-12-12",
+    "index": {
+      "epochDay": "2026-12-12",
+      "payloadSha256": "3552515f8de744a0a69f776e2f607a199bf3d4dc899b3339d0d4663c2b051918",
+      "signer": "BDFyypNLd5eGdxSjtCUGasgjZm1MFU6WBAbpt1c6ncmc"
+    },
+    "generatedAt": "2026-12-13T08:37:51.961Z",
+    "method": "wikipedia-top-v1",
+    "definitionId": "discovery-v1",
+    "definitionSha256": "e250e2deca5505f8d4bdc2ca36a8cc567111e767c26c25283eb50f2579651fe0",
+    "settings": {
+      "candidateLimit": 24,
+      "baselineWindowDays": 7,
+      "minBaselineDays": 3,
+      "minBaselineViews": 1000,
+      "minViews": 20000,
+      "minMomentum": 100,
+      "maxResults": 6,
+      "excludedTopicPrefixes": [
+        "List_of_",
+        "Lists_of_",
+        "Deaths_in_",
+        "Timeline_of_",
+        "Index_of_"
+      ]
+    },
+    "entries": [
+      {
+        "article": "Martin_Bakole",
+        "topic": "Martin Bakole",
+        "views": 231750,
+        "baseline": 7702,
+        "baselineDays": 7,
+        "momentum": 2909.1,
+        "sources": [
+          {
+            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Martin_Bakole/daily/20261205/20261212",
+            "retrievedAt": "2026-12-13T08:37:45.275Z",
+            "payloadSha256": "e05a6e21567fa04943d5c9021680df64be26c27231e676d58df16efc4c9e589e"
+          }
+        ]
+      },
+      {
+        "article": "Deontay_Wilder",
+        "topic": "Deontay Wilder",
+        "views": 215453,
+        "baseline": 10447,
+        "baselineDays": 7,
+        "momentum": 1962.4,
+        "sources": [
+          {
+            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Deontay_Wilder/daily/20261205/20261212",
+            "retrievedAt": "2026-12-13T08:37:45.275Z",
+            "payloadSha256": "0bd2f0303aad5be3e30b388e779bac75b70f9f6927d694146b882a714e0aacff"
+          }
+        ]
+      },
+      {
+        "article": "John_Nellis",
+        "topic": "John Nellis",
+        "views": 85612,
+        "baseline": 5015,
+        "baselineDays": 7,
+        "momentum": 1607,
+        "sources": [
+          {
+            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/John_Nellis/daily/20261205/20261212",
+            "retrievedAt": "2026-12-13T08:37:45.275Z",
+            "payloadSha256": "d3a126f6eb781d195a14bc73e35cf035f447964bac551d55f70e464004aa0b51"
+          }
+        ]
+      },
+      {
+        "article": "Anthony_Joshua",
+        "topic": "Anthony Joshua",
+        "views": 440358,
+        "baseline": 38024,
+        "baselineDays": 7,
+        "momentum": 1058.1,
+        "sources": [
+          {
+            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Anthony_Joshua/daily/20261205/20261212",
+            "retrievedAt": "2026-12-13T08:37:45.275Z",
+            "payloadSha256": "ad97670daed41d8850ba368417f6abae071f8b9c1b53b5babe00dd5a16241e45"
+          }
+        ]
+      },
+      {
+        "article": "Daniel_Dubois",
+        "topic": "Daniel Dubois",
+        "views": 75893,
+        "baseline": 6974,
+        "baselineDays": 7,
+        "momentum": 988.2,
+        "sources": [
+          {
+            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Daniel_Dubois/daily/20261205/20261212",
+            "retrievedAt": "2026-12-13T08:37:45.275Z",
+            "payloadSha256": "40602d412eee7d72324d00ef9a05a5255966bdc44f6964520627abfd493fb561"
+          }
+        ]
+      },
+      {
+        "article": "Oleksandr_Usyk",
+        "topic": "Oleksandr Usyk",
+        "views": 171394,
+        "baseline": 17268,
+        "baselineDays": 7,
+        "momentum": 892.6,
+        "sources": [
+          {
+            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Oleksandr_Usyk/daily/20261205/20261212",
+            "retrievedAt": "2026-12-13T08:37:45.275Z",
+            "payloadSha256": "6648f933b60bb78665be95fd898928a937472722bf468f465b1ba34fd5cc7daa"
+          }
+        ]
+      }
+    ],
+    "prevDigest": "11ce4450e028e6b1cc50338415db44eadc7df54b4ec709dd457d831e2d1967a6"
+  },
+  "attestation": {
+    "alg": "ed25519",
+    "publicKey": "BDFyypNLd5eGdxSjtCUGasgjZm1MFU6WBAbpt1c6ncmc",
+    "signature": "Bi/BIuRC8/DcBYte0cOwTFp92LTDmmzkjjm+qeG9xHZvfZ24hBOgLcMC0Ai6iuMxBoGiLDvOpQ5czTwXKrzrDQ==",
+    "payloadSha256": "a7468ef82f73f5f6db96f77e4fd481dc6e9d2a2fee12c1fdcfbabbdd29d0db09",
+    "canonicalization": "json-sorted-keys-v1"
+  }
+}

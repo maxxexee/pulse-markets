@@ -1,13 +1,13 @@
 {
   "trends": {
     "schema": "pulse-trends/1",
-    "epochDay": "2026-12-11",
+    "epochDay": "2026-12-12",
     "index": {
-      "epochDay": "2026-12-11",
-      "payloadSha256": "7113ed836e4fd757fde23bcbd2dc2db4398452dd0602ac7f4beabff5af4835fa",
+      "epochDay": "2026-12-12",
+      "payloadSha256": "3552515f8de744a0a69f776e2f607a199bf3d4dc899b3339d0d4663c2b051918",
       "signer": "BDFyypNLd5eGdxSjtCUGasgjZm1MFU6WBAbpt1c6ncmc"
     },
-    "generatedAt": "2026-12-12T04:14:48.708Z",
+    "generatedAt": "2026-12-13T08:37:51.961Z",
     "method": "wikipedia-top-v1",
     "definitionId": "discovery-v1",
     "definitionSha256": "e250e2deca5505f8d4bdc2ca36a8cc567111e767c26c25283eb50f2579651fe0",
@@ -29,103 +29,103 @@
     },
     "entries": [
       {
-        "article": "The_Game_Awards",
-        "topic": "The Game Awards",
-        "views": 89739,
-        "baseline": 4820,
+        "article": "Martin_Bakole",
+        "topic": "Martin Bakole",
+        "views": 231750,
+        "baseline": 7702,
         "baselineDays": 7,
-        "momentum": 1761.7,
+        "momentum": 2909.1,
         "sources": [
           {
-            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/The_Game_Awards/daily/20261204/20261211",
-            "retrievedAt": "2026-12-12T04:14:42.126Z",
-            "payloadSha256": "86b04290ae0f19e8fcd33a3e1fd92bb6c294ce5acdb05ef11b8106a9e63e9b9f"
+            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Martin_Bakole/daily/20261205/20261212",
+            "retrievedAt": "2026-12-13T08:37:45.275Z",
+            "payloadSha256": "e05a6e21567fa04943d5c9021680df64be26c27231e676d58df16efc4c9e589e"
           }
         ]
       },
       {
-        "article": "American_Pie_(song)",
-        "topic": "American Pie (song)",
-        "views": 79558,
-        "baseline": 5627,
+        "article": "Deontay_Wilder",
+        "topic": "Deontay Wilder",
+        "views": 215453,
+        "baseline": 10447,
         "baselineDays": 7,
-        "momentum": 1313.9,
+        "momentum": 1962.4,
         "sources": [
           {
-            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/American_Pie_(song)/daily/20261204/20261211",
-            "retrievedAt": "2026-12-12T04:14:42.126Z",
-            "payloadSha256": "2fb5cfe3f867168383ba8478d9a78cb3153f93fe6456a026f4d14c22b39c6881"
+            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Deontay_Wilder/daily/20261205/20261212",
+            "retrievedAt": "2026-12-13T08:37:45.275Z",
+            "payloadSha256": "0bd2f0303aad5be3e30b388e779bac75b70f9f6927d694146b882a714e0aacff"
           }
         ]
       },
       {
-        "article": "Don_McLean",
-        "topic": "Don McLean",
-        "views": 393476,
-        "baseline": 28269,
+        "article": "John_Nellis",
+        "topic": "John Nellis",
+        "views": 85612,
+        "baseline": 5015,
         "baselineDays": 7,
-        "momentum": 1291.9,
+        "momentum": 1607,
         "sources": [
           {
-            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Don_McLean/daily/20261204/20261211",
-            "retrievedAt": "2026-12-12T04:14:42.126Z",
-            "payloadSha256": "0b76f5980110d1c2a75f90e3b452437e86b690ea5d1186c56c706696bca3a442"
+            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/John_Nellis/daily/20261205/20261212",
+            "retrievedAt": "2026-12-13T08:37:45.275Z",
+            "payloadSha256": "d3a126f6eb781d195a14bc73e35cf035f447964bac551d55f70e464004aa0b51"
           }
         ]
       },
       {
-        "article": "Manni_L._Perez",
-        "topic": "Manni L. Perez",
-        "views": 155217,
-        "baseline": 15689,
+        "article": "Anthony_Joshua",
+        "topic": "Anthony Joshua",
+        "views": 440358,
+        "baseline": 38024,
         "baselineDays": 7,
-        "momentum": 889.4,
+        "momentum": 1058.1,
         "sources": [
           {
-            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Manni_L._Perez/daily/20261204/20261211",
-            "retrievedAt": "2026-12-12T04:14:42.126Z",
-            "payloadSha256": "47657a457841abc9e25142109e17514ea0cfe37a443b562c03e1e20c52366d61"
+            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Anthony_Joshua/daily/20261205/20261212",
+            "retrievedAt": "2026-12-13T08:37:45.275Z",
+            "payloadSha256": "ad97670daed41d8850ba368417f6abae071f8b9c1b53b5babe00dd5a16241e45"
           }
         ]
       },
       {
-        "article": "Patsy_Ramsey",
-        "topic": "Patsy Ramsey",
-        "views": 72214,
-        "baseline": 7543,
+        "article": "Daniel_Dubois",
+        "topic": "Daniel Dubois",
+        "views": 75893,
+        "baseline": 6974,
         "baselineDays": 7,
-        "momentum": 857.4,
+        "momentum": 988.2,
         "sources": [
           {
-            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Patsy_Ramsey/daily/20261204/20261211",
-            "retrievedAt": "2026-12-12T04:14:42.126Z",
-            "payloadSha256": "8d97c7d7a74fa50b0222730526225f281ac5608036814c4930a7515d142622ac"
+            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Daniel_Dubois/daily/20261205/20261212",
+            "retrievedAt": "2026-12-13T08:37:45.275Z",
+            "payloadSha256": "40602d412eee7d72324d00ef9a05a5255966bdc44f6964520627abfd493fb561"
           }
         ]
       },
       {
-        "article": "Killing_of_JonBenét_Ramsey",
-        "topic": "Killing of JonBenét Ramsey",
-        "views": 226294,
-        "baseline": 30570,
+        "article": "Oleksandr_Usyk",
+        "topic": "Oleksandr Usyk",
+        "views": 171394,
+        "baseline": 17268,
         "baselineDays": 7,
-        "momentum": 640.2,
+        "momentum": 892.6,
         "sources": [
           {
-            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Killing_of_JonBen%C3%A9t_Ramsey/daily/20261204/20261211",
-            "retrievedAt": "2026-12-12T04:14:42.126Z",
-            "payloadSha256": "655f88462c0107af1410c4ad0b82cfbb1798895dbaf1133c7778df7cfdf8df5d"
+            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Oleksandr_Usyk/daily/20261205/20261212",
+            "retrievedAt": "2026-12-13T08:37:45.275Z",
+            "payloadSha256": "6648f933b60bb78665be95fd898928a937472722bf468f465b1ba34fd5cc7daa"
           }
         ]
       }
     ],
-    "prevDigest": "373bf8ef1a0f77a8e77c7532f658047a2a19913150065ea8ce841f66154568c8"
+    "prevDigest": "11ce4450e028e6b1cc50338415db44eadc7df54b4ec709dd457d831e2d1967a6"
   },
   "attestation": {
     "alg": "ed25519",
     "publicKey": "BDFyypNLd5eGdxSjtCUGasgjZm1MFU6WBAbpt1c6ncmc",
-    "signature": "iUaknS0F1HkCOJ1GbzamK3xZEtFN/0v2j8nm7Tk3MCGrLYrCcfLDnm1BPJ9H4GQ0+9h0h9jUUKLVWb3DZyCNDw==",
-    "payloadSha256": "11ce4450e028e6b1cc50338415db44eadc7df54b4ec709dd457d831e2d1967a6",
+    "signature": "Bi/BIuRC8/DcBYte0cOwTFp92LTDmmzkjjm+qeG9xHZvfZ24hBOgLcMC0Ai6iuMxBoGiLDvOpQ5czTwXKrzrDQ==",
+    "payloadSha256": "a7468ef82f73f5f6db96f77e4fd481dc6e9d2a2fee12c1fdcfbabbdd29d0db09",
     "canonicalization": "json-sorted-keys-v1"
   }
 }
