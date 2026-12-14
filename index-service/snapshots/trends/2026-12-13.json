@@ -1,0 +1,131 @@
+{
+  "trends": {
+    "schema": "pulse-trends/1",
+    "epochDay": "2026-12-13",
+    "index": {
+      "epochDay": "2026-12-13",
+      "payloadSha256": "3eabb9879e2540bb98b37668ea72e4d4cf7e192782d00ea30d3f2e166e6f5613",
+      "signer": "BDFyypNLd5eGdxSjtCUGasgjZm1MFU6WBAbpt1c6ncmc"
+    },
+    "generatedAt": "2026-12-14T15:42:41.808Z",
+    "method": "wikipedia-top-v1",
+    "definitionId": "discovery-v1",
+    "definitionSha256": "e250e2deca5505f8d4bdc2ca36a8cc567111e767c26c25283eb50f2579651fe0",
+    "settings": {
+      "candidateLimit": 24,
+      "baselineWindowDays": 7,
+      "minBaselineDays": 3,
+      "minBaselineViews": 1000,
+      "minViews": 20000,
+      "minMomentum": 100,
+      "maxResults": 6,
+      "excludedTopicPrefixes": [
+        "List_of_",
+        "Lists_of_",
+        "Deaths_in_",
+        "Timeline_of_",
+        "Index_of_"
+      ]
+    },
+    "entries": [
+      {
+        "article": "Lee_Majors",
+        "topic": "Lee Majors",
+        "views": 735726,
+        "baseline": 3133,
+        "baselineDays": 7,
+        "momentum": 23381,
+        "sources": [
+          {
+            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Lee_Majors/daily/20261206/20261213",
+            "retrievedAt": "2026-12-14T15:42:35.259Z",
+            "payloadSha256": "ba8357d153bbc4f086ba21ba2c7d48aff70b3cbfa35c16f6785b2e3f93ec91ad"
+          }
+        ]
+      },
+      {
+        "article": "Deen_Castronovo",
+        "topic": "Deen Castronovo",
+        "views": 150053,
+        "baseline": 1183,
+        "baselineDays": 7,
+        "momentum": 12579.5,
+        "sources": [
+          {
+            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Deen_Castronovo/daily/20261206/20261213",
+            "retrievedAt": "2026-12-14T15:42:35.259Z",
+            "payloadSha256": "d872ee5b70e869e1de5e2ae637d9ab08a4360560cbe0925b3bda47594c1d6ee1"
+          }
+        ]
+      },
+      {
+        "article": "Diego_Lopes_(fighter)",
+        "topic": "Diego Lopes (fighter)",
+        "views": 131677,
+        "baseline": 4344,
+        "baselineDays": 7,
+        "momentum": 2931.5,
+        "sources": [
+          {
+            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Diego_Lopes_(fighter)/daily/20261206/20261213",
+            "retrievedAt": "2026-12-14T15:42:35.259Z",
+            "payloadSha256": "f7c618fc23793abb68e43818c7a901a624d7fa32e75436fc5fe23881ad38f31a"
+          }
+        ]
+      },
+      {
+        "article": "Farrah_Fawcett",
+        "topic": "Farrah Fawcett",
+        "views": 105455,
+        "baseline": 5094,
+        "baselineDays": 7,
+        "momentum": 1970.2,
+        "sources": [
+          {
+            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Farrah_Fawcett/daily/20261206/20261213",
+            "retrievedAt": "2026-12-14T15:42:35.259Z",
+            "payloadSha256": "06c75bd01c75823d58f42aa52f73a273888a41159a1abbf9af3bd72faba0c43b"
+          }
+        ]
+      },
+      {
+        "article": "Virat_Kohli",
+        "topic": "Virat Kohli",
+        "views": 72817,
+        "baseline": 3712,
+        "baselineDays": 7,
+        "momentum": 1861.8,
+        "sources": [
+          {
+            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Virat_Kohli/daily/20261206/20261213",
+            "retrievedAt": "2026-12-14T15:42:35.259Z",
+            "payloadSha256": "1e517e84fa92aa3c717c2385989fb5716d827305cf8b961d24774b5818810596"
+          }
+        ]
+      },
+      {
+        "article": "Alex_Pereira",
+        "topic": "Alex Pereira",
+        "views": 82706,
+        "baseline": 5304,
+        "baselineDays": 7,
+        "momentum": 1459.3,
+        "sources": [
+          {
+            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Alex_Pereira/daily/20261206/20261213",
+            "retrievedAt": "2026-12-14T15:42:35.259Z",
+            "payloadSha256": "ba688b8278289b50f91073c6462c40b0bff5d5eeca6216da426a79169c2abe7e"
+          }
+        ]
+      }
+    ],
+    "prevDigest": "a7468ef82f73f5f6db96f77e4fd481dc6e9d2a2fee12c1fdcfbabbdd29d0db09"
+  },
+  "attestation": {
+    "alg": "ed25519",
+    "publicKey": "BDFyypNLd5eGdxSjtCUGasgjZm1MFU6WBAbpt1c6ncmc",
+    "signature": "g++zqeT4/46lkSBdkvU4LXcFLMpgDDJH/U2mzMLMIN6QPrb7psfg6IyF4/qt73P7r19U0Z/iXLMa1S61HxF4CQ==",
+    "payloadSha256": "db0605313f9ac904498d7d529dd5fdf27499ffa5b855bcd625a201c3062fe4a4",
+    "canonicalization": "json-sorted-keys-v1"
+  }
+}

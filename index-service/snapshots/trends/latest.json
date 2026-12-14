@@ -1,13 +1,13 @@
 {
   "trends": {
     "schema": "pulse-trends/1",
-    "epochDay": "2026-12-12",
+    "epochDay": "2026-12-13",
     "index": {
-      "epochDay": "2026-12-12",
-      "payloadSha256": "3552515f8de744a0a69f776e2f607a199bf3d4dc899b3339d0d4663c2b051918",
+      "epochDay": "2026-12-13",
+      "payloadSha256": "3eabb9879e2540bb98b37668ea72e4d4cf7e192782d00ea30d3f2e166e6f5613",
       "signer": "BDFyypNLd5eGdxSjtCUGasgjZm1MFU6WBAbpt1c6ncmc"
     },
-    "generatedAt": "2026-12-13T08:37:51.961Z",
+    "generatedAt": "2026-12-14T15:42:41.808Z",
     "method": "wikipedia-top-v1",
     "definitionId": "discovery-v1",
     "definitionSha256": "e250e2deca5505f8d4bdc2ca36a8cc567111e767c26c25283eb50f2579651fe0",
@@ -29,103 +29,103 @@
     },
     "entries": [
       {
-        "article": "Martin_Bakole",
-        "topic": "Martin Bakole",
-        "views": 231750,
-        "baseline": 7702,
+        "article": "Lee_Majors",
+        "topic": "Lee Majors",
+        "views": 735726,
+        "baseline": 3133,
         "baselineDays": 7,
-        "momentum": 2909.1,
+        "momentum": 23381,
         "sources": [
           {
-            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Martin_Bakole/daily/20261205/20261212",
-            "retrievedAt": "2026-12-13T08:37:45.275Z",
-            "payloadSha256": "e05a6e21567fa04943d5c9021680df64be26c27231e676d58df16efc4c9e589e"
+            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Lee_Majors/daily/20261206/20261213",
+            "retrievedAt": "2026-12-14T15:42:35.259Z",
+            "payloadSha256": "ba8357d153bbc4f086ba21ba2c7d48aff70b3cbfa35c16f6785b2e3f93ec91ad"
           }
         ]
       },
       {
-        "article": "Deontay_Wilder",
-        "topic": "Deontay Wilder",
-        "views": 215453,
-        "baseline": 10447,
+        "article": "Deen_Castronovo",
+        "topic": "Deen Castronovo",
+        "views": 150053,
+        "baseline": 1183,
         "baselineDays": 7,
-        "momentum": 1962.4,
+        "momentum": 12579.5,
         "sources": [
           {
-            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Deontay_Wilder/daily/20261205/20261212",
-            "retrievedAt": "2026-12-13T08:37:45.275Z",
-            "payloadSha256": "0bd2f0303aad5be3e30b388e779bac75b70f9f6927d694146b882a714e0aacff"
+            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Deen_Castronovo/daily/20261206/20261213",
+            "retrievedAt": "2026-12-14T15:42:35.259Z",
+            "payloadSha256": "d872ee5b70e869e1de5e2ae637d9ab08a4360560cbe0925b3bda47594c1d6ee1"
           }
         ]
       },
       {
-        "article": "John_Nellis",
-        "topic": "John Nellis",
-        "views": 85612,
-        "baseline": 5015,
+        "article": "Diego_Lopes_(fighter)",
+        "topic": "Diego Lopes (fighter)",
+        "views": 131677,
+        "baseline": 4344,
         "baselineDays": 7,
-        "momentum": 1607,
+        "momentum": 2931.5,
         "sources": [
           {
-            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/John_Nellis/daily/20261205/20261212",
-            "retrievedAt": "2026-12-13T08:37:45.275Z",
-            "payloadSha256": "d3a126f6eb781d195a14bc73e35cf035f447964bac551d55f70e464004aa0b51"
+            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Diego_Lopes_(fighter)/daily/20261206/20261213",
+            "retrievedAt": "2026-12-14T15:42:35.259Z",
+            "payloadSha256": "f7c618fc23793abb68e43818c7a901a624d7fa32e75436fc5fe23881ad38f31a"
           }
         ]
       },
       {
-        "article": "Anthony_Joshua",
-        "topic": "Anthony Joshua",
-        "views": 440358,
-        "baseline": 38024,
+        "article": "Farrah_Fawcett",
+        "topic": "Farrah Fawcett",
+        "views": 105455,
+        "baseline": 5094,
         "baselineDays": 7,
-        "momentum": 1058.1,
+        "momentum": 1970.2,
         "sources": [
           {
-            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Anthony_Joshua/daily/20261205/20261212",
-            "retrievedAt": "2026-12-13T08:37:45.275Z",
-            "payloadSha256": "ad97670daed41d8850ba368417f6abae071f8b9c1b53b5babe00dd5a16241e45"
+            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Farrah_Fawcett/daily/20261206/20261213",
+            "retrievedAt": "2026-12-14T15:42:35.259Z",
+            "payloadSha256": "06c75bd01c75823d58f42aa52f73a273888a41159a1abbf9af3bd72faba0c43b"
           }
         ]
       },
       {
-        "article": "Daniel_Dubois",
-        "topic": "Daniel Dubois",
-        "views": 75893,
-        "baseline": 6974,
+        "article": "Virat_Kohli",
+        "topic": "Virat Kohli",
+        "views": 72817,
+        "baseline": 3712,
         "baselineDays": 7,
-        "momentum": 988.2,
+        "momentum": 1861.8,
         "sources": [
           {
-            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Daniel_Dubois/daily/20261205/20261212",
-            "retrievedAt": "2026-12-13T08:37:45.275Z",
-            "payloadSha256": "40602d412eee7d72324d00ef9a05a5255966bdc44f6964520627abfd493fb561"
+            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Virat_Kohli/daily/20261206/20261213",
+            "retrievedAt": "2026-12-14T15:42:35.259Z",
+            "payloadSha256": "1e517e84fa92aa3c717c2385989fb5716d827305cf8b961d24774b5818810596"
           }
         ]
       },
       {
-        "article": "Oleksandr_Usyk",
-        "topic": "Oleksandr Usyk",
-        "views": 171394,
-        "baseline": 17268,
+        "article": "Alex_Pereira",
+        "topic": "Alex Pereira",
+        "views": 82706,
+        "baseline": 5304,
         "baselineDays": 7,
-        "momentum": 892.6,
+        "momentum": 1459.3,
         "sources": [
           {
-            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Oleksandr_Usyk/daily/20261205/20261212",
-            "retrievedAt": "2026-12-13T08:37:45.275Z",
-            "payloadSha256": "6648f933b60bb78665be95fd898928a937472722bf468f465b1ba34fd5cc7daa"
+            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Alex_Pereira/daily/20261206/20261213",
+            "retrievedAt": "2026-12-14T15:42:35.259Z",
+            "payloadSha256": "ba688b8278289b50f91073c6462c40b0bff5d5eeca6216da426a79169c2abe7e"
           }
         ]
       }
     ],
-    "prevDigest": "11ce4450e028e6b1cc50338415db44eadc7df54b4ec709dd457d831e2d1967a6"
+    "prevDigest": "a7468ef82f73f5f6db96f77e4fd481dc6e9d2a2fee12c1fdcfbabbdd29d0db09"
   },
   "attestation": {
     "alg": "ed25519",
     "publicKey": "BDFyypNLd5eGdxSjtCUGasgjZm1MFU6WBAbpt1c6ncmc",
-    "signature": "Bi/BIuRC8/DcBYte0cOwTFp92LTDmmzkjjm+qeG9xHZvfZ24hBOgLcMC0Ai6iuMxBoGiLDvOpQ5czTwXKrzrDQ==",
-    "payloadSha256": "a7468ef82f73f5f6db96f77e4fd481dc6e9d2a2fee12c1fdcfbabbdd29d0db09",
+    "signature": "g++zqeT4/46lkSBdkvU4LXcFLMpgDDJH/U2mzMLMIN6QPrb7psfg6IyF4/qt73P7r19U0Z/iXLMa1S61HxF4CQ==",
+    "payloadSha256": "db0605313f9ac904498d7d529dd5fdf27499ffa5b855bcd625a201c3062fe4a4",
     "canonicalization": "json-sorted-keys-v1"
   }
 }

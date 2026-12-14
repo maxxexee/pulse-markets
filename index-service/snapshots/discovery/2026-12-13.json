@@ -1,0 +1,440 @@
+{
+  "day": "2026-12-13",
+  "generatedAt": "2026-12-14T15:42:35.259Z",
+  "method": "wikipedia-top-v1",
+  "settings": {
+    "candidateLimit": 24,
+    "baselineWindowDays": 7,
+    "minBaselineDays": 3,
+    "minBaselineViews": 1000,
+    "minViews": 20000,
+    "minMomentum": 100,
+    "maxResults": 6,
+    "excludedTopicPrefixes": [
+      "List_of_",
+      "Lists_of_",
+      "Deaths_in_",
+      "Timeline_of_",
+      "Index_of_"
+    ]
+  },
+  "contextModel": "google/gemini-2.5-flash-lite",
+  "entries": [
+    {
+      "article": "Lee_Majors",
+      "topic": "Lee Majors",
+      "views": 735726,
+      "baseline": 3133,
+      "baselineDays": 7,
+      "momentum": 23381,
+      "history": [
+        {
+          "day": "2026-12-06",
+          "value": 3359
+        },
+        {
+          "day": "2026-12-07",
+          "value": 2534
+        },
+        {
+          "day": "2026-12-08",
+          "value": 3160
+        },
+        {
+          "day": "2026-12-09",
+          "value": 2427
+        },
+        {
+          "day": "2026-12-10",
+          "value": 4366
+        },
+        {
+          "day": "2026-12-11",
+          "value": 3347
+        },
+        {
+          "day": "2026-12-12",
+          "value": 2740
+        },
+        {
+          "day": "2026-12-13",
+          "value": 735726
+        }
+      ],
+      "link": "https://en.wikipedia.org/wiki/Lee_Majors",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Lee_Majors_1973.JPG/330px-Lee_Majors_1973.JPG",
+      "sources": [
+        {
+          "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Lee_Majors/daily/20261206/20261213",
+          "retrievedAt": "2026-12-14T15:42:35.259Z",
+          "payloadSha256": "ba8357d153bbc4f086ba21ba2c7d48aff70b3cbfa35c16f6785b2e3f93ec91ad"
+        }
+      ],
+      "context": {
+        "text": "Lee Majors is an American actor known for his roles in television series like *The Six Million Dollar Man* and *The Fall Guy*.",
+        "model": "google/gemini-2.5-flash-lite",
+        "promptVersion": "trend-context-v1",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Lee_Majors"
+      }
+    },
+    {
+      "article": "Deen_Castronovo",
+      "topic": "Deen Castronovo",
+      "views": 150053,
+      "baseline": 1183,
+      "baselineDays": 7,
+      "momentum": 12579.5,
+      "history": [
+        {
+          "day": "2026-12-06",
+          "value": 323
+        },
+        {
+          "day": "2026-12-07",
+          "value": 325
+        },
+        {
+          "day": "2026-12-08",
+          "value": 426
+        },
+        {
+          "day": "2026-12-09",
+          "value": 1749
+        },
+        {
+          "day": "2026-12-10",
+          "value": 2548
+        },
+        {
+          "day": "2026-12-11",
+          "value": 1820
+        },
+        {
+          "day": "2026-12-12",
+          "value": 1093
+        },
+        {
+          "day": "2026-12-13",
+          "value": 150053
+        }
+      ],
+      "link": "https://en.wikipedia.org/wiki/Deen_Castronovo",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Deen_Castronovo_2018_%28cropped%29.png/330px-Deen_Castronovo_2018_%28cropped%29.png",
+      "sources": [
+        {
+          "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Deen_Castronovo/daily/20261206/20261213",
+          "retrievedAt": "2026-12-14T15:42:35.259Z",
+          "payloadSha256": "d872ee5b70e869e1de5e2ae637d9ab08a4360560cbe0925b3bda47594c1d6ee1"
+        }
+      ],
+      "context": {
+        "text": "Deen Castronovo was a drummer and singer known for his work with hard rock bands Bad English, Hardline, and Journey.",
+        "model": "google/gemini-2.5-flash-lite",
+        "promptVersion": "trend-context-v1",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Deen_Castronovo"
+      }
+    },
+    {
+      "article": "Diego_Lopes_(fighter)",
+      "topic": "Diego Lopes (fighter)",
+      "views": 131677,
+      "baseline": 4344,
+      "baselineDays": 7,
+      "momentum": 2931.5,
+      "history": [
+        {
+          "day": "2026-12-06",
+          "value": 1703
+        },
+        {
+          "day": "2026-12-07",
+          "value": 2502
+        },
+        {
+          "day": "2026-12-08",
+          "value": 2921
+        },
+        {
+          "day": "2026-12-09",
+          "value": 3717
+        },
+        {
+          "day": "2026-12-10",
+          "value": 4224
+        },
+        {
+          "day": "2026-12-11",
+          "value": 4980
+        },
+        {
+          "day": "2026-12-12",
+          "value": 10358
+        },
+        {
+          "day": "2026-12-13",
+          "value": 131677
+        }
+      ],
+      "link": "https://en.wikipedia.org/wiki/Diego_Lopes_(fighter)",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/UFC_Freedom_250%2C_the_mixed_martial_arts_event_produced_by_the_Ultimate_Fighting_Championship%2C_Sunday%2C_June_14%2C_2026%2C_in_the_Grand_Foyer_of_the_White_House_-_31%28cropped%29.jpg/330px-thumbnail.jpg",
+      "sources": [
+        {
+          "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Diego_Lopes_(fighter)/daily/20261206/20261213",
+          "retrievedAt": "2026-12-14T15:42:35.259Z",
+          "payloadSha256": "f7c618fc23793abb68e43818c7a901a624d7fa32e75436fc5fe23881ad38f31a"
+        }
+      ],
+      "context": {
+        "text": "Diego Lopes is a Brazilian mixed martial artist known for his UFC career and former LUX Featherweight Championship.",
+        "model": "google/gemini-2.5-flash-lite",
+        "promptVersion": "trend-context-v1",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Diego_Lopes_(fighter)"
+      }
+    },
+    {
+      "article": "Farrah_Fawcett",
+      "topic": "Farrah Fawcett",
+      "views": 105455,
+      "baseline": 5094,
+      "baselineDays": 7,
+      "momentum": 1970.2,
+      "history": [
+        {
+          "day": "2026-12-06",
+          "value": 3294
+        },
+        {
+          "day": "2026-12-07",
+          "value": 3138
+        },
+        {
+          "day": "2026-12-08",
+          "value": 5476
+        },
+        {
+          "day": "2026-12-09",
+          "value": 3586
+        },
+        {
+          "day": "2026-12-10",
+          "value": 9370
+        },
+        {
+          "day": "2026-12-11",
+          "value": 6271
+        },
+        {
+          "day": "2026-12-12",
+          "value": 4523
+        },
+        {
+          "day": "2026-12-13",
+          "value": 105455
+        }
+      ],
+      "link": "https://en.wikipedia.org/wiki/Farrah_Fawcett",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Farrah_Fawcett_1977.JPG/330px-Farrah_Fawcett_1977.JPG",
+      "sources": [
+        {
+          "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Farrah_Fawcett/daily/20261206/20261213",
+          "retrievedAt": "2026-12-14T15:42:35.259Z",
+          "payloadSha256": "06c75bd01c75823d58f42aa52f73a273888a41159a1abbf9af3bd72faba0c43b"
+        }
+      ],
+      "context": {
+        "text": "Farrah Fawcett was an American actress known for her starring role in the television series *Charlie's Angels*.",
+        "model": "google/gemini-2.5-flash-lite",
+        "promptVersion": "trend-context-v1",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Farrah_Fawcett"
+      }
+    },
+    {
+      "article": "Virat_Kohli",
+      "topic": "Virat Kohli",
+      "views": 72817,
+      "baseline": 3712,
+      "baselineDays": 7,
+      "momentum": 1861.8,
+      "history": [
+        {
+          "day": "2026-12-06",
+          "value": 3198
+        },
+        {
+          "day": "2026-12-07",
+          "value": 3254
+        },
+        {
+          "day": "2026-12-08",
+          "value": 3170
+        },
+        {
+          "day": "2026-12-09",
+          "value": 3920
+        },
+        {
+          "day": "2026-12-10",
+          "value": 3933
+        },
+        {
+          "day": "2026-12-11",
+          "value": 4534
+        },
+        {
+          "day": "2026-12-12",
+          "value": 3973
+        },
+        {
+          "day": "2026-12-13",
+          "value": 72817
+        }
+      ],
+      "link": "https://en.wikipedia.org/wiki/Virat_Kohli",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Virat_Kohli_during_the_India_vs_Aus_4th_Test_match_at_Narendra_Modi_Stadium_on_09_March_2023.jpg/330px-Virat_Kohli_during_the_India_vs_Aus_4th_Test_match_at_Narendra_Modi_Stadium_on_09_March_2023.jpg",
+      "sources": [
+        {
+          "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Virat_Kohli/daily/20261206/20261213",
+          "retrievedAt": "2026-12-14T15:42:35.259Z",
+          "payloadSha256": "1e517e84fa92aa3c717c2385989fb5716d827305cf8b961d24774b5818810596"
+        }
+      ],
+      "context": {
+        "text": "Virat Kohli is an Indian cricketer known for his batting skills and records, including the most centuries in ODIs.",
+        "model": "google/gemini-2.5-flash-lite",
+        "promptVersion": "trend-context-v1",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Virat_Kohli"
+      }
+    },
+    {
+      "article": "Alex_Pereira",
+      "topic": "Alex Pereira",
+      "views": 82706,
+      "baseline": 5304,
+      "baselineDays": 7,
+      "momentum": 1459.3,
+      "history": [
+        {
+          "day": "2026-12-06",
+          "value": 6295
+        },
+        {
+          "day": "2026-12-07",
+          "value": 3817
+        },
+        {
+          "day": "2026-12-08",
+          "value": 4213
+        },
+        {
+          "day": "2026-12-09",
+          "value": 4037
+        },
+        {
+          "day": "2026-12-10",
+          "value": 4678
+        },
+        {
+          "day": "2026-12-11",
+          "value": 4890
+        },
+        {
+          "day": "2026-12-12",
+          "value": 9199
+        },
+        {
+          "day": "2026-12-13",
+          "value": 82706
+        }
+      ],
+      "link": "https://en.wikipedia.org/wiki/Alex_Pereira",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Freedom_250_press_conference_at_the_Lincoln_Memorial_on_June_12%2C_2026_-_26%28cropped%29.jpg/330px-Freedom_250_press_conference_at_the_Lincoln_Memorial_on_June_12%2C_2026_-_26%28cropped%29.jpg",
+      "sources": [
+        {
+          "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Alex_Pereira/daily/20261206/20261213",
+          "retrievedAt": "2026-12-14T15:42:35.259Z",
+          "payloadSha256": "ba688b8278289b50f91073c6462c40b0bff5d5eeca6216da426a79169c2abe7e"
+        }
+      ],
+      "context": {
+        "text": "Alex Pereira is a Brazilian mixed martial artist and former kickboxer known for his championship titles in the UFC.",
+        "model": "google/gemini-2.5-flash-lite",
+        "promptVersion": "trend-context-v1",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Alex_Pereira"
+      }
+    }
+  ],
+  "rejected": [
+    {
+      "article": ".xxx",
+      "topic": ".xxx",
+      "reason": "momentum-below-floor",
+      "views": 155161,
+      "baseline": 145618,
+      "baselineDays": 7,
+      "momentum": 6.6
+    },
+    {
+      "article": "Killing_of_Jacky_Jie_Cai_Liang",
+      "topic": "Killing of Jacky Jie Cai Liang",
+      "reason": "momentum-below-floor",
+      "views": 137892,
+      "baseline": 152904,
+      "baselineDays": 7,
+      "momentum": -9.8
+    },
+    {
+      "article": "Karen_Velez",
+      "topic": "Karen Velez",
+      "reason": "baseline-below-floor",
+      "views": 104816,
+      "baseline": 426,
+      "baselineDays": 7,
+      "momentum": 24488.2
+    },
+    {
+      "article": "Ansel_Adams",
+      "topic": "Ansel Adams",
+      "reason": "momentum-below-floor",
+      "views": 101411,
+      "baseline": 80798,
+      "baselineDays": 7,
+      "momentum": 25.5
+    },
+    {
+      "article": "Ramayana_(2026_film)",
+      "topic": "Ramayana (2026 film)",
+      "reason": "momentum-below-floor",
+      "views": 100676,
+      "baseline": 121078,
+      "baselineDays": 7,
+      "momentum": -16.9
+    },
+    {
+      "article": "Eetha",
+      "topic": "Eetha",
+      "reason": "momentum-below-floor",
+      "views": 90067,
+      "baseline": 114815,
+      "baselineDays": 7,
+      "momentum": -21.6
+    },
+    {
+      "article": "Gadi_Eisenkot",
+      "topic": "Gadi Eisenkot",
+      "reason": "momentum-below-floor",
+      "views": 75626,
+      "baseline": 134333,
+      "baselineDays": 7,
+      "momentum": -43.7
+    },
+    {
+      "article": "2026_Milwaukee_Islamic_Dawa_Center_shooting",
+      "topic": "2026 Milwaukee Islamic Dawa Center shooting",
+      "reason": "too-few-baseline-days",
+      "views": 72442,
+      "baseline": 41286,
+      "baselineDays": 2,
+      "momentum": null
+    }
+  ]
+}

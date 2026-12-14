@@ -1,8 +1,8 @@
 {
   "snapshot": {
     "schema": "pulse.index.snapshot/4",
-    "epochDay": "2026-12-12",
-    "generatedAt": "2026-12-13T08:37:36.816Z",
+    "epochDay": "2026-12-13",
+    "generatedAt": "2026-12-14T15:42:26.537Z",
     "definitionId": "pulse-attention-v6",
     "definition": {
       "schema": "pulse.index.definition/2",
@@ -229,15 +229,15 @@
     },
     "definitionSha256": "e8b7b2520f8e4b7f92a0d63ab0c041b878486d8c496df48327e5501fa821eea4",
     "index": {
-      "score": 49.56,
+      "score": 47.87,
       "scoredEntities": 17,
       "totalEntities": 21
     },
     "momentum": {
       "windowDays": 7,
-      "referenceDay": "2026-12-05",
-      "delta": -8.89,
-      "score": 41.11
+      "referenceDay": "2026-12-06",
+      "delta": -5.25,
+      "score": 44.75
     },
     "coverage": {
       "signalsScored": 3,
@@ -246,7 +246,7 @@
       "seriesExpected": 21,
       "coverageRatio": 0.8095,
       "weightScored": 0.9375,
-      "oldestSourceAt": "2026-12-13T08:37:36.992Z"
+      "oldestSourceAt": "2026-12-14T15:42:26.745Z"
     },
     "series": [
       {
@@ -264,86 +264,86 @@
           "minTargetValue": 0
         },
         "index": {
-          "score": 51.11,
+          "score": 50.55,
           "scoredEntities": 7,
           "totalEntities": 7
         },
         "momentum": {
           "windowDays": 7,
-          "referenceDay": "2026-12-05",
-          "delta": -6.34,
-          "score": 43.66
+          "referenceDay": "2026-12-06",
+          "delta": -4.83,
+          "score": 45.17
         },
         "entities": [
           {
             "status": "scored",
             "entityId": "jensen-huang",
-            "day": "2026-12-12",
-            "value": 12914,
+            "day": "2026-12-13",
+            "value": 11549,
             "baseline": 5601,
             "baselineDays": 180,
-            "level": 2.31,
-            "score": 65.06
+            "level": 2.06,
+            "score": 63.05
           },
           {
             "status": "scored",
             "entityId": "nvidia",
-            "day": "2026-12-12",
-            "value": 4920,
+            "day": "2026-12-13",
+            "value": 4422,
             "baseline": 4954,
             "baselineDays": 180,
-            "level": 0.99,
-            "score": 49.88
+            "level": 0.89,
+            "score": 47.95
           },
           {
             "status": "scored",
             "entityId": "openai",
-            "day": "2026-12-12",
-            "value": 6048,
+            "day": "2026-12-13",
+            "value": 6265,
             "baseline": 6885.5,
             "baselineDays": 180,
-            "level": 0.88,
-            "score": 47.66
+            "level": 0.91,
+            "score": 48.3
           },
           {
             "status": "scored",
             "entityId": "sam-altman",
-            "day": "2026-12-12",
-            "value": 10462,
+            "day": "2026-12-13",
+            "value": 9931,
             "baseline": 9053,
             "baselineDays": 180,
-            "level": 1.16,
-            "score": 52.61
+            "level": 1.1,
+            "score": 51.67
           },
           {
             "status": "scored",
             "entityId": "anthropic",
-            "day": "2026-12-12",
-            "value": 8165,
+            "day": "2026-12-13",
+            "value": 7270,
             "baseline": 7429.5,
             "baselineDays": 180,
-            "level": 1.1,
-            "score": 51.7
+            "level": 0.98,
+            "score": 49.61
           },
           {
             "status": "scored",
             "entityId": "elon-musk",
-            "day": "2026-12-12",
-            "value": 15624,
+            "day": "2026-12-13",
+            "value": 16824,
             "baseline": 20159,
             "baselineDays": 180,
-            "level": 0.78,
-            "score": 45.4
+            "level": 0.83,
+            "score": 46.74
           },
           {
             "status": "scored",
             "entityId": "solana",
-            "day": "2026-12-12",
-            "value": 196,
+            "day": "2026-12-13",
+            "value": 183,
             "baseline": 249,
             "baselineDays": 180,
-            "level": 0.79,
-            "score": 45.68
+            "level": 0.73,
+            "score": 44.45
           }
         ]
       },
@@ -362,86 +362,86 @@
           "minTargetValue": 0
         },
         "index": {
-          "score": 51.28,
+          "score": 50.26,
           "scoredEntities": 7,
           "totalEntities": 7
         },
         "momentum": {
           "windowDays": 7,
-          "referenceDay": "2026-12-05",
-          "delta": -9.1,
-          "score": 40.9
+          "referenceDay": "2026-12-06",
+          "delta": -9.01,
+          "score": 40.99
         },
         "entities": [
           {
             "status": "scored",
             "entityId": "jensen-huang",
-            "day": "2026-12-12",
-            "value": 5603,
+            "day": "2026-12-13",
+            "value": 4642,
             "baseline": 3043.5,
             "baselineDays": 180,
-            "level": 1.84,
-            "score": 61.01
+            "level": 1.53,
+            "score": 57.61
           },
           {
             "status": "scored",
             "entityId": "nvidia",
-            "day": "2026-12-12",
-            "value": 2266,
+            "day": "2026-12-13",
+            "value": 2053,
             "baseline": 2103,
             "baselineDays": 180,
-            "level": 1.08,
-            "score": 51.35
+            "level": 0.98,
+            "score": 49.57
           },
           {
             "status": "scored",
             "entityId": "openai",
-            "day": "2026-12-12",
-            "value": 2263,
+            "day": "2026-12-13",
+            "value": 2293,
             "baseline": 2440,
             "baselineDays": 180,
-            "level": 0.93,
-            "score": 48.64
+            "level": 0.94,
+            "score": 48.88
           },
           {
             "status": "scored",
             "entityId": "sam-altman",
-            "day": "2026-12-12",
-            "value": 2846,
+            "day": "2026-12-13",
+            "value": 2741,
             "baseline": 2571,
             "baselineDays": 180,
-            "level": 1.11,
-            "score": 51.83
+            "level": 1.07,
+            "score": 51.15
           },
           {
             "status": "scored",
             "entityId": "anthropic",
-            "day": "2026-12-12",
-            "value": 3931,
+            "day": "2026-12-13",
+            "value": 3616,
             "baseline": 3774.5,
             "baselineDays": 180,
-            "level": 1.04,
-            "score": 50.73
+            "level": 0.96,
+            "score": 49.23
           },
           {
             "status": "scored",
             "entityId": "elon-musk",
-            "day": "2026-12-12",
-            "value": 8514,
+            "day": "2026-12-13",
+            "value": 8659,
             "baseline": 10275.5,
             "baselineDays": 180,
-            "level": 0.83,
-            "score": 46.61
+            "level": 0.84,
+            "score": 46.91
           },
           {
             "status": "scored",
             "entityId": "solana",
-            "day": "2026-12-12",
-            "value": 77,
+            "day": "2026-12-13",
+            "value": 95,
             "baseline": 108.5,
             "baselineDays": 180,
-            "level": 0.71,
-            "score": 43.82
+            "level": 0.88,
+            "score": 47.6
           }
         ]
       },
@@ -460,49 +460,49 @@
           "minTargetValue": 3
         },
         "index": {
-          "score": 44.8,
+          "score": 40,
           "scoredEntities": 3,
           "totalEntities": 7
         },
         "momentum": {
           "windowDays": 7,
-          "referenceDay": "2026-12-05",
-          "delta": -14.88,
-          "score": 35.12
+          "referenceDay": "2026-12-06",
+          "delta": -4,
+          "score": 46
         },
         "entities": [
           {
             "status": "insufficient-data",
             "entityId": "jensen-huang",
-            "day": "2026-12-12",
-            "value": 2,
+            "day": "2026-12-13",
+            "value": 0,
             "baselineDays": 180,
             "reason": "below-minimum-volume"
           },
           {
             "status": "scored",
             "entityId": "nvidia",
-            "day": "2026-12-12",
-            "value": 4,
+            "day": "2026-12-13",
+            "value": 3,
             "baseline": 7.03,
             "baselineDays": 180,
-            "level": 0.57,
-            "score": 39.84
+            "level": 0.43,
+            "score": 34.65
           },
           {
             "status": "scored",
             "entityId": "openai",
-            "day": "2026-12-12",
-            "value": 20,
+            "day": "2026-12-13",
+            "value": 12,
             "baseline": 19.59,
             "baselineDays": 180,
-            "level": 1.02,
-            "score": 50.37
+            "level": 0.61,
+            "score": 41.16
           },
           {
             "status": "insufficient-data",
             "entityId": "sam-altman",
-            "day": "2026-12-12",
+            "day": "2026-12-13",
             "value": 0,
             "baselineDays": 180,
             "reason": "below-minimum-volume"
@@ -510,7 +510,7 @@
           {
             "status": "scored",
             "entityId": "anthropic",
-            "day": "2026-12-12",
+            "day": "2026-12-13",
             "value": 10,
             "baseline": 13.79,
             "baselineDays": 180,
@@ -520,7 +520,7 @@
           {
             "status": "insufficient-data",
             "entityId": "elon-musk",
-            "day": "2026-12-12",
+            "day": "2026-12-13",
             "value": 0,
             "baselineDays": 180,
             "reason": "below-minimum-volume"
@@ -528,7 +528,7 @@
           {
             "status": "insufficient-data",
             "entityId": "solana",
-            "day": "2026-12-12",
+            "day": "2026-12-13",
             "value": 0,
             "baselineDays": 180,
             "reason": "below-minimum-volume"
@@ -541,295 +541,295 @@
         "entityId": "jensen-huang",
         "signal": "wikipedia-pageviews",
         "urls": [
-          "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Jensen_Huang/daily/20261212/20261212"
+          "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Jensen_Huang/daily/20261213/20261213"
         ],
-        "retrievedAt": "2026-12-13T08:37:36.992Z",
-        "payloadSha256": "ae878c75d8d80831a4530ffbe323e74b942208f764066cd861ea8ce4e7432e8e",
+        "retrievedAt": "2026-12-14T15:42:26.745Z",
+        "payloadSha256": "eca72b5fdbb1d5040b9ae6a470a427db830a07d4dcb10fe1a32c0af1fee71047",
         "observations": 1,
-        "firstDay": "2026-12-12",
-        "lastDay": "2026-12-12"
+        "firstDay": "2026-12-13",
+        "lastDay": "2026-12-13"
       },
       {
         "entityId": "nvidia",
         "signal": "wikipedia-pageviews",
         "urls": [
-          "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Nvidia/daily/20261212/20261212"
+          "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Nvidia/daily/20261213/20261213"
         ],
-        "retrievedAt": "2026-12-13T08:37:37.136Z",
-        "payloadSha256": "96849fd5542885a76f40540a5ede1c85d29ea82e8a2251fcaa792abf31e1e0f1",
+        "retrievedAt": "2026-12-14T15:42:26.899Z",
+        "payloadSha256": "4217a8f84637ba338c5ede5b77aec023eb229470aa36a59a2a3a7fb41e17b7d7",
         "observations": 1,
-        "firstDay": "2026-12-12",
-        "lastDay": "2026-12-12"
+        "firstDay": "2026-12-13",
+        "lastDay": "2026-12-13"
       },
       {
         "entityId": "openai",
         "signal": "wikipedia-pageviews",
         "urls": [
-          "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/OpenAI/daily/20261212/20261212"
+          "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/OpenAI/daily/20261213/20261213"
         ],
-        "retrievedAt": "2026-12-13T08:37:37.284Z",
-        "payloadSha256": "61a05997f09d96223369f2ddcf2b7425ac93be947c609939f07afebdb64d60a9",
+        "retrievedAt": "2026-12-14T15:42:27.049Z",
+        "payloadSha256": "784f66f51b9faff4c3ee9e1316b264f05049ced945eb0833e22b5aea40090cb6",
         "observations": 1,
-        "firstDay": "2026-12-12",
-        "lastDay": "2026-12-12"
+        "firstDay": "2026-12-13",
+        "lastDay": "2026-12-13"
       },
       {
         "entityId": "sam-altman",
         "signal": "wikipedia-pageviews",
         "urls": [
-          "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Sam_Altman/daily/20261212/20261212"
+          "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Sam_Altman/daily/20261213/20261213"
         ],
-        "retrievedAt": "2026-12-13T08:37:37.434Z",
-        "payloadSha256": "469695bbc965f4b67a7f57c33060aab84866ad3ee98de7eb1e304fc759d17e9a",
+        "retrievedAt": "2026-12-14T15:42:27.201Z",
+        "payloadSha256": "6585270d4ad44d18220d2e0e17cfa512eaca6fec0c9e9aa008351354c627b654",
         "observations": 1,
-        "firstDay": "2026-12-12",
-        "lastDay": "2026-12-12"
+        "firstDay": "2026-12-13",
+        "lastDay": "2026-12-13"
       },
       {
         "entityId": "anthropic",
         "signal": "wikipedia-pageviews",
         "urls": [
-          "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Anthropic/daily/20261212/20261212"
+          "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Anthropic/daily/20261213/20261213"
         ],
-        "retrievedAt": "2026-12-13T08:37:37.618Z",
-        "payloadSha256": "5a40b3c8196831cd16c48950def3a393cd21a06afde3e8f4f32751d7e561d56d",
+        "retrievedAt": "2026-12-14T15:42:27.368Z",
+        "payloadSha256": "af3ef059024fc29a0016f1e7af781efce6f6ac8e4aed7fe312a401f3e9c2d6d3",
         "observations": 1,
-        "firstDay": "2026-12-12",
-        "lastDay": "2026-12-12"
+        "firstDay": "2026-12-13",
+        "lastDay": "2026-12-13"
       },
       {
         "entityId": "elon-musk",
         "signal": "wikipedia-pageviews",
         "urls": [
-          "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Elon_Musk/daily/20261212/20261212"
+          "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Elon_Musk/daily/20261213/20261213"
         ],
-        "retrievedAt": "2026-12-13T08:37:37.735Z",
-        "payloadSha256": "c8678fd3ac4945410ad74cfd50d8d4a995fcb4568ca17a562081f61b17387b28",
+        "retrievedAt": "2026-12-14T15:42:27.502Z",
+        "payloadSha256": "13db43107ec94feda3fff9bc360d0c064f83c47763ca4c2479f3bcb93160ff56",
         "observations": 1,
-        "firstDay": "2026-12-12",
-        "lastDay": "2026-12-12"
+        "firstDay": "2026-12-13",
+        "lastDay": "2026-12-13"
       },
       {
         "entityId": "solana",
         "signal": "wikipedia-pageviews",
         "urls": [
-          "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Solana_(blockchain_platform)/daily/20261212/20261212"
+          "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Solana_(blockchain_platform)/daily/20261213/20261213"
         ],
-        "retrievedAt": "2026-12-13T08:37:37.893Z",
-        "payloadSha256": "6c81dc0d780c54045a53804c5f9f17203c88012e8ff9df27da71224fddfe3391",
+        "retrievedAt": "2026-12-14T15:42:27.649Z",
+        "payloadSha256": "ec618d3a0be992ff54292efad65cfacdd1b2a9056c3eca5a7699b490327d0095",
         "observations": 1,
-        "firstDay": "2026-12-12",
-        "lastDay": "2026-12-12"
+        "firstDay": "2026-12-13",
+        "lastDay": "2026-12-13"
       },
       {
         "entityId": "jensen-huang",
         "signal": "wikipedia-pageviews-global",
         "urls": [
-          "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/de.wikipedia/all-access/user/Jensen_Huang/daily/20261212/20261212",
-          "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/es.wikipedia/all-access/user/Jensen_Huang/daily/20261212/20261212",
-          "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/fr.wikipedia/all-access/user/Jensen_Huang/daily/20261212/20261212",
-          "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/ja.wikipedia/all-access/user/%E3%82%B8%E3%82%A7%E3%83%B3%E3%82%B9%E3%83%B3%E3%83%BB%E3%83%95%E3%82%A2%E3%83%B3/daily/20261212/20261212",
-          "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/ru.wikipedia/all-access/user/%D0%A5%D1%83%D0%B0%D0%BD%D0%B3%2C_%D0%94%D0%B6%D0%B5%D0%BD%D1%81%D0%B5%D0%BD/daily/20261212/20261212",
-          "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/zh.wikipedia/all-access/user/%E9%BB%83%E4%BB%81%E5%8B%B3/daily/20261212/20261212"
+          "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/de.wikipedia/all-access/user/Jensen_Huang/daily/20261213/20261213",
+          "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/es.wikipedia/all-access/user/Jensen_Huang/daily/20261213/20261213",
+          "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/fr.wikipedia/all-access/user/Jensen_Huang/daily/20261213/20261213",
+          "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/ja.wikipedia/all-access/user/%E3%82%B8%E3%82%A7%E3%83%B3%E3%82%B9%E3%83%B3%E3%83%BB%E3%83%95%E3%82%A2%E3%83%B3/daily/20261213/20261213",
+          "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/ru.wikipedia/all-access/user/%D0%A5%D1%83%D0%B0%D0%BD%D0%B3%2C_%D0%94%D0%B6%D0%B5%D0%BD%D1%81%D0%B5%D0%BD/daily/20261213/20261213",
+          "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/zh.wikipedia/all-access/user/%E9%BB%83%E4%BB%81%E5%8B%B3/daily/20261213/20261213"
         ],
-        "retrievedAt": "2026-12-13T08:37:39.391Z",
-        "payloadSha256": "583502146e66c8b49fdfed308bc3ed4551457202cba52391a2989f8bb3d6e973",
+        "retrievedAt": "2026-12-14T15:42:29.163Z",
+        "payloadSha256": "11ee87a6536405ff0c75ae3e25916e267f35c5a7fdd6c13d729e21b861518fc8",
         "observations": 1,
-        "firstDay": "2026-12-12",
-        "lastDay": "2026-12-12"
+        "firstDay": "2026-12-13",
+        "lastDay": "2026-12-13"
       },
       {
         "entityId": "nvidia",
         "signal": "wikipedia-pageviews-global",
         "urls": [
-          "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/de.wikipedia/all-access/user/Nvidia/daily/20261212/20261212",
-          "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/es.wikipedia/all-access/user/Nvidia/daily/20261212/20261212",
-          "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/fr.wikipedia/all-access/user/Nvidia/daily/20261212/20261212",
-          "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/ja.wikipedia/all-access/user/NVIDIA/daily/20261212/20261212",
-          "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/ru.wikipedia/all-access/user/Nvidia/daily/20261212/20261212",
-          "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/zh.wikipedia/all-access/user/%E8%8B%B1%E4%BC%9F%E8%BE%BE/daily/20261212/20261212"
+          "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/de.wikipedia/all-access/user/Nvidia/daily/20261213/20261213",
+          "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/es.wikipedia/all-access/user/Nvidia/daily/20261213/20261213",
+          "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/fr.wikipedia/all-access/user/Nvidia/daily/20261213/20261213",
+          "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/ja.wikipedia/all-access/user/NVIDIA/daily/20261213/20261213",
+          "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/ru.wikipedia/all-access/user/Nvidia/daily/20261213/20261213",
+          "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/zh.wikipedia/all-access/user/%E8%8B%B1%E4%BC%9F%E8%BE%BE/daily/20261213/20261213"
         ],
-        "retrievedAt": "2026-12-13T08:37:39.690Z",
-        "payloadSha256": "161aeab7eac543d7ab52624d346d5f887678e4f039719c99b8a3205e54ad68a7",
+        "retrievedAt": "2026-12-14T15:42:29.461Z",
+        "payloadSha256": "10639cbb2a5e716f584ed3011e889dc06183ef2d41f48403b5aa87bf52f3c4ca",
         "observations": 1,
-        "firstDay": "2026-12-12",
-        "lastDay": "2026-12-12"
+        "firstDay": "2026-12-13",
+        "lastDay": "2026-12-13"
       },
       {
         "entityId": "openai",
         "signal": "wikipedia-pageviews-global",
         "urls": [
-          "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/de.wikipedia/all-access/user/OpenAI/daily/20261212/20261212",
-          "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/es.wikipedia/all-access/user/OpenAI/daily/20261212/20261212",
-          "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/fr.wikipedia/all-access/user/OpenAI/daily/20261212/20261212",
-          "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/ja.wikipedia/all-access/user/OpenAI/daily/20261212/20261212",
-          "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/ru.wikipedia/all-access/user/OpenAI/daily/20261212/20261212",
-          "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/zh.wikipedia/all-access/user/OpenAI/daily/20261212/20261212"
+          "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/de.wikipedia/all-access/user/OpenAI/daily/20261213/20261213",
+          "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/es.wikipedia/all-access/user/OpenAI/daily/20261213/20261213",
+          "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/fr.wikipedia/all-access/user/OpenAI/daily/20261213/20261213",
+          "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/ja.wikipedia/all-access/user/OpenAI/daily/20261213/20261213",
+          "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/ru.wikipedia/all-access/user/OpenAI/daily/20261213/20261213",
+          "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/zh.wikipedia/all-access/user/OpenAI/daily/20261213/20261213"
         ],
-        "retrievedAt": "2026-12-13T08:37:41.200Z",
-        "payloadSha256": "eebb6ebfb4ec74cfdf0e46ca7144c5a0df51b79d80069ad8fff1982ffa31622c",
+        "retrievedAt": "2026-12-14T15:42:30.962Z",
+        "payloadSha256": "4ed258db38c4adb270a96108684ff84f3ab75c495d6b7f62bea6f21cb3dd953b",
         "observations": 1,
-        "firstDay": "2026-12-12",
-        "lastDay": "2026-12-12"
+        "firstDay": "2026-12-13",
+        "lastDay": "2026-12-13"
       },
       {
         "entityId": "sam-altman",
         "signal": "wikipedia-pageviews-global",
         "urls": [
-          "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/de.wikipedia/all-access/user/Sam_Altman/daily/20261212/20261212",
-          "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/es.wikipedia/all-access/user/Sam_Altman/daily/20261212/20261212",
-          "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/fr.wikipedia/all-access/user/Sam_Altman/daily/20261212/20261212",
-          "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/ja.wikipedia/all-access/user/%E3%82%B5%E3%83%A0%E3%83%BB%E3%82%A2%E3%83%AB%E3%83%88%E3%83%9E%E3%83%B3/daily/20261212/20261212",
-          "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/ru.wikipedia/all-access/user/%D0%90%D0%BB%D1%8C%D1%82%D0%BC%D0%B0%D0%BD%2C_%D0%A1%D1%8D%D0%BC/daily/20261212/20261212",
-          "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/zh.wikipedia/all-access/user/%E8%90%A8%E5%A7%86%C2%B7%E5%A5%A5%E5%B0%94%E7%89%B9%E6%9B%BC/daily/20261212/20261212"
+          "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/de.wikipedia/all-access/user/Sam_Altman/daily/20261213/20261213",
+          "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/es.wikipedia/all-access/user/Sam_Altman/daily/20261213/20261213",
+          "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/fr.wikipedia/all-access/user/Sam_Altman/daily/20261213/20261213",
+          "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/ja.wikipedia/all-access/user/%E3%82%B5%E3%83%A0%E3%83%BB%E3%82%A2%E3%83%AB%E3%83%88%E3%83%9E%E3%83%B3/daily/20261213/20261213",
+          "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/ru.wikipedia/all-access/user/%D0%90%D0%BB%D1%8C%D1%82%D0%BC%D0%B0%D0%BD%2C_%D0%A1%D1%8D%D0%BC/daily/20261213/20261213",
+          "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/zh.wikipedia/all-access/user/%E8%90%A8%E5%A7%86%C2%B7%E5%A5%A5%E5%B0%94%E7%89%B9%E6%9B%BC/daily/20261213/20261213"
         ],
-        "retrievedAt": "2026-12-13T08:37:41.499Z",
-        "payloadSha256": "5167de196aa31284210572c398bfad635f6c96c2fd649698b2b3268ac547b745",
+        "retrievedAt": "2026-12-14T15:42:31.270Z",
+        "payloadSha256": "7480bf041a2019e9d34236b06aecae93d25d7bbaf9330d361fc50dfe774c5e5a",
         "observations": 1,
-        "firstDay": "2026-12-12",
-        "lastDay": "2026-12-12"
+        "firstDay": "2026-12-13",
+        "lastDay": "2026-12-13"
       },
       {
         "entityId": "anthropic",
         "signal": "wikipedia-pageviews-global",
         "urls": [
-          "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/de.wikipedia/all-access/user/Anthropic/daily/20261212/20261212",
-          "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/es.wikipedia/all-access/user/Anthropic/daily/20261212/20261212",
-          "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/fr.wikipedia/all-access/user/Anthropic/daily/20261212/20261212",
-          "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/ja.wikipedia/all-access/user/Anthropic/daily/20261212/20261212",
-          "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/ru.wikipedia/all-access/user/Anthropic/daily/20261212/20261212",
-          "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/zh.wikipedia/all-access/user/Anthropic/daily/20261212/20261212"
+          "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/de.wikipedia/all-access/user/Anthropic/daily/20261213/20261213",
+          "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/es.wikipedia/all-access/user/Anthropic/daily/20261213/20261213",
+          "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/fr.wikipedia/all-access/user/Anthropic/daily/20261213/20261213",
+          "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/ja.wikipedia/all-access/user/Anthropic/daily/20261213/20261213",
+          "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/ru.wikipedia/all-access/user/Anthropic/daily/20261213/20261213",
+          "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/zh.wikipedia/all-access/user/Anthropic/daily/20261213/20261213"
         ],
-        "retrievedAt": "2026-12-13T08:37:42.998Z",
-        "payloadSha256": "e3a8ea1945e6d46cd4485411c7e706ab4b4832c107bbd59d20d935ef033b26af",
+        "retrievedAt": "2026-12-14T15:42:32.768Z",
+        "payloadSha256": "6f2723f1658411528950723f946cabfaa5f461680bd5ed5f989cb021590cac2f",
         "observations": 1,
-        "firstDay": "2026-12-12",
-        "lastDay": "2026-12-12"
+        "firstDay": "2026-12-13",
+        "lastDay": "2026-12-13"
       },
       {
         "entityId": "elon-musk",
         "signal": "wikipedia-pageviews-global",
         "urls": [
-          "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/de.wikipedia/all-access/user/Elon_Musk/daily/20261212/20261212",
-          "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/es.wikipedia/all-access/user/Elon_Musk/daily/20261212/20261212",
-          "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/fr.wikipedia/all-access/user/Elon_Musk/daily/20261212/20261212",
-          "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/ja.wikipedia/all-access/user/%E3%82%A4%E3%83%BC%E3%83%AD%E3%83%B3%E3%83%BB%E3%83%9E%E3%82%B9%E3%82%AF/daily/20261212/20261212",
-          "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/ru.wikipedia/all-access/user/%D0%9C%D0%B0%D1%81%D0%BA%2C_%D0%98%D0%BB%D0%BE%D0%BD/daily/20261212/20261212",
-          "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/zh.wikipedia/all-access/user/%E5%9F%83%E9%9A%86%C2%B7%E9%A9%AC%E6%96%AF%E5%85%8B/daily/20261212/20261212"
+          "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/de.wikipedia/all-access/user/Elon_Musk/daily/20261213/20261213",
+          "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/es.wikipedia/all-access/user/Elon_Musk/daily/20261213/20261213",
+          "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/fr.wikipedia/all-access/user/Elon_Musk/daily/20261213/20261213",
+          "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/ja.wikipedia/all-access/user/%E3%82%A4%E3%83%BC%E3%83%AD%E3%83%B3%E3%83%BB%E3%83%9E%E3%82%B9%E3%82%AF/daily/20261213/20261213",
+          "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/ru.wikipedia/all-access/user/%D0%9C%D0%B0%D1%81%D0%BA%2C_%D0%98%D0%BB%D0%BE%D0%BD/daily/20261213/20261213",
+          "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/zh.wikipedia/all-access/user/%E5%9F%83%E9%9A%86%C2%B7%E9%A9%AC%E6%96%AF%E5%85%8B/daily/20261213/20261213"
         ],
-        "retrievedAt": "2026-12-13T08:37:43.296Z",
-        "payloadSha256": "f17914210587e67f5aa0da9b0544660daea4c1032dc1c55fc695a5d84c64a90d",
+        "retrievedAt": "2026-12-14T15:42:33.075Z",
+        "payloadSha256": "adb79926542e10311bed44202e1d629f6e10ec6d3a6e684018c4ba3e4cfaba76",
         "observations": 1,
-        "firstDay": "2026-12-12",
-        "lastDay": "2026-12-12"
+        "firstDay": "2026-12-13",
+        "lastDay": "2026-12-13"
       },
       {
         "entityId": "solana",
         "signal": "wikipedia-pageviews-global",
         "urls": [
-          "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/de.wikipedia/all-access/user/Solana_(Blockchain)/daily/20261212/20261212",
-          "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/es.wikipedia/all-access/user/Solana_(plataforma_de_blockchain)/daily/20261212/20261212",
-          "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/fr.wikipedia/all-access/user/Solana_(blockchain)/daily/20261212/20261212",
-          "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/ja.wikipedia/all-access/user/%E3%82%BD%E3%83%A9%E3%83%8A/daily/20261212/20261212",
-          "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/ru.wikipedia/all-access/user/Solana/daily/20261212/20261212"
+          "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/de.wikipedia/all-access/user/Solana_(Blockchain)/daily/20261213/20261213",
+          "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/es.wikipedia/all-access/user/Solana_(plataforma_de_blockchain)/daily/20261213/20261213",
+          "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/fr.wikipedia/all-access/user/Solana_(blockchain)/daily/20261213/20261213",
+          "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/ja.wikipedia/all-access/user/%E3%82%BD%E3%83%A9%E3%83%8A/daily/20261213/20261213",
+          "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/ru.wikipedia/all-access/user/Solana/daily/20261213/20261213"
         ],
-        "retrievedAt": "2026-12-13T08:37:44.202Z",
-        "payloadSha256": "39520a159aa3e987fe135a166729fe0d2d729c052b0a9881bcece15f9bfabcd1",
+        "retrievedAt": "2026-12-14T15:42:33.982Z",
+        "payloadSha256": "74e0c31f61fabc92671c9d1be6b2df203cd8077bca5cdc28c472209753772b6c",
         "observations": 1,
-        "firstDay": "2026-12-12",
-        "lastDay": "2026-12-12"
+        "firstDay": "2026-12-13",
+        "lastDay": "2026-12-13"
       },
       {
         "entityId": "jensen-huang",
         "signal": "hacker-news-stories",
         "urls": [
-          "https://hn.algolia.com/api/v1/search?query=Jensen%20Huang&tags=story&hitsPerPage=0&numericFilters=created_at_i%3E%3D1797033600%2Ccreated_at_i%3C1797120000"
+          "https://hn.algolia.com/api/v1/search?query=Jensen%20Huang&tags=story&hitsPerPage=0&numericFilters=created_at_i%3E%3D1797120000%2Ccreated_at_i%3C1797206400"
         ],
-        "retrievedAt": "2026-12-13T08:37:44.270Z",
-        "payloadSha256": "23fa2e1eb7e697e94a0e2c3fd219d6898f9d6c130141fa78d45ae1cac9ad1c7c",
+        "retrievedAt": "2026-12-14T15:42:34.598Z",
+        "payloadSha256": "4215d0f4b433fbcc9f4e8a4e36bb6ce913435db180fb10dfd5422c2850561a11",
         "observations": 1,
-        "firstDay": "2026-12-12",
-        "lastDay": "2026-12-12"
+        "firstDay": "2026-12-13",
+        "lastDay": "2026-12-13"
       },
       {
         "entityId": "nvidia",
         "signal": "hacker-news-stories",
         "urls": [
-          "https://hn.algolia.com/api/v1/search?query=Nvidia&tags=story&hitsPerPage=0&numericFilters=created_at_i%3E%3D1797033600%2Ccreated_at_i%3C1797120000"
+          "https://hn.algolia.com/api/v1/search?query=Nvidia&tags=story&hitsPerPage=0&numericFilters=created_at_i%3E%3D1797120000%2Ccreated_at_i%3C1797206400"
         ],
-        "retrievedAt": "2026-12-13T08:37:44.580Z",
-        "payloadSha256": "ec29843f08842cc03411a77c2ae44b61de96ebd0f6ec52237671b20352efe6fc",
+        "retrievedAt": "2026-12-14T15:42:34.323Z",
+        "payloadSha256": "2eb8ac06ccac6b78857ace17eb12db50c90867f1d15328f092c2979b85eed1ae",
         "observations": 1,
-        "firstDay": "2026-12-12",
-        "lastDay": "2026-12-12"
+        "firstDay": "2026-12-13",
+        "lastDay": "2026-12-13"
       },
       {
         "entityId": "openai",
         "signal": "hacker-news-stories",
         "urls": [
-          "https://hn.algolia.com/api/v1/search?query=OpenAI&tags=story&hitsPerPage=0&numericFilters=created_at_i%3E%3D1797033600%2Ccreated_at_i%3C1797120000"
+          "https://hn.algolia.com/api/v1/search?query=OpenAI&tags=story&hitsPerPage=0&numericFilters=created_at_i%3E%3D1797120000%2Ccreated_at_i%3C1797206400"
         ],
-        "retrievedAt": "2026-12-13T08:37:44.699Z",
-        "payloadSha256": "0bc9ec2677baaa3dc38216f12d34495f7c7c28525f0e5a542969939b6edbb73e",
+        "retrievedAt": "2026-12-14T15:42:34.647Z",
+        "payloadSha256": "83dee8a95f6d9afa9dc556af34e62bedb2caf30e6256054253d0bdbdca495040",
         "observations": 1,
-        "firstDay": "2026-12-12",
-        "lastDay": "2026-12-12"
+        "firstDay": "2026-12-13",
+        "lastDay": "2026-12-13"
       },
       {
         "entityId": "sam-altman",
         "signal": "hacker-news-stories",
         "urls": [
-          "https://hn.algolia.com/api/v1/search?query=Sam%20Altman&tags=story&hitsPerPage=0&numericFilters=created_at_i%3E%3D1797033600%2Ccreated_at_i%3C1797120000"
+          "https://hn.algolia.com/api/v1/search?query=Sam%20Altman&tags=story&hitsPerPage=0&numericFilters=created_at_i%3E%3D1797120000%2Ccreated_at_i%3C1797206400"
         ],
-        "retrievedAt": "2026-12-13T08:37:44.809Z",
-        "payloadSha256": "571e13be6f531e63a2a9808f19d42087dd48fd9638e5bc40d5fd08c1a99e0a10",
+        "retrievedAt": "2026-12-14T15:42:34.875Z",
+        "payloadSha256": "1ac1cd2483b0dfa284a07f4115bf20f645165c688bf6431aecd7fdabebf29745",
         "observations": 1,
-        "firstDay": "2026-12-12",
-        "lastDay": "2026-12-12"
+        "firstDay": "2026-12-13",
+        "lastDay": "2026-12-13"
       },
       {
         "entityId": "anthropic",
         "signal": "hacker-news-stories",
         "urls": [
-          "https://hn.algolia.com/api/v1/search?query=Anthropic&tags=story&hitsPerPage=0&numericFilters=created_at_i%3E%3D1797033600%2Ccreated_at_i%3C1797120000"
+          "https://hn.algolia.com/api/v1/search?query=Anthropic&tags=story&hitsPerPage=0&numericFilters=created_at_i%3E%3D1797120000%2Ccreated_at_i%3C1797206400"
         ],
-        "retrievedAt": "2026-12-13T08:37:44.975Z",
-        "payloadSha256": "0f05e1bd7da53da64a51f64edbf22ccc2169e0b7b9521a9080573733daadfc39",
+        "retrievedAt": "2026-12-14T15:42:34.946Z",
+        "payloadSha256": "170baebc258919753b5c0264618856a73e8e7060fbd94388c56ac64d9e9e3514",
         "observations": 1,
-        "firstDay": "2026-12-12",
-        "lastDay": "2026-12-12"
+        "firstDay": "2026-12-13",
+        "lastDay": "2026-12-13"
       },
       {
         "entityId": "elon-musk",
         "signal": "hacker-news-stories",
         "urls": [
-          "https://hn.algolia.com/api/v1/search?query=Elon%20Musk&tags=story&hitsPerPage=0&numericFilters=created_at_i%3E%3D1797033600%2Ccreated_at_i%3C1797120000"
+          "https://hn.algolia.com/api/v1/search?query=Elon%20Musk&tags=story&hitsPerPage=0&numericFilters=created_at_i%3E%3D1797120000%2Ccreated_at_i%3C1797206400"
         ],
-        "retrievedAt": "2026-12-13T08:37:45.124Z",
-        "payloadSha256": "e28991df7c81e29fa564b0dd32ceea3a1610ee1b986db03ae839b2871b3f9294",
+        "retrievedAt": "2026-12-14T15:42:35.095Z",
+        "payloadSha256": "ec0a294418a407f75504b10e18284f390a48233ddb10cfce92db554f4790d3e6",
         "observations": 1,
-        "firstDay": "2026-12-12",
-        "lastDay": "2026-12-12"
+        "firstDay": "2026-12-13",
+        "lastDay": "2026-12-13"
       },
       {
         "entityId": "solana",
         "signal": "hacker-news-stories",
         "urls": [
-          "https://hn.algolia.com/api/v1/search?query=Solana&tags=story&hitsPerPage=0&numericFilters=created_at_i%3E%3D1797033600%2Ccreated_at_i%3C1797120000"
+          "https://hn.algolia.com/api/v1/search?query=Solana&tags=story&hitsPerPage=0&numericFilters=created_at_i%3E%3D1797120000%2Ccreated_at_i%3C1797206400"
         ],
-        "retrievedAt": "2026-12-13T08:37:45.269Z",
-        "payloadSha256": "93f52c0c3579f4b24531e08a10c83df454b2a45c9aaee45c0c8b3769a9f8a888",
+        "retrievedAt": "2026-12-14T15:42:35.244Z",
+        "payloadSha256": "61e06d24411eb4ceeb55163972cb390abdf6a25de503c43eb5b5e8cd0a584e8f",
         "observations": 1,
-        "firstDay": "2026-12-12",
-        "lastDay": "2026-12-12"
+        "firstDay": "2026-12-13",
+        "lastDay": "2026-12-13"
       }
     ]
   },
   "attestation": {
     "alg": "ed25519",
     "publicKey": "BDFyypNLd5eGdxSjtCUGasgjZm1MFU6WBAbpt1c6ncmc",
-    "signature": "NjS3YlhUpGzbNrETYP3XdezkjGuzLtSyEsKf7hXh4bY0H7JV97WxnyC4dYEh8X9rBLdJ8sez5zm7as9kQFK1DA==",
-    "payloadSha256": "3552515f8de744a0a69f776e2f607a199bf3d4dc899b3339d0d4663c2b051918",
+    "signature": "8cB6mk1DWlV3w4nOUHjXb3dZSD7ARL4RcmybwvdhlEkr0p0jxDF0/65tPkxEA+KRmgRFYQTstVMlzWUwGVriCg==",
+    "payloadSha256": "3eabb9879e2540bb98b37668ea72e4d4cf7e192782d00ea30d3f2e166e6f5613",
     "canonicalization": "json-sorted-keys-v1"
   }
 }
