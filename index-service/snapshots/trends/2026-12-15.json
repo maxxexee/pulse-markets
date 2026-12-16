@@ -1,0 +1,131 @@
+{
+  "trends": {
+    "schema": "pulse-trends/1",
+    "epochDay": "2026-12-15",
+    "index": {
+      "epochDay": "2026-12-15",
+      "payloadSha256": "487d255ffbed61fa42dfddb7157e2e9f7529b4bc32ab7317e57f2169fbfb661f",
+      "signer": "BDFyypNLd5eGdxSjtCUGasgjZm1MFU6WBAbpt1c6ncmc"
+    },
+    "generatedAt": "2026-12-16T06:35:57.043Z",
+    "method": "wikipedia-top-v1",
+    "definitionId": "discovery-v1",
+    "definitionSha256": "e250e2deca5505f8d4bdc2ca36a8cc567111e767c26c25283eb50f2579651fe0",
+    "settings": {
+      "candidateLimit": 24,
+      "baselineWindowDays": 7,
+      "minBaselineDays": 3,
+      "minBaselineViews": 1000,
+      "minViews": 20000,
+      "minMomentum": 100,
+      "maxResults": 6,
+      "excludedTopicPrefixes": [
+        "List_of_",
+        "Lists_of_",
+        "Deaths_in_",
+        "Timeline_of_",
+        "Index_of_"
+      ]
+    },
+    "entries": [
+      {
+        "article": "Raoni_Metuktire",
+        "topic": "Raoni Metuktire",
+        "views": 85061,
+        "baseline": 1364,
+        "baselineDays": 7,
+        "momentum": 6138.1,
+        "sources": [
+          {
+            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Raoni_Metuktire/daily/20261208/20261215",
+            "retrievedAt": "2026-12-16T06:35:50.640Z",
+            "payloadSha256": "681c500672f1422679990750eba9666d79bafb06dd30ce1100dc7ca2ee879461"
+          }
+        ]
+      },
+      {
+        "article": "Killing_of_Alex_Pretti",
+        "topic": "Killing of Alex Pretti",
+        "views": 49919,
+        "baseline": 1416,
+        "baselineDays": 7,
+        "momentum": 3424.3,
+        "sources": [
+          {
+            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Killing_of_Alex_Pretti/daily/20261208/20261215",
+            "retrievedAt": "2026-12-16T06:35:50.640Z",
+            "payloadSha256": "bd2e5df664a007f5bc71e6b122e0419e3a083d63d9dd964efef3f22c0ad1c688"
+          }
+        ]
+      },
+      {
+        "article": "King_(2026_film)",
+        "topic": "King (2026 film)",
+        "views": 108216,
+        "baseline": 16471,
+        "baselineDays": 7,
+        "momentum": 557,
+        "sources": [
+          {
+            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/King_(2026_film)/daily/20261208/20261215",
+            "retrievedAt": "2026-12-16T06:35:50.640Z",
+            "payloadSha256": "ee2b1f9f6a2c0f8dd39669f2f0fadfa45c7835b23fe4afef158fbe40127703e1"
+          }
+        ]
+      },
+      {
+        "article": "2026_Milwaukee_mosque_shooting",
+        "topic": "2026 Milwaukee mosque shooting",
+        "views": 57969,
+        "baseline": 11359,
+        "baselineDays": 3,
+        "momentum": 410.3,
+        "sources": [
+          {
+            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/2026_Milwaukee_mosque_shooting/daily/20261208/20261215",
+            "retrievedAt": "2026-12-16T06:35:50.640Z",
+            "payloadSha256": "1691f096af0193815c8ff58437a750baa76274bde5171db54ab7d622dff6a05d"
+          }
+        ]
+      },
+      {
+        "article": "G20",
+        "topic": "G20",
+        "views": 114516,
+        "baseline": 22961,
+        "baselineDays": 7,
+        "momentum": 398.7,
+        "sources": [
+          {
+            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/G20/daily/20261208/20261215",
+            "retrievedAt": "2026-12-16T06:35:50.640Z",
+            "payloadSha256": "3121f1fe90f4245ccecab6c699b0cb5dbf5ffd8aad5704b8efb57aad2d9f6dc4"
+          }
+        ]
+      },
+      {
+        "article": "2026_G20_Miami_summit",
+        "topic": "2026 G20 Miami summit",
+        "views": 53767,
+        "baseline": 14270,
+        "baselineDays": 7,
+        "momentum": 276.8,
+        "sources": [
+          {
+            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/2026_G20_Miami_summit/daily/20261208/20261215",
+            "retrievedAt": "2026-12-16T06:35:50.640Z",
+            "payloadSha256": "9293fda67468bd754f61db3ec20bfddbb5cd732055cadcf6ff1866d1bfcbe7a7"
+          }
+        ]
+      }
+    ],
+    "prevDigest": "b7f44f5f6f716bfe8996cde21a1bb65f99c0c0a189a644cda34daa1ca4bba9f4"
+  },
+  "attestation": {
+    "alg": "ed25519",
+    "publicKey": "BDFyypNLd5eGdxSjtCUGasgjZm1MFU6WBAbpt1c6ncmc",
+    "signature": "UG32KIqC9BU4OA/TFREsQ6UuV0qnlA5zxFBvkZGcGgP4diCpUYcE96/gqiAKM0SGHezX9YhiYia8/FiYW0ztCA==",
+    "payloadSha256": "7afff5300a39d3f511cd89fe582edd94453b4c720e3f22e8f68be871cf7bd383",
+    "canonicalization": "json-sorted-keys-v1"
+  }
+}

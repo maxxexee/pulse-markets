@@ -1,0 +1,484 @@
+{
+  "day": "2026-12-15",
+  "generatedAt": "2026-12-16T06:35:50.640Z",
+  "method": "wikipedia-top-v1",
+  "settings": {
+    "candidateLimit": 24,
+    "baselineWindowDays": 7,
+    "minBaselineDays": 3,
+    "minBaselineViews": 1000,
+    "minViews": 20000,
+    "minMomentum": 100,
+    "maxResults": 6,
+    "excludedTopicPrefixes": [
+      "List_of_",
+      "Lists_of_",
+      "Deaths_in_",
+      "Timeline_of_",
+      "Index_of_"
+    ]
+  },
+  "contextModel": "google/gemini-2.5-flash-lite",
+  "entries": [
+    {
+      "article": "Raoni_Metuktire",
+      "topic": "Raoni Metuktire",
+      "views": 85061,
+      "baseline": 1364,
+      "baselineDays": 7,
+      "momentum": 6138.1,
+      "history": [
+        {
+          "day": "2026-12-08",
+          "value": 50
+        },
+        {
+          "day": "2026-12-09",
+          "value": 55
+        },
+        {
+          "day": "2026-12-10",
+          "value": 61
+        },
+        {
+          "day": "2026-12-11",
+          "value": 54
+        },
+        {
+          "day": "2026-12-12",
+          "value": 46
+        },
+        {
+          "day": "2026-12-13",
+          "value": 47
+        },
+        {
+          "day": "2026-12-14",
+          "value": 9232
+        },
+        {
+          "day": "2026-12-15",
+          "value": 85061
+        }
+      ],
+      "link": "https://en.wikipedia.org/wiki/Raoni_Metuktire",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Cacique_Raoni_%282013%29.jpg/330px-Cacique_Raoni_%282013%29.jpg",
+      "sources": [
+        {
+          "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Raoni_Metuktire/daily/20261208/20261215",
+          "retrievedAt": "2026-12-16T06:35:50.640Z",
+          "payloadSha256": "681c500672f1422679990750eba9666d79bafb06dd30ce1100dc7ca2ee879461"
+        }
+      ],
+      "context": {
+        "text": "Raoni Metuktire was an Indigenous Brazilian leader and environmentalist known for his advocacy for the Kayapó people and the Amazon rainforest.",
+        "model": "google/gemini-2.5-flash-lite",
+        "promptVersion": "trend-context-v1",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Raoni_Metuktire"
+      }
+    },
+    {
+      "article": "Killing_of_Alex_Pretti",
+      "topic": "Killing of Alex Pretti",
+      "views": 49919,
+      "baseline": 1416,
+      "baselineDays": 7,
+      "momentum": 3424.3,
+      "history": [
+        {
+          "day": "2026-12-08",
+          "value": 1847
+        },
+        {
+          "day": "2026-12-09",
+          "value": 1588
+        },
+        {
+          "day": "2026-12-10",
+          "value": 1330
+        },
+        {
+          "day": "2026-12-11",
+          "value": 1408
+        },
+        {
+          "day": "2026-12-12",
+          "value": 1325
+        },
+        {
+          "day": "2026-12-13",
+          "value": 1227
+        },
+        {
+          "day": "2026-12-14",
+          "value": 1190
+        },
+        {
+          "day": "2026-12-15",
+          "value": 49919
+        }
+      ],
+      "link": "https://en.wikipedia.org/wiki/Killing_of_Alex_Pretti",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Alex_Pretti_shooting_%28cropped%29.jpg",
+      "sources": [
+        {
+          "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Killing_of_Alex_Pretti/daily/20261208/20261215",
+          "retrievedAt": "2026-12-16T06:35:50.640Z",
+          "payloadSha256": "bd2e5df664a007f5bc71e6b122e0419e3a083d63d9dd964efef3f22c0ad1c688"
+        }
+      ],
+      "context": {
+        "text": "The killing of Alex Pretti refers to the shooting death of an American intensive care nurse by U.S. Customs and Border Protection officers.",
+        "model": "google/gemini-2.5-flash-lite",
+        "promptVersion": "trend-context-v1",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Killing_of_Alex_Pretti"
+      }
+    },
+    {
+      "article": "King_(2026_film)",
+      "topic": "King (2026 film)",
+      "views": 108216,
+      "baseline": 16471,
+      "baselineDays": 7,
+      "momentum": 557,
+      "history": [
+        {
+          "day": "2026-12-08",
+          "value": 14997
+        },
+        {
+          "day": "2026-12-09",
+          "value": 15749
+        },
+        {
+          "day": "2026-12-10",
+          "value": 13967
+        },
+        {
+          "day": "2026-12-11",
+          "value": 13393
+        },
+        {
+          "day": "2026-12-12",
+          "value": 15397
+        },
+        {
+          "day": "2026-12-13",
+          "value": 18047
+        },
+        {
+          "day": "2026-12-14",
+          "value": 23744
+        },
+        {
+          "day": "2026-12-15",
+          "value": 108216
+        }
+      ],
+      "link": "https://en.wikipedia.org/wiki/King_(2026_film)",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/en/f/fd/King_%28Hindi_film%29.jpg",
+      "sources": [
+        {
+          "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/King_(2026_film)/daily/20261208/20261215",
+          "retrievedAt": "2026-12-16T06:35:50.640Z",
+          "payloadSha256": "ee2b1f9f6a2c0f8dd39669f2f0fadfa45c7835b23fe4afef158fbe40127703e1"
+        }
+      ],
+      "context": {
+        "text": "King is an upcoming Indian action thriller film starring Shah Rukh Khan and others.",
+        "model": "google/gemini-2.5-flash-lite",
+        "promptVersion": "trend-context-v1",
+        "sourceUrl": "https://en.wikipedia.org/wiki/King_(2026_film)"
+      }
+    },
+    {
+      "article": "2026_Milwaukee_mosque_shooting",
+      "topic": "2026 Milwaukee mosque shooting",
+      "views": 57969,
+      "baseline": 11359,
+      "baselineDays": 3,
+      "momentum": 410.3,
+      "history": [
+        {
+          "day": "2026-12-12",
+          "value": 268
+        },
+        {
+          "day": "2026-12-13",
+          "value": 245
+        },
+        {
+          "day": "2026-12-14",
+          "value": 33564
+        },
+        {
+          "day": "2026-12-15",
+          "value": 57969
+        }
+      ],
+      "link": "https://en.wikipedia.org/wiki/2026_Milwaukee_mosque_shooting",
+      "imageUrl": null,
+      "sources": [
+        {
+          "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/2026_Milwaukee_mosque_shooting/daily/20261208/20261215",
+          "retrievedAt": "2026-12-16T06:35:50.640Z",
+          "payloadSha256": "1691f096af0193815c8ff58437a750baa76274bde5171db54ab7d622dff6a05d"
+        }
+      ],
+      "leadSummary": "On December 11, 2026, a shooting occurred outside the Milwaukee Islamic Dawah Center, a mosque and community center with a predominantly Black congregation in Milwaukee, Wisconsin, United States. During Friday prayers, 19-year-old Kaiden Fitterer began shooting in the parking lot of the building. He wounded two people, including 40-year-old Antonio McGee, after which his second target,…",
+      "leadSource": "https://en.wikipedia.org/wiki/2026_Milwaukee_mosque_shooting"
+    },
+    {
+      "article": "G20",
+      "topic": "G20",
+      "views": 114516,
+      "baseline": 22961,
+      "baselineDays": 7,
+      "momentum": 398.7,
+      "history": [
+        {
+          "day": "2026-12-08",
+          "value": 4882
+        },
+        {
+          "day": "2026-12-09",
+          "value": 4388
+        },
+        {
+          "day": "2026-12-10",
+          "value": 5124
+        },
+        {
+          "day": "2026-12-11",
+          "value": 5853
+        },
+        {
+          "day": "2026-12-12",
+          "value": 7170
+        },
+        {
+          "day": "2026-12-13",
+          "value": 26133
+        },
+        {
+          "day": "2026-12-14",
+          "value": 107176
+        },
+        {
+          "day": "2026-12-15",
+          "value": 114516
+        }
+      ],
+      "link": "https://en.wikipedia.org/wiki/G20",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/G20_2023_map.svg/330px-G20_2023_map.svg.png",
+      "sources": [
+        {
+          "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/G20/daily/20261208/20261215",
+          "retrievedAt": "2026-12-16T06:35:50.640Z",
+          "payloadSha256": "3121f1fe90f4245ccecab6c699b0cb5dbf5ffd8aad5704b8efb57aad2d9f6dc4"
+        }
+      ],
+      "leadSummary": "The Group of 20 (G20) is an intergovernmental forum comprising 19 sovereign countries, the European Union (EU), and the African Union (AU). It works to address major issues related to the global economy, such as international financial stability, climate change mitigation and sustainable development, through annual meetings of heads of state and heads of government.",
+      "leadSource": "https://en.wikipedia.org/wiki/G20"
+    },
+    {
+      "article": "2026_G20_Miami_summit",
+      "topic": "2026 G20 Miami summit",
+      "views": 53767,
+      "baseline": 14270,
+      "baselineDays": 7,
+      "momentum": 276.8,
+      "history": [
+        {
+          "day": "2026-12-08",
+          "value": 5128
+        },
+        {
+          "day": "2026-12-09",
+          "value": 5126
+        },
+        {
+          "day": "2026-12-10",
+          "value": 6106
+        },
+        {
+          "day": "2026-12-11",
+          "value": 7172
+        },
+        {
+          "day": "2026-12-12",
+          "value": 8229
+        },
+        {
+          "day": "2026-12-13",
+          "value": 17723
+        },
+        {
+          "day": "2026-12-14",
+          "value": 50405
+        },
+        {
+          "day": "2026-12-15",
+          "value": 53767
+        }
+      ],
+      "link": "https://en.wikipedia.org/wiki/2026_G20_Miami_summit",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/14.12.2026_-_Fotografia_de_fam%C3%ADlia_dos_L%C3%ADderes_do_G-20_%2855707216097%29.jpg/330px-14.12.2026_-_Fotografia_de_fam%C3%ADlia_dos_L%C3%ADderes_do_G-20_%2855707216097%29.jpg",
+      "sources": [
+        {
+          "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/2026_G20_Miami_summit/daily/20261208/20261215",
+          "retrievedAt": "2026-12-16T06:35:50.640Z",
+          "payloadSha256": "9293fda67468bd754f61db3ec20bfddbb5cd732055cadcf6ff1866d1bfcbe7a7"
+        }
+      ],
+      "leadSummary": "The 2026 G20 Miami summit was the 21st leaders' summit of the Group of Twenty (G20), held on 14 and 15 December 2026 at Trump National Doral Miami in Doral, Florida, United States. It was hosted by U.S. President Donald Trump.",
+      "leadSource": "https://en.wikipedia.org/wiki/2026_G20_Miami_summit"
+    }
+  ],
+  "rejected": [
+    {
+      "article": "Killing_of_JonBenét_Ramsey",
+      "topic": "Killing of JonBenét Ramsey",
+      "reason": "momentum-below-floor",
+      "views": 238596,
+      "baseline": 177839,
+      "baselineDays": 7,
+      "momentum": 34.2
+    },
+    {
+      "article": ".xxx",
+      "topic": ".xxx",
+      "reason": "momentum-below-floor",
+      "views": 175968,
+      "baseline": 157540,
+      "baselineDays": 7,
+      "momentum": 11.7
+    },
+    {
+      "article": "Killing_of_Jacky_Jie_Cai_Liang",
+      "topic": "Killing of Jacky Jie Cai Liang",
+      "reason": "momentum-below-floor",
+      "views": 133012,
+      "baseline": 156234,
+      "baselineDays": 7,
+      "momentum": -14.9
+    },
+    {
+      "article": "Jeff_Bezos",
+      "topic": "Jeff Bezos",
+      "reason": "momentum-below-floor",
+      "views": 124754,
+      "baseline": 65473,
+      "baselineDays": 7,
+      "momentum": 90.5
+    },
+    {
+      "article": "Lee_Majors",
+      "topic": "Lee Majors",
+      "reason": "momentum-below-floor",
+      "views": 121015,
+      "baseline": 162400,
+      "baselineDays": 7,
+      "momentum": -25.5
+    },
+    {
+      "article": ".xyz",
+      "topic": ".xyz",
+      "reason": "momentum-below-floor",
+      "views": 82752,
+      "baseline": 41802,
+      "baselineDays": 7,
+      "momentum": 98
+    },
+    {
+      "article": "Patsy_Ramsey",
+      "topic": "Patsy Ramsey",
+      "reason": "momentum-below-floor",
+      "views": 74624,
+      "baseline": 55884,
+      "baselineDays": 7,
+      "momentum": 33.5
+    },
+    {
+      "article": "Ramayana_(2026_film)",
+      "topic": "Ramayana (2026 film)",
+      "reason": "momentum-below-floor",
+      "views": 73536,
+      "baseline": 104387,
+      "baselineDays": 7,
+      "momentum": -29.6
+    },
+    {
+      "article": "John_Bennett_Ramsey",
+      "topic": "John Bennett Ramsey",
+      "reason": "momentum-below-floor",
+      "views": 70960,
+      "baseline": 52254,
+      "baselineDays": 7,
+      "momentum": 35.8
+    },
+    {
+      "article": "2027_PDC_World_Darts_Championship",
+      "topic": "2027 PDC World Darts Championship",
+      "reason": "momentum-below-floor",
+      "views": 68057,
+      "baseline": 36636,
+      "baselineDays": 7,
+      "momentum": 85.8
+    },
+    {
+      "article": "Ansel_Adams",
+      "topic": "Ansel Adams",
+      "reason": "momentum-below-floor",
+      "views": 66716,
+      "baseline": 80362,
+      "baselineDays": 7,
+      "momentum": -17
+    },
+    {
+      "article": "Eetha",
+      "topic": "Eetha",
+      "reason": "momentum-below-floor",
+      "views": 61520,
+      "baseline": 92604,
+      "baselineDays": 7,
+      "momentum": -33.6
+    },
+    {
+      "article": "XXX_(film_series)",
+      "topic": "XXX (film series)",
+      "reason": "momentum-below-floor",
+      "views": 52131,
+      "baseline": 28876,
+      "baselineDays": 7,
+      "momentum": 80.5
+    },
+    {
+      "article": "Dick_Van_Dyke",
+      "topic": "Dick Van Dyke",
+      "reason": "momentum-below-floor",
+      "views": 51029,
+      "baseline": 42959,
+      "baselineDays": 7,
+      "momentum": 18.8
+    },
+    {
+      "article": "XXX_(2002_film)",
+      "topic": "XXX (2002 film)",
+      "reason": "momentum-below-floor",
+      "views": 49442,
+      "baseline": 25681,
+      "baselineDays": 7,
+      "momentum": 92.5
+    },
+    {
+      "article": "Deen_Castronovo",
+      "topic": "Deen Castronovo",
+      "reason": "momentum-below-floor",
+      "views": 49198,
+      "baseline": 45808,
+      "baselineDays": 7,
+      "momentum": 7.4
+    }
+  ]
+}

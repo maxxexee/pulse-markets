@@ -1,13 +1,13 @@
 {
   "trends": {
     "schema": "pulse-trends/1",
-    "epochDay": "2026-12-14",
+    "epochDay": "2026-12-15",
     "index": {
-      "epochDay": "2026-12-14",
-      "payloadSha256": "d6a1a47adb23450aaec0f149b6dd7c2cd2afef4cf4c483d497805b0d459e8711",
+      "epochDay": "2026-12-15",
+      "payloadSha256": "487d255ffbed61fa42dfddb7157e2e9f7529b4bc32ab7317e57f2169fbfb661f",
       "signer": "BDFyypNLd5eGdxSjtCUGasgjZm1MFU6WBAbpt1c6ncmc"
     },
-    "generatedAt": "2026-12-15T12:43:01.911Z",
+    "generatedAt": "2026-12-16T06:35:57.043Z",
     "method": "wikipedia-top-v1",
     "definitionId": "discovery-v1",
     "definitionSha256": "e250e2deca5505f8d4bdc2ca36a8cc567111e767c26c25283eb50f2579651fe0",
@@ -29,103 +29,103 @@
     },
     "entries": [
       {
-        "article": "Paul_Martin",
-        "topic": "Paul Martin",
-        "views": 105055,
-        "baseline": 7181,
+        "article": "Raoni_Metuktire",
+        "topic": "Raoni Metuktire",
+        "views": 85061,
+        "baseline": 1364,
         "baselineDays": 7,
-        "momentum": 1362.9,
+        "momentum": 6138.1,
         "sources": [
           {
-            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Paul_Martin/daily/20261207/20261214",
-            "retrievedAt": "2026-12-15T12:42:54.875Z",
-            "payloadSha256": "fbf1f6e4c6828041d979b9fb52051ac1d2830754a8141b1230f192831a8ad4fa"
+            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Raoni_Metuktire/daily/20261208/20261215",
+            "retrievedAt": "2026-12-16T06:35:50.640Z",
+            "payloadSha256": "681c500672f1422679990750eba9666d79bafb06dd30ce1100dc7ca2ee879461"
           }
         ]
       },
       {
-        "article": "Nithya_Raman",
-        "topic": "Nithya Raman",
-        "views": 60579,
-        "baseline": 4219,
+        "article": "Killing_of_Alex_Pretti",
+        "topic": "Killing of Alex Pretti",
+        "views": 49919,
+        "baseline": 1416,
         "baselineDays": 7,
-        "momentum": 1335.9,
+        "momentum": 3424.3,
         "sources": [
           {
-            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Nithya_Raman/daily/20261207/20261214",
-            "retrievedAt": "2026-12-15T12:42:54.875Z",
-            "payloadSha256": "b51c08b21411b19e2d1a2e13af838ba10bdac109ccc0a2690b048a6cac7dfa2c"
+            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Killing_of_Alex_Pretti/daily/20261208/20261215",
+            "retrievedAt": "2026-12-16T06:35:50.640Z",
+            "payloadSha256": "bd2e5df664a007f5bc71e6b122e0419e3a083d63d9dd964efef3f22c0ad1c688"
+          }
+        ]
+      },
+      {
+        "article": "King_(2026_film)",
+        "topic": "King (2026 film)",
+        "views": 108216,
+        "baseline": 16471,
+        "baselineDays": 7,
+        "momentum": 557,
+        "sources": [
+          {
+            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/King_(2026_film)/daily/20261208/20261215",
+            "retrievedAt": "2026-12-16T06:35:50.640Z",
+            "payloadSha256": "ee2b1f9f6a2c0f8dd39669f2f0fadfa45c7835b23fe4afef158fbe40127703e1"
+          }
+        ]
+      },
+      {
+        "article": "2026_Milwaukee_mosque_shooting",
+        "topic": "2026 Milwaukee mosque shooting",
+        "views": 57969,
+        "baseline": 11359,
+        "baselineDays": 3,
+        "momentum": 410.3,
+        "sources": [
+          {
+            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/2026_Milwaukee_mosque_shooting/daily/20261208/20261215",
+            "retrievedAt": "2026-12-16T06:35:50.640Z",
+            "payloadSha256": "1691f096af0193815c8ff58437a750baa76274bde5171db54ab7d622dff6a05d"
           }
         ]
       },
       {
         "article": "G20",
         "topic": "G20",
-        "views": 107176,
-        "baseline": 8367,
+        "views": 114516,
+        "baseline": 22961,
         "baselineDays": 7,
-        "momentum": 1180.9,
+        "momentum": 398.7,
         "sources": [
           {
-            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/G20/daily/20261207/20261214",
-            "retrievedAt": "2026-12-15T12:42:54.875Z",
-            "payloadSha256": "28b562f79651a5647ab9393cfd86b7b7edc051a740f306e5d9b339988f33a1aa"
+            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/G20/daily/20261208/20261215",
+            "retrievedAt": "2026-12-16T06:35:50.640Z",
+            "payloadSha256": "3121f1fe90f4245ccecab6c699b0cb5dbf5ffd8aad5704b8efb57aad2d9f6dc4"
           }
         ]
       },
       {
-        "article": "Deen_Castronovo",
-        "topic": "Deen Castronovo",
-        "views": 162964,
-        "baseline": 22573,
+        "article": "2026_G20_Miami_summit",
+        "topic": "2026 G20 Miami summit",
+        "views": 53767,
+        "baseline": 14270,
         "baselineDays": 7,
-        "momentum": 621.9,
+        "momentum": 276.8,
         "sources": [
           {
-            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Deen_Castronovo/daily/20261207/20261214",
-            "retrievedAt": "2026-12-15T12:42:54.875Z",
-            "payloadSha256": "877c339bca74289cf36ae34f4ad7b16731f06724e06fbd0fef80886e4b8e6ea1"
-          }
-        ]
-      },
-      {
-        "article": "Dick_Van_Dyke",
-        "topic": "Dick Van Dyke",
-        "views": 119991,
-        "baseline": 27058,
-        "baselineDays": 7,
-        "momentum": 343.5,
-        "sources": [
-          {
-            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Dick_Van_Dyke/daily/20261207/20261214",
-            "retrievedAt": "2026-12-15T12:42:54.875Z",
-            "payloadSha256": "691d1340799acbd3089e9a26a24c81d81b674e4ec98074e604471ff1452936c3"
-          }
-        ]
-      },
-      {
-        "article": "Farrah_Fawcett",
-        "topic": "Farrah Fawcett",
-        "views": 75179,
-        "baseline": 19688,
-        "baselineDays": 7,
-        "momentum": 281.8,
-        "sources": [
-          {
-            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Farrah_Fawcett/daily/20261207/20261214",
-            "retrievedAt": "2026-12-15T12:42:54.875Z",
-            "payloadSha256": "73a5bfc62c116b4f6cdac15e6e0ad584ae0360eb01432b90745f2bf857cff124"
+            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/2026_G20_Miami_summit/daily/20261208/20261215",
+            "retrievedAt": "2026-12-16T06:35:50.640Z",
+            "payloadSha256": "9293fda67468bd754f61db3ec20bfddbb5cd732055cadcf6ff1866d1bfcbe7a7"
           }
         ]
       }
     ],
-    "prevDigest": "db0605313f9ac904498d7d529dd5fdf27499ffa5b855bcd625a201c3062fe4a4"
+    "prevDigest": "b7f44f5f6f716bfe8996cde21a1bb65f99c0c0a189a644cda34daa1ca4bba9f4"
   },
   "attestation": {
     "alg": "ed25519",
     "publicKey": "BDFyypNLd5eGdxSjtCUGasgjZm1MFU6WBAbpt1c6ncmc",
-    "signature": "cUnBITAx84DlVsd3IDooujCNhJgZ6yYIG3vZLByqU5FcX3QeWTd//Z/55qw+jj/GXYJJLJc8YoY6cmxvd3y9Aw==",
-    "payloadSha256": "b7f44f5f6f716bfe8996cde21a1bb65f99c0c0a189a644cda34daa1ca4bba9f4",
+    "signature": "UG32KIqC9BU4OA/TFREsQ6UuV0qnlA5zxFBvkZGcGgP4diCpUYcE96/gqiAKM0SGHezX9YhiYia8/FiYW0ztCA==",
+    "payloadSha256": "7afff5300a39d3f511cd89fe582edd94453b4c720e3f22e8f68be871cf7bd383",
     "canonicalization": "json-sorted-keys-v1"
   }
 }
