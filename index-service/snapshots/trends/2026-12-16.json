@@ -1,0 +1,131 @@
+{
+  "trends": {
+    "schema": "pulse-trends/1",
+    "epochDay": "2026-12-16",
+    "index": {
+      "epochDay": "2026-12-16",
+      "payloadSha256": "da1732da8653a2859cabf458786139ab16511fc16ced432ed2da12c1b8961d93",
+      "signer": "BDFyypNLd5eGdxSjtCUGasgjZm1MFU6WBAbpt1c6ncmc"
+    },
+    "generatedAt": "2026-12-17T05:56:40.296Z",
+    "method": "wikipedia-top-v1",
+    "definitionId": "discovery-v1",
+    "definitionSha256": "e250e2deca5505f8d4bdc2ca36a8cc567111e767c26c25283eb50f2579651fe0",
+    "settings": {
+      "candidateLimit": 24,
+      "baselineWindowDays": 7,
+      "minBaselineDays": 3,
+      "minBaselineViews": 1000,
+      "minViews": 20000,
+      "minMomentum": 100,
+      "maxResults": 6,
+      "excludedTopicPrefixes": [
+        "List_of_",
+        "Lists_of_",
+        "Deaths_in_",
+        "Timeline_of_",
+        "Index_of_"
+      ]
+    },
+    "entries": [
+      {
+        "article": "Bucky_Irving",
+        "topic": "Bucky Irving",
+        "views": 160013,
+        "baseline": 3608,
+        "baselineDays": 7,
+        "momentum": 4335.5,
+        "sources": [
+          {
+            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Bucky_Irving/daily/20261209/20261216",
+            "retrievedAt": "2026-12-17T05:56:33.962Z",
+            "payloadSha256": "e4d0014680d0f2d7f380374fcbd1811764a73674583831df4af50f78a695bd57"
+          }
+        ]
+      },
+      {
+        "article": "Killing_of_Alex_Pretti",
+        "topic": "Killing of Alex Pretti",
+        "views": 66010,
+        "baseline": 8284,
+        "baselineDays": 7,
+        "momentum": 696.9,
+        "sources": [
+          {
+            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Killing_of_Alex_Pretti/daily/20261209/20261216",
+            "retrievedAt": "2026-12-17T05:56:33.962Z",
+            "payloadSha256": "8917ece252a1bba730245c22c105c6e49152ae78a7d44d824587d8199114370b"
+          }
+        ]
+      },
+      {
+        "article": "Robert_Downey_Jr.",
+        "topic": "Robert Downey Jr.",
+        "views": 83047,
+        "baseline": 22305,
+        "baselineDays": 7,
+        "momentum": 272.3,
+        "sources": [
+          {
+            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Robert_Downey_Jr./daily/20261209/20261216",
+            "retrievedAt": "2026-12-17T05:56:33.962Z",
+            "payloadSha256": "3f34ea0249c381c50607105a0bb8e001dee77393e34bf0d3ffa32af96059d1a8"
+          }
+        ]
+      },
+      {
+        "article": "Anna's_Archive",
+        "topic": "Anna's Archive",
+        "views": 174912,
+        "baseline": 48240,
+        "baselineDays": 7,
+        "momentum": 262.6,
+        "sources": [
+          {
+            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Anna's_Archive/daily/20261209/20261216",
+            "retrievedAt": "2026-12-17T05:56:33.962Z",
+            "payloadSha256": "9559633f57b5d2edb1e20f78cc27b5d49ef1bb403016f33cd6300a28dd4251ee"
+          }
+        ]
+      },
+      {
+        "article": "XXXX_(beer)",
+        "topic": "XXXX (beer)",
+        "views": 49917,
+        "baseline": 22832,
+        "baselineDays": 7,
+        "momentum": 118.6,
+        "sources": [
+          {
+            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/XXXX_(beer)/daily/20261209/20261216",
+            "retrievedAt": "2026-12-17T05:56:33.962Z",
+            "payloadSha256": "9763c827ae32164979386686a6a81f9b1d0f68a326b0287008115c670686776b"
+          }
+        ]
+      },
+      {
+        "article": "King_(2026_film)",
+        "topic": "King (2026 film)",
+        "views": 63332,
+        "baseline": 29788,
+        "baselineDays": 7,
+        "momentum": 112.6,
+        "sources": [
+          {
+            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/King_(2026_film)/daily/20261209/20261216",
+            "retrievedAt": "2026-12-17T05:56:33.962Z",
+            "payloadSha256": "58f9b69f219761b1f270498e4bf3fcb100c84f6801b68c2e1692be509cb6e3e3"
+          }
+        ]
+      }
+    ],
+    "prevDigest": "7afff5300a39d3f511cd89fe582edd94453b4c720e3f22e8f68be871cf7bd383"
+  },
+  "attestation": {
+    "alg": "ed25519",
+    "publicKey": "BDFyypNLd5eGdxSjtCUGasgjZm1MFU6WBAbpt1c6ncmc",
+    "signature": "EW67FYB6JzALt+i/VyZ+eAMURja9P4kO0mAlRQj6AxBO0QAyNd86J+74JoPBUif0xGG3evHj8jAbw4WCrdeeCg==",
+    "payloadSha256": "116a339f23a77ec6be4c0c42f6a9a5683945cdf925618e82b57fcd96fd6105e9",
+    "canonicalization": "json-sorted-keys-v1"
+  }
+}

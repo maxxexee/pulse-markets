@@ -1,0 +1,517 @@
+{
+  "day": "2026-12-16",
+  "generatedAt": "2026-12-17T05:56:33.962Z",
+  "method": "wikipedia-top-v1",
+  "settings": {
+    "candidateLimit": 24,
+    "baselineWindowDays": 7,
+    "minBaselineDays": 3,
+    "minBaselineViews": 1000,
+    "minViews": 20000,
+    "minMomentum": 100,
+    "maxResults": 6,
+    "excludedTopicPrefixes": [
+      "List_of_",
+      "Lists_of_",
+      "Deaths_in_",
+      "Timeline_of_",
+      "Index_of_"
+    ]
+  },
+  "contextModel": "google/gemini-2.5-flash-lite",
+  "entries": [
+    {
+      "article": "Bucky_Irving",
+      "topic": "Bucky Irving",
+      "views": 160013,
+      "baseline": 3608,
+      "baselineDays": 7,
+      "momentum": 4335.5,
+      "history": [
+        {
+          "day": "2026-12-09",
+          "value": 393
+        },
+        {
+          "day": "2026-12-10",
+          "value": 400
+        },
+        {
+          "day": "2026-12-11",
+          "value": 305
+        },
+        {
+          "day": "2026-12-12",
+          "value": 352
+        },
+        {
+          "day": "2026-12-13",
+          "value": 1056
+        },
+        {
+          "day": "2026-12-14",
+          "value": 427
+        },
+        {
+          "day": "2026-12-15",
+          "value": 22320
+        },
+        {
+          "day": "2026-12-16",
+          "value": 160013
+        }
+      ],
+      "link": "https://en.wikipedia.org/wiki/Bucky_Irving",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Washington_Commanders_at_Tampa_Bay_Buccaneers_%2853989153328%29_%28cropped%29.jpg/330px-Washington_Commanders_at_Tampa_Bay_Buccaneers_%2853989153328%29_%28cropped%29.jpg",
+      "sources": [
+        {
+          "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Bucky_Irving/daily/20261209/20261216",
+          "retrievedAt": "2026-12-17T05:56:33.962Z",
+          "payloadSha256": "e4d0014680d0f2d7f380374fcbd1811764a73674583831df4af50f78a695bd57"
+        }
+      ],
+      "context": {
+        "text": "Bucky Irving is a professional American football running back for the Tampa Bay Buccaneers.",
+        "model": "google/gemini-2.5-flash-lite",
+        "promptVersion": "trend-context-v1",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Bucky_Irving"
+      }
+    },
+    {
+      "article": "Killing_of_Alex_Pretti",
+      "topic": "Killing of Alex Pretti",
+      "views": 66010,
+      "baseline": 8284,
+      "baselineDays": 7,
+      "momentum": 696.9,
+      "history": [
+        {
+          "day": "2026-12-09",
+          "value": 1588
+        },
+        {
+          "day": "2026-12-10",
+          "value": 1330
+        },
+        {
+          "day": "2026-12-11",
+          "value": 1408
+        },
+        {
+          "day": "2026-12-12",
+          "value": 1325
+        },
+        {
+          "day": "2026-12-13",
+          "value": 1227
+        },
+        {
+          "day": "2026-12-14",
+          "value": 1190
+        },
+        {
+          "day": "2026-12-15",
+          "value": 49919
+        },
+        {
+          "day": "2026-12-16",
+          "value": 66010
+        }
+      ],
+      "link": "https://en.wikipedia.org/wiki/Killing_of_Alex_Pretti",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Alex_Pretti_shooting_%28cropped%29.jpg",
+      "sources": [
+        {
+          "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Killing_of_Alex_Pretti/daily/20261209/20261216",
+          "retrievedAt": "2026-12-17T05:56:33.962Z",
+          "payloadSha256": "8917ece252a1bba730245c22c105c6e49152ae78a7d44d824587d8199114370b"
+        }
+      ],
+      "context": {
+        "text": "Alex Pretti was an American intensive care nurse who was shot and killed by two United States Customs and Border Protection officers.",
+        "model": "google/gemini-2.5-flash-lite",
+        "promptVersion": "trend-context-v1",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Killing_of_Alex_Pretti"
+      }
+    },
+    {
+      "article": "Robert_Downey_Jr.",
+      "topic": "Robert Downey Jr.",
+      "views": 83047,
+      "baseline": 22305,
+      "baselineDays": 7,
+      "momentum": 272.3,
+      "history": [
+        {
+          "day": "2026-12-09",
+          "value": 21806
+        },
+        {
+          "day": "2026-12-10",
+          "value": 20846
+        },
+        {
+          "day": "2026-12-11",
+          "value": 16849
+        },
+        {
+          "day": "2026-12-12",
+          "value": 17524
+        },
+        {
+          "day": "2026-12-13",
+          "value": 21089
+        },
+        {
+          "day": "2026-12-14",
+          "value": 23889
+        },
+        {
+          "day": "2026-12-15",
+          "value": 34132
+        },
+        {
+          "day": "2026-12-16",
+          "value": 83047
+        }
+      ],
+      "link": "https://en.wikipedia.org/wiki/Robert_Downey_Jr.",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/RobertDowneyJr-byPhilipRomano7_%28cropped%29.jpg/330px-RobertDowneyJr-byPhilipRomano7_%28cropped%29.jpg",
+      "sources": [
+        {
+          "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Robert_Downey_Jr./daily/20261209/20261216",
+          "retrievedAt": "2026-12-17T05:56:33.962Z",
+          "payloadSha256": "3f34ea0249c381c50607105a0bb8e001dee77393e34bf0d3ffa32af96059d1a8"
+        }
+      ],
+      "context": {
+        "text": "Robert Downey Jr. is an American actor known for his versatile roles and high-grossing films.",
+        "model": "google/gemini-2.5-flash-lite",
+        "promptVersion": "trend-context-v1",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Robert_Downey_Jr."
+      }
+    },
+    {
+      "article": "Anna's_Archive",
+      "topic": "Anna's Archive",
+      "views": 174912,
+      "baseline": 48240,
+      "baselineDays": 7,
+      "momentum": 262.6,
+      "history": [
+        {
+          "day": "2026-12-09",
+          "value": 51869
+        },
+        {
+          "day": "2026-12-10",
+          "value": 47192
+        },
+        {
+          "day": "2026-12-11",
+          "value": 45239
+        },
+        {
+          "day": "2026-12-12",
+          "value": 45006
+        },
+        {
+          "day": "2026-12-13",
+          "value": 48751
+        },
+        {
+          "day": "2026-12-14",
+          "value": 55225
+        },
+        {
+          "day": "2026-12-15",
+          "value": 44399
+        },
+        {
+          "day": "2026-12-16",
+          "value": 174912
+        }
+      ],
+      "link": "https://en.wikipedia.org/wiki/Anna's_Archive",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Annasarchivehome_1.15.25.png/330px-Annasarchivehome_1.15.25.png",
+      "sources": [
+        {
+          "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Anna's_Archive/daily/20261209/20261216",
+          "retrievedAt": "2026-12-17T05:56:33.962Z",
+          "payloadSha256": "9559633f57b5d2edb1e20f78cc27b5d49ef1bb403016f33cd6300a28dd4251ee"
+        }
+      ],
+      "leadSummary": "Anna's Archive was a search engine for shadow libraries launched in 2022 by the pseudonymous Anna. It indexed records from Z-Library, Sci-Hub, and Library Genesis, and linked users to third-party sources. The site had faced legal action and blocking measures over alleged copyright infringement. It ceased operation on December 16, 2026.",
+      "leadSource": "https://en.wikipedia.org/wiki/Anna's_Archive"
+    },
+    {
+      "article": "XXXX_(beer)",
+      "topic": "XXXX (beer)",
+      "views": 49917,
+      "baseline": 22832,
+      "baselineDays": 7,
+      "momentum": 118.6,
+      "history": [
+        {
+          "day": "2026-12-09",
+          "value": 19739
+        },
+        {
+          "day": "2026-12-10",
+          "value": 11150
+        },
+        {
+          "day": "2026-12-11",
+          "value": 15829
+        },
+        {
+          "day": "2026-12-12",
+          "value": 22652
+        },
+        {
+          "day": "2026-12-13",
+          "value": 29105
+        },
+        {
+          "day": "2026-12-14",
+          "value": 30874
+        },
+        {
+          "day": "2026-12-15",
+          "value": 30474
+        },
+        {
+          "day": "2026-12-16",
+          "value": 49917
+        }
+      ],
+      "link": "https://en.wikipedia.org/wiki/XXXX_(beer)",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/XXXX_Brewery_Milton.jpg/330px-XXXX_Brewery_Milton.jpg",
+      "sources": [
+        {
+          "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/XXXX_(beer)/daily/20261209/20261216",
+          "retrievedAt": "2026-12-17T05:56:33.962Z",
+          "payloadSha256": "9763c827ae32164979386686a6a81f9b1d0f68a326b0287008115c670686776b"
+        }
+      ],
+      "context": {
+        "text": "XXXX is a brand of Australian beer brewed in Brisbane, known for its popularity in Queensland.",
+        "model": "google/gemini-2.5-flash-lite",
+        "promptVersion": "trend-context-v1",
+        "sourceUrl": "https://en.wikipedia.org/wiki/XXXX_(beer)"
+      }
+    },
+    {
+      "article": "King_(2026_film)",
+      "topic": "King (2026 film)",
+      "views": 63332,
+      "baseline": 29788,
+      "baselineDays": 7,
+      "momentum": 112.6,
+      "history": [
+        {
+          "day": "2026-12-09",
+          "value": 15749
+        },
+        {
+          "day": "2026-12-10",
+          "value": 13967
+        },
+        {
+          "day": "2026-12-11",
+          "value": 13393
+        },
+        {
+          "day": "2026-12-12",
+          "value": 15397
+        },
+        {
+          "day": "2026-12-13",
+          "value": 18047
+        },
+        {
+          "day": "2026-12-14",
+          "value": 23744
+        },
+        {
+          "day": "2026-12-15",
+          "value": 108216
+        },
+        {
+          "day": "2026-12-16",
+          "value": 63332
+        }
+      ],
+      "link": "https://en.wikipedia.org/wiki/King_(2026_film)",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/en/f/fd/King_%28Hindi_film%29.jpg",
+      "sources": [
+        {
+          "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/King_(2026_film)/daily/20261209/20261216",
+          "retrievedAt": "2026-12-17T05:56:33.962Z",
+          "payloadSha256": "58f9b69f219761b1f270498e4bf3fcb100c84f6801b68c2e1692be509cb6e3e3"
+        }
+      ],
+      "context": {
+        "text": "King is an upcoming Indian action thriller film starring Shah Rukh Khan and Suhana Khan.",
+        "model": "google/gemini-2.5-flash-lite",
+        "promptVersion": "trend-context-v1",
+        "sourceUrl": "https://en.wikipedia.org/wiki/King_(2026_film)"
+      }
+    }
+  ],
+  "rejected": [
+    {
+      "article": "Ah_Meng",
+      "topic": "Ah Meng",
+      "reason": "baseline-below-floor",
+      "views": 383741,
+      "baseline": 399,
+      "baselineDays": 7,
+      "momentum": 96144.6
+    },
+    {
+      "article": ".xxx",
+      "topic": ".xxx",
+      "reason": "momentum-below-floor",
+      "views": 221697,
+      "baseline": 157775,
+      "baselineDays": 7,
+      "momentum": 40.5
+    },
+    {
+      "article": "Killing_of_JonBenét_Ramsey",
+      "topic": "Killing of JonBenét Ramsey",
+      "reason": "momentum-below-floor",
+      "views": 210496,
+      "baseline": 209639,
+      "baselineDays": 7,
+      "momentum": 0.4
+    },
+    {
+      "article": "Jeff_Bezos",
+      "topic": "Jeff Bezos",
+      "reason": "momentum-below-floor",
+      "views": 97143,
+      "baseline": 70985,
+      "baselineDays": 7,
+      "momentum": 36.8
+    },
+    {
+      "article": "Ramayana_(2026_film)",
+      "topic": "Ramayana (2026 film)",
+      "reason": "momentum-below-floor",
+      "views": 76048,
+      "baseline": 96951,
+      "baselineDays": 7,
+      "momentum": -21.6
+    },
+    {
+      "article": "2027_PDC_World_Darts_Championship",
+      "topic": "2027 PDC World Darts Championship",
+      "reason": "momentum-below-floor",
+      "views": 71720,
+      "baseline": 45200,
+      "baselineDays": 7,
+      "momentum": 58.7
+    },
+    {
+      "article": "Killing_of_Jacky_Jie_Cai_Liang",
+      "topic": "Killing of Jacky Jie Cai Liang",
+      "reason": "momentum-below-floor",
+      "views": 71228,
+      "baseline": 148692,
+      "baselineDays": 7,
+      "momentum": -52.1
+    },
+    {
+      "article": "Ansel_Adams",
+      "topic": "Ansel Adams",
+      "reason": "momentum-below-floor",
+      "views": 69571,
+      "baseline": 80041,
+      "baselineDays": 7,
+      "momentum": -13.1
+    },
+    {
+      "article": "Patsy_Ramsey",
+      "topic": "Patsy Ramsey",
+      "reason": "momentum-below-floor",
+      "views": 65310,
+      "baseline": 66061,
+      "baselineDays": 7,
+      "momentum": -1.1
+    },
+    {
+      "article": "John_Bennett_Ramsey",
+      "topic": "John Bennett Ramsey",
+      "reason": "momentum-below-floor",
+      "views": 61881,
+      "baseline": 61921,
+      "baselineDays": 7,
+      "momentum": -0.1
+    },
+    {
+      "article": "Anna_Anderson",
+      "topic": "Anna Anderson",
+      "reason": "baseline-below-floor",
+      "views": 61643,
+      "baseline": 678,
+      "baselineDays": 7,
+      "momentum": 8990
+    },
+    {
+      "article": "Eetha",
+      "topic": "Eetha",
+      "reason": "momentum-below-floor",
+      "views": 57017,
+      "baseline": 84308,
+      "baselineDays": 7,
+      "momentum": -32.4
+    },
+    {
+      "article": "G20",
+      "topic": "G20",
+      "reason": "momentum-below-floor",
+      "views": 56430,
+      "baseline": 38623,
+      "baselineDays": 7,
+      "momentum": 46.1
+    },
+    {
+      "article": "XXX_(film_series)",
+      "topic": "XXX (film series)",
+      "reason": "momentum-below-floor",
+      "views": 54577,
+      "baseline": 34189,
+      "baselineDays": 7,
+      "momentum": 59.6
+    },
+    {
+      "article": "James_McConnell_(footballer,_born_2004)",
+      "topic": "James McConnell (footballer, born 2004)",
+      "reason": "baseline-below-floor",
+      "views": 54212,
+      "baseline": 146,
+      "baselineDays": 7,
+      "momentum": 37140.8
+    },
+    {
+      "article": "Dune_(2021_film)",
+      "topic": "Dune (2021 film)",
+      "reason": "momentum-below-floor",
+      "views": 51344,
+      "baseline": 32628,
+      "baselineDays": 7,
+      "momentum": 57.4
+    },
+    {
+      "article": "Anya_Taylor-Joy",
+      "topic": "Anya Taylor-Joy",
+      "reason": "momentum-below-floor",
+      "views": 50459,
+      "baseline": 31310,
+      "baselineDays": 7,
+      "momentum": 61.2
+    }
+  ]
+}
