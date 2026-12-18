@@ -1,0 +1,460 @@
+{
+  "day": "2026-12-17",
+  "generatedAt": "2026-12-18T09:40:59.765Z",
+  "method": "wikipedia-top-v1",
+  "settings": {
+    "candidateLimit": 24,
+    "baselineWindowDays": 7,
+    "minBaselineDays": 3,
+    "minBaselineViews": 1000,
+    "minViews": 20000,
+    "minMomentum": 100,
+    "maxResults": 6,
+    "excludedTopicPrefixes": [
+      "List_of_",
+      "Lists_of_",
+      "Deaths_in_",
+      "Timeline_of_",
+      "Index_of_"
+    ]
+  },
+  "contextModel": "google/gemini-2.5-flash-lite",
+  "entries": [
+    {
+      "article": "Sara_Duterte",
+      "topic": "Sara Duterte",
+      "views": 86664,
+      "baseline": 1000,
+      "baselineDays": 7,
+      "momentum": 8566.4,
+      "history": [
+        {
+          "day": "2026-12-10",
+          "value": 989
+        },
+        {
+          "day": "2026-12-11",
+          "value": 892
+        },
+        {
+          "day": "2026-12-12",
+          "value": 750
+        },
+        {
+          "day": "2026-12-13",
+          "value": 898
+        },
+        {
+          "day": "2026-12-14",
+          "value": 958
+        },
+        {
+          "day": "2026-12-15",
+          "value": 932
+        },
+        {
+          "day": "2026-12-16",
+          "value": 1581
+        },
+        {
+          "day": "2026-12-17",
+          "value": 86664
+        }
+      ],
+      "link": "https://en.wikipedia.org/wiki/Sara_Duterte",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Vice_President_Sara_Z._Duterte_%286x9_cropped%29.jpg/330px-Vice_President_Sara_Z._Duterte_%286x9_cropped%29.jpg",
+      "sources": [
+        {
+          "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Sara_Duterte/daily/20261210/20261217",
+          "retrievedAt": "2026-12-18T09:40:59.765Z",
+          "payloadSha256": "569a7d0168f160990da9981d132f3ffae40a48e27a6cbb15624d4ec6d1289faf"
+        }
+      ],
+      "leadSummary": "Sara Zimmerman Duterte-Carpio, commonly known as Inday Sara, is a Filipino lawyer and former politician who served as the 15th vice president of the Philippines from 2022 until her removal from office in 2026. The daughter of the 16th president Rodrigo Duterte, she is the third female vice president, the third vice president to come from Mindanao, and the youngest person to be vice president.",
+      "leadSource": "https://en.wikipedia.org/wiki/Sara_Duterte"
+    },
+    {
+      "article": "Tommy_Tuberville",
+      "topic": "Tommy Tuberville",
+      "views": 65371,
+      "baseline": 1744,
+      "baselineDays": 7,
+      "momentum": 3649,
+      "history": [
+        {
+          "day": "2026-12-10",
+          "value": 1939
+        },
+        {
+          "day": "2026-12-11",
+          "value": 1498
+        },
+        {
+          "day": "2026-12-12",
+          "value": 1714
+        },
+        {
+          "day": "2026-12-13",
+          "value": 1469
+        },
+        {
+          "day": "2026-12-14",
+          "value": 1701
+        },
+        {
+          "day": "2026-12-15",
+          "value": 1698
+        },
+        {
+          "day": "2026-12-16",
+          "value": 2187
+        },
+        {
+          "day": "2026-12-17",
+          "value": 65371
+        }
+      ],
+      "link": "https://en.wikipedia.org/wiki/Tommy_Tuberville",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Tommy_tuberville.jpg/330px-Tommy_tuberville.jpg",
+      "sources": [
+        {
+          "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Tommy_Tuberville/daily/20261210/20261217",
+          "retrievedAt": "2026-12-18T09:40:59.765Z",
+          "payloadSha256": "833c5cc82f2245c304aa730f3323e43baf06298ecd2101aa4e4276cc5e30a40d"
+        }
+      ],
+      "context": {
+        "text": "Tommy Tuberville is a politician and former college football coach who serves as the senior United States senator from Alabama.",
+        "model": "google/gemini-2.5-flash-lite",
+        "promptVersion": "trend-context-v1",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Tommy_Tuberville"
+      }
+    },
+    {
+      "article": "House_of_Lords",
+      "topic": "House of Lords",
+      "views": 58481,
+      "baseline": 1642,
+      "baselineDays": 7,
+      "momentum": 3461.3,
+      "history": [
+        {
+          "day": "2026-12-10",
+          "value": 1787
+        },
+        {
+          "day": "2026-12-11",
+          "value": 1736
+        },
+        {
+          "day": "2026-12-12",
+          "value": 1491
+        },
+        {
+          "day": "2026-12-13",
+          "value": 1581
+        },
+        {
+          "day": "2026-12-14",
+          "value": 1644
+        },
+        {
+          "day": "2026-12-15",
+          "value": 1684
+        },
+        {
+          "day": "2026-12-16",
+          "value": 1572
+        },
+        {
+          "day": "2026-12-17",
+          "value": 58481
+        }
+      ],
+      "link": "https://en.wikipedia.org/wiki/House_of_Lords",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/House_of_Lords_debates_situation_in_Ukraine_%2851902242817%29.jpg/330px-House_of_Lords_debates_situation_in_Ukraine_%2851902242817%29.jpg",
+      "sources": [
+        {
+          "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/House_of_Lords/daily/20261210/20261217",
+          "retrievedAt": "2026-12-18T09:40:59.765Z",
+          "payloadSha256": "98bd09e7a4d4ce9620fc46ec3299a5d86998a28aae8d7b83aefd33b9f5898343"
+        }
+      ],
+      "leadSummary": "The House of Lords is the upper house of the Parliament of the United Kingdom. Like the lower house, the House of Commons, it meets in the Palace of Westminster in London, England. Its origins lie in the early 11th century and the emergence of bicameralism in the 14th century.",
+      "leadSource": "https://en.wikipedia.org/wiki/House_of_Lords"
+    },
+    {
+      "article": "Howard_Lutnick",
+      "topic": "Howard Lutnick",
+      "views": 153606,
+      "baseline": 6801,
+      "baselineDays": 7,
+      "momentum": 2158.6,
+      "history": [
+        {
+          "day": "2026-12-10",
+          "value": 4542
+        },
+        {
+          "day": "2026-12-11",
+          "value": 5349
+        },
+        {
+          "day": "2026-12-12",
+          "value": 6997
+        },
+        {
+          "day": "2026-12-13",
+          "value": 5733
+        },
+        {
+          "day": "2026-12-14",
+          "value": 5601
+        },
+        {
+          "day": "2026-12-15",
+          "value": 5424
+        },
+        {
+          "day": "2026-12-16",
+          "value": 13960
+        },
+        {
+          "day": "2026-12-17",
+          "value": 153606
+        }
+      ],
+      "link": "https://en.wikipedia.org/wiki/Howard_Lutnick",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Howard_Lutnick_2025.jpg/330px-Howard_Lutnick_2025.jpg",
+      "sources": [
+        {
+          "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Howard_Lutnick/daily/20261210/20261217",
+          "retrievedAt": "2026-12-18T09:40:59.765Z",
+          "payloadSha256": "1c2db6431e952eb3fa4ddba48e8e5dceeb74eff76a9b18e0bad86c5b3cbf2a18"
+        }
+      ],
+      "leadSummary": "Howard William Lutnick is an American businessman and government official who has, since 2025, served as the 41st United States secretary of commerce.",
+      "leadSource": "https://en.wikipedia.org/wiki/Howard_Lutnick"
+    },
+    {
+      "article": "Library_Genesis",
+      "topic": "Library Genesis",
+      "views": 116417,
+      "baseline": 8229,
+      "baselineDays": 7,
+      "momentum": 1314.7,
+      "history": [
+        {
+          "day": "2026-12-10",
+          "value": 6924
+        },
+        {
+          "day": "2026-12-11",
+          "value": 6374
+        },
+        {
+          "day": "2026-12-12",
+          "value": 6388
+        },
+        {
+          "day": "2026-12-13",
+          "value": 6702
+        },
+        {
+          "day": "2026-12-14",
+          "value": 7714
+        },
+        {
+          "day": "2026-12-15",
+          "value": 7254
+        },
+        {
+          "day": "2026-12-16",
+          "value": 16247
+        },
+        {
+          "day": "2026-12-17",
+          "value": 116417
+        }
+      ],
+      "link": "https://en.wikipedia.org/wiki/Library_Genesis",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Library_Genesis_homepage.png/330px-Library_Genesis_homepage.png",
+      "sources": [
+        {
+          "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Library_Genesis/daily/20261210/20261217",
+          "retrievedAt": "2026-12-18T09:40:59.765Z",
+          "payloadSha256": "dc43f049c079a00bc64947273d6c1a9f2d044679fb193182784ab4652a58281e"
+        }
+      ],
+      "context": {
+        "text": "Library Genesis is a shadow library project that provides free access to paywalled or undigitized scholarly articles, books, and other media.",
+        "model": "google/gemini-2.5-flash-lite",
+        "promptVersion": "trend-context-v1",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Library_Genesis"
+      }
+    },
+    {
+      "article": "Survivor_51",
+      "topic": "Survivor 51",
+      "views": 92633,
+      "baseline": 12566,
+      "baselineDays": 7,
+      "momentum": 637.1,
+      "history": [
+        {
+          "day": "2026-12-10",
+          "value": 39692
+        },
+        {
+          "day": "2026-12-11",
+          "value": 12609
+        },
+        {
+          "day": "2026-12-12",
+          "value": 7763
+        },
+        {
+          "day": "2026-12-13",
+          "value": 6441
+        },
+        {
+          "day": "2026-12-14",
+          "value": 6392
+        },
+        {
+          "day": "2026-12-15",
+          "value": 6333
+        },
+        {
+          "day": "2026-12-16",
+          "value": 8735
+        },
+        {
+          "day": "2026-12-17",
+          "value": 92633
+        }
+      ],
+      "link": "https://en.wikipedia.org/wiki/Survivor_51",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/e/e1/Survivor_51_logo.png/330px-Survivor_51_logo.png",
+      "sources": [
+        {
+          "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Survivor_51/daily/20261210/20261217",
+          "retrievedAt": "2026-12-18T09:40:59.765Z",
+          "payloadSha256": "851b6c99eaf49ef90afaf03ddbbb5260e8e993a8ba557f46a8d9eeeb5303074d"
+        }
+      ],
+      "leadSummary": "Survivor 51 is the 51st season of the American competitive reality television series Survivor. It premiered on September 23, 2026 on CBS in the United States. It was the 19th consecutive season to be filmed in the Mamanuca Islands in Fiji.",
+      "leadSource": "https://en.wikipedia.org/wiki/Survivor_51"
+    }
+  ],
+  "rejected": [
+    {
+      "article": ".xxx",
+      "topic": ".xxx",
+      "reason": "momentum-below-floor",
+      "views": 261224,
+      "baseline": 165272,
+      "baselineDays": 7,
+      "momentum": 58.1
+    },
+    {
+      "article": "Killing_of_JonBenét_Ramsey",
+      "topic": "Killing of JonBenét Ramsey",
+      "reason": "momentum-below-floor",
+      "views": 199747,
+      "baseline": 236918,
+      "baselineDays": 7,
+      "momentum": -15.7
+    },
+    {
+      "article": "Harvest_now,_decrypt_later",
+      "topic": "Harvest now, decrypt later",
+      "reason": "baseline-below-floor",
+      "views": 110187,
+      "baseline": 385,
+      "baselineDays": 7,
+      "momentum": 28530.6
+    },
+    {
+      "article": "Ramayana_(2026_film)",
+      "topic": "Ramayana (2026 film)",
+      "reason": "momentum-below-floor",
+      "views": 99511,
+      "baseline": 92009,
+      "baselineDays": 7,
+      "momentum": 8.2
+    },
+    {
+      "article": "Jeff_Bezos",
+      "topic": "Jeff Bezos",
+      "reason": "momentum-below-floor",
+      "views": 94883,
+      "baseline": 71822,
+      "baselineDays": 7,
+      "momentum": 32.1
+    },
+    {
+      "article": "2027_PDC_World_Darts_Championship",
+      "topic": "2027 PDC World Darts Championship",
+      "reason": "momentum-below-floor",
+      "views": 72202,
+      "baseline": 54145,
+      "baselineDays": 7,
+      "momentum": 33.4
+    },
+    {
+      "article": "Ansel_Adams",
+      "topic": "Ansel Adams",
+      "reason": "momentum-below-floor",
+      "views": 71607,
+      "baseline": 80297,
+      "baselineDays": 7,
+      "momentum": -10.8
+    },
+    {
+      "article": ".xyz",
+      "topic": ".xyz",
+      "reason": "momentum-below-floor",
+      "views": 70721,
+      "baseline": 48776,
+      "baselineDays": 7,
+      "momentum": 45
+    },
+    {
+      "article": "Asa_Tribe",
+      "topic": "Asa Tribe",
+      "reason": "baseline-below-floor",
+      "views": 63176,
+      "baseline": 286,
+      "baselineDays": 7,
+      "momentum": 21989.5
+    },
+    {
+      "article": "Patsy_Ramsey",
+      "topic": "Patsy Ramsey",
+      "reason": "momentum-below-floor",
+      "views": 58482,
+      "baseline": 74773,
+      "baselineDays": 7,
+      "momentum": -21.8
+    },
+    {
+      "article": "Impeachment_trial_of_Sara_Duterte",
+      "topic": "Impeachment trial of Sara Duterte",
+      "reason": "baseline-below-floor",
+      "views": 57299,
+      "baseline": 615,
+      "baselineDays": 7,
+      "momentum": 9214.7
+    },
+    {
+      "article": "Dune_(2021_film)",
+      "topic": "Dune (2021 film)",
+      "reason": "momentum-below-floor",
+      "views": 56614,
+      "baseline": 36947,
+      "baselineDays": 7,
+      "momentum": 53.2
+    }
+  ]
+}

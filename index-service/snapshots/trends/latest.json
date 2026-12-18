@@ -1,13 +1,13 @@
 {
   "trends": {
     "schema": "pulse-trends/1",
-    "epochDay": "2026-12-16",
+    "epochDay": "2026-12-17",
     "index": {
-      "epochDay": "2026-12-16",
-      "payloadSha256": "da1732da8653a2859cabf458786139ab16511fc16ced432ed2da12c1b8961d93",
+      "epochDay": "2026-12-17",
+      "payloadSha256": "269c0aa898b4678d7de57ca49638f28a9cf97493f3cadd1a959110e061165acd",
       "signer": "BDFyypNLd5eGdxSjtCUGasgjZm1MFU6WBAbpt1c6ncmc"
     },
-    "generatedAt": "2026-12-17T05:56:40.296Z",
+    "generatedAt": "2026-12-18T09:41:06.277Z",
     "method": "wikipedia-top-v1",
     "definitionId": "discovery-v1",
     "definitionSha256": "e250e2deca5505f8d4bdc2ca36a8cc567111e767c26c25283eb50f2579651fe0",
@@ -29,103 +29,103 @@
     },
     "entries": [
       {
-        "article": "Bucky_Irving",
-        "topic": "Bucky Irving",
-        "views": 160013,
-        "baseline": 3608,
+        "article": "Sara_Duterte",
+        "topic": "Sara Duterte",
+        "views": 86664,
+        "baseline": 1000,
         "baselineDays": 7,
-        "momentum": 4335.5,
+        "momentum": 8566.4,
         "sources": [
           {
-            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Bucky_Irving/daily/20261209/20261216",
-            "retrievedAt": "2026-12-17T05:56:33.962Z",
-            "payloadSha256": "e4d0014680d0f2d7f380374fcbd1811764a73674583831df4af50f78a695bd57"
+            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Sara_Duterte/daily/20261210/20261217",
+            "retrievedAt": "2026-12-18T09:40:59.765Z",
+            "payloadSha256": "569a7d0168f160990da9981d132f3ffae40a48e27a6cbb15624d4ec6d1289faf"
           }
         ]
       },
       {
-        "article": "Killing_of_Alex_Pretti",
-        "topic": "Killing of Alex Pretti",
-        "views": 66010,
-        "baseline": 8284,
+        "article": "Tommy_Tuberville",
+        "topic": "Tommy Tuberville",
+        "views": 65371,
+        "baseline": 1744,
         "baselineDays": 7,
-        "momentum": 696.9,
+        "momentum": 3649,
         "sources": [
           {
-            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Killing_of_Alex_Pretti/daily/20261209/20261216",
-            "retrievedAt": "2026-12-17T05:56:33.962Z",
-            "payloadSha256": "8917ece252a1bba730245c22c105c6e49152ae78a7d44d824587d8199114370b"
+            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Tommy_Tuberville/daily/20261210/20261217",
+            "retrievedAt": "2026-12-18T09:40:59.765Z",
+            "payloadSha256": "833c5cc82f2245c304aa730f3323e43baf06298ecd2101aa4e4276cc5e30a40d"
           }
         ]
       },
       {
-        "article": "Robert_Downey_Jr.",
-        "topic": "Robert Downey Jr.",
-        "views": 83047,
-        "baseline": 22305,
+        "article": "House_of_Lords",
+        "topic": "House of Lords",
+        "views": 58481,
+        "baseline": 1642,
         "baselineDays": 7,
-        "momentum": 272.3,
+        "momentum": 3461.3,
         "sources": [
           {
-            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Robert_Downey_Jr./daily/20261209/20261216",
-            "retrievedAt": "2026-12-17T05:56:33.962Z",
-            "payloadSha256": "3f34ea0249c381c50607105a0bb8e001dee77393e34bf0d3ffa32af96059d1a8"
+            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/House_of_Lords/daily/20261210/20261217",
+            "retrievedAt": "2026-12-18T09:40:59.765Z",
+            "payloadSha256": "98bd09e7a4d4ce9620fc46ec3299a5d86998a28aae8d7b83aefd33b9f5898343"
           }
         ]
       },
       {
-        "article": "Anna's_Archive",
-        "topic": "Anna's Archive",
-        "views": 174912,
-        "baseline": 48240,
+        "article": "Howard_Lutnick",
+        "topic": "Howard Lutnick",
+        "views": 153606,
+        "baseline": 6801,
         "baselineDays": 7,
-        "momentum": 262.6,
+        "momentum": 2158.6,
         "sources": [
           {
-            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Anna's_Archive/daily/20261209/20261216",
-            "retrievedAt": "2026-12-17T05:56:33.962Z",
-            "payloadSha256": "9559633f57b5d2edb1e20f78cc27b5d49ef1bb403016f33cd6300a28dd4251ee"
+            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Howard_Lutnick/daily/20261210/20261217",
+            "retrievedAt": "2026-12-18T09:40:59.765Z",
+            "payloadSha256": "1c2db6431e952eb3fa4ddba48e8e5dceeb74eff76a9b18e0bad86c5b3cbf2a18"
           }
         ]
       },
       {
-        "article": "XXXX_(beer)",
-        "topic": "XXXX (beer)",
-        "views": 49917,
-        "baseline": 22832,
+        "article": "Library_Genesis",
+        "topic": "Library Genesis",
+        "views": 116417,
+        "baseline": 8229,
         "baselineDays": 7,
-        "momentum": 118.6,
+        "momentum": 1314.7,
         "sources": [
           {
-            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/XXXX_(beer)/daily/20261209/20261216",
-            "retrievedAt": "2026-12-17T05:56:33.962Z",
-            "payloadSha256": "9763c827ae32164979386686a6a81f9b1d0f68a326b0287008115c670686776b"
+            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Library_Genesis/daily/20261210/20261217",
+            "retrievedAt": "2026-12-18T09:40:59.765Z",
+            "payloadSha256": "dc43f049c079a00bc64947273d6c1a9f2d044679fb193182784ab4652a58281e"
           }
         ]
       },
       {
-        "article": "King_(2026_film)",
-        "topic": "King (2026 film)",
-        "views": 63332,
-        "baseline": 29788,
+        "article": "Survivor_51",
+        "topic": "Survivor 51",
+        "views": 92633,
+        "baseline": 12566,
         "baselineDays": 7,
-        "momentum": 112.6,
+        "momentum": 637.1,
         "sources": [
           {
-            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/King_(2026_film)/daily/20261209/20261216",
-            "retrievedAt": "2026-12-17T05:56:33.962Z",
-            "payloadSha256": "58f9b69f219761b1f270498e4bf3fcb100c84f6801b68c2e1692be509cb6e3e3"
+            "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Survivor_51/daily/20261210/20261217",
+            "retrievedAt": "2026-12-18T09:40:59.765Z",
+            "payloadSha256": "851b6c99eaf49ef90afaf03ddbbb5260e8e993a8ba557f46a8d9eeeb5303074d"
           }
         ]
       }
     ],
-    "prevDigest": "7afff5300a39d3f511cd89fe582edd94453b4c720e3f22e8f68be871cf7bd383"
+    "prevDigest": "116a339f23a77ec6be4c0c42f6a9a5683945cdf925618e82b57fcd96fd6105e9"
   },
   "attestation": {
     "alg": "ed25519",
     "publicKey": "BDFyypNLd5eGdxSjtCUGasgjZm1MFU6WBAbpt1c6ncmc",
-    "signature": "EW67FYB6JzALt+i/VyZ+eAMURja9P4kO0mAlRQj6AxBO0QAyNd86J+74JoPBUif0xGG3evHj8jAbw4WCrdeeCg==",
-    "payloadSha256": "116a339f23a77ec6be4c0c42f6a9a5683945cdf925618e82b57fcd96fd6105e9",
+    "signature": "+zYr1IK+4J+h+lf29VSVc+fffChmiRD3r8hnauIudRYTMU9Fsph4OMPz6vIbrFurdqU57QagUcuUzM6UXmsVBg==",
+    "payloadSha256": "cbc2a5bbc3b23d07e56390f330b73cc174489e98e30bba44d753e60a3d8c96f7",
     "canonicalization": "json-sorted-keys-v1"
   }
 }
