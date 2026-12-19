@@ -7,10 +7,10 @@
  * invented from the rank.
  */
 
-const API_BASE = 'https://api.twitterapi.io';
+import { LEGACY_X_KEY, xOrigin, type XSource } from './x-source.ts';
 
 /** Same key as the social panel; one vendor account covers both. */
-export const X_TRENDS_KEY_ENV = 'TWITTERAPI_IO_KEY';
+export const X_TRENDS_KEY_ENV = LEGACY_X_KEY;
 
 /** Worldwide. */
 export const X_TRENDS_WOEID = 1;
@@ -61,6 +61,9 @@ function parse(payload: unknown): readonly XTrend[] {
   if (payload === null || typeof payload !== 'object') {
     throw new XTrendsError('malformed', 'response is not an object');
   }
+  if ((payload as { status?: unknown }).status === 'error') {
+    throw new XTrendsError('request-failed', 'trends provider returned an error');
+  }
   const trends = (payload as { trends?: unknown }).trends;
   if (!Array.isArray(trends)) {
     throw new XTrendsError('malformed', 'response has no trends array');
@@ -79,8 +82,7 @@ function parse(payload: unknown): readonly XTrend[] {
   return parsed.sort((a, b) => a.rank - b.rank);
 }
 
-export interface XTrendsOptions {
-  readonly apiKey: string;
+export interface XTrendsOptions extends XSource {
   readonly fetchImpl?: typeof fetch;
   readonly now?: () => Date;
   readonly woeid?: number;
@@ -92,12 +94,13 @@ export async function fetchXTrends(options: XTrendsOptions): Promise<XTrendsResu
   if (apiKey === '') {
     throw new XTrendsError('not-configured', `${X_TRENDS_KEY_ENV} is not set`);
   }
-  const url = new URL('/twitter/trends', API_BASE);
+  const url = new URL('/twitter/trends', xOrigin(options));
   url.searchParams.set('woeid', String(options.woeid ?? X_TRENDS_WOEID));
   url.searchParams.set('count', String(options.count ?? X_TRENDS_COUNT));
 
   const request = (): Promise<Response> =>
     (options.fetchImpl ?? fetch)(url.toString(), {
+      redirect: 'error',
       headers: { 'x-api-key': apiKey, accept: 'application/json' },
     });
 

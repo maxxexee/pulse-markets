@@ -42,7 +42,7 @@ Days are UTC. build defaults to the previous UTC day. A day that is already
 published is left alone unless --force is given, so a rerun never replaces a
 signed epoch. --catch-up N publishes every day in the trailing N-day window that
 has no snapshot yet, which is what a scheduled run uses after a skipped day.
-social reads its key from ${SOCIAL_KEY_ENV} and never affects the index.
+social reads BLIPBIRD_API_KEY (paid) or ${SOCIAL_KEY_ENV} and never affects the index.
 tape reads X through ${TWEX_KEY_ENV}, paces the vendor and never affects the
 signed index. Without the key it runs on Bluesky and Wikipedia edits. --watch
 defaults to 45 seconds; --no-sign prints an unsigned tick. `;

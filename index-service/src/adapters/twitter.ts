@@ -7,9 +7,7 @@ import {
   type SocialTopicPanel,
   type SocialTopicQuery,
 } from '@pulse/index-core/social.ts';
-
-/** Vendor endpoint the vendor documents for search. */
-const API_BASE = 'https://api.twitterapi.io';
+import { LEGACY_X_KEY, xOrigin, type XSource } from './x-source.ts';
 
 /** Pages fetched per build: 40 posts is enough to read the room. */
 export const SOCIAL_PAGE_LIMIT = 2;
@@ -38,7 +36,7 @@ const TOPIC_RETRY_MS = 8_000;
 const QUERY_TYPE = 'Top';
 
 /** Environment variable holding the vendor key. Keys are never CLI arguments. */
-export const SOCIAL_KEY_ENV = 'TWITTERAPI_IO_KEY';
+export const SOCIAL_KEY_ENV = LEGACY_X_KEY;
 
 export class SocialError extends Error {
   readonly kind: 'not-configured' | 'request-failed' | 'malformed';
@@ -50,8 +48,7 @@ export class SocialError extends Error {
   }
 }
 
-export interface SocialFetchOptions {
-  readonly apiKey: string;
+export interface SocialFetchOptions extends XSource {
   readonly query: string;
   readonly now: Date;
   readonly fetchImpl?: typeof fetch;
@@ -119,6 +116,9 @@ function parsePage(body: string): TweetPage {
     throw new SocialError('malformed', 'social response is not an object');
   }
   const page = parsed as Record<string, unknown>;
+  if (page['status'] === 'error') {
+    throw new SocialError('request-failed', 'social provider returned an error');
+  }
   const rawTweets = page['tweets'];
   if (!Array.isArray(rawTweets)) {
     throw new SocialError('malformed', 'social response has no tweets array');
@@ -138,12 +138,12 @@ function parsePage(body: string): TweetPage {
 }
 
 async function fetchPage(
-  apiKey: string,
+  source: XSource,
   query: string,
   cursor: string | null,
   fetchImpl: typeof fetch,
 ): Promise<TweetPage> {
-  const url = new URL('/twitter/tweet/advanced_search', API_BASE);
+  const url = new URL('/twitter/tweet/advanced_search', xOrigin(source));
   url.searchParams.set('query', query);
   url.searchParams.set('queryType', QUERY_TYPE);
   if (cursor !== null) {
@@ -157,7 +157,8 @@ async function fetchPage(
     let response: Response;
     try {
       response = await fetchImpl(url.toString(), {
-        headers: { 'x-api-key': apiKey, accept: 'application/json' },
+        redirect: 'error',
+        headers: { 'x-api-key': source.apiKey, accept: 'application/json' },
       });
     } catch (error) {
       const detail = error instanceof Error ? error.message : String(error);
@@ -183,7 +184,7 @@ async function fetchPage(
  * publish an empty one that looks like nobody is talking.
  */
 async function fetchPosts(
-  apiKey: string,
+  source: XSource,
   query: string,
   fetchImpl: typeof fetch,
   pageLimit: number,
@@ -195,7 +196,7 @@ async function fetchPosts(
   let truncated = false;
 
   while (pages < pageLimit) {
-    const page = await fetchPage(apiKey, query, cursor, fetchImpl);
+    const page = await fetchPage(source, query, cursor, fetchImpl);
     pages += 1;
     for (const tweet of page.tweets) {
       if (!seen.has(tweet.id)) {
@@ -222,7 +223,7 @@ function assertConfigured(apiKey: string): void {
 export async function fetchSocialPanel(options: SocialFetchOptions): Promise<SocialPanel> {
   assertConfigured(options.apiKey);
   const { posts, truncated } = await fetchPosts(
-    options.apiKey,
+    options,
     options.query,
     options.fetchImpl ?? fetch,
     options.pageLimit ?? SOCIAL_PAGE_LIMIT,
@@ -247,8 +248,7 @@ export async function fetchSocialPanel(options: SocialFetchOptions): Promise<Soc
  * A topic that fails is left out and the rest still publish: the strip is
  * display only, so one odd query must not blank every page.
  */
-export async function fetchSocialTopics(options: {
-  readonly apiKey: string;
+export async function fetchSocialTopics(options: XSource & {
   readonly topics: readonly SocialTopicQuery[];
   readonly now: Date;
   readonly fetchImpl?: typeof fetch;
@@ -271,7 +271,7 @@ export async function fetchSocialTopics(options: {
     if (index > 0 && delayMs > 0) {
       await new Promise((resolve) => setTimeout(resolve, delayMs));
     }
-    const read = async () => fetchPosts(options.apiKey, topic.query, fetchImpl, pageLimit);
+    const read = async () => fetchPosts(options, topic.query, fetchImpl, pageLimit);
     let posts: readonly SocialPost[];
     try {
       ({ posts } = await read());
