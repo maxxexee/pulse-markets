@@ -3,6 +3,7 @@ import { join } from 'node:path';
 import { SOCIAL_PANEL_SCHEMA, summarizeTopic } from '@pulse/index-core/social.ts';
 import type { SocialPanel, SocialPost, SocialTopicPanel } from '@pulse/index-core/social.ts';
 import { fetchBlueskyTopics } from '../adapters/bluesky.ts';
+import { xSource, type XSource } from '../adapters/x-source.ts';
 import { fetchSocialPanel, fetchSocialTopics, SOCIAL_KEY_ENV } from '../adapters/twitter.ts';
 import { latestDiscoveryDay, readDiscovery } from '../app/discovery.ts';
 import { ENTITY_BASKET } from '../config/entities.ts';
@@ -46,17 +47,17 @@ function detail(error: unknown): string {
  */
 async function fetchVendorPanels(
   specs: readonly SocialTopicSpec[],
-  apiKey: string | undefined,
+  source: XSource | null,
   now: Date,
 ): Promise<VendorPanels> {
-  if (apiKey === undefined || apiKey.trim() === '') {
-    console.log(`social panel not configured: set ${SOCIAL_KEY_ENV} to fetch it`);
+  if (source === null) {
+    console.log(`social panel not configured: set BLIPBIRD_API_KEY or ${SOCIAL_KEY_ENV} to fetch it`);
     return { combined: null, xTopics: {} };
   }
   let combined: CombinedPanel | null = null;
   try {
     const panel = await fetchSocialPanel({
-      apiKey,
+      ...source,
       query: socialQuery(ENTITY_BASKET),
       now,
     });
@@ -72,7 +73,7 @@ async function fetchVendorPanels(
   let xTopics: Record<string, SocialTopicPanel> = {};
   try {
     xTopics = await fetchSocialTopics({
-      apiKey,
+      ...source,
       topics: specs,
       now,
       log: (line) => console.log(line),
@@ -163,7 +164,7 @@ export async function runSocial(): Promise<void> {
     now,
     log: (line) => console.log(line),
   });
-  const { combined, xTopics } = await fetchVendorPanels(specs, process.env[SOCIAL_KEY_ENV], now);
+  const { combined, xTopics } = await fetchVendorPanels(specs, xSource(), now);
   const topics = mergeTopicPanels(specs, xTopics, bluesky);
 
   if (Object.keys(topics).length === 0 && combined === null) {

@@ -4,7 +4,8 @@ import { chatConfigFromEnv, type ChatConfig } from '../adapters/chat-completion.
 import { fetchPageviews } from '../adapters/wikipedia-pageviews.ts';
 import { fetchArticleExtract, fetchTopArticles } from '../adapters/wikipedia-top.ts';
 import { resolveTrendArticle } from '../adapters/wikipedia-search.ts';
-import { fetchXTrends, xTrendsKey, X_TRENDS_WOEIDS } from '../adapters/x-trends.ts';
+import { xSource } from '../adapters/x-source.ts';
+import { fetchXTrends, X_TRENDS_WOEIDS } from '../adapters/x-trends.ts';
 import type { EntityDefinition } from '../config/entities.ts';
 import { mapWithConcurrency } from '@pulse/index-core/concurrency.ts';
 import { addDays } from '@pulse/index-core/dates.ts';
@@ -238,8 +239,11 @@ async function xCandidates(
   },
   basketArticles: ReadonlySet<string>,
 ): Promise<readonly string[]> {
-  const key = args.xApiKey === undefined ? xTrendsKey() : args.xApiKey;
-  if (key === null) {
+  // An injected key is for the original host, and explicit null disables X.
+  const source = args.xApiKey === undefined
+    ? xSource()
+    : args.xApiKey === null ? null : { apiKey: args.xApiKey };
+  if (source === null) {
     return [];
   }
   try {
@@ -252,7 +256,7 @@ async function xCandidates(
       }
       lists.push(
         await fetchXTrends({
-          apiKey: key,
+          ...source,
           woeid,
           ...(args.fetchImpl === undefined ? {} : { fetchImpl: args.fetchImpl }),
         }),

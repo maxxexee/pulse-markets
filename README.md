@@ -269,7 +269,7 @@ do.
 | Six non-English editions | Same API, German, French, Spanish, Japanese, Russian and Chinese | 15 percent of the index |
 | Hacker News stories | Algolia HN Search API, `hn.algolia.com/api/v1/search`, stories only, counts only | 25 percent of the index, so it settles index markets |
 | Wikipedia daily top | Same pageviews API, `top/en.wikipedia/all-access` | Nominates up to 24 candidates for the day's board |
-| X trends | `api.twitterapi.io`, worldwide and US lists (a third party API, not X's own) | Nominates up to 12 candidates; never supplies a number |
+| X trends | `api.blipbird.com` (opt-in) or legacy `api.twitterapi.io`, worldwide and US lists (a third party API, not X's own) | Nominates up to 12 candidates; never supplies a number |
 | Wikipedia search | `en.wikipedia.org/w/api.php` | Turns a trend phrase into an article |
 | Wikidata | `wikidata.org/w/api.php` | Resolves the non-English titles once, at calibration |
 | X posts | x.com latest search, read with the operator's signed-in browser session | Tape signal behind the perp mark; social strip on the page |
@@ -277,6 +277,12 @@ do.
 | Bluesky posts | `api.bsky.app` AppView search | Tape signal behind the perp mark; social strip on the page |
 | Lead image | Serper image search, Wikimedia Commons | Display only |
 | One-line context | A model completion, falling back to Wikipedia's own lead | Display only |
+
+To enable the optional X trends and `social` searches after the TwitterAPI.io
+shutdown, set `BLIPBIRD_API_KEY` in the index service environment. This selects
+paid reads for both paths, including per-topic searches. Keep it server-side.
+Unset it to restore the legacy `TWITTERAPI_IO_KEY` selection, or leave both
+unset to skip these reads. Bluesky works independently.
 
 A topic pulse settles on English pageviews alone. An index market settles on the
 index score, which is 60 percent English pageviews, 15 percent the six non-English
